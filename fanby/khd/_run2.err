@@ -1,0 +1,2 @@
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: ObjectDB::cleanup (core\object\object.cpp:2582)

@@ -1,0 +1,306 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H46_ICON_02.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/bg_chat_green.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/bg_chat_white.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_translate.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/bg_chat_gray.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Chat_Event_Bg.png" id="t6"]
+
+[node name="ChatItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 144.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 144.0
+[node name="panelTime" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 86.0
+offset_right = 640.0
+offset_bottom = 144.0
+[node name="imgBg" type="NinePatchRect" parent="panel/panelTime"]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 6.0
+offset_right = 409.0
+offset_bottom = 52.0
+modulate = Color(1, 1, 1, 0.7922)
+texture = ExtResource("t1")
+patch_margin_left = 11
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 20
+[node name="lblContent" type="Label" parent="panel/panelTime"]
+layout_mode = 0
+offset_left = 249.0
+offset_top = 14.0
+offset_right = 391.0
+offset_bottom = 44.0
+text = "Yesterday 15:32"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7843, 0.7843, 0.7843, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelMine" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 30.0
+offset_right = 640.0
+offset_bottom = 144.0
+[node name="imgBg" type="NinePatchRect" parent="panel/panelMine"]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 14.0
+offset_right = 617.0
+offset_bottom = 102.0
+texture = ExtResource("t2")
+patch_margin_left = 35
+patch_margin_top = 29
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="panelContent" type="Control" parent="panel/panelMine"]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 30.0
+offset_right = 579.0
+offset_bottom = 88.0
+[node name="panelOthers" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 144.0
+[node name="panelHeader" type="Control" parent="panel/panelOthers"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 9.0
+offset_right = 601.0
+offset_bottom = 39.0
+[node name="lblPrefix" type="Label" parent="panel/panelOthers/panelHeader"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 308.0
+offset_bottom = 30.0
+text = "[LOC] [Spanker'sScourge] [Officer]"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblName" type="Label" parent="panel/panelOthers/panelHeader"]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 0.0
+offset_right = 433.0
+offset_bottom = 30.0
+text = "Dai_Ah'Pherim"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 0.4588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBg" type="NinePatchRect" parent="panel/panelOthers"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 44.0
+offset_right = 540.0
+offset_bottom = 132.0
+texture = ExtResource("t3")
+patch_margin_left = 35
+patch_margin_top = 29
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="panelContent" type="Control" parent="panel/panelOthers"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 60.0
+offset_right = 518.0
+offset_bottom = 118.0
+[node name="btnTranslate" type="TextureRect" parent="panel/panelOthers"]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 44.0
+offset_right = 618.0
+offset_bottom = 94.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelTranslate" type="Control" parent="panel/panelOthers"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 40.0
+offset_right = 541.0
+offset_bottom = 132.0
+[node name="imgTranslate" type="NinePatchRect" parent="panel/panelOthers/panelTranslate"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 4.0
+offset_right = 508.0
+offset_bottom = 92.0
+texture = ExtResource("t5")
+patch_margin_left = 19
+patch_margin_top = 19
+patch_margin_right = 20
+patch_margin_bottom = 20
+[node name="panelContentTranslate" type="Control" parent="panel/panelOthers/panelTranslate"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 20.0
+offset_right = 485.0
+offset_bottom = 78.0
+[node name="panelEvent" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 8.0
+offset_right = 640.0
+offset_bottom = 144.0
+[node name="panelNpcCityOccupied" type="Control" parent="panel/panelEvent"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 95.0
+offset_right = 614.6
+offset_bottom = 125.0
+[node name="txtFirstKill" type="Label" parent="panel/panelEvent/panelNpcCityOccupied"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 0.0
+offset_right = 116.0
+offset_bottom = 30.0
+text = "FIRST KILL"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblFirstKill" type="Label" parent="panel/panelEvent/panelNpcCityOccupied"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 0.0
+offset_right = 225.0
+offset_bottom = 30.0
+text = "AABB"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 0.4588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtFirstDamage" type="Label" parent="panel/panelEvent/panelNpcCityOccupied"]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 0.0
+offset_right = 446.0
+offset_bottom = 30.0
+text = "FIRST DESTROY"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblFirstDamage" type="Label" parent="panel/panelEvent/panelNpcCityOccupied"]
+layout_mode = 0
+offset_left = 441.0
+offset_top = 0.0
+offset_right = 488.0
+offset_bottom = 30.0
+text = "AABB"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 0.4588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelUnionOccupied" type="Control" parent="panel/panelEvent"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 95.0
+offset_right = 614.6
+offset_bottom = 125.0
+[node name="lblAllFallen" type="Label" parent="panel/panelEvent/panelUnionOccupied"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 0.0
+offset_right = 123.0
+offset_bottom = 30.0
+text = "ALL FALLEN"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6, 0.1451, 0.1451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelHeader" type="Control" parent="panel/panelEvent"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 10.0
+offset_right = 610.0
+offset_bottom = 40.0
+[node name="lblPrefix" type="Label" parent="panel/panelEvent/panelHeader"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 0.0
+offset_right = 50.0
+offset_bottom = 30.0
+text = "[LOC] "
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblName" type="Label" parent="panel/panelEvent/panelHeader"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 0.0
+offset_right = 86.0
+offset_bottom = 30.0
+text = "XY"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 0.4588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTitle" type="Label" parent="panel/panelEvent"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 10.0
+offset_right = 173.0
+offset_bottom = 40.0
+text = "Battle Situation"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBg" type="NinePatchRect" parent="panel/panelEvent"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 41.0
+offset_right = 615.0
+offset_bottom = 124.0
+texture = ExtResource("t6")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 68
+patch_margin_bottom = 68
+[node name="imgBgReport" type="NinePatchRect" parent="panel/panelEvent"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 41.0
+offset_right = 615.4
+offset_bottom = 124.0
+texture = ExtResource("t3")
+patch_margin_left = 35
+patch_margin_top = 29
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="contentPanel" type="Control" parent="panel/panelEvent"]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 54.0
+offset_right = 595.0
+offset_bottom = 112.0

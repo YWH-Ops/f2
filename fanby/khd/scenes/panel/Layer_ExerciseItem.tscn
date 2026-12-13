@@ -1,0 +1,281 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Exercise.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Exercise_1.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0112.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_elite.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_053.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_lock1.png" id="t8"]
+
+[node name="ExerciseItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 164.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 4.0
+offset_right = 634.0
+offset_bottom = 160.0
+[node name="imgBg" type="NinePatchRect" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 627.0
+offset_bottom = 156.0
+modulate = Color(1, 1, 1, 0.749)
+texture = ExtResource("t1")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="imgHighlight" type="NinePatchRect" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 627.0
+offset_bottom = 156.0
+texture = ExtResource("t2")
+patch_margin_left = 34
+patch_margin_top = 28
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="panelHero" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 12.0
+offset_right = 139.0
+offset_bottom = 84.0
+[node name="imgHeroBg" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 4.0
+offset_right = 153.0
+offset_bottom = 154.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgElite" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 49.0
+offset_right = 140.0
+offset_bottom = 81.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="txtTotalHp" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 86.5
+offset_right = 178.0
+offset_bottom = 111.5
+text = "total enemy soldiers"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtHeroNum" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 20.0
+offset_right = 348.0
+offset_bottom = 48.0
+text = "heroe availiable"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtHeroHp" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 54.0
+offset_right = 357.0
+offset_bottom = 82.0
+text = "soldiers of heroa"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTotalHp" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 74.5
+offset_top = 108.0
+offset_right = 131.5
+offset_bottom = 138.0
+text = "25000"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblHeroNum" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 379.0
+offset_top = 17.5
+offset_right = 393.0
+offset_bottom = 50.5
+text = "3"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblHeroHp" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 379.0
+offset_top = 51.5
+offset_right = 428.0
+offset_bottom = 84.5
+text = "7500"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBg2" type="NinePatchRect" parent="panel"]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 94.0
+offset_right = 600.0
+offset_bottom = 134.0
+texture = ExtResource("t5")
+patch_margin_left = 7
+patch_margin_top = 13
+patch_margin_right = 14
+patch_margin_bottom = 14
+[node name="txtReward" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 101.0
+offset_right = 288.0
+offset_bottom = 129.0
+text = "REWARD"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelReward" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 326.0
+offset_top = 88.0
+offset_right = 582.0
+offset_bottom = 136.0
+[node name="panelReward_1" type="Control" parent="panel/panelReward"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 3.0
+offset_right = 80.0
+offset_bottom = 51.0
+[node name="icon_item" type="TextureRect" parent="panel/panelReward/panelReward_1"]
+layout_mode = 0
+offset_left = -17.5
+offset_top = 8.0
+offset_right = 23.5
+offset_bottom = 38.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblNum" type="Label" parent="panel/panelReward/panelReward_1"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 8.0
+offset_right = 73.0
+offset_bottom = 38.0
+text = "5000"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelReward_2" type="Control" parent="panel/panelReward"]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 3.0
+offset_right = 175.0
+offset_bottom = 51.0
+[node name="icon_item" type="TextureRect" parent="panel/panelReward/panelReward_2"]
+layout_mode = 0
+offset_left = -17.5
+offset_top = 8.0
+offset_right = 23.5
+offset_bottom = 38.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblNum" type="Label" parent="panel/panelReward/panelReward_2"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 8.0
+offset_right = 74.0
+offset_bottom = 38.0
+text = "5000"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelReward_3" type="Control" parent="panel/panelReward"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 3.0
+offset_right = 270.0
+offset_bottom = 51.0
+[node name="icon_item" type="TextureRect" parent="panel/panelReward/panelReward_3"]
+layout_mode = 0
+offset_left = -17.5
+offset_top = 8.0
+offset_right = 23.5
+offset_bottom = 38.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblNum" type="Label" parent="panel/panelReward/panelReward_3"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 8.0
+offset_right = 73.0
+offset_bottom = 38.0
+text = "5000"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imageChecked" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 555.5
+offset_top = 104.5
+offset_right = 582.5
+offset_bottom = 123.5
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblStatus" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 496.5
+offset_top = 15.5
+offset_right = 597.5
+offset_bottom = 56.5
+text = "VICTORY"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgLock" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 33.0
+offset_right = 568.0
+offset_bottom = 73.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0

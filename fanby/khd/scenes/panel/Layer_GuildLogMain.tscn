@@ -1,0 +1,166 @@
+[gd_scene load_steps=78 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Mark_02.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Mark_01.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t16"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 1
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 1
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t4")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 1
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t2")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 1
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t4")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 1
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t4")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 1
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t2")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 1
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t4")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 1
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t4")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 1
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_17"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="GuildLogMain" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="btn1" type="Button" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 964.0
+offset_right = 217.0
+offset_bottom = 1034.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+text = "SEIGE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.4275, 0.4275, 0.4275, 1)
+[node name="btn2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 964.0
+offset_right = 421.0
+offset_bottom = 1034.0
+theme_override_styles/normal = SubResource("SB_6")
+theme_override_styles/pressed = SubResource("SB_7")
+theme_override_styles/disabled = SubResource("SB_8")
+text = "KILL"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.4275, 0.4275, 0.4275, 1)
+[node name="btn3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 964.0
+offset_right = 621.0
+offset_bottom = 1034.0
+theme_override_styles/normal = SubResource("SB_9")
+theme_override_styles/pressed = SubResource("SB_10")
+theme_override_styles/disabled = SubResource("SB_11")
+text = "LOG"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.4275, 0.4275, 0.4275, 1)
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 128.0
+offset_right = 620.0
+offset_bottom = 967.0
+texture = ExtResource("t12")
+patch_margin_left = 22
+patch_margin_top = 68
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="imgBgHeader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 130.0
+offset_right = 606.0
+offset_bottom = 186.0
+[node name="lblTitle" type="Label" parent="imgBgHeader"]
+layout_mode = 0
+offset_left = 226.2
+offset_top = 10.1
+offset_right = 346.2
+offset_bottom = 46.1
+text = "GUILD LOGS"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnClose" type="Button" parent="."]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 128.0
+offset_right = 620.0
+offset_bottom = 186.0
+theme_override_styles/normal = SubResource("SB_13")
+theme_override_styles/pressed = SubResource("SB_15")
+theme_override_styles/disabled = SubResource("SB_17")
+[node name="panelContent" type="Control" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 214.0
+offset_right = 600.0
+offset_bottom = 944.0

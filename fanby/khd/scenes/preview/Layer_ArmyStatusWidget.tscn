@@ -1,0 +1,254 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/biaoqian_1.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/zhanxiu.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_notice.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/biaoqian_3.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/biaoqian_2.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_flag_small.png" id="t6"]
+
+[node name="ArmyStatusWidget" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 100.0
+[node name="img_attack_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 21.5
+offset_top = 29.0
+offset_right = 70.5
+offset_bottom = 75.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_sleep" type="TextureRect" parent="img_attack_1"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 42.0
+offset_bottom = 34.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_report" type="TextureRect" parent="img_attack_1"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = -13.0
+offset_right = 62.0
+offset_bottom = 19.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_count" type="Label" parent="img_attack_1/img_report"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 2.0
+offset_right = 22.0
+offset_bottom = 30.0
+text = "2"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_attack_2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 33.5
+offset_top = 35.0
+offset_right = 82.5
+offset_bottom = 81.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_sleep" type="TextureRect" parent="img_attack_2"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 42.0
+offset_bottom = 34.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_report" type="TextureRect" parent="img_attack_2"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = -13.0
+offset_right = 62.0
+offset_bottom = 19.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_count" type="Label" parent="img_attack_2/img_report"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 2.0
+offset_right = 22.0
+offset_bottom = 30.0
+text = "2"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_attack_3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 19.5
+offset_top = 39.0
+offset_right = 68.5
+offset_bottom = 85.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_sleep" type="TextureRect" parent="img_attack_3"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 42.0
+offset_bottom = 34.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_report" type="TextureRect" parent="img_attack_3"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = -13.0
+offset_right = 62.0
+offset_bottom = 19.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_count" type="Label" parent="img_attack_3/img_report"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 2.0
+offset_right = 22.0
+offset_bottom = 30.0
+text = "2"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_defend_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 35.5
+offset_top = -5.0
+offset_right = 84.5
+offset_bottom = 41.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_flag" type="TextureRect" parent="img_defend_1"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 10.0
+offset_right = 43.0
+offset_bottom = 36.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_report" type="TextureRect" parent="img_defend_1"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = -13.0
+offset_right = 62.0
+offset_bottom = 19.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_count" type="Label" parent="img_defend_1/img_report"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 2.0
+offset_right = 22.0
+offset_bottom = 30.0
+text = "2"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_defend_2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 23.5
+offset_top = 0.0
+offset_right = 72.5
+offset_bottom = 46.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_flag" type="TextureRect" parent="img_defend_2"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 10.0
+offset_right = 43.0
+offset_bottom = 36.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_report" type="TextureRect" parent="img_defend_2"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = -13.0
+offset_right = 62.0
+offset_bottom = 19.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_count" type="Label" parent="img_defend_2/img_report"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 2.0
+offset_right = 22.0
+offset_bottom = 30.0
+text = "2"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_defend_3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 35.5
+offset_top = -5.0
+offset_right = 84.5
+offset_bottom = 41.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_flag" type="TextureRect" parent="img_defend_3"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 10.0
+offset_right = 43.0
+offset_bottom = 36.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_report" type="TextureRect" parent="img_defend_3"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = -13.0
+offset_right = 62.0
+offset_bottom = 19.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_count" type="Label" parent="img_defend_3/img_report"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 2.0
+offset_right = 22.0
+offset_bottom = 30.0
+text = "2"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_animation" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 100.0

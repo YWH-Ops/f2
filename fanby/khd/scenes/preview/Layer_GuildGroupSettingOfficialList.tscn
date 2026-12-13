@@ -1,0 +1,184 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Login_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_xiaola_gaoliang.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t9"]
+
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="GuildGroupSettingOfficialList" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 228.0
+offset_right = 540.0
+offset_bottom = 768.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 62
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="imgBgHeader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 229.0
+offset_right = 539.0
+offset_bottom = 283.0
+[node name="lblTitle" type="Label" parent="imgBgHeader"]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 10.0
+offset_right = 279.0
+offset_bottom = 46.0
+text = "OFFICIAL LIST"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblOfficialTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 293.0
+offset_right = 246.0
+offset_bottom = 321.0
+text = "OFFICIAL"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9216, 0.749, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblMemberTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 360.5
+offset_top = 292.0
+offset_right = 429.5
+offset_bottom = 320.0
+text = "MEMBER"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9216, 0.749, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelOfficialList" type="Control" parent="."]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 328.0
+offset_right = 500.0
+offset_bottom = 724.0
+[node name="imgBg" type="NinePatchRect" parent="panelOfficialList"]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 365.0
+offset_bottom = 401.0
+modulate = Color(1, 1, 1, 0.6)
+texture = ExtResource("t2")
+patch_margin_left = 10
+patch_margin_top = 9
+patch_margin_right = 12
+patch_margin_bottom = 10
+[node name="panelOfficialItem" type="Control" parent="panelOfficialList"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 360.0
+offset_bottom = 68.0
+[node name="Image_7" type="NinePatchRect" parent="panelOfficialList/panelOfficialItem"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 66.0
+offset_right = 342.0
+offset_bottom = 68.0
+texture = ExtResource("t3")
+patch_margin_left = 1
+patch_margin_top = 0
+patch_margin_right = 1
+patch_margin_bottom = 2
+[node name="imgSelect" type="NinePatchRect" parent="panelOfficialList/panelOfficialItem"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -3.0
+offset_right = 360.0
+offset_bottom = 65.0
+texture = ExtResource("t4")
+patch_margin_left = 26
+patch_margin_top = 26
+patch_margin_right = 16
+patch_margin_bottom = 8
+[node name="lblOfficialTitle" type="Label" parent="panelOfficialList/panelOfficialItem"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 22.0
+offset_right = 125.0
+offset_bottom = 48.0
+text = "DEPUTY LEADER"
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblUserName" type="Label" parent="panelOfficialList/panelOfficialItem"]
+layout_mode = 0
+offset_left = 218.5
+offset_top = 22.0
+offset_right = 291.5
+offset_bottom = 48.0
+text = "JUMPEGG"
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgDown" type="TextureRect" parent="panelOfficialList"]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 383.5
+offset_right = 209.0
+offset_bottom = 408.5
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgUp" type="TextureRect" parent="panelOfficialList"]
+layout_mode = 0
+offset_left = 151.0
+offset_top = -12.5
+offset_right = 209.0
+offset_bottom = 12.5
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="btnClose" type="Button" parent="."]
+layout_mode = 0
+offset_left = 481.0
+offset_top = 228.0
+offset_right = 539.0
+offset_bottom = 286.0
+theme_override_styles/normal = SubResource("SB_6")
+theme_override_styles/pressed = SubResource("SB_8")
+theme_override_styles/disabled = SubResource("SB_10")

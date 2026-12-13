@@ -1,0 +1,52 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="ActivitySeason" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 572.0
+offset_bottom = 676.0
+[node name="img_title" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -0.0
+offset_right = 573.0
+offset_bottom = 162.0
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_introduce1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 94.9
+offset_right = 358.0
+offset_bottom = 126.9
+text = "提升势力值可获得3104钻石奖励"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8078, 0.549, 0.251, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_introduce2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 129.3
+offset_right = 301.0
+offset_bottom = 153.3
+text = "并可免费招募1次5星[兽人争霸]卡包"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.5412, 0.5412, 0.5412, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_scroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 167.4
+offset_right = 573.0
+offset_bottom = 662.4
+[node name="panel_cell" type="Control" parent="panel_scroll"]
+layout_mode = 0
+offset_left = -0.0
+offset_top = 1.0
+offset_right = 574.0
+offset_bottom = 111.0
+modulate = Color(1, 1, 1, 0)

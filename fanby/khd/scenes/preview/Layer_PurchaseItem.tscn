@@ -1,0 +1,102 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_chongzi.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_chongzi_2.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_diamond_3.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_Corner_01.png" id="t4"]
+
+[node name="PurchaseItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 242.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -4.0
+offset_right = 304.0
+offset_bottom = 244.0
+texture = ExtResource("t1")
+patch_margin_left = 20
+patch_margin_top = 55
+patch_margin_right = 8
+patch_margin_bottom = 1
+[node name="imgSelect" type="NinePatchRect" parent="imgBg"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 309.0
+offset_bottom = 248.0
+texture = ExtResource("t2")
+patch_margin_left = 20
+patch_margin_top = 55
+patch_margin_right = 8
+patch_margin_bottom = 7
+[node name="imgIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 88.5
+offset_top = 52.5
+offset_right = 201.5
+offset_bottom = 165.5
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgCorner" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 199.0
+offset_top = -4.0
+offset_right = 305.0
+offset_bottom = 28.0
+texture = ExtResource("t4")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lblHot" type="Label" parent="imgCorner"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 102.0
+offset_bottom = 30.0
+text = "RECOMMEND"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDiamond" type="Label" parent="."]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 145.5
+offset_right = 199.0
+offset_bottom = 186.5
+text = "6400 ARC"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblPrice" type="Label" parent="."]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 6.5
+offset_right = 111.0
+offset_bottom = 47.5
+text = "$635.00"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes" type="Label" parent="."]
+layout_mode = 0
+offset_left = 14.5
+offset_top = 188.5
+offset_right = 285.5
+offset_bottom = 235.5
+text = "+3000 Bonus "
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

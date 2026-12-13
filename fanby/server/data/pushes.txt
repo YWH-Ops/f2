@@ -1,0 +1,73 @@
+# 建筑建造/升级/降级：客户端 receiveMegAfterBuildingChange 不解析回包，
+# 只看随后 90005 推下来的 Tb_build / Tb_user_city / Tb_build_effect_city。
+# {build_rows}/{build_packet} 由服务端按当前设施等级动态生成，不再是静态夹具。
+13=90005:{build_packet}
+14=90005:{build_packet}
+15=90005:{build_packet}
+# 取消建造(16) / 立即完成(19) 也要重推设施表，客户端才关掉「升级中」面板
+16=90005:{build_packet}
+19=90005:{build_packet}
+# After cmd 5 (GET_WORLD_INFO_CMD) the client waits for a pushed
+# 2008 (NOTIFY_WORLD_VIEW_CMD) carrying the terrain view array.
+# [0]=user quads [1]=area+fog [2]=territory [3]=buildings (FLAT [x,y,facade,...]) ... [7]=officials
+# Building rows are flat: TerrainData.receiveData loops i += 3 over packet[3],
+# reading x=row[i], y=row[i+1], facade=row[i+2] (row[i+2] -> changeIndexWithServer).
+# Real facade values copied from the client's own DB_world_city data.
+5=2008:[[{user_id},0,0,0{city_users}],[{x_min},{y_min},{x_max},{y_max},""],[{x},{y},1,{user_id},"{name}",{city_wid},{city_protect},0,0,0,0{lands_rows}{world_rows}],[{x},{y},"{facade}"],null,null,null,null,[]]
+# WORLD_DESERT_FIELD (cmd 56) / PACKET_CANCEL_DROP_LAND (308) 走服务端代码推送：
+# 放弃不再是即时删除，而是把地块标记成放弃中（Tb_world_city.state=2 removing +
+# end_time=到期时间），客户端 TerrainCountDown 在地块上画倒计时、底部按钮变成
+# 「取消放弃」。到期后服务端再推 2008 + 90005 的 REMOVE(=3) 行删掉地块与旧战报，
+# 所以这里不再需要 56 的夹具。
+# 2007 (NOTIFY_WORLD_VIEW_CHANGE_CMD) -> TerrainData.receivePostMapData
+5=2007:[]
+# 90005 (SYS_NOTIFY_DB_UPDATE_90005) -> DbDataChange.changeData (CommonNotification.initFile).
+# IMPORTANT: changeData loops the TOP-LEVEL array; each item is ONE change
+# [DataChangeType, tableName, rowObject]. rowObject is a single object, NOT an array
+# (changeData does rowObject[key_index] -> m_allTableData[table][key] = rowObject).
+# 2 = DataChangeType.UPDATE (inserts when the key is absent).
+# Key fields from DbTableDesList: user_exercise=user_id, world_city=wid,
+# user_city=city_wid, build=build_id_u, hero=heroid_u, user_skill=skill_id_u.
+# landTypeDefine.player_city_center = 1, cityState.normal = 0 (CommonData).
+5=90005:[[2,"Tb_world_city",{"wid":{city_wid},"city_type":1,"state":0,"building":0,"end_time":0,"build_time":0,"userid":{user_id},"union_id":0,"name":"{name}","belong_city":0,"param":0,"durability_cur":100,"durability_max":100,"protect_end_time":{city_protect},"guard_end_time":0,"region":{region},"facade":"{facade}","durability_time":0}]{build_rows}{world_city_rows}]
+# Recruit pools: Tb_sys_card_extract (pool config, values mirrored from the
+# client's own DB_card_extract local config) + Tb_user_card_extract with
+# total_count/is_new set so getValidStateForU passes and the guide pools show.
+# Tb_task / Tb_game_log ride along once per world entry instead of every 30s
+# heartbeat - repeated UPDATE pushes during the guide were crashing
+# NewGuideInfo leave-event timers (SummonHeroOverview.getInstance() null).
+5=90005:[[2,"Tb_sys_card_extract",{"extract_id_u":700101,"extract_id":101,"got_time":0,"end_time":"","refresh_way_id":101,"parent_extract_id":0,"quality_absence":"","quality_absence_init":"","quality_absence_free":"","quality_appear":"","quality_appear_hidden":"","quality_appear_init":"","quality_appear_hidden_init":"","quality_prob":"","refresh_cost":"5,300;","refresh_n":10,"refresh_cost_n":"5,2850;","total_count":0,"free_count":0,"daily_count":0,"free_interval_cd":0,"valid_time":0,"valid_time_combine":0,"repeat_activate":0,"repeat_refresh":1,"advanced_way_id":0,"lower_way_id":0,"hero_level":1,"field_event":0,"quick_recruit":"1,100;2,3;","begin_time":"","condition_available":"1;0,1,0,0,","condition_name":"","refresh_name":"Card_Packge_101","refresh_word":"1,4,","name_img":"img_wujiang","img_hero_id":100034,"always_show":0,"priority":5,"animate":0,"color_type":1,"half_count":0,"need_active_val":0,"daily_count_ex":0,"gain_skill_exp":0,"assign_appear":0}],[2,"Tb_sys_card_extract",{"extract_id_u":700211,"extract_id":211,"got_time":0,"end_time":"","refresh_way_id":211,"parent_extract_id":0,"quality_absence":"","quality_absence_init":"","quality_absence_free":"","quality_appear":"","quality_appear_hidden":"","quality_appear_init":"","quality_appear_hidden_init":"","quality_prob":"","refresh_cost":"5,1800;","refresh_n":0,"refresh_cost_n":"","total_count":0,"free_count":0,"daily_count":5,"free_interval_cd":0,"valid_time":0,"valid_time_combine":0,"repeat_activate":0,"repeat_refresh":1,"advanced_way_id":0,"lower_way_id":0,"hero_level":1,"field_event":0,"quick_recruit":"","begin_time":"","condition_available":"1;14,1,10,2,","condition_name":"Card_appear_211","refresh_name":"Card_Packge_211","refresh_word":"2,4,","name_img":"img_hanjiang1","img_hero_id":100006,"always_show":1,"priority":14,"animate":0,"color_type":3,"half_count":0,"need_active_val":0,"daily_count_ex":0,"gain_skill_exp":0,"assign_appear":0}],[2,"Tb_sys_card_extract",{"extract_id_u":700212,"extract_id":212,"got_time":0,"end_time":"","refresh_way_id":212,"parent_extract_id":0,"quality_absence":"","quality_absence_init":"","quality_absence_free":"","quality_appear":"","quality_appear_hidden":"","quality_appear_init":"","quality_appear_hidden_init":"","quality_prob":"","refresh_cost":"5,1800;","refresh_n":0,"refresh_cost_n":"","total_count":0,"free_count":0,"daily_count":5,"free_interval_cd":0,"valid_time":0,"valid_time_combine":0,"repeat_activate":0,"repeat_refresh":1,"advanced_way_id":0,"lower_way_id":0,"hero_level":1,"field_event":0,"quick_recruit":"","begin_time":"","condition_available":"1;14,1,31,5,","condition_name":"Card_appear_212","refresh_name":"Card_Packge_212","refresh_word":"2,5,","name_img":"img_hanjiang2","img_hero_id":100007,"always_show":1,"priority":15,"animate":0,"color_type":3,"half_count":0,"need_active_val":0,"daily_count_ex":0,"gain_skill_exp":0,"assign_appear":0}],[2,"Tb_sys_card_extract",{"extract_id_u":700221,"extract_id":221,"got_time":0,"end_time":"","refresh_way_id":221,"parent_extract_id":0,"quality_absence":"","quality_absence_init":"","quality_absence_free":"","quality_appear":"","quality_appear_hidden":"","quality_appear_init":"","quality_appear_hidden_init":"","quality_prob":"","refresh_cost":"5,2000;","refresh_n":0,"refresh_cost_n":"","total_count":0,"free_count":0,"daily_count":5,"free_interval_cd":0,"valid_time":0,"valid_time_combine":0,"repeat_activate":0,"repeat_refresh":1,"advanced_way_id":0,"lower_way_id":0,"hero_level":1,"field_event":0,"quick_recruit":"","begin_time":"","condition_available":"1;14,1,32,5,","condition_name":"Card_appear_221","refresh_name":"Card_Packge_221","refresh_word":"2,5,","name_img":"img_sanguo_wei","img_hero_id":100024,"always_show":1,"priority":20,"animate":0,"color_type":3,"half_count":0,"need_active_val":0,"daily_count_ex":0,"gain_skill_exp":0,"assign_appear":0}],[2,"Tb_sys_card_extract",{"extract_id_u":700231,"extract_id":231,"got_time":0,"end_time":"","refresh_way_id":231,"parent_extract_id":0,"quality_absence":"","quality_absence_init":"","quality_absence_free":"","quality_appear":"","quality_appear_hidden":"","quality_appear_init":"","quality_appear_hidden_init":"","quality_prob":"","refresh_cost":"5,2000;","refresh_n":0,"refresh_cost_n":"","total_count":0,"free_count":0,"daily_count":5,"free_interval_cd":0,"valid_time":0,"valid_time_combine":0,"repeat_activate":0,"repeat_refresh":1,"advanced_way_id":0,"lower_way_id":0,"hero_level":1,"field_event":0,"quick_recruit":"","begin_time":"","condition_available":"1;14,1,33,5,","condition_name":"Card_appear_231","refresh_name":"Card_Packge_231","refresh_word":"2,5,","name_img":"img_sanguo_shu","img_hero_id":100017,"always_show":1,"priority":21,"animate":0,"color_type":3,"half_count":0,"need_active_val":0,"daily_count_ex":0,"gain_skill_exp":0,"assign_appear":0}],[2,"Tb_sys_card_extract",{"extract_id_u":700801,"extract_id":801,"got_time":0,"end_time":"","refresh_way_id":801,"parent_extract_id":0,"quality_absence":"5;40,2,100;30,4,100;","quality_absence_init":"4,41;40,42;","quality_absence_free":"42,","quality_appear":"5,30;","quality_appear_hidden":"35,41;90,42;","quality_appear_init":"2,30;","quality_appear_hidden_init":"25#20#15,41;55#30,42;","quality_prob":"40,200;30,1300;20,8500;","refresh_cost":"99,200;","refresh_n":5,"refresh_cost_n":"99,950;","total_count":0,"free_count":0,"daily_count":0,"free_interval_cd":43200,"valid_time":0,"valid_time_combine":0,"repeat_activate":0,"repeat_refresh":1,"advanced_way_id":0,"lower_way_id":0,"hero_level":1,"field_event":0,"quick_recruit":"","begin_time":"","condition_available":"1;0,1,0,0,","condition_name":"","refresh_name":"Card_Packge_801","refresh_word":"3,5,","name_img":"img_mingjiang","img_hero_id":100010,"always_show":0,"priority":4,"animate":1,"color_type":4,"half_count":1,"need_active_val":1,"daily_count_ex":300,"gain_skill_exp":10,"assign_appear":0}],[2,"Tb_user_card_extract",{"extract_id_u":700101,"refresh_way_id":101,"extract_id":101,"end_time":0,"total_count":99999,"used_count_total":0,"daily_count":0,"used_count_daily":0,"used_time":0,"used_count_free":0,"used_count_half":0,"free_time":0,"got_time":0,"is_new":1}],[2,"Tb_user_card_extract",{"extract_id_u":700211,"refresh_way_id":211,"extract_id":211,"end_time":0,"total_count":99999,"used_count_total":0,"daily_count":0,"used_count_daily":0,"used_time":0,"used_count_free":0,"used_count_half":0,"free_time":0,"got_time":0,"is_new":1}],[2,"Tb_user_card_extract",{"extract_id_u":700212,"refresh_way_id":212,"extract_id":212,"end_time":0,"total_count":99999,"used_count_total":0,"daily_count":0,"used_count_daily":0,"used_time":0,"used_count_free":0,"used_count_half":0,"free_time":0,"got_time":0,"is_new":1}],[2,"Tb_user_card_extract",{"extract_id_u":700221,"refresh_way_id":221,"extract_id":221,"end_time":0,"total_count":99999,"used_count_total":0,"daily_count":0,"used_count_daily":0,"used_time":0,"used_count_free":0,"used_count_half":0,"free_time":0,"got_time":0,"is_new":1}],[2,"Tb_user_card_extract",{"extract_id_u":700231,"refresh_way_id":231,"extract_id":231,"end_time":0,"total_count":99999,"used_count_total":0,"daily_count":0,"used_count_daily":0,"used_time":0,"used_count_free":0,"used_count_half":0,"free_time":0,"got_time":0,"is_new":1}],[2,"Tb_user_card_extract",{"extract_id_u":700801,"refresh_way_id":801,"extract_id":801,"end_time":0,"total_count":99999,"used_count_total":0,"daily_count":0,"used_count_daily":0,"used_time":0,"used_count_free":0,"used_count_half":0,"free_time":0,"got_time":0,"is_new":1}],[2,"Tb_task",{"task_id_u":600101,"task_id":10101,"got_award":0,"is_completed":0,"complete_amounts":"0;0;0"}],[2,"Tb_task",{"task_id_u":600102,"task_id":10102,"got_award":0,"is_completed":0,"complete_amounts":"0;0;0"}],[2,"Tb_task",{"task_id_u":600103,"task_id":10103,"got_award":0,"is_completed":0,"complete_amounts":"0;0;0"}],[2,"Tb_game_log",{"log_id":1,"log_type":17,"param":"[]","log_time":1794198500}],[2,"Tb_game_log",{"log_id":2,"log_type":10,"param":"[]","log_time":1794197900}],[2,"Tb_game_log",{"log_id":3,"log_type":62,"param":"[]","log_time":1794197300}],[2,"Tb_game_log",{"log_id":4,"log_type":71,"param":"[]","log_time":1794196700}],[2,"Tb_game_log",{"log_id":5,"log_type":72,"param":"[]","log_time":1794196100}]]
+# The scene transition that wipes the tables happens after cmd 5 is answered,
+# so repeat the rows on commands that only occur once the world is live.
+263=90005:[[2,"Tb_world_city",{"wid":{city_wid},"city_type":1,"state":0,"building":0,"end_time":0,"build_time":0,"userid":{user_id},"union_id":0,"name":"{name}","belong_city":0,"param":0,"durability_cur":100,"durability_max":100,"protect_end_time":{city_protect},"guard_end_time":0,"region":{region},"facade":"{facade}","durability_time":0}]{build_rows}{world_city_rows}]
+# 心跳只推主城行 + 设施行，不再带 {world_city_rows}（全量 100 块地 ≈ 88KB）。
+# 地块行由 cmd 5 视野请求（world_city_rows_rect）与 AI 打地广播维护，
+# 场景切换后客户端会发 cmd 5 重新拉全量，心跳再推一遍纯属重复解析。
+90003=90005:[[2,"Tb_world_city",{"wid":{city_wid},"city_type":1,"state":0,"building":0,"end_time":0,"build_time":0,"userid":{user_id},"union_id":0,"name":"{name}","belong_city":0,"param":0,"durability_cur":100,"durability_max":100,"protect_end_time":{city_protect},"guard_end_time":0,"region":{region},"facade":"{facade}","durability_time":0}]{facility_rows}]
+# City scene renders from TerrainData, so re-send the view while it is open.
+90003=2008:[[{user_id},0,0,0{city_users}],[{x_min},{y_min},{x_max},{y_max},""],[{x},{y},1,{user_id},"{name}",{city_wid},{city_protect},0,0,0,0{lands_rows}{world_rows}],[{x},{y},"{facade}"],null,null,null,null,[]]
+# Recruit (招募) cards: SummonData.getCardCallList only shows Tb_user_card_extract
+# rows; config rows with always_show=1 otherwise render as 未开放 placeholders.
+# getValidStateForU: end_time=0, used_count_total<cfg.total_count, not used today.
+# 任务: TaskData.setTaskData keeps rows with got_award=0 whose task_id exists in
+# DB_task; complete_amounts is split by ";" and paired with DB_task.amounts
+# (the per-condition target parsed from cfg.conditions). TaskItem always renders
+# 3 progress bars (amounts[i] vs complete_amounts[i]), so "0;0;0" is enough.
+# 10101/10102/10103 belong to task_type 1/2/3 = 战略目标 / 领地 / 建筑 headers.
+# 日志 tab: SysEventData reads Tb_game_log rows (key log_id) and builds the line
+# from Language["game_log_<log_type>"] formatted with JSON.parse(param). Texts
+# containing @X1@ placeholders print "undefined", so only token-free types are
+# used here: 10 领地数过低，未失去领地 / 17 成功建立势力 / 62 迁城被中断 /
+# 71 开始坚守 / 72 坚守结束.
+# CONQUER_FIELD_CMD (cmd 6): the mock resolves conquest instantly. The 2008
+# repaints the tile via TerrainData.receiveData (cityType 2 = owned_land rows
+# come from {lands_rows}); the army garrison state arrives through the cmd 1
+# pb attr refresh (player_attr_with garrison), not through this file.
+6=2008:[[{user_id},0,0,0{city_users}],[{x_min},{y_min},{x_max},{y_max},""],[{x},{y},1,{user_id},"{name}",{city_wid},{city_protect},0,0,0,0{lands_rows}{world_rows}],[{x},{y},"{facade}"],null,null,null,null,[]]
+6=90005:[[2,"Tb_world_city",{"wid":{target_wid},"city_type":2,"state":0,"building":0,"end_time":0,"build_time":0,"userid":{user_id},"union_id":0,"name":"{land_name}","belong_city":0,"param":0,"durability_cur":100,"durability_max":100,"protect_end_time":{protect_end},"guard_end_time":0,"region":{region},"facade":"","durability_time":0}]]
+# Battle reports ride on {report_rows}: the full battle-snapshot list
+# (battleId = monotonically increasing per battle, one row per fight,
+# attackHp/defendHp = per-card troop totals). changeData keys rows by
+# battleId (DbTableDesList), so re-pushing the whole list upserts cleanly
+# and a second conquest on the same tile still adds a NEW report row.
+6=90005:{report_rows}

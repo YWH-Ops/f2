@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/city_name_plate.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/landinformation_top1.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/flag.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_notice.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_notice_2.png" id="t5"]
+
+[node name="CityNameNpc" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 100.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = -83.0
+offset_top = 67.0
+offset_right = 83.0
+offset_bottom = 100.0
+[node name="img_type" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = -47.0
+offset_right = 119.0
+offset_bottom = 27.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_name_bg" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 1.0
+offset_right = 165.5
+offset_bottom = 33.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_name" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 40.5
+offset_top = 3.0
+offset_right = 125.5
+offset_bottom = 31.0
+scale = Vector2(0.9879, 1.0000)
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.949, 0.9098, 0.7686, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_flag" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 31.0
+offset_bottom = 30.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_num_bg" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = -33.0
+offset_right = 131.0
+offset_bottom = -1.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="panel/img_num_bg"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 2.0
+offset_right = 25.0
+offset_bottom = 30.0
+text = "12"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_hint" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = -26.0
+offset_right = 124.0
+offset_bottom = -8.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0

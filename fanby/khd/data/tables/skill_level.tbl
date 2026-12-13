@@ -1,0 +1,302 @@
+[
+{
+"quality_level_id": 101,
+"exp": 0,
+"total_exp": 0
+},
+{
+"quality_level_id": 102,
+"exp": 24,
+"total_exp": 24
+},
+{
+"quality_level_id": 103,
+"exp": 96,
+"total_exp": 120
+},
+{
+"quality_level_id": 104,
+"exp": 200,
+"total_exp": 320
+},
+{
+"quality_level_id": 105,
+"exp": 320,
+"total_exp": 640
+},
+{
+"quality_level_id": 106,
+"exp": 400,
+"total_exp": 1040
+},
+{
+"quality_level_id": 107,
+"exp": 480,
+"total_exp": 1520
+},
+{
+"quality_level_id": 108,
+"exp": 560,
+"total_exp": 2080
+},
+{
+"quality_level_id": 109,
+"exp": 640,
+"total_exp": 2720
+},
+{
+"quality_level_id": 110,
+"exp": 720,
+"total_exp": 3440
+},
+{
+"quality_level_id": 201,
+"exp": 0,
+"total_exp": 0
+},
+{
+"quality_level_id": 202,
+"exp": 30,
+"total_exp": 30
+},
+{
+"quality_level_id": 203,
+"exp": 120,
+"total_exp": 150
+},
+{
+"quality_level_id": 204,
+"exp": 250,
+"total_exp": 400
+},
+{
+"quality_level_id": 205,
+"exp": 400,
+"total_exp": 800
+},
+{
+"quality_level_id": 206,
+"exp": 500,
+"total_exp": 1300
+},
+{
+"quality_level_id": 207,
+"exp": 600,
+"total_exp": 1900
+},
+{
+"quality_level_id": 208,
+"exp": 700,
+"total_exp": 2600
+},
+{
+"quality_level_id": 209,
+"exp": 800,
+"total_exp": 3400
+},
+{
+"quality_level_id": 210,
+"exp": 900,
+"total_exp": 4300
+},
+{
+"quality_level_id": 301,
+"exp": 0,
+"total_exp": 0
+},
+{
+"quality_level_id": 302,
+"exp": 36,
+"total_exp": 36
+},
+{
+"quality_level_id": 303,
+"exp": 144,
+"total_exp": 180
+},
+{
+"quality_level_id": 304,
+"exp": 300,
+"total_exp": 480
+},
+{
+"quality_level_id": 305,
+"exp": 480,
+"total_exp": 960
+},
+{
+"quality_level_id": 306,
+"exp": 600,
+"total_exp": 1560
+},
+{
+"quality_level_id": 307,
+"exp": 720,
+"total_exp": 2280
+},
+{
+"quality_level_id": 308,
+"exp": 840,
+"total_exp": 3120
+},
+{
+"quality_level_id": 309,
+"exp": 960,
+"total_exp": 4080
+},
+{
+"quality_level_id": 310,
+"exp": 1080,
+"total_exp": 5160
+},
+{
+"quality_level_id": 401,
+"exp": 0,
+"total_exp": 0
+},
+{
+"quality_level_id": 402,
+"exp": 43,
+"total_exp": 43
+},
+{
+"quality_level_id": 403,
+"exp": 173,
+"total_exp": 216
+},
+{
+"quality_level_id": 404,
+"exp": 360,
+"total_exp": 576
+},
+{
+"quality_level_id": 405,
+"exp": 576,
+"total_exp": 1152
+},
+{
+"quality_level_id": 406,
+"exp": 720,
+"total_exp": 1872
+},
+{
+"quality_level_id": 407,
+"exp": 864,
+"total_exp": 2736
+},
+{
+"quality_level_id": 408,
+"exp": 1008,
+"total_exp": 3744
+},
+{
+"quality_level_id": 409,
+"exp": 1152,
+"total_exp": 4896
+},
+{
+"quality_level_id": 410,
+"exp": 1296,
+"total_exp": 6192
+},
+{
+"quality_level_id": 501,
+"exp": 0,
+"total_exp": 0
+},
+{
+"quality_level_id": 502,
+"exp": 51,
+"total_exp": 51
+},
+{
+"quality_level_id": 503,
+"exp": 208,
+"total_exp": 259
+},
+{
+"quality_level_id": 504,
+"exp": 432,
+"total_exp": 691
+},
+{
+"quality_level_id": 505,
+"exp": 691,
+"total_exp": 1382
+},
+{
+"quality_level_id": 506,
+"exp": 864,
+"total_exp": 2246
+},
+{
+"quality_level_id": 507,
+"exp": 1037,
+"total_exp": 3283
+},
+{
+"quality_level_id": 508,
+"exp": 1209,
+"total_exp": 4492
+},
+{
+"quality_level_id": 509,
+"exp": 1383,
+"total_exp": 5875
+},
+{
+"quality_level_id": 510,
+"exp": 1555,
+"total_exp": 7430
+},
+{
+"quality_level_id": 601,
+"exp": 0,
+"total_exp": 0
+},
+{
+"quality_level_id": 602,
+"exp": 51,
+"total_exp": 51
+},
+{
+"quality_level_id": 603,
+"exp": 208,
+"total_exp": 259
+},
+{
+"quality_level_id": 604,
+"exp": 432,
+"total_exp": 691
+},
+{
+"quality_level_id": 605,
+"exp": 691,
+"total_exp": 1382
+},
+{
+"quality_level_id": 606,
+"exp": 864,
+"total_exp": 2246
+},
+{
+"quality_level_id": 607,
+"exp": 1037,
+"total_exp": 3283
+},
+{
+"quality_level_id": 608,
+"exp": 1209,
+"total_exp": 4492
+},
+{
+"quality_level_id": 609,
+"exp": 1383,
+"total_exp": 5875
+},
+{
+"quality_level_id": 610,
+"exp": 1555,
+"total_exp": 7430
+}
+]

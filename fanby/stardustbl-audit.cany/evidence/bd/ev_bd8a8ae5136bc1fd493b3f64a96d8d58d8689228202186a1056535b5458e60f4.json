@@ -1,0 +1,67 @@
+{
+  "id": "ev_bd8a8ae5136bc1fd493b3f64a96d8d58d8689228202186a1056535b5458e60f4",
+  "subject": {
+    "kind": "raw-binary",
+    "sha256": "bab1b5728a1741cf865f5739834e2ea9df51984167b163d8ac12136b9fc5614b",
+    "name": "161L77f836m73028565512vq630u2914741P72Mr779p.jsc"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 8,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "TMXTiledMap"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x7b2",
+        "references": [],
+        "section": "code",
+        "text": "initTMXTiledMap"
+      },
+      {
+        "address": "0x829",
+        "references": [],
+        "section": "code",
+        "text": "TMXTiledMap\r"
+      },
+      {
+        "address": "0x2525",
+        "references": [],
+        "section": "code",
+        "text": "parser.initTMXTiledMap"
+      },
+      {
+        "address": "0x26f7",
+        "references": [],
+        "section": "code",
+        "text": "TMXTiledMap"
+      }
+    ],
+    "total": 4
+  },
+  "summary": "4 strings match \"TMXTiledMap\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 4,
+    "total": 4
+  },
+  "locations": [],
+  "links": []
+}

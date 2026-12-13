@@ -1,0 +1,3632 @@
+[
+{
+"build_id_level": 1001,
+"build_area": 0,
+"effect": "101,500;441,50;",
+"effect_max": "102,5000;",
+"pre_condition_tech": "",
+"time_cost": 10,
+"res_cost": "1,200;3,200;2,400;",
+"show_tips": "build_level_1001"
+},
+{
+"build_id_level": 1002,
+"build_area": 0,
+"effect": "101,650;441,55;",
+"effect_max": "102,5000;",
+"pre_condition_tech": "",
+"time_cost": 60,
+"res_cost": "1,2500;3,2500;2,5000;",
+"show_tips": "build_level_1002"
+},
+{
+"build_id_level": 1003,
+"build_area": 0,
+"effect": "101,800;441,60;",
+"effect_max": "102,5000;103,1;",
+"pre_condition_tech": "",
+"time_cost": 1200,
+"res_cost": "1,6000;3,6000;2,15000;",
+"show_tips": "build_level_1003"
+},
+{
+"build_id_level": 1004,
+"build_area": 0,
+"effect": "101,950;441,65;",
+"effect_max": "102,5000;103,2;",
+"pre_condition_tech": "",
+"time_cost": 14400,
+"res_cost": "1,14000;3,15000;2,35000;",
+"show_tips": "build_level_1004"
+},
+{
+"build_id_level": 1005,
+"build_area": 0,
+"effect": "101,1100;441,70;",
+"effect_max": "102,5000;103,3;",
+"pre_condition_tech": "",
+"time_cost": 28800,
+"res_cost": "1,30500;3,31500;2,60000;",
+"show_tips": "build_level_1005"
+},
+{
+"build_id_level": 1006,
+"build_area": 0,
+"effect": "101,1250;441,75;",
+"effect_max": "102,5000;103,4;",
+"pre_condition_tech": "",
+"time_cost": 46800,
+"res_cost": "1,55500;3,57500;2,125000;",
+"show_tips": "build_level_1006"
+},
+{
+"build_id_level": 1007,
+"build_area": 0,
+"effect": "101,1400;441,80;",
+"effect_max": "102,5000;103,5;",
+"pre_condition_tech": "",
+"time_cost": 64800,
+"res_cost": "1,120000;3,134000;2,277500;",
+"show_tips": "build_level_1007"
+},
+{
+"build_id_level": 1008,
+"build_area": 0,
+"effect": "101,1600;441,85;",
+"effect_max": "102,5000;103,6;",
+"pre_condition_tech": "",
+"time_cost": 86400,
+"res_cost": "1,200500;3,236500;2,522500;",
+"show_tips": "build_level_1008"
+},
+{
+"build_id_level": 1101,
+"build_area": 0,
+"effect": "101,150;112,1;",
+"effect_max": "113,295095;",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,3000;3,5000;2,13500;17,1;",
+"show_tips": "build_level_1101"
+},
+{
+"build_id_level": 1102,
+"build_area": 0,
+"effect": "101,225;112,2;",
+"effect_max": "113,295095;",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,7500;3,10000;2,25000;17,1;",
+"show_tips": "build_level_1102"
+},
+{
+"build_id_level": 1103,
+"build_area": 0,
+"effect": "101,300;112,3;",
+"effect_max": "113,295095;",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,20000;3,25000;2,55000;17,1;",
+"show_tips": "build_level_1103"
+},
+{
+"build_id_level": 1104,
+"build_area": 0,
+"effect": "101,400;112,4;",
+"effect_max": "113,295095;",
+"pre_condition_tech": "",
+"time_cost": 54000,
+"res_cost": "1,60000;3,55000;2,140000;17,1;",
+"show_tips": "build_level_1104"
+},
+{
+"build_id_level": 1105,
+"build_area": 0,
+"effect": "101,600;112,5;",
+"effect_max": "113,295095;",
+"pre_condition_tech": "",
+"time_cost": 64800,
+"res_cost": "1,140000;3,120000;2,320000;17,1;",
+"show_tips": "build_level_1105"
+},
+{
+"build_id_level": 1201,
+"build_area": 0,
+"effect": "101,300;441,50;",
+"effect_max": "102,2000;",
+"pre_condition_tech": "",
+"time_cost": 10,
+"res_cost": "1,200;3,200;2,400;",
+"show_tips": "build_level_1201"
+},
+{
+"build_id_level": 1202,
+"build_area": 0,
+"effect": "101,400;441,55;",
+"effect_max": "102,2000;",
+"pre_condition_tech": "",
+"time_cost": 60,
+"res_cost": "1,2500;3,2500;2,5000;",
+"show_tips": "build_level_1202"
+},
+{
+"build_id_level": 1203,
+"build_area": 0,
+"effect": "101,500;441,60;",
+"effect_max": "102,2000;103,1;",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,6000;3,6000;2,15000;",
+"show_tips": "build_level_1203"
+},
+{
+"build_id_level": 1204,
+"build_area": 0,
+"effect": "101,600;441,65;",
+"effect_max": "102,2000;103,2;",
+"pre_condition_tech": "",
+"time_cost": 14400,
+"res_cost": "1,14000;3,15000;2,35000;",
+"show_tips": "build_level_1204"
+},
+{
+"build_id_level": 1205,
+"build_area": 0,
+"effect": "101,700;441,70;",
+"effect_max": "102,2000;103,3;",
+"pre_condition_tech": "",
+"time_cost": 28800,
+"res_cost": "1,30500;3,31500;2,60000;",
+"show_tips": "build_level_1205"
+},
+{
+"build_id_level": 1206,
+"build_area": 0,
+"effect": "101,800;441,75;",
+"effect_max": "102,2000;103,4;",
+"pre_condition_tech": "",
+"time_cost": 46800,
+"res_cost": "1,55500;3,57500;2,125000;",
+"show_tips": "build_level_1206"
+},
+{
+"build_id_level": 1207,
+"build_area": 0,
+"effect": "101,900;441,80;",
+"effect_max": "102,2000;103,5;",
+"pre_condition_tech": "",
+"time_cost": 64800,
+"res_cost": "1,120000;3,134000;2,277500;",
+"show_tips": "build_level_1207"
+},
+{
+"build_id_level": 1208,
+"build_area": 0,
+"effect": "101,1000;441,85;",
+"effect_max": "102,2000;103,6;",
+"pre_condition_tech": "",
+"time_cost": 86400,
+"res_cost": "1,200500;3,236500;2,522500;",
+"show_tips": "build_level_1208"
+},
+{
+"build_id_level": 1301,
+"build_area": 0,
+"effect": "102,150;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 5,
+"res_cost": "1,50;2,0;",
+"show_tips": "build_level_1301"
+},
+{
+"build_id_level": 1302,
+"build_area": 0,
+"effect": "102,300;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 15,
+"res_cost": "1,100;2,100;",
+"show_tips": "build_level_1302"
+},
+{
+"build_id_level": 1303,
+"build_area": 0,
+"effect": "102,450;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 60,
+"res_cost": "1,150;2,200;",
+"show_tips": "build_level_1303"
+},
+{
+"build_id_level": 1304,
+"build_area": 0,
+"effect": "102,600;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 90,
+"res_cost": "1,300;2,500;",
+"show_tips": "build_level_1304"
+},
+{
+"build_id_level": 1305,
+"build_area": 0,
+"effect": "102,750;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 120,
+"res_cost": "1,450;2,700;",
+"show_tips": "build_level_1305"
+},
+{
+"build_id_level": 1306,
+"build_area": 0,
+"effect": "102,900;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 800,
+"res_cost": "1,600;3,200;2,1000;",
+"show_tips": "build_level_1306"
+},
+{
+"build_id_level": 1307,
+"build_area": 0,
+"effect": "102,1050;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3000,
+"res_cost": "1,1000;3,300;2,1600;",
+"show_tips": "build_level_1307"
+},
+{
+"build_id_level": 1308,
+"build_area": 0,
+"effect": "102,1200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 5400,
+"res_cost": "1,1600;3,500;2,2500;",
+"show_tips": "build_level_1308"
+},
+{
+"build_id_level": 1309,
+"build_area": 0,
+"effect": "102,1350;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,2400;3,800;2,3900;",
+"show_tips": "build_level_1309"
+},
+{
+"build_id_level": 1310,
+"build_area": 0,
+"effect": "102,1500;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,3800;3,1300;2,6100;",
+"show_tips": "build_level_1310"
+},
+{
+"build_id_level": 1311,
+"build_area": 0,
+"effect": "102,1650;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 18000,
+"res_cost": "1,5900;3,2100;2,9400;",
+"show_tips": "build_level_1311"
+},
+{
+"build_id_level": 1312,
+"build_area": 0,
+"effect": "102,1800;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,9200;3,3400;2,14800;",
+"show_tips": "build_level_1312"
+},
+{
+"build_id_level": 1313,
+"build_area": 0,
+"effect": "102,1950;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 32400,
+"res_cost": "1,14300;3,5500;2,22900;",
+"show_tips": "build_level_1313"
+},
+{
+"build_id_level": 1314,
+"build_area": 0,
+"effect": "102,2100;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,22200;3,8800;2,35500;",
+"show_tips": "build_level_1314"
+},
+{
+"build_id_level": 1315,
+"build_area": 0,
+"effect": "102,2250;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 64800,
+"res_cost": "1,34400;3,14100;2,55200;",
+"show_tips": "build_level_1315"
+},
+{
+"build_id_level": 1316,
+"build_area": 0,
+"effect": "102,2400;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 81000,
+"res_cost": "1,53300;3,22500;2,85500;",
+"show_tips": "build_level_1316"
+},
+{
+"build_id_level": 1317,
+"build_area": 0,
+"effect": "102,2550;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 105000,
+"res_cost": "1,82600;3,36100;2,132600;",
+"show_tips": "build_level_1317"
+},
+{
+"build_id_level": 1318,
+"build_area": 0,
+"effect": "102,2700;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 135000,
+"res_cost": "1,128100;3,57800;2,205600;",
+"show_tips": "build_level_1318"
+},
+{
+"build_id_level": 1319,
+"build_area": 0,
+"effect": "102,2850;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 166000,
+"res_cost": "1,198500;3,92500;2,318700;",
+"show_tips": "build_level_1319"
+},
+{
+"build_id_level": 1320,
+"build_area": 0,
+"effect": "102,3000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 200000,
+"res_cost": "1,307800;3,148000;2,494200;",
+"show_tips": "build_level_1320"
+},
+{
+"build_id_level": 2001,
+"build_area": 0,
+"effect": "201,10000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10,
+"res_cost": "1,50;3,50;2,100;",
+"show_tips": "build_level_2001"
+},
+{
+"build_id_level": 2002,
+"build_area": 0,
+"effect": "201,20000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 20,
+"res_cost": "1,80;3,100;2,200;",
+"show_tips": "build_level_2002"
+},
+{
+"build_id_level": 2003,
+"build_area": 0,
+"effect": "201,30000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 30,
+"res_cost": "1,120;3,150;2,300;",
+"show_tips": "build_level_2003"
+},
+{
+"build_id_level": 2004,
+"build_area": 0,
+"effect": "201,40000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 60,
+"res_cost": "1,150;3,200;2,400;",
+"show_tips": "build_level_2004"
+},
+{
+"build_id_level": 2005,
+"build_area": 0,
+"effect": "201,50000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 120,
+"res_cost": "1,200;3,300;2,600;",
+"show_tips": "build_level_2005"
+},
+{
+"build_id_level": 2006,
+"build_area": 0,
+"effect": "201,60000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 600,
+"res_cost": "1,400;3,500;2,900;",
+"show_tips": "build_level_2006"
+},
+{
+"build_id_level": 2007,
+"build_area": 0,
+"effect": "201,70000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3000,
+"res_cost": "1,600;3,800;2,1500;",
+"show_tips": "build_level_2007"
+},
+{
+"build_id_level": 2008,
+"build_area": 0,
+"effect": "201,80000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 5400,
+"res_cost": "1,900;3,1200;2,2200;",
+"show_tips": "build_level_2008"
+},
+{
+"build_id_level": 2009,
+"build_area": 0,
+"effect": "201,100000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,1400;3,1900;2,3400;",
+"show_tips": "build_level_2009"
+},
+{
+"build_id_level": 2010,
+"build_area": 0,
+"effect": "201,120000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,2100;3,2800;2,5100;",
+"show_tips": "build_level_2010"
+},
+{
+"build_id_level": 2011,
+"build_area": 0,
+"effect": "201,150000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 18000,
+"res_cost": "1,3200;3,4300;2,7600;",
+"show_tips": "build_level_2011"
+},
+{
+"build_id_level": 2012,
+"build_area": 0,
+"effect": "201,180000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,4800;3,6400;2,11500;",
+"show_tips": "build_level_2012"
+},
+{
+"build_id_level": 2013,
+"build_area": 0,
+"effect": "201,210000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 32400,
+"res_cost": "1,7200;3,9600;2,17400;",
+"show_tips": "build_level_2013"
+},
+{
+"build_id_level": 2014,
+"build_area": 0,
+"effect": "201,240000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,10800;3,14500;2,26100;",
+"show_tips": "build_level_2014"
+},
+{
+"build_id_level": 2015,
+"build_area": 0,
+"effect": "201,270000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 64800,
+"res_cost": "1,16200;3,21700;2,39100;",
+"show_tips": "build_level_2015"
+},
+{
+"build_id_level": 2016,
+"build_area": 0,
+"effect": "201,300000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 81000,
+"res_cost": "1,24300;3,32600;2,58600;",
+"show_tips": "build_level_2016"
+},
+{
+"build_id_level": 2017,
+"build_area": 0,
+"effect": "201,400000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 105000,
+"res_cost": "1,36500;3,48900;2,88000;",
+"show_tips": "build_level_2017"
+},
+{
+"build_id_level": 2018,
+"build_area": 0,
+"effect": "201,500000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 135000,
+"res_cost": "1,47400;3,63500;2,114400;",
+"show_tips": "build_level_2018"
+},
+{
+"build_id_level": 2019,
+"build_area": 0,
+"effect": "201,650000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 166000,
+"res_cost": "1,61600;3,82500;2,148700;",
+"show_tips": "build_level_2019"
+},
+{
+"build_id_level": 2020,
+"build_area": 0,
+"effect": "201,800000;",
+"effect_max": "102,1000;",
+"pre_condition_tech": "",
+"time_cost": 200000,
+"res_cost": "1,80000;3,107200;2,193300;",
+"show_tips": "build_level_2020"
+},
+{
+"build_id_level": 2101,
+"build_area": 0,
+"effect": "211,50;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 20,
+"res_cost": "3,300;2,600;",
+"show_tips": "build_level_2101"
+},
+{
+"build_id_level": 2102,
+"build_area": 0,
+"effect": "211,110;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 30,
+"res_cost": "3,400;2,800;",
+"show_tips": "build_level_2102"
+},
+{
+"build_id_level": 2103,
+"build_area": 0,
+"effect": "211,180;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 60,
+"res_cost": "3,700;2,1400;",
+"show_tips": "build_level_2103"
+},
+{
+"build_id_level": 2104,
+"build_area": 0,
+"effect": "211,250;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 600,
+"res_cost": "3,900;2,1800;",
+"show_tips": "build_level_2104"
+},
+{
+"build_id_level": 2105,
+"build_area": 0,
+"effect": "211,340;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1600,
+"res_cost": "3,1100;2,2200;",
+"show_tips": "build_level_2105"
+},
+{
+"build_id_level": 2106,
+"build_area": 0,
+"effect": "211,440;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 2500,
+"res_cost": "3,1500;2,3000;",
+"show_tips": "build_level_2106"
+},
+{
+"build_id_level": 2107,
+"build_area": 0,
+"effect": "211,550;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "3,1900;2,3800;",
+"show_tips": "build_level_2107"
+},
+{
+"build_id_level": 2108,
+"build_area": 0,
+"effect": "211,670;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 5000,
+"res_cost": "3,2500;2,5000;",
+"show_tips": "build_level_2108"
+},
+{
+"build_id_level": 2109,
+"build_area": 0,
+"effect": "211,830;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 6600,
+"res_cost": "3,3200;2,6400;",
+"show_tips": "build_level_2109"
+},
+{
+"build_id_level": 2110,
+"build_area": 0,
+"effect": "211,1000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 9100,
+"res_cost": "3,4200;2,8400;",
+"show_tips": "build_level_2110"
+},
+{
+"build_id_level": 2111,
+"build_area": 0,
+"effect": "211,1200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 12600,
+"res_cost": "3,5400;2,10800;",
+"show_tips": "build_level_2111"
+},
+{
+"build_id_level": 2112,
+"build_area": 0,
+"effect": "211,1400;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 16500,
+"res_cost": "3,7000;2,14000;",
+"show_tips": "build_level_2112"
+},
+{
+"build_id_level": 2113,
+"build_area": 0,
+"effect": "211,1700;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 20800,
+"res_cost": "3,9100;2,18200;",
+"show_tips": "build_level_2113"
+},
+{
+"build_id_level": 2114,
+"build_area": 0,
+"effect": "211,2000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 25000,
+"res_cost": "3,11800;2,23600;",
+"show_tips": "build_level_2114"
+},
+{
+"build_id_level": 2115,
+"build_area": 0,
+"effect": "211,2300;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 29100,
+"res_cost": "3,15400;2,30800;",
+"show_tips": "build_level_2115"
+},
+{
+"build_id_level": 2116,
+"build_area": 0,
+"effect": "211,2700;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 33300,
+"res_cost": "3,20000;2,40000;",
+"show_tips": "build_level_2116"
+},
+{
+"build_id_level": 2117,
+"build_area": 0,
+"effect": "211,3200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 37500,
+"res_cost": "3,26000;2,52000;",
+"show_tips": "build_level_2117"
+},
+{
+"build_id_level": 2118,
+"build_area": 0,
+"effect": "211,3800;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 41600,
+"res_cost": "3,33800;2,67600;",
+"show_tips": "build_level_2118"
+},
+{
+"build_id_level": 2119,
+"build_area": 0,
+"effect": "211,4500;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 45800,
+"res_cost": "3,43900;2,87800;",
+"show_tips": "build_level_2119"
+},
+{
+"build_id_level": 2120,
+"build_area": 0,
+"effect": "211,5200;",
+"effect_max": "212,30;",
+"pre_condition_tech": "",
+"time_cost": 50000,
+"res_cost": "3,57100;2,114200;",
+"show_tips": "build_level_2120"
+},
+{
+"build_id_level": 2201,
+"build_area": 0,
+"effect": "221,50;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 120,
+"res_cost": "1,1100;3,1100;",
+"show_tips": "build_level_2201"
+},
+{
+"build_id_level": 2202,
+"build_area": 0,
+"effect": "221,110;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 240,
+"res_cost": "1,2200;3,2200;",
+"show_tips": "build_level_2202"
+},
+{
+"build_id_level": 2203,
+"build_area": 0,
+"effect": "221,190;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 480,
+"res_cost": "1,3200;3,3200;",
+"show_tips": "build_level_2203"
+},
+{
+"build_id_level": 2204,
+"build_area": 0,
+"effect": "221,270;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 800,
+"res_cost": "1,3900;3,3900;",
+"show_tips": "build_level_2204"
+},
+{
+"build_id_level": 2205,
+"build_area": 0,
+"effect": "221,360;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1920,
+"res_cost": "1,4700;3,4700;",
+"show_tips": "build_level_2205"
+},
+{
+"build_id_level": 2206,
+"build_area": 0,
+"effect": "221,470;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3000,
+"res_cost": "1,5800;3,5800;",
+"show_tips": "build_level_2206"
+},
+{
+"build_id_level": 2207,
+"build_area": 0,
+"effect": "221,590;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 4320,
+"res_cost": "1,7100;3,7100;",
+"show_tips": "build_level_2207"
+},
+{
+"build_id_level": 2208,
+"build_area": 0,
+"effect": "221,720;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 6000,
+"res_cost": "1,8700;3,8700;",
+"show_tips": "build_level_2208"
+},
+{
+"build_id_level": 2209,
+"build_area": 0,
+"effect": "221,890;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7920,
+"res_cost": "1,10700;3,10700;",
+"show_tips": "build_level_2209"
+},
+{
+"build_id_level": 2210,
+"build_area": 0,
+"effect": "221,1080;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10920,
+"res_cost": "1,13100;3,13100;",
+"show_tips": "build_level_2210"
+},
+{
+"build_id_level": 2211,
+"build_area": 0,
+"effect": "221,1300;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 15120,
+"res_cost": "1,16100;3,16100;",
+"show_tips": "build_level_2211"
+},
+{
+"build_id_level": 2212,
+"build_area": 0,
+"effect": "221,1550;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 19800,
+"res_cost": "1,19800;3,19800;",
+"show_tips": "build_level_2212"
+},
+{
+"build_id_level": 2213,
+"build_area": 0,
+"effect": "221,1850;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 24960,
+"res_cost": "1,24400;3,24400;",
+"show_tips": "build_level_2213"
+},
+{
+"build_id_level": 2214,
+"build_area": 0,
+"effect": "221,2200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 30000,
+"res_cost": "1,30000;3,30000;",
+"show_tips": "build_level_2214"
+},
+{
+"build_id_level": 2215,
+"build_area": 0,
+"effect": "221,2550;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 34920,
+"res_cost": "1,36900;3,36900;",
+"show_tips": "build_level_2215"
+},
+{
+"build_id_level": 2216,
+"build_area": 0,
+"effect": "221,2950;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 39960,
+"res_cost": "1,45300;3,45300;",
+"show_tips": "build_level_2216"
+},
+{
+"build_id_level": 2217,
+"build_area": 0,
+"effect": "221,3450;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 45000,
+"res_cost": "1,55700;3,55700;",
+"show_tips": "build_level_2217"
+},
+{
+"build_id_level": 2218,
+"build_area": 0,
+"effect": "221,4100;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 49920,
+"res_cost": "1,68500;3,68500;",
+"show_tips": "build_level_2218"
+},
+{
+"build_id_level": 2219,
+"build_area": 0,
+"effect": "221,4750;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 54960,
+"res_cost": "1,84300;3,84300;",
+"show_tips": "build_level_2219"
+},
+{
+"build_id_level": 2220,
+"build_area": 0,
+"effect": "221,5500;",
+"effect_max": "222,30;",
+"pre_condition_tech": "",
+"time_cost": 60000,
+"res_cost": "1,103600;3,103600;",
+"show_tips": "build_level_2220"
+},
+{
+"build_id_level": 2301,
+"build_area": 0,
+"effect": "231,50;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 20,
+"res_cost": "1,300;2,600;",
+"show_tips": "build_level_2301"
+},
+{
+"build_id_level": 2302,
+"build_area": 0,
+"effect": "231,110;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 30,
+"res_cost": "1,400;2,800;",
+"show_tips": "build_level_2302"
+},
+{
+"build_id_level": 2303,
+"build_area": 0,
+"effect": "231,180;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 60,
+"res_cost": "1,700;2,1400;",
+"show_tips": "build_level_2303"
+},
+{
+"build_id_level": 2304,
+"build_area": 0,
+"effect": "231,250;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 600,
+"res_cost": "1,900;2,1800;",
+"show_tips": "build_level_2304"
+},
+{
+"build_id_level": 2305,
+"build_area": 0,
+"effect": "231,340;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1600,
+"res_cost": "1,1100;2,2200;",
+"show_tips": "build_level_2305"
+},
+{
+"build_id_level": 2306,
+"build_area": 0,
+"effect": "231,440;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 2500,
+"res_cost": "1,1500;2,3000;",
+"show_tips": "build_level_2306"
+},
+{
+"build_id_level": 2307,
+"build_area": 0,
+"effect": "231,550;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,1900;2,3800;",
+"show_tips": "build_level_2307"
+},
+{
+"build_id_level": 2308,
+"build_area": 0,
+"effect": "231,670;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 5000,
+"res_cost": "1,2500;2,5000;",
+"show_tips": "build_level_2308"
+},
+{
+"build_id_level": 2309,
+"build_area": 0,
+"effect": "231,830;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 6600,
+"res_cost": "1,3200;2,6400;",
+"show_tips": "build_level_2309"
+},
+{
+"build_id_level": 2310,
+"build_area": 0,
+"effect": "231,1000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 9100,
+"res_cost": "1,4200;2,8400;",
+"show_tips": "build_level_2310"
+},
+{
+"build_id_level": 2311,
+"build_area": 0,
+"effect": "231,1200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 12600,
+"res_cost": "1,5400;2,10800;",
+"show_tips": "build_level_2311"
+},
+{
+"build_id_level": 2312,
+"build_area": 0,
+"effect": "231,1400;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 16500,
+"res_cost": "1,7000;2,14000;",
+"show_tips": "build_level_2312"
+},
+{
+"build_id_level": 2313,
+"build_area": 0,
+"effect": "231,1700;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 20800,
+"res_cost": "1,9100;2,18200;",
+"show_tips": "build_level_2313"
+},
+{
+"build_id_level": 2314,
+"build_area": 0,
+"effect": "231,2000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 25000,
+"res_cost": "1,11800;2,23600;",
+"show_tips": "build_level_2314"
+},
+{
+"build_id_level": 2315,
+"build_area": 0,
+"effect": "231,2300;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 29100,
+"res_cost": "1,15400;2,30800;",
+"show_tips": "build_level_2315"
+},
+{
+"build_id_level": 2316,
+"build_area": 0,
+"effect": "231,2700;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 33300,
+"res_cost": "1,20000;2,40000;",
+"show_tips": "build_level_2316"
+},
+{
+"build_id_level": 2317,
+"build_area": 0,
+"effect": "231,3200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 37500,
+"res_cost": "1,26000;2,52000;",
+"show_tips": "build_level_2317"
+},
+{
+"build_id_level": 2318,
+"build_area": 0,
+"effect": "231,3800;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 41600,
+"res_cost": "1,33800;2,67600;",
+"show_tips": "build_level_2318"
+},
+{
+"build_id_level": 2319,
+"build_area": 0,
+"effect": "231,4500;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 45800,
+"res_cost": "1,43900;2,87800;",
+"show_tips": "build_level_2319"
+},
+{
+"build_id_level": 2320,
+"build_area": 0,
+"effect": "231,5200;",
+"effect_max": "232,30;",
+"pre_condition_tech": "",
+"time_cost": 50000,
+"res_cost": "1,57100;2,114200;",
+"show_tips": "build_level_2320"
+},
+{
+"build_id_level": 2401,
+"build_area": 0,
+"effect": "241,50;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 120,
+"res_cost": "1,800;3,700;2,1300;",
+"show_tips": "build_level_2401"
+},
+{
+"build_id_level": 2402,
+"build_area": 0,
+"effect": "241,110;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 240,
+"res_cost": "1,1600;3,1400;2,2600;",
+"show_tips": "build_level_2402"
+},
+{
+"build_id_level": 2403,
+"build_area": 0,
+"effect": "241,190;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 480,
+"res_cost": "1,2300;3,2000;2,3800;",
+"show_tips": "build_level_2403"
+},
+{
+"build_id_level": 2404,
+"build_area": 0,
+"effect": "241,270;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 800,
+"res_cost": "1,2800;3,2400;2,4500;",
+"show_tips": "build_level_2404"
+},
+{
+"build_id_level": 2405,
+"build_area": 0,
+"effect": "241,360;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1920,
+"res_cost": "1,3400;3,2900;2,5500;",
+"show_tips": "build_level_2405"
+},
+{
+"build_id_level": 2406,
+"build_area": 0,
+"effect": "241,470;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3000,
+"res_cost": "1,4000;3,3500;2,6600;",
+"show_tips": "build_level_2406"
+},
+{
+"build_id_level": 2407,
+"build_area": 0,
+"effect": "241,590;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 4320,
+"res_cost": "1,4900;3,4300;2,8000;",
+"show_tips": "build_level_2407"
+},
+{
+"build_id_level": 2408,
+"build_area": 0,
+"effect": "241,720;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 6000,
+"res_cost": "1,5900;3,5200;2,9700;",
+"show_tips": "build_level_2408"
+},
+{
+"build_id_level": 2409,
+"build_area": 0,
+"effect": "241,890;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7920,
+"res_cost": "1,7200;3,6300;2,11700;",
+"show_tips": "build_level_2409"
+},
+{
+"build_id_level": 2410,
+"build_area": 0,
+"effect": "241,1080;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10920,
+"res_cost": "1,8600;3,7600;2,14100;",
+"show_tips": "build_level_2410"
+},
+{
+"build_id_level": 2411,
+"build_area": 0,
+"effect": "241,1300;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 15120,
+"res_cost": "1,10400;3,9100;2,17000;",
+"show_tips": "build_level_2411"
+},
+{
+"build_id_level": 2412,
+"build_area": 0,
+"effect": "241,1550;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 19800,
+"res_cost": "1,12600;3,11100;2,20600;",
+"show_tips": "build_level_2412"
+},
+{
+"build_id_level": 2413,
+"build_area": 0,
+"effect": "241,1850;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 24960,
+"res_cost": "1,15300;3,13400;2,24900;",
+"show_tips": "build_level_2413"
+},
+{
+"build_id_level": 2414,
+"build_area": 0,
+"effect": "241,2200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 30000,
+"res_cost": "1,18500;3,16200;2,30100;",
+"show_tips": "build_level_2414"
+},
+{
+"build_id_level": 2415,
+"build_area": 0,
+"effect": "241,2550;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 34920,
+"res_cost": "1,22400;3,19600;2,36400;",
+"show_tips": "build_level_2415"
+},
+{
+"build_id_level": 2416,
+"build_area": 0,
+"effect": "241,2950;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 39960,
+"res_cost": "1,27100;3,23700;2,44000;",
+"show_tips": "build_level_2416"
+},
+{
+"build_id_level": 2417,
+"build_area": 0,
+"effect": "241,3450;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 45000,
+"res_cost": "1,32800;3,28700;2,53300;",
+"show_tips": "build_level_2417"
+},
+{
+"build_id_level": 2418,
+"build_area": 0,
+"effect": "241,4100;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 49920,
+"res_cost": "1,39600;3,34700;2,64400;",
+"show_tips": "build_level_2418"
+},
+{
+"build_id_level": 2419,
+"build_area": 0,
+"effect": "241,4750;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 54960,
+"res_cost": "1,48000;3,42000;2,78000;",
+"show_tips": "build_level_2419"
+},
+{
+"build_id_level": 2420,
+"build_area": 0,
+"effect": "241,5500;",
+"effect_max": "242,30;",
+"pre_condition_tech": "",
+"time_cost": 60000,
+"res_cost": "1,58000;3,50800;2,94300;",
+"show_tips": "build_level_2420"
+},
+{
+"build_id_level": 2501,
+"build_area": 0,
+"effect": "251,10;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,35000;3,35000;2,35000;",
+"show_tips": "build_level_2501"
+},
+{
+"build_id_level": 3001,
+"build_area": 0,
+"effect": "301,200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 18000,
+"res_cost": "1,20000;3,22000;2,33700;",
+"show_tips": "build_level_3001"
+},
+{
+"build_id_level": 3002,
+"build_area": 0,
+"effect": "301,400;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,23500;3,25800;2,39000;",
+"show_tips": "build_level_3002"
+},
+{
+"build_id_level": 3003,
+"build_area": 0,
+"effect": "301,600;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 25200,
+"res_cost": "1,27000;3,29700;2,44200;",
+"show_tips": "build_level_3003"
+},
+{
+"build_id_level": 3004,
+"build_area": 0,
+"effect": "301,800;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 28800,
+"res_cost": "1,30500;3,33500;2,49500;",
+"show_tips": "build_level_3004"
+},
+{
+"build_id_level": 3005,
+"build_area": 0,
+"effect": "301,1000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 32400,
+"res_cost": "1,34000;3,37400;2,54700;",
+"show_tips": "build_level_3005"
+},
+{
+"build_id_level": 3006,
+"build_area": 0,
+"effect": "301,1200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 36000,
+"res_cost": "1,37500;3,41200;2,60000;",
+"show_tips": "build_level_3006"
+},
+{
+"build_id_level": 3007,
+"build_area": 0,
+"effect": "301,1400;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 39600,
+"res_cost": "1,41000;3,45100;2,65200;",
+"show_tips": "build_level_3007"
+},
+{
+"build_id_level": 3008,
+"build_area": 0,
+"effect": "301,1600;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,44500;3,48900;2,70500;",
+"show_tips": "build_level_3008"
+},
+{
+"build_id_level": 3009,
+"build_area": 0,
+"effect": "301,1800;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 46800,
+"res_cost": "1,48000;3,52800;2,75700;",
+"show_tips": "build_level_3009"
+},
+{
+"build_id_level": 3010,
+"build_area": 0,
+"effect": "301,2000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 50400,
+"res_cost": "1,51500;3,56600;2,81000;",
+"show_tips": "build_level_3010"
+},
+{
+"build_id_level": 3011,
+"build_area": 0,
+"effect": "301,2300;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 54000,
+"res_cost": "1,55000;3,60500;2,86200;",
+"show_tips": "build_level_3011"
+},
+{
+"build_id_level": 3012,
+"build_area": 0,
+"effect": "301,2600;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 57600,
+"res_cost": "1,58500;3,64300;2,91500;",
+"show_tips": "build_level_3012"
+},
+{
+"build_id_level": 3013,
+"build_area": 0,
+"effect": "301,2900;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 62500,
+"res_cost": "1,64500;3,68700;2,105000;",
+"show_tips": "build_level_3013"
+},
+{
+"build_id_level": 3014,
+"build_area": 0,
+"effect": "301,3200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 75000,
+"res_cost": "1,96700;3,103000;2,157500;",
+"show_tips": "build_level_3014"
+},
+{
+"build_id_level": 3015,
+"build_area": 0,
+"effect": "301,3500;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 87500,
+"res_cost": "1,145100;3,142100;2,232500;",
+"show_tips": "build_level_3015"
+},
+{
+"build_id_level": 3016,
+"build_area": 0,
+"effect": "301,3800;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 100000,
+"res_cost": "1,207700;3,203100;2,338700;",
+"show_tips": "build_level_3016"
+},
+{
+"build_id_level": 3017,
+"build_area": 0,
+"effect": "301,4100;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 112500,
+"res_cost": "1,272200;3,266400;2,436000;",
+"show_tips": "build_level_3017"
+},
+{
+"build_id_level": 3018,
+"build_area": 0,
+"effect": "301,4400;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 125000,
+"res_cost": "1,328300;3,325600;2,509000;",
+"show_tips": "build_level_3018"
+},
+{
+"build_id_level": 3019,
+"build_area": 0,
+"effect": "301,4700;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 137500,
+"res_cost": "1,378900;3,386500;2,623200;",
+"show_tips": "build_level_3019"
+},
+{
+"build_id_level": 3020,
+"build_area": 0,
+"effect": "301,5000;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 150000,
+"res_cost": "1,428400;3,439300;2,724900;",
+"show_tips": "build_level_3020"
+},
+{
+"build_id_level": 3101,
+"build_area": 0,
+"effect": "311,295001;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 600,
+"res_cost": "1,3500;3,3500;2,4500;",
+"show_tips": "build_level_3101"
+},
+{
+"build_id_level": 3102,
+"build_area": 0,
+"effect": "311,295002;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1200,
+"res_cost": "1,5500;3,5500;2,8000;",
+"show_tips": "build_level_3102"
+},
+{
+"build_id_level": 3103,
+"build_area": 0,
+"effect": "311,295003;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,12500;3,12500;2,18000;",
+"show_tips": "build_level_3103"
+},
+{
+"build_id_level": 3104,
+"build_area": 0,
+"effect": "311,295004;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,18800;3,18800;2,27000;",
+"show_tips": "build_level_3104"
+},
+{
+"build_id_level": 3105,
+"build_area": 0,
+"effect": "311,295005;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,28600;3,28600;2,41000;",
+"show_tips": "build_level_3105"
+},
+{
+"build_id_level": 3106,
+"build_area": 0,
+"effect": "311,295006;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,42950;3,42950;2,61500;",
+"show_tips": "build_level_3106"
+},
+{
+"build_id_level": 3107,
+"build_area": 0,
+"effect": "311,295007;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,65000;3,65000;2,93000;",
+"show_tips": "build_level_3107"
+},
+{
+"build_id_level": 3108,
+"build_area": 0,
+"effect": "311,295008;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,97550;3,97550;2,139500;",
+"show_tips": "build_level_3108"
+},
+{
+"build_id_level": 3109,
+"build_area": 0,
+"effect": "311,295009;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,147000;3,147000;2,184800;",
+"show_tips": "build_level_3109"
+},
+{
+"build_id_level": 3110,
+"build_area": 0,
+"effect": "311,295010;",
+"effect_max": "313,20;",
+"pre_condition_tech": "",
+"time_cost": 144000,
+"res_cost": "1,196000;3,196000;2,265700;",
+"show_tips": "build_level_3110"
+},
+{
+"build_id_level": 3201,
+"build_area": 0,
+"effect": "321,295011;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 600,
+"res_cost": "1,7000;3,9000;2,8000;",
+"show_tips": "build_level_3201"
+},
+{
+"build_id_level": 3202,
+"build_area": 0,
+"effect": "321,295012;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1200,
+"res_cost": "1,10400;3,16000;2,12000;",
+"show_tips": "build_level_3202"
+},
+{
+"build_id_level": 3203,
+"build_area": 0,
+"effect": "321,295013;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,13800;3,21600;2,19200;",
+"show_tips": "build_level_3203"
+},
+{
+"build_id_level": 3204,
+"build_area": 0,
+"effect": "321,295014;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,19600;3,30500;2,27100;",
+"show_tips": "build_level_3204"
+},
+{
+"build_id_level": 3205,
+"build_area": 0,
+"effect": "321,295015;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,31600;3,49000;2,44000;",
+"show_tips": "build_level_3205"
+},
+{
+"build_id_level": 3206,
+"build_area": 0,
+"effect": "321,295016;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,53700;3,82900;2,74400;",
+"show_tips": "build_level_3206"
+},
+{
+"build_id_level": 3207,
+"build_area": 0,
+"effect": "321,295017;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,77500;3,119400;2,107400;",
+"show_tips": "build_level_3207"
+},
+{
+"build_id_level": 3208,
+"build_area": 0,
+"effect": "321,295018;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,111600;3,171900;2,154800;",
+"show_tips": "build_level_3208"
+},
+{
+"build_id_level": 3209,
+"build_area": 0,
+"effect": "321,295019;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,160900;3,247600;2,222800;",
+"show_tips": "build_level_3209"
+},
+{
+"build_id_level": 3210,
+"build_area": 0,
+"effect": "321,295020;",
+"effect_max": "323,20;",
+"pre_condition_tech": "",
+"time_cost": 144000,
+"res_cost": "1,212400;3,327000;2,294200;",
+"show_tips": "build_level_3210"
+},
+{
+"build_id_level": 3301,
+"build_area": 0,
+"effect": "331,295021;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 600,
+"res_cost": "1,9000;3,7000;2,8000;",
+"show_tips": "build_level_3301"
+},
+{
+"build_id_level": 3302,
+"build_area": 0,
+"effect": "331,295022;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1200,
+"res_cost": "1,16000;3,10400;2,14400;",
+"show_tips": "build_level_3302"
+},
+{
+"build_id_level": 3303,
+"build_area": 0,
+"effect": "331,295023;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,21600;3,13800;2,19200;",
+"show_tips": "build_level_3303"
+},
+{
+"build_id_level": 3304,
+"build_area": 0,
+"effect": "331,295024;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,30500;3,19600;2,27100;",
+"show_tips": "build_level_3304"
+},
+{
+"build_id_level": 3305,
+"build_area": 0,
+"effect": "331,295025;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,49000;3,31600;2,44000;",
+"show_tips": "build_level_3305"
+},
+{
+"build_id_level": 3306,
+"build_area": 0,
+"effect": "331,295026;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,82900;3,53700;2,74400;",
+"show_tips": "build_level_3306"
+},
+{
+"build_id_level": 3307,
+"build_area": 0,
+"effect": "331,295027;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,119400;3,77500;2,107400;",
+"show_tips": "build_level_3307"
+},
+{
+"build_id_level": 3308,
+"build_area": 0,
+"effect": "331,295028;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,171900;3,111600;2,154800;",
+"show_tips": "build_level_3308"
+},
+{
+"build_id_level": 3309,
+"build_area": 0,
+"effect": "331,295029;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,247600;3,160900;2,222800;",
+"show_tips": "build_level_3309"
+},
+{
+"build_id_level": 3310,
+"build_area": 0,
+"effect": "331,295030;",
+"effect_max": "333,20;",
+"pre_condition_tech": "",
+"time_cost": 144000,
+"res_cost": "1,327000;3,212400;2,294200;",
+"show_tips": "build_level_3310"
+},
+{
+"build_id_level": 3401,
+"build_area": 0,
+"effect": "341,295031;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 600,
+"res_cost": "1,7500;3,7500;2,9000;",
+"show_tips": "build_level_3401"
+},
+{
+"build_id_level": 3402,
+"build_area": 0,
+"effect": "341,295032;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1200,
+"res_cost": "1,12000;3,12000;2,17000;",
+"show_tips": "build_level_3402"
+},
+{
+"build_id_level": 3403,
+"build_area": 0,
+"effect": "341,295033;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,16200;3,16200;2,23400;",
+"show_tips": "build_level_3403"
+},
+{
+"build_id_level": 3404,
+"build_area": 0,
+"effect": "341,295034;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,22900;3,22900;2,32900;",
+"show_tips": "build_level_3404"
+},
+{
+"build_id_level": 3405,
+"build_area": 0,
+"effect": "341,295035;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,37100;3,37100;2,53300;",
+"show_tips": "build_level_3405"
+},
+{
+"build_id_level": 3406,
+"build_area": 0,
+"effect": "341,295036;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,60100;3,60100;2,86100;",
+"show_tips": "build_level_3406"
+},
+{
+"build_id_level": 3407,
+"build_area": 0,
+"effect": "341,295037;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,97500;3,84500;2,120900;",
+"show_tips": "build_level_3407"
+},
+{
+"build_id_level": 3408,
+"build_area": 0,
+"effect": "341,295038;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,126800;3,126800;2,181300;",
+"show_tips": "build_level_3408"
+},
+{
+"build_id_level": 3409,
+"build_area": 0,
+"effect": "341,295039;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,191100;3,191100;2,240200;",
+"show_tips": "build_level_3409"
+},
+{
+"build_id_level": 3410,
+"build_area": 0,
+"effect": "341,295040;",
+"effect_max": "343,20;",
+"pre_condition_tech": "",
+"time_cost": 144000,
+"res_cost": "1,250800;3,250800;2,340000;",
+"show_tips": "build_level_3410"
+},
+{
+"build_id_level": 3501,
+"build_area": 0,
+"effect": "351,295041;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1200,
+"res_cost": "1,11000;3,11000;2,15000;",
+"show_tips": "build_level_3501"
+},
+{
+"build_id_level": 3502,
+"build_area": 0,
+"effect": "351,295042;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,16000;3,16000;2,22000;",
+"show_tips": "build_level_3502"
+},
+{
+"build_id_level": 3503,
+"build_area": 0,
+"effect": "351,295043;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 4800,
+"res_cost": "1,22700;3,22700;2,32800;",
+"show_tips": "build_level_3503"
+},
+{
+"build_id_level": 3504,
+"build_area": 0,
+"effect": "351,295044;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,29700;3,29700;2,51000;",
+"show_tips": "build_level_3504"
+},
+{
+"build_id_level": 3505,
+"build_area": 0,
+"effect": "351,295045;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 9000,
+"res_cost": "1,46200;3,46200;2,77400;",
+"show_tips": "build_level_3505"
+},
+{
+"build_id_level": 3506,
+"build_area": 0,
+"effect": "351,295046;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 16200,
+"res_cost": "1,89800;3,89800;2,174100;",
+"show_tips": "build_level_3506"
+},
+{
+"build_id_level": 3507,
+"build_area": 0,
+"effect": "351,295047;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 28800,
+"res_cost": "1,161700;3,161700;2,313600;",
+"show_tips": "build_level_3507"
+},
+{
+"build_id_level": 3508,
+"build_area": 0,
+"effect": "351,295048;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 50400,
+"res_cost": "1,232900;3,232900;2,451600;",
+"show_tips": "build_level_3508"
+},
+{
+"build_id_level": 3509,
+"build_area": 0,
+"effect": "351,295049;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 86400,
+"res_cost": "1,335500;3,335500;2,520400;",
+"show_tips": "build_level_3509"
+},
+{
+"build_id_level": 3510,
+"build_area": 0,
+"effect": "351,295050;",
+"effect_max": "353,20;",
+"pre_condition_tech": "",
+"time_cost": 165600,
+"res_cost": "1,442800;3,442800;2,608400;",
+"show_tips": "build_level_3510"
+},
+{
+"build_id_level": 3601,
+"build_area": 0,
+"effect": "361,300;362,4;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 600,
+"res_cost": "1,10600;3,15000;2,20000;",
+"show_tips": "build_level_3601"
+},
+{
+"build_id_level": 3602,
+"build_area": 0,
+"effect": "361,600;362,8;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,12300;3,16500;2,27500;",
+"show_tips": "build_level_3602"
+},
+{
+"build_id_level": 3603,
+"build_area": 0,
+"effect": "361,900;362,12;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 2400,
+"res_cost": "1,15700;3,21000;2,35000;",
+"show_tips": "build_level_3603"
+},
+{
+"build_id_level": 3604,
+"build_area": 0,
+"effect": "361,1200;362,16;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,19100;3,25500;2,42500;",
+"show_tips": "build_level_3604"
+},
+{
+"build_id_level": 3605,
+"build_area": 0,
+"effect": "361,1500;362,20;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 5400,
+"res_cost": "1,22500;3,30000;2,50000;",
+"show_tips": "build_level_3605"
+},
+{
+"build_id_level": 3606,
+"build_area": 0,
+"effect": "361,2000;362,24;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7500,
+"res_cost": "1,25800;3,34500;2,57500;",
+"show_tips": "build_level_3606"
+},
+{
+"build_id_level": 3607,
+"build_area": 0,
+"effect": "361,2500;362,28;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 15000,
+"res_cost": "1,29200;3,39000;2,65000;",
+"show_tips": "build_level_3607"
+},
+{
+"build_id_level": 3608,
+"build_area": 0,
+"effect": "361,3000;362,32;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 22500,
+"res_cost": "1,32600;3,43500;2,72500;",
+"show_tips": "build_level_3608"
+},
+{
+"build_id_level": 3609,
+"build_area": 0,
+"effect": "361,3500;362,36;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 30000,
+"res_cost": "1,36000;3,48000;2,80000;",
+"show_tips": "build_level_3609"
+},
+{
+"build_id_level": 3610,
+"build_area": 0,
+"effect": "361,4000;362,40;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 37500,
+"res_cost": "1,40500;3,54000;2,90000;",
+"show_tips": "build_level_3610"
+},
+{
+"build_id_level": 3611,
+"build_area": 0,
+"effect": "361,4500;362,44;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 45000,
+"res_cost": "1,46900;3,62600;2,104400;",
+"show_tips": "build_level_3611"
+},
+{
+"build_id_level": 3612,
+"build_area": 0,
+"effect": "361,5000;362,48;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 57500,
+"res_cost": "1,57900;3,77200;2,128700;",
+"show_tips": "build_level_3612"
+},
+{
+"build_id_level": 3613,
+"build_area": 0,
+"effect": "361,5500;362,52;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 70000,
+"res_cost": "1,73700;3,98200;2,163800;",
+"show_tips": "build_level_3613"
+},
+{
+"build_id_level": 3614,
+"build_area": 0,
+"effect": "361,6000;362,56;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 82500,
+"res_cost": "1,95800;3,127800;2,213000;",
+"show_tips": "build_level_3614"
+},
+{
+"build_id_level": 3615,
+"build_area": 0,
+"effect": "361,6500;362,60;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 95000,
+"res_cost": "1,124600;3,166100;2,276900;",
+"show_tips": "build_level_3615"
+},
+{
+"build_id_level": 3616,
+"build_area": 0,
+"effect": "361,7000;362,64;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 135000,
+"res_cost": "1,162000;3,216000;2,360100;",
+"show_tips": "build_level_3616"
+},
+{
+"build_id_level": 3617,
+"build_area": 0,
+"effect": "361,7500;362,68;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 175000,
+"res_cost": "1,210600;3,280800;2,468100;",
+"show_tips": "build_level_3617"
+},
+{
+"build_id_level": 3618,
+"build_area": 0,
+"effect": "361,8000;362,72;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 215000,
+"res_cost": "1,253800;3,345100;2,578500;",
+"show_tips": "build_level_3618"
+},
+{
+"build_id_level": 3619,
+"build_area": 0,
+"effect": "361,8500;362,76;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 255000,
+"res_cost": "1,306400;3,408600;2,681100;",
+"show_tips": "build_level_3619"
+},
+{
+"build_id_level": 3620,
+"build_area": 0,
+"effect": "361,9000;362,80;",
+"effect_max": "362,15;",
+"pre_condition_tech": "",
+"time_cost": 295000,
+"res_cost": "1,361200;3,474900;2,778300;",
+"show_tips": "build_level_3620"
+},
+{
+"build_id_level": 3701,
+"build_area": 0,
+"effect": "371,7;",
+"effect_max": "362,0;",
+"pre_condition_tech": "",
+"time_cost": 180,
+"res_cost": "1,1800;3,1500;2,2700;",
+"show_tips": "build_level_3701"
+},
+{
+"build_id_level": 3702,
+"build_area": 0,
+"effect": "371,14;",
+"effect_max": "362,0;",
+"pre_condition_tech": "",
+"time_cost": 500,
+"res_cost": "1,2400;3,2000;2,3600;",
+"show_tips": "build_level_3702"
+},
+{
+"build_id_level": 3703,
+"build_area": 0,
+"effect": "371,21;",
+"effect_max": "362,0;",
+"pre_condition_tech": "",
+"time_cost": 1200,
+"res_cost": "1,3600;3,3000;2,5400;",
+"show_tips": "build_level_3703"
+},
+{
+"build_id_level": 3704,
+"build_area": 0,
+"effect": "371,28;",
+"effect_max": "362,0;",
+"pre_condition_tech": "",
+"time_cost": 2400,
+"res_cost": "1,4800;3,4000;2,7200;",
+"show_tips": "build_level_3704"
+},
+{
+"build_id_level": 3705,
+"build_area": 0,
+"effect": "371,35;",
+"effect_max": "362,0;",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,9600;3,8000;2,14400;",
+"show_tips": "build_level_3705"
+},
+{
+"build_id_level": 3706,
+"build_area": 0,
+"effect": "371,42;",
+"effect_max": "362,0;",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,21100;3,17600;2,31700;",
+"show_tips": "build_level_3706"
+},
+{
+"build_id_level": 3707,
+"build_area": 0,
+"effect": "371,49;",
+"effect_max": "362,0;",
+"pre_condition_tech": "",
+"time_cost": 14400,
+"res_cost": "1,43000;3,35000;2,63300;",
+"show_tips": "build_level_3707"
+},
+{
+"build_id_level": 3708,
+"build_area": 0,
+"effect": "371,56;",
+"effect_max": "362,0;",
+"pre_condition_tech": "",
+"time_cost": 28800,
+"res_cost": "1,85000;3,70000;2,126000;",
+"show_tips": "build_level_3708"
+},
+{
+"build_id_level": 3709,
+"build_area": 0,
+"effect": "371,63;",
+"effect_max": "362,0;",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,170000;3,140000;2,250000;",
+"show_tips": "build_level_3709"
+},
+{
+"build_id_level": 3710,
+"build_area": 0,
+"effect": "371,70;",
+"effect_max": "362,15;",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,340000;3,290000;2,510000;",
+"show_tips": "build_level_3710"
+},
+{
+"build_id_level": 4001,
+"build_area": 0,
+"effect": "401,1;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 600,
+"res_cost": "1,2000;3,2000;2,2000;",
+"show_tips": "build_level_4001"
+},
+{
+"build_id_level": 4002,
+"build_area": 0,
+"effect": "401,2;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,3500;3,3500;2,5000;",
+"show_tips": "build_level_4002"
+},
+{
+"build_id_level": 4003,
+"build_area": 0,
+"effect": "401,3;",
+"effect_max": "402,1;",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,6700;3,5200;2,12000;",
+"show_tips": "build_level_4003"
+},
+{
+"build_id_level": 4004,
+"build_area": 0,
+"effect": "401,4;",
+"effect_max": "402,1;",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,24600;3,16400;2,36200;",
+"show_tips": "build_level_4004"
+},
+{
+"build_id_level": 4005,
+"build_area": 0,
+"effect": "401,5;",
+"effect_max": "402,2;",
+"pre_condition_tech": "",
+"time_cost": 28800,
+"res_cost": "1,56200;3,37400;2,82700;",
+"show_tips": "build_level_4005"
+},
+{
+"build_id_level": 4201,
+"build_area": 0,
+"effect": "421,1;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,8300;3,5800;2,8400;",
+"show_tips": "build_level_4201"
+},
+{
+"build_id_level": 4202,
+"build_area": 0,
+"effect": "421,2;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,26900;3,18900;2,32700;",
+"show_tips": "build_level_4202"
+},
+{
+"build_id_level": 4203,
+"build_area": 0,
+"effect": "421,3;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,60600;3,42600;2,73600;",
+"show_tips": "build_level_4203"
+},
+{
+"build_id_level": 4204,
+"build_area": 0,
+"effect": "421,4;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 54000,
+"res_cost": "1,164600;3,123800;2,188800;",
+"show_tips": "build_level_4204"
+},
+{
+"build_id_level": 4205,
+"build_area": 0,
+"effect": "421,5;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 108000,
+"res_cost": "1,252100;3,190600;2,287600;",
+"show_tips": "build_level_4205"
+},
+{
+"build_id_level": 4301,
+"build_area": 0,
+"effect": "431,60000;",
+"effect_max": "103,1;",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,22000;3,30400;2,42100;",
+"show_tips": "build_level_4301"
+},
+{
+"build_id_level": 4302,
+"build_area": 0,
+"effect": "431,120000;",
+"effect_max": "103,1;",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,49600;3,68400;2,95000;",
+"show_tips": "build_level_4302"
+},
+{
+"build_id_level": 4303,
+"build_area": 0,
+"effect": "431,180000;",
+"effect_max": "103,1;",
+"pre_condition_tech": "",
+"time_cost": 54000,
+"res_cost": "1,129000;3,177400;2,246500;",
+"show_tips": "build_level_4303"
+},
+{
+"build_id_level": 4304,
+"build_area": 0,
+"effect": "431,240000;",
+"effect_max": "103,1;",
+"pre_condition_tech": "",
+"time_cost": 108000,
+"res_cost": "1,245200;3,337200;2,469100;",
+"show_tips": "build_level_4304"
+},
+{
+"build_id_level": 4305,
+"build_area": 0,
+"effect": "431,300000;",
+"effect_max": "103,1;",
+"pre_condition_tech": "",
+"time_cost": 180000,
+"res_cost": "1,367800;3,505900;2,703500;",
+"show_tips": "build_level_4305"
+},
+{
+"build_id_level": 4401,
+"build_area": 0,
+"effect": "442,5;",
+"effect_max": "103,1;",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,67500;3,60600;2,117900;",
+"show_tips": "build_level_4401"
+},
+{
+"build_id_level": 4402,
+"build_area": 0,
+"effect": "442,10;",
+"effect_max": "103,1;",
+"pre_condition_tech": "",
+"time_cost": 54000,
+"res_cost": "1,152400;3,137400;2,265500;",
+"show_tips": "build_level_4402"
+},
+{
+"build_id_level": 4403,
+"build_area": 0,
+"effect": "442,15;",
+"effect_max": "103,1;",
+"pre_condition_tech": "",
+"time_cost": 180000,
+"res_cost": "1,377000;3,340500;2,656900;",
+"show_tips": "build_level_4403"
+},
+{
+"build_id_level": 5101,
+"build_area": 0,
+"effect": "511,295051;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 450,
+"res_cost": "1,3600;3,2700;2,6900;",
+"show_tips": "build_level_5101"
+},
+{
+"build_id_level": 5102,
+"build_area": 0,
+"effect": "511,295052;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 800,
+"res_cost": "1,4000;3,2800;2,7600;",
+"show_tips": "build_level_5102"
+},
+{
+"build_id_level": 5103,
+"build_area": 0,
+"effect": "511,295053;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1200,
+"res_cost": "1,4500;3,3300;2,8700;",
+"show_tips": "build_level_5103"
+},
+{
+"build_id_level": 5104,
+"build_area": 0,
+"effect": "511,295054;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 2400,
+"res_cost": "1,5100;3,3800;2,9700;",
+"show_tips": "build_level_5104"
+},
+{
+"build_id_level": 5105,
+"build_area": 0,
+"effect": "511,295055;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 4800,
+"res_cost": "1,9200;3,6900;2,17400;",
+"show_tips": "build_level_5105"
+},
+{
+"build_id_level": 5106,
+"build_area": 0,
+"effect": "511,295056;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,20700;3,15500;2,38800;",
+"show_tips": "build_level_5106"
+},
+{
+"build_id_level": 5107,
+"build_area": 0,
+"effect": "511,295057;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,51800;3,38800;2,68000;",
+"show_tips": "build_level_5107"
+},
+{
+"build_id_level": 5108,
+"build_area": 0,
+"effect": "511,295058;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 54000,
+"res_cost": "1,77700;3,58300;2,93600;",
+"show_tips": "build_level_5108"
+},
+{
+"build_id_level": 5109,
+"build_area": 0,
+"effect": "511,295059;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,116600;3,87400;2,156500;",
+"show_tips": "build_level_5109"
+},
+{
+"build_id_level": 5110,
+"build_area": 0,
+"effect": "511,295060;",
+"effect_max": "512,295091;",
+"pre_condition_tech": "",
+"time_cost": 96000,
+"res_cost": "1,174900;3,131200;2,266500;",
+"show_tips": "build_level_5110"
+},
+{
+"build_id_level": 5201,
+"build_area": 0,
+"effect": "521,295061;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 60,
+"res_cost": "1,2700;3,1800;2,4800;",
+"show_tips": "build_level_5201"
+},
+{
+"build_id_level": 5202,
+"build_area": 0,
+"effect": "521,295062;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 150,
+"res_cost": "1,2800;3,2000;2,5400;",
+"show_tips": "build_level_5202"
+},
+{
+"build_id_level": 5203,
+"build_area": 0,
+"effect": "521,295063;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 180,
+"res_cost": "1,3150;3,2250;2,6000;",
+"show_tips": "build_level_5203"
+},
+{
+"build_id_level": 5204,
+"build_area": 0,
+"effect": "521,295064;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,3600;3,2700;2,6700;",
+"show_tips": "build_level_5204"
+},
+{
+"build_id_level": 5205,
+"build_area": 0,
+"effect": "521,295065;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,6400;3,4800;2,12000;",
+"show_tips": "build_level_5205"
+},
+{
+"build_id_level": 5206,
+"build_area": 0,
+"effect": "521,295066;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,12800;3,9600;2,24000;",
+"show_tips": "build_level_5206"
+},
+{
+"build_id_level": 5207,
+"build_area": 0,
+"effect": "521,295067;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 14400,
+"res_cost": "1,19200;3,14400;2,36000;",
+"show_tips": "build_level_5207"
+},
+{
+"build_id_level": 5208,
+"build_area": 0,
+"effect": "521,295068;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 28800,
+"res_cost": "1,28800;3,21600;2,54000;",
+"show_tips": "build_level_5208"
+},
+{
+"build_id_level": 5209,
+"build_area": 0,
+"effect": "521,295069;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,57600;3,43200;2,108000;",
+"show_tips": "build_level_5209"
+},
+{
+"build_id_level": 5210,
+"build_area": 0,
+"effect": "521,295070;",
+"effect_max": "522,295092;",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,115200;3,86400;2,216000;",
+"show_tips": "build_level_5210"
+},
+{
+"build_id_level": 5301,
+"build_area": 0,
+"effect": "531,295071;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 450,
+"res_cost": "1,2700;3,3600;2,6900;",
+"show_tips": "build_level_5301"
+},
+{
+"build_id_level": 5302,
+"build_area": 0,
+"effect": "531,295072;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 800,
+"res_cost": "1,3000;3,4000;2,7800;",
+"show_tips": "build_level_5302"
+},
+{
+"build_id_level": 5303,
+"build_area": 0,
+"effect": "531,295073;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1200,
+"res_cost": "1,3450;3,4650;2,8700;",
+"show_tips": "build_level_5303"
+},
+{
+"build_id_level": 5304,
+"build_area": 0,
+"effect": "531,295074;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 2400,
+"res_cost": "1,4000;3,5400;2,9900;",
+"show_tips": "build_level_5304"
+},
+{
+"build_id_level": 5305,
+"build_area": 0,
+"effect": "531,295075;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 4800,
+"res_cost": "1,7200;3,9700;2,18200;",
+"show_tips": "build_level_5305"
+},
+{
+"build_id_level": 5306,
+"build_area": 0,
+"effect": "531,295076;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 10800,
+"res_cost": "1,17500;3,22500;2,40000;",
+"show_tips": "build_level_5306"
+},
+{
+"build_id_level": 5307,
+"build_area": 0,
+"effect": "531,295077;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 21600,
+"res_cost": "1,40600;3,54300;2,73000;",
+"show_tips": "build_level_5307"
+},
+{
+"build_id_level": 5308,
+"build_area": 0,
+"effect": "531,295078;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 54000,
+"res_cost": "1,61200;3,81500;2,98000;",
+"show_tips": "build_level_5308"
+},
+{
+"build_id_level": 5309,
+"build_area": 0,
+"effect": "531,295079;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,91800;3,122400;2,164200;",
+"show_tips": "build_level_5309"
+},
+{
+"build_id_level": 5310,
+"build_area": 0,
+"effect": "531,295080;",
+"effect_max": "532,295093;",
+"pre_condition_tech": "",
+"time_cost": 96000,
+"res_cost": "1,137700;3,183600;2,277500;",
+"show_tips": "build_level_5310"
+},
+{
+"build_id_level": 5401,
+"build_area": 0,
+"effect": "541,295081;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 60,
+"res_cost": "1,1800;3,2700;2,4800;",
+"show_tips": "build_level_5401"
+},
+{
+"build_id_level": 5402,
+"build_area": 0,
+"effect": "541,295082;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 150,
+"res_cost": "1,2200;3,3000;2,5400;",
+"show_tips": "build_level_5402"
+},
+{
+"build_id_level": 5403,
+"build_area": 0,
+"effect": "541,295083;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 180,
+"res_cost": "1,2400;3,3150;2,6150;",
+"show_tips": "build_level_5403"
+},
+{
+"build_id_level": 5404,
+"build_area": 0,
+"effect": "541,295084;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,2700;3,3700;2,7000;",
+"show_tips": "build_level_5404"
+},
+{
+"build_id_level": 5405,
+"build_area": 0,
+"effect": "541,295085;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,5000;3,6700;2,12600;",
+"show_tips": "build_level_5405"
+},
+{
+"build_id_level": 5406,
+"build_area": 0,
+"effect": "541,295086;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,10000;3,13400;2,25200;",
+"show_tips": "build_level_5406"
+},
+{
+"build_id_level": 5407,
+"build_area": 0,
+"effect": "541,295087;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 14400,
+"res_cost": "1,15100;3,20100;2,37800;",
+"show_tips": "build_level_5407"
+},
+{
+"build_id_level": 5408,
+"build_area": 0,
+"effect": "541,295088;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 28800,
+"res_cost": "1,22600;3,30200;2,56700;",
+"show_tips": "build_level_5408"
+},
+{
+"build_id_level": 5409,
+"build_area": 0,
+"effect": "541,295089;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,45200;3,60400;2,113400;",
+"show_tips": "build_level_5409"
+},
+{
+"build_id_level": 5410,
+"build_area": 0,
+"effect": "541,295090;",
+"effect_max": "542,295094;",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,90400;3,120800;2,226800;",
+"show_tips": "build_level_5410"
+},
+{
+"build_id_level": 6101,
+"build_area": 0,
+"effect": "611,100;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 300,
+"res_cost": "1,4000;3,3200;2,8000;",
+"show_tips": "build_level_6101"
+},
+{
+"build_id_level": 6102,
+"build_area": 0,
+"effect": "611,150;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,8000;3,6000;2,12000;",
+"show_tips": "build_level_6102"
+},
+{
+"build_id_level": 6103,
+"build_area": 0,
+"effect": "611,200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,15000;3,24000;2,32000;",
+"show_tips": "build_level_6103"
+},
+{
+"build_id_level": 6104,
+"build_area": 0,
+"effect": "611,300;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,27500;3,41200;2,55000;",
+"show_tips": "build_level_6104"
+},
+{
+"build_id_level": 6105,
+"build_area": 0,
+"effect": "611,400;",
+"effect_max": "101,150;",
+"pre_condition_tech": "",
+"time_cost": 144000,
+"res_cost": "1,40000;3,60000;2,80000;",
+"show_tips": "build_level_6105"
+},
+{
+"build_id_level": 6201,
+"build_area": 0,
+"effect": "611,200;",
+"effect_max": "",
+"pre_condition_tech": "1,2,1,",
+"time_cost": 7200,
+"res_cost": "1,33000;3,49440;2,66000;",
+"show_tips": "build_level_6201"
+},
+{
+"build_id_level": 6202,
+"build_area": 0,
+"effect": "611,400;",
+"effect_max": "",
+"pre_condition_tech": "1,4,1,",
+"time_cost": 14400,
+"res_cost": "1,42900;3,64200;2,85800;",
+"show_tips": "build_level_6202"
+},
+{
+"build_id_level": 6203,
+"build_area": 0,
+"effect": "611,600;",
+"effect_max": "",
+"pre_condition_tech": "1,4,2,",
+"time_cost": 42500,
+"res_cost": "1,55700;3,83400;2,111500;",
+"show_tips": "build_level_6203"
+},
+{
+"build_id_level": 6204,
+"build_area": 0,
+"effect": "611,800;",
+"effect_max": "",
+"pre_condition_tech": "1,4,3,",
+"time_cost": 55200,
+"res_cost": "1,72400;3,108400;2,144900;",
+"show_tips": "build_level_6204"
+},
+{
+"build_id_level": 6205,
+"build_area": 0,
+"effect": "611,1100;",
+"effect_max": "",
+"pre_condition_tech": "1,4,4,",
+"time_cost": 71700,
+"res_cost": "1,94100;3,140900;2,188300;",
+"show_tips": "build_level_6205"
+},
+{
+"build_id_level": 6206,
+"build_area": 0,
+"effect": "611,1400;",
+"effect_max": "",
+"pre_condition_tech": "1,4,5,",
+"time_cost": 93200,
+"res_cost": "1,122300;3,183100;2,244700;",
+"show_tips": "build_level_6206"
+},
+{
+"build_id_level": 6301,
+"build_area": 0,
+"effect": "631,240;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,18600;3,27900;2,37400;",
+"show_tips": "build_level_6301"
+},
+{
+"build_id_level": 6302,
+"build_area": 0,
+"effect": "631,480;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,30800;3,46200;2,61600;",
+"show_tips": "build_level_6302"
+},
+{
+"build_id_level": 6303,
+"build_area": 0,
+"effect": "631,720;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 14400,
+"res_cost": "1,44000;3,66000;2,88000;",
+"show_tips": "build_level_6303"
+},
+{
+"build_id_level": 6304,
+"build_area": 0,
+"effect": "631,960;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 25200,
+"res_cost": "1,66000;3,99000;2,132000;",
+"show_tips": "build_level_6304"
+},
+{
+"build_id_level": 6305,
+"build_area": 0,
+"effect": "631,1200;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,88000;3,132000;2,176000;",
+"show_tips": "build_level_6305"
+},
+{
+"build_id_level": 6401,
+"build_area": 0,
+"effect": "641,295096;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,18000;3,12000;2,14000;",
+"show_tips": "build_level_6401"
+},
+{
+"build_id_level": 6402,
+"build_area": 0,
+"effect": "641,295097;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,37000;3,25000;2,32000;",
+"show_tips": "build_level_6402"
+},
+{
+"build_id_level": 6403,
+"build_area": 0,
+"effect": "641,295098;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 24000,
+"res_cost": "1,74000;3,51000;2,64000;",
+"show_tips": "build_level_6403"
+},
+{
+"build_id_level": 6404,
+"build_area": 0,
+"effect": "641,295099;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,149000;3,103000;2,129000;",
+"show_tips": "build_level_6404"
+},
+{
+"build_id_level": 6405,
+"build_area": 0,
+"effect": "641,295100;",
+"effect_max": "642,295106;",
+"pre_condition_tech": "",
+"time_cost": 144000,
+"res_cost": "1,254000;3,165000;2,207000;",
+"show_tips": "build_level_6405"
+},
+{
+"build_id_level": 6501,
+"build_area": 0,
+"effect": "651,295101;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,14000;3,12000;2,18000;",
+"show_tips": "build_level_6501"
+},
+{
+"build_id_level": 6502,
+"build_area": 0,
+"effect": "651,295102;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 7200,
+"res_cost": "1,32000;3,25000;2,37000;",
+"show_tips": "build_level_6502"
+},
+{
+"build_id_level": 6503,
+"build_area": 0,
+"effect": "651,295103;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 24000,
+"res_cost": "1,64000;3,51000;2,74000;",
+"show_tips": "build_level_6503"
+},
+{
+"build_id_level": 6504,
+"build_area": 0,
+"effect": "651,295104;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,129000;3,103000;2,149000;",
+"show_tips": "build_level_6504"
+},
+{
+"build_id_level": 6505,
+"build_area": 0,
+"effect": "651,295105;",
+"effect_max": "652,295107;",
+"pre_condition_tech": "",
+"time_cost": 144000,
+"res_cost": "1,207000;3,165000;2,254000;",
+"show_tips": "build_level_6505"
+},
+{
+"build_id_level": 6601,
+"build_area": 0,
+"effect": "661,51;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,8000;3,6000;2,15000;",
+"show_tips": "build_level_6601"
+},
+{
+"build_id_level": 6602,
+"build_area": 0,
+"effect": "661,52;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 5400,
+"res_cost": "1,19200;3,13800;2,21600;",
+"show_tips": "build_level_6602"
+},
+{
+"build_id_level": 6603,
+"build_area": 0,
+"effect": "661,53;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 14400,
+"res_cost": "1,44000;3,31600;2,49000;",
+"show_tips": "build_level_6603"
+},
+{
+"build_id_level": 6604,
+"build_area": 0,
+"effect": "661,54;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 36000,
+"res_cost": "1,74400;3,57700;2,82900;",
+"show_tips": "build_level_6604"
+},
+{
+"build_id_level": 6605,
+"build_area": 0,
+"effect": "661,55;",
+"effect_max": "662,75;",
+"pre_condition_tech": "",
+"time_cost": 72000,
+"res_cost": "1,134800;3,121600;2,152600;",
+"show_tips": "build_level_6605"
+},
+{
+"build_id_level": 6606,
+"build_area": 0,
+"effect": "661,56;",
+"effect_max": "662,75;",
+"pre_condition_tech": "1,3,1,",
+"time_cost": 98400,
+"res_cost": "1,195200;3,185500;2,222300;",
+"show_tips": "build_level_6606"
+},
+{
+"build_id_level": 6607,
+"build_area": 0,
+"effect": "661,57;",
+"effect_max": "662,75;",
+"pre_condition_tech": "1,3,2,",
+"time_cost": 127200,
+"res_cost": "1,255600;3,249400;2,292000;",
+"show_tips": "build_level_6607"
+},
+{
+"build_id_level": 6608,
+"build_area": 0,
+"effect": "661,58;",
+"effect_max": "662,75;",
+"pre_condition_tech": "1,3,3,",
+"time_cost": 156000,
+"res_cost": "1,316000;3,313300;2,361700;",
+"show_tips": "build_level_6608"
+},
+{
+"build_id_level": 6609,
+"build_area": 0,
+"effect": "661,59;",
+"effect_max": "662,75;",
+"pre_condition_tech": "1,3,4,",
+"time_cost": 184800,
+"res_cost": "1,376400;3,377200;2,431400;",
+"show_tips": "build_level_6609"
+},
+{
+"build_id_level": 6610,
+"build_area": 0,
+"effect": "661,60;",
+"effect_max": "662,75;",
+"pre_condition_tech": "1,3,5,",
+"time_cost": 213600,
+"res_cost": "1,436800;3,441100;2,501100;",
+"show_tips": "build_level_6610"
+},
+{
+"build_id_level": 6701,
+"build_area": 0,
+"effect": "662,5;",
+"effect_max": "",
+"pre_condition_tech": "1,5,1,",
+"time_cost": 24000,
+"res_cost": "1,107800;3,97200;2,122000;",
+"show_tips": "build_level_6701"
+},
+{
+"build_id_level": 6702,
+"build_area": 0,
+"effect": "662,10;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 96000,
+"res_cost": "1,226380;3,204120;2,256200;",
+"show_tips": "build_level_6702"
+},
+{
+"build_id_level": 6703,
+"build_area": 0,
+"effect": "662,15;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 201600,
+"res_cost": "1,475398;3,428652;2,538020;",
+"show_tips": "build_level_6703"
+},
+{
+"build_id_level": 8101,
+"build_area": 0,
+"effect": "811,12;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,8000;3,8000;2,15000;",
+"show_tips": "build_level_8101"
+},
+{
+"build_id_level": 8102,
+"build_area": 0,
+"effect": "811,24;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 5400,
+"res_cost": "1,15000;3,15000;2,48700;",
+"show_tips": "build_level_8102"
+},
+{
+"build_id_level": 8103,
+"build_area": 0,
+"effect": "811,36;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 14400,
+"res_cost": "1,32500;3,32500;2,120000;",
+"show_tips": "build_level_8103"
+},
+{
+"build_id_level": 8104,
+"build_area": 0,
+"effect": "811,48;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 36000,
+"res_cost": "1,98500;3,98500;2,225000;",
+"show_tips": "build_level_8104"
+},
+{
+"build_id_level": 8105,
+"build_area": 0,
+"effect": "811,60;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 108000,
+"res_cost": "1,150000;3,150000;2,337500;",
+"show_tips": "build_level_8105"
+},
+{
+"build_id_level": 8201,
+"build_area": 0,
+"effect": "821,10;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,8000;3,8000;2,15000;",
+"show_tips": "build_level_8201"
+},
+{
+"build_id_level": 8202,
+"build_area": 0,
+"effect": "821,20;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 5400,
+"res_cost": "1,15000;3,15000;2,48700;",
+"show_tips": "build_level_8202"
+},
+{
+"build_id_level": 8203,
+"build_area": 0,
+"effect": "821,30;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 14400,
+"res_cost": "1,32500;3,32500;2,120000;",
+"show_tips": "build_level_8203"
+},
+{
+"build_id_level": 8204,
+"build_area": 0,
+"effect": "821,40;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 36000,
+"res_cost": "1,98500;3,98500;2,225000;",
+"show_tips": "build_level_8204"
+},
+{
+"build_id_level": 8205,
+"build_area": 0,
+"effect": "821,50;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 108000,
+"res_cost": "1,150000;3,150000;2,337500;",
+"show_tips": "build_level_8205"
+},
+{
+"build_id_level": 8301,
+"build_area": 0,
+"effect": "831,1;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 3600,
+"res_cost": "1,18900;3,21800;2,40300;",
+"show_tips": "build_level_8301"
+},
+{
+"build_id_level": 8302,
+"build_area": 0,
+"effect": "831,2;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 36000,
+"res_cost": "1,165900;3,143800;2,306900;",
+"show_tips": "build_level_8302"
+},
+{
+"build_id_level": 8303,
+"build_area": 0,
+"effect": "831,3;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 108000,
+"res_cost": "1,358400;3,310600;2,663100;",
+"show_tips": "build_level_8303"
+},
+{
+"build_id_level": 8401,
+"build_area": 0,
+"effect": "841,10;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 1800,
+"res_cost": "1,10700;3,11200;2,18500;",
+"show_tips": "build_level_8401"
+},
+{
+"build_id_level": 8402,
+"build_area": 0,
+"effect": "841,20;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 5400,
+"res_cost": "1,18900;3,21800;2,40300;",
+"show_tips": "build_level_8402"
+},
+{
+"build_id_level": 8403,
+"build_area": 0,
+"effect": "841,30;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 14400,
+"res_cost": "1,42600;3,49100;2,90900;",
+"show_tips": "build_level_8403"
+},
+{
+"build_id_level": 8404,
+"build_area": 0,
+"effect": "841,40;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 36000,
+"res_cost": "1,143800;3,165900;2,306900;",
+"show_tips": "build_level_8404"
+},
+{
+"build_id_level": 8405,
+"build_area": 0,
+"effect": "841,50;",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 108000,
+"res_cost": "1,310600;3,358400;2,663100;",
+"show_tips": "build_level_8405"
+},
+{
+"build_id_level": 9001,
+"build_area": 0,
+"effect": "",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,400000;3,400000;2,500000;4,400000;",
+"show_tips": "build_level_9001"
+},
+{
+"build_id_level": 9501,
+"build_area": 0,
+"effect": "",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,48000;3,48000;2,60000;4,48000;",
+"show_tips": "build_level_9501"
+},
+{
+"build_id_level": 9601,
+"build_area": 0,
+"effect": "",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,80000;3,80000;2,100000;4,80000;",
+"show_tips": "build_level_9601"
+},
+{
+"build_id_level": 9701,
+"build_area": 0,
+"effect": "",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,160000;3,160000;2,200000;4,160000;",
+"show_tips": "build_level_9701"
+},
+{
+"build_id_level": 9801,
+"build_area": 0,
+"effect": "",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,240000;3,240000;2,300000;4,240000;",
+"show_tips": "build_level_9801"
+},
+{
+"build_id_level": 9901,
+"build_area": 0,
+"effect": "",
+"effect_max": "",
+"pre_condition_tech": "",
+"time_cost": 43200,
+"res_cost": "1,320000;3,320000;2,400000;4,320000;",
+"show_tips": "build_level_9901"
+}
+]

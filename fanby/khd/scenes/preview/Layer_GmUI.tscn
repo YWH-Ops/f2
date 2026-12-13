@@ -1,0 +1,54 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_red_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_red_02.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t6"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+
+[node name="GmUI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="panelGm" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 538.0
+offset_right = 640.0
+offset_bottom = 598.0
+[node name="panelContent" type="Control" parent="panelGm"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 10.0
+offset_right = 410.0
+offset_bottom = 50.0
+[node name="btnSend" type="Button" parent="panelGm"]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 5.0
+offset_right = 590.0
+offset_bottom = 55.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+text = "发送"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.749, 0, 1)

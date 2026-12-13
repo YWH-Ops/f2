@@ -1,0 +1,272 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t1"]
+
+[node name="CityMsgManager" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="panel_info" type="Control" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 57.0
+offset_right = 306.0
+offset_bottom = 95.0
+[node name="lbl_name" type="Label" parent="panel_info"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 2.5
+offset_right = 96.0
+offset_bottom = 35.5
+text = "DURABLE"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 10.0
+offset_right = 307.0
+offset_bottom = 134.0
+[node name="img_bg" type="NinePatchRect" parent="panel_1"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 299.8
+offset_bottom = 129.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_title" type="Control" parent="panel_1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 292.0
+offset_bottom = 45.0
+[node name="lbl_title_1" type="Label" parent="panel_1/img_title"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 3.5
+offset_right = 124.0
+offset_bottom = 42.5
+text = "CITY HALL"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 9.0
+offset_right = 631.0
+offset_bottom = 296.0
+[node name="img_bg" type="NinePatchRect" parent="panel_2"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -5.0
+offset_right = 300.1
+offset_bottom = 292.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_title" type="Control" parent="panel_2"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 292.0
+offset_bottom = 45.0
+[node name="lbl_title_2" type="Label" parent="panel_2/img_title"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 3.5
+offset_right = 124.0
+offset_bottom = 42.5
+text = "CITY HALL"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 142.0
+offset_right = 307.0
+offset_bottom = 411.0
+[node name="img_bg" type="NinePatchRect" parent="panel_3"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -7.0
+offset_right = 299.2
+offset_bottom = 277.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_title" type="Control" parent="panel_3"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 292.0
+offset_bottom = 45.0
+[node name="lbl_title_3" type="Label" parent="panel_3/img_title"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 3.5
+offset_right = 124.0
+offset_bottom = 42.5
+text = "CITY HALL"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_4" type="Control" parent="."]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 299.0
+offset_right = 631.0
+offset_bottom = 393.0
+[node name="img_bg" type="NinePatchRect" parent="panel_4"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -2.0
+offset_right = 300.6
+offset_bottom = 99.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_title" type="Control" parent="panel_4"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 292.0
+offset_bottom = 45.0
+[node name="lbl_title_4" type="Label" parent="panel_4/img_title"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 3.5
+offset_right = 124.0
+offset_bottom = 42.5
+text = "CITY HALL"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_5" type="Control" parent="."]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 655.0
+offset_right = 307.0
+offset_bottom = 1124.0
+[node name="img_bg" type="NinePatchRect" parent="panel_5"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -2.0
+offset_right = 300.7
+offset_bottom = 474.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_title" type="Control" parent="panel_5"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 292.0
+offset_bottom = 45.0
+[node name="lbl_title_5" type="Label" parent="panel_5/img_title"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 3.5
+offset_right = 124.0
+offset_bottom = 42.5
+text = "CITY HALL"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_6" type="Control" parent="."]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 740.0
+offset_right = 631.0
+offset_bottom = 833.0
+[node name="img_bg" type="NinePatchRect" parent="panel_6"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -8.0
+offset_right = 299.9
+offset_bottom = 95.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_title" type="Control" parent="panel_6"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 3.0
+offset_right = 292.0
+offset_bottom = 43.0
+[node name="lbl_title_6" type="Label" parent="panel_6/img_title"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 3.5
+offset_right = 124.0
+offset_bottom = 42.5
+text = "CITY HALL"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_7" type="Control" parent="."]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 835.0
+offset_right = 631.0
+offset_bottom = 1126.0
+[node name="img_bg" type="NinePatchRect" parent="panel_7"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -4.0
+offset_right = 299.1
+offset_bottom = 296.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_title" type="Control" parent="panel_7"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 292.0
+offset_bottom = 45.0
+[node name="lbl_title_7" type="Label" parent="panel_7/img_title"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 3.5
+offset_right = 124.0
+offset_bottom = 42.5
+text = "CITY HALL"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

@@ -1,0 +1,162 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_6.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t8"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="ExerciseDifficulty" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 566.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 566.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 65
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="img_top" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 601.0
+offset_bottom = 55.0
+[node name="lbl_title" type="Label" parent="img_top"]
+layout_mode = 0
+offset_left = 245.8
+offset_top = 13.4
+offset_right = 353.8
+offset_bottom = 49.4
+text = "Text Label"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="img_top"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 1.0
+offset_right = 600.0
+offset_bottom = 57.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="btnDiffTemplate" type="Button" parent="."]
+layout_mode = 0
+offset_left = 32.5
+offset_top = 90.5
+offset_right = 191.5
+offset_bottom = 249.5
+[node name="img" type="NinePatchRect" parent="btnDiffTemplate"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 127.0
+offset_right = 129.0
+offset_bottom = 157.0
+texture = ExtResource("t7")
+patch_margin_left = 16
+patch_margin_top = 9
+patch_margin_right = 1
+patch_margin_bottom = 12
+[node name="lblLevel" type="Label" parent="btnDiffTemplate"]
+layout_mode = 0
+offset_left = 49.5
+offset_top = 129.0
+offset_right = 112.5
+offset_bottom = 157.0
+text = "LV.12-15"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDiff" type="Label" parent="btnDiffTemplate"]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 166.0
+offset_right = 105.0
+offset_bottom = 202.0
+text = "EASY"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgNotice" type="TextureRect" parent="btnDiffTemplate"]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 92.0
+offset_right = 143.0
+offset_bottom = 124.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblNotice" type="Label" parent="btnDiffTemplate/imgNotice"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -0.5
+offset_right = 112.0
+offset_bottom = 32.5
+text = "SPECIAL"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="posNode1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 170.0
+offset_right = 112.0
+offset_bottom = 170.0
+[node name="posNode2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 302.0
+offset_top = 170.0
+offset_right = 302.0
+offset_bottom = 170.0
+[node name="posNode3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 494.0
+offset_top = 170.0
+offset_right = 494.0
+offset_bottom = 170.0
+[node name="posNode4" type="Control" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 383.0
+offset_right = 112.0
+offset_bottom = 383.0
+[node name="posNode5" type="Control" parent="."]
+layout_mode = 0
+offset_left = 302.0
+offset_top = 383.0
+offset_right = 302.0
+offset_bottom = 383.0

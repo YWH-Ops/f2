@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0128.png" id="t2"]
+
+[node name="JiangliTips" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 330.0
+offset_bottom = 148.0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 9.0
+offset_right = 325.0
+offset_bottom = 139.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_rewardIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 38.0
+offset_right = 108.0
+offset_bottom = 110.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="."]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 78.0
+offset_right = 283.0
+offset_bottom = 158.0
+text = "10000"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_type" type="Label" parent="."]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 40.5
+offset_right = 209.0
+offset_bottom = 65.5
+text = "DIAMOND"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

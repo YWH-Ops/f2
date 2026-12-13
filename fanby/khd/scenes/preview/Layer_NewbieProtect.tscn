@@ -1,0 +1,382 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_009.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t8"]
+
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="NewbieProtect" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 546.0
+offset_bottom = 718.0
+[node name="panel_main" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 546.0
+offset_bottom = 718.0
+[node name="img_bg" type="NinePatchRect" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 546.0
+offset_bottom = 718.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 65
+patch_margin_right = 10
+patch_margin_bottom = 1
+[node name="img_drag_up" type="TextureRect" parent="panel_main"]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 1.5
+offset_right = 302.0
+offset_bottom = 26.5
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_drag_down" type="TextureRect" parent="panel_main"]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 684.5
+offset_right = 302.0
+offset_bottom = 709.5
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="ScrollView" type="ScrollContainer" parent="panel_main"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 82.0
+offset_right = 505.0
+offset_bottom = 678.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="panel_main/ScrollView"]
+layout_mode = 2
+custom_minimum_size = Vector2(463.0, 1000.0)
+[node name="panel_open" type="Control" parent="panel_main/ScrollView/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 7.0
+offset_right = 463.0
+offset_bottom = 345.0
+[node name="img_title" type="NinePatchRect" parent="panel_main/ScrollView/Inner/panel_open"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 343.0
+offset_bottom = 40.0
+texture = ExtResource("t3")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="text_title1" type="Label" parent="panel_main/ScrollView/Inner/panel_open"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 2.0
+offset_right = 179.0
+offset_bottom = 38.0
+text = "COMMING SOON"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_tonden" type="Control" parent="panel_main/ScrollView/Inner/panel_open"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 40.0
+offset_right = 463.0
+offset_bottom = 102.0
+[node name="text_desc1" type="Label" parent="panel_main/ScrollView/Inner/panel_open/panel_tonden"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 458.0
+offset_bottom = 62.0
+text = "[Gather] Gather can earn you a large amount of resource.achieve &fame 2500 available."
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_train" type="Control" parent="panel_main/ScrollView/Inner/panel_open"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 102.0
+offset_right = 463.0
+offset_bottom = 164.0
+[node name="text_desc2" type="Label" parent="panel_main/ScrollView/Inner/panel_open/panel_train"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 458.0
+offset_bottom = 62.0
+text = "[Train] Training can earn you a large amount of experience.achieve &fame 4000 available."
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="pane_defend" type="Control" parent="panel_main/ScrollView/Inner/panel_open"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 167.0
+offset_right = 463.0
+offset_bottom = 229.0
+[node name="text_desc3" type="Label" parent="panel_main/ScrollView/Inner/panel_open/pane_defend"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 458.0
+offset_bottom = 132.0
+text = "[Garrison] Garrison can protect the targeted land as well as 8 plots around it.When enemy troops come and attack,they will attack back.achieve &fame 5000& available."
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_stick" type="Control" parent="panel_main/ScrollView/Inner/panel_open"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 282.0
+offset_right = 463.0
+offset_bottom = 344.0
+[node name="text_desc4" type="Label" parent="panel_main/ScrollView/Inner/panel_open/panel_stick"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 458.0
+offset_bottom = 62.0
+text = "[Hold] While holding, the city will avoid battles and &Will be unlocked after the novice protection period."
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_newbie" type="Control" parent="panel_main/ScrollView/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 259.0
+offset_right = 463.0
+offset_bottom = 625.0
+[node name="img_title" type="NinePatchRect" parent="panel_main/ScrollView/Inner/panel_newbie"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 108.0
+offset_right = 342.0
+offset_bottom = 148.0
+texture = ExtResource("t3")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="text_title2" type="Label" parent="panel_main/ScrollView/Inner/panel_newbie"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 110.0
+offset_right = 217.0
+offset_bottom = 146.0
+text = "NEWBIE PRIVILEGE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.7961, 0.651, 0.3765, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_tips" type="Control" parent="panel_main/ScrollView/Inner/panel_newbie"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 157.0
+offset_right = 463.0
+offset_bottom = 189.0
+[node name="img_tips" type="TextureRect" parent="panel_main/ScrollView/Inner/panel_newbie/panel_tips"]
+layout_mode = 0
+offset_left = 98.0
+offset_top = -2.0
+offset_right = 130.0
+offset_bottom = 30.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="text_time" type="Label" parent="panel_main/ScrollView/Inner/panel_newbie/panel_tips"]
+layout_mode = 0
+offset_left = 147.5
+offset_top = 2.0
+offset_right = 212.5
+offset_bottom = 30.0
+modulate = Color(1, 1, 1, 0.9765)
+text = "47:31:44"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8941, 0.4471, 0.4431, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_des" type="Label" parent="panel_main/ScrollView/Inner/panel_newbie/panel_tips"]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 1.0
+offset_right = 368.0
+offset_bottom = 29.0
+text = "Effect disappear"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.4745, 0.698, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_protect" type="Control" parent="panel_main/ScrollView/Inner/panel_newbie"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 186.0
+offset_right = 463.0
+offset_bottom = 248.0
+[node name="text_desc5" type="Label" parent="panel_main/ScrollView/Inner/panel_newbie/panel_protect"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 458.0
+offset_bottom = 62.0
+text = "[Main city protect] The main city cannot be attacked."
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_injury" type="Control" parent="panel_main/ScrollView/Inner/panel_newbie"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 228.0
+offset_right = 463.0
+offset_bottom = 309.0
+[node name="text_desc6" type="Label" parent="panel_main/ScrollView/Inner/panel_newbie/panel_injury"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 11.0
+offset_right = 458.0
+offset_bottom = 92.0
+text = "[Wound recovery accelerated] Wounded heroe will recover in &1& minute (which takes &10& minutes under normal conditions)\n"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_stamina" type="Control" parent="panel_main/ScrollView/Inner/panel_newbie"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 334.0
+offset_right = 463.0
+offset_bottom = 484.0
+[node name="text_desc7" type="Label" parent="panel_main/ScrollView/Inner/panel_newbie/panel_stamina"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 0.0
+offset_right = 458.0
+offset_bottom = 142.0
+text = "[Stamina exertion halved] Stamina exertion of heroe's action will reduce to &10& (which cosume &20& under normal conditions),after cancelling marching,the army will return &5& stamina (which return &10& under normal conditions)\n"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_tips2" type="Control" parent="panel_main/ScrollView/Inner/panel_newbie"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 460.0
+offset_right = 463.0
+offset_bottom = 492.0
+[node name="img_tips" type="TextureRect" parent="panel_main/ScrollView/Inner/panel_newbie/panel_tips2"]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 26.0
+offset_right = 130.0
+offset_bottom = 58.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="text_time" type="Label" parent="panel_main/ScrollView/Inner/panel_newbie/panel_tips2"]
+layout_mode = 0
+offset_left = 147.5
+offset_top = 28.0
+offset_right = 212.5
+offset_bottom = 56.0
+text = "47:31:44"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8941, 0.4471, 0.4431, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_des" type="Label" parent="panel_main/ScrollView/Inner/panel_newbie/panel_tips2"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 28.0
+offset_right = 350.0
+offset_bottom = 56.0
+text = "后以下效果消失"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.4745, 0.698, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_remove" type="Control" parent="panel_main/ScrollView/Inner/panel_newbie"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 521.0
+offset_right = 463.0
+offset_bottom = 583.0
+[node name="text_desc8" type="Label" parent="panel_main/ScrollView/Inner/panel_newbie/panel_remove"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 458.0
+offset_bottom = 154.0
+text = "[The hero of troop remove non-destructive] &after The hero remove from the troop,return &100%&recruitment resource (in normal condition &80%&) and militia (in normal condition does not return)"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="panel_main"]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 2.0
+offset_right = 545.0
+offset_bottom = 60.0
+theme_override_styles/normal = SubResource("SB_5")
+theme_override_styles/pressed = SubResource("SB_7")
+theme_override_styles/disabled = SubResource("SB_9")
+[node name="text_title" type="Label" parent="panel_main"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 8.0
+offset_right = 361.0
+offset_bottom = 44.0
+text = "NEWBIE PROTECT"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

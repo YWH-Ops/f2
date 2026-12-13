@@ -1,0 +1,1031 @@
+[
+{
+"task_id": 10101,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 15,
+"target_id": 1
+},
+{
+"task_id": 10102,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 38,
+"target_id": 0
+},
+{
+"task_id": 10103,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 13
+},
+{
+"task_id": 10104,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 43,
+"target_id": 0
+},
+{
+"task_id": 10105,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 10
+},
+{
+"task_id": 10106,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 20
+},
+{
+"task_id": 10107,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 13
+},
+{
+"task_id": 10108,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 13
+},
+{
+"task_id": 10109,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 20
+},
+{
+"task_id": 10110,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 20
+},
+{
+"task_id": 10111,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 21
+},
+{
+"task_id": 10112,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 21
+},
+{
+"task_id": 10113,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 23
+},
+{
+"task_id": 10114,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 23
+},
+{
+"task_id": 10201,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 17,
+"target_id": 1
+},
+{
+"task_id": 10202,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 15,
+"target_id": 1
+},
+{
+"task_id": 10301,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 15,
+"target_id": 2
+},
+{
+"task_id": 10302,
+"ui_id": 0,
+"tips_type": 2,
+"behavior": 39,
+"target_id": 0
+},
+{
+"task_id": 10303,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 37
+},
+{
+"task_id": 10304,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 10
+},
+{
+"task_id": 10305,
+"ui_id": 0,
+"tips_type": 2,
+"behavior": 37,
+"target_id": 0
+},
+{
+"task_id": 10306,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 24
+},
+{
+"task_id": 10307,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 24
+},
+{
+"task_id": 10308,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 22
+},
+{
+"task_id": 10309,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 22
+},
+{
+"task_id": 10310,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 13
+},
+{
+"task_id": 10311,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 20
+},
+{
+"task_id": 10312,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 21
+},
+{
+"task_id": 10313,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 23
+},
+{
+"task_id": 10314,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 24
+},
+{
+"task_id": 10315,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 22
+},
+{
+"task_id": 10316,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 13
+},
+{
+"task_id": 10317,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 20
+},
+{
+"task_id": 10318,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 21
+},
+{
+"task_id": 10319,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 23
+},
+{
+"task_id": 10320,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 24
+},
+{
+"task_id": 10321,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 22
+},
+{
+"task_id": 10322,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 21
+},
+{
+"task_id": 10323,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 23
+},
+{
+"task_id": 10324,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 24
+},
+{
+"task_id": 10325,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 22
+},
+{
+"task_id": 10401,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 24,
+"target_id": 3
+},
+{
+"task_id": 10402,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 52
+},
+{
+"task_id": 10403,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 54
+},
+{
+"task_id": 10404,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 52
+},
+{
+"task_id": 10405,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 54
+},
+{
+"task_id": 10406,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 51
+},
+{
+"task_id": 10407,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 53
+},
+{
+"task_id": 10408,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 51
+},
+{
+"task_id": 10409,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 53
+},
+{
+"task_id": 10410,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 47,
+"target_id": 5
+},
+{
+"task_id": 10411,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 24,
+"target_id": 2
+},
+{
+"task_id": 10412,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 22,
+"target_id": 5
+},
+{
+"task_id": 10413,
+"ui_id": 0,
+"tips_type": 2,
+"behavior": 23,
+"target_id": 2
+},
+{
+"task_id": 10414,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 22,
+"target_id": 10
+},
+{
+"task_id": 10415,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 7,
+"target_id": 0
+},
+{
+"task_id": 10501,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 15,
+"target_id": 2
+},
+{
+"task_id": 10502,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 24,
+"target_id": 5
+},
+{
+"task_id": 10503,
+"ui_id": 0,
+"tips_type": 2,
+"behavior": 48,
+"target_id": 0
+},
+{
+"task_id": 10504,
+"ui_id": 0,
+"tips_type": 2,
+"behavior": 49,
+"target_id": 0
+},
+{
+"task_id": 10505,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 24,
+"target_id": 7
+},
+{
+"task_id": 10506,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 24,
+"target_id": 10
+},
+{
+"task_id": 10507,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 50,
+"target_id": 0
+},
+{
+"task_id": 10508,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 57,
+"target_id": 11
+},
+{
+"task_id": 10509,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 57,
+"target_id": 20
+},
+{
+"task_id": 10601,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 3
+},
+{
+"task_id": 10602,
+"ui_id": 1,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 40
+},
+{
+"task_id": 10603,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 46,
+"target_id": 1500
+},
+{
+"task_id": 10604,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 17,
+"target_id": 1
+},
+{
+"task_id": 10701,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 3
+},
+{
+"task_id": 10702,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 10
+},
+{
+"task_id": 10703,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 45,
+"target_id": 0
+},
+{
+"task_id": 10704,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 51,
+"target_id": 0
+},
+{
+"task_id": 10705,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 42
+},
+{
+"task_id": 10706,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 26,
+"target_id": 3
+},
+{
+"task_id": 10707,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 31
+},
+{
+"task_id": 10709,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 10
+},
+{
+"task_id": 10710,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 32
+},
+{
+"task_id": 10711,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10712,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10713,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10714,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10715,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10716,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10717,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10718,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 52,
+"target_id": 0
+},
+{
+"task_id": 10719,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10720,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10721,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10722,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10726,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10727,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 53,
+"target_id": 0
+},
+{
+"task_id": 10801,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 4
+},
+{
+"task_id": 10802,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 42
+},
+{
+"task_id": 10803,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 27,
+"target_id": 0
+},
+{
+"task_id": 10804,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 61
+},
+{
+"task_id": 10805,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 61
+},
+{
+"task_id": 10806,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 46,
+"target_id": 3500
+},
+{
+"task_id": 10807,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 10,
+"target_id": 0
+},
+{
+"task_id": 10901,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 4
+},
+{
+"task_id": 10902,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 66
+},
+{
+"task_id": 10903,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 66
+},
+{
+"task_id": 10904,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 63
+},
+{
+"task_id": 11001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 5
+},
+{
+"task_id": 11002,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 10
+},
+{
+"task_id": 11003,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 35
+},
+{
+"task_id": 11007,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 36
+},
+{
+"task_id": 11008,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 46,
+"target_id": 5000
+},
+{
+"task_id": 11009,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 54,
+"target_id": 0
+},
+{
+"task_id": 12001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 17,
+"target_id": 1
+},
+{
+"task_id": 12002,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 17,
+"target_id": 1
+},
+{
+"task_id": 12003,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 25
+},
+{
+"task_id": 12004,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 56,
+"target_id": 1
+},
+{
+"task_id": 12005,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 16,
+"target_id": 3
+},
+{
+"task_id": 12006,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 16,
+"target_id": 4
+},
+{
+"task_id": 12007,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 16,
+"target_id": 5
+},
+{
+"task_id": 12008,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 16,
+"target_id": 6
+},
+{
+"task_id": 12009,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 16,
+"target_id": 7
+},
+{
+"task_id": 13001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 5
+},
+{
+"task_id": 13002,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 10
+},
+{
+"task_id": 13003,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 30
+},
+{
+"task_id": 13004,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 64
+},
+{
+"task_id": 13005,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 65
+},
+{
+"task_id": 13006,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 14,
+"target_id": 30
+},
+{
+"task_id": 13007,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 64
+},
+{
+"task_id": 13008,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 65
+},
+{
+"task_id": 13009,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 30
+},
+{
+"task_id": 13010,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 30
+},
+{
+"task_id": 13011,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 30
+},
+{
+"task_id": 14001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 6
+},
+{
+"task_id": 15001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 12,
+"target_id": 0
+},
+{
+"task_id": 15002,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 10
+},
+{
+"task_id": 15003,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 43
+},
+{
+"task_id": 15004,
+"ui_id": 0,
+"tips_type": 1,
+"behavior": 14,
+"target_id": 44
+},
+{
+"task_id": 16001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 7
+},
+{
+"task_id": 16002,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 7
+},
+{
+"task_id": 16003,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 8
+},
+{
+"task_id": 16004,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 15,
+"target_id": 9
+},
+{
+"task_id": 17001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 60,
+"target_id": 0
+},
+{
+"task_id": 17002,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 63,
+"target_id": 1
+},
+{
+"task_id": 17003,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 60,
+"target_id": 15
+},
+{
+"task_id": 17004,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 60,
+"target_id": 2
+},
+{
+"task_id": 18001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 60,
+"target_id": 0
+},
+{
+"task_id": 19001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 60,
+"target_id": 2
+},
+{
+"task_id": 20001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 60,
+"target_id": 1
+},
+{
+"task_id": 21001,
+"ui_id": 0,
+"tips_type": 0,
+"behavior": 60,
+"target_id": 0
+},
+{
+"task_id": 22001,
+"ui_id": 1,
+"tips_type": 2,
+"behavior": 75,
+"target_id": 0
+}
+]

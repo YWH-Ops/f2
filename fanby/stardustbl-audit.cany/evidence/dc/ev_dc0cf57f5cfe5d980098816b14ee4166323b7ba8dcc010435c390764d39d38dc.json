@@ -1,0 +1,703 @@
+{
+  "id": "ev_dc0cf57f5cfe5d980098816b14ee4166323b7ba8dcc010435c390764d39d38dc",
+  "subject": {
+    "kind": "apk",
+    "sha256": "69ff6015dec8cc6ff1f980f68338dc6e2450dc8e615dd19b6267383adfe35393",
+    "name": "xcrszd_v0.2.30_danji100.com.apk"
+  },
+  "operation": "android_package_show",
+  "params": {
+    "include_manifest_xml": false,
+    "path": "E:/fanmbianyi/xcrszd_v0.2.30_danji100.com.apk"
+  },
+  "result": {
+    "assets": 1614,
+    "dex": [
+      {
+        "bytes": 8181780,
+        "checksum_ok": true,
+        "classes": 7932,
+        "fields": 39949,
+        "methods": 58969,
+        "name": "classes.dex",
+        "sha256": "660050d63918d2f1c6f71c67b16f0ff462da611bc880b3389de752495939691f",
+        "strings": 59446,
+        "version": "035"
+      }
+    ],
+    "entries": 2228,
+    "has_resources_arsc": true,
+    "manifest": {
+      "application": {
+        "allow_backup": true,
+        "debuggable": null,
+        "enabled": null,
+        "extract_native_libs": null,
+        "label": "@0x7f0b001d",
+        "name": "org.cocos2dx.lib.Cocos2dxApplication",
+        "network_security_config": null,
+        "permission": null,
+        "test_only": null,
+        "uses_cleartext_traffic": null
+      },
+      "components": [
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": null,
+          "intent_filters": [
+            {
+              "actions": [
+                "android.intent.action.MAIN"
+              ],
+              "categories": [
+                "android.intent.category.LAUNCHER"
+              ],
+              "data": []
+            }
+          ],
+          "kind": "activity",
+          "name": "org.cocos2dx.javascript.AppActivity",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": null,
+          "intent_filters": [],
+          "kind": "activity",
+          "name": "com.facebook.FacebookActivity",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [
+            {
+              "actions": [
+                "android.intent.action.VIEW"
+              ],
+              "categories": [
+                "android.intent.category.DEFAULT",
+                "android.intent.category.BROWSABLE"
+              ],
+              "data": [
+                "scheme=@0x7f0b0048"
+              ]
+            }
+          ],
+          "kind": "activity",
+          "name": "com.facebook.CustomTabActivity",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [
+            {
+              "actions": [
+                "com.android.vending.INSTALL_REFERRER"
+              ],
+              "categories": [],
+              "data": []
+            }
+          ],
+          "kind": "receiver",
+          "name": "com.appsflyer.SingleInstallBroadcastReceiver",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": null,
+          "intent_filters": [
+            {
+              "actions": [
+                "game_local_notify"
+              ],
+              "categories": [],
+              "data": []
+            },
+            {
+              "actions": [
+                "android.intent.action.BOOT_COMPLETED"
+              ],
+              "categories": [],
+              "data": []
+            }
+          ],
+          "kind": "receiver",
+          "name": "org.cocos2dx.lib.Cocos2dxAlarmReceiver",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": null,
+          "intent_filters": [],
+          "kind": "activity",
+          "name": "com.vk.sdk.VKServiceActivity",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": false,
+          "intent_filters": [],
+          "kind": "activity",
+          "name": "com.google.android.gms.auth.api.signin.internal.SignInHubActivity",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [],
+          "kind": "service",
+          "name": "com.google.android.gms.auth.api.signin.RevocationBoundService",
+          "permission": "com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION",
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": null,
+          "intent_filters": [],
+          "kind": "activity",
+          "name": "com.android.billingclient.api.ProxyBillingActivity",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": false,
+          "intent_filters": [
+            {
+              "actions": [
+                "android.intent.action"
+              ],
+              "categories": [],
+              "data": []
+            }
+          ],
+          "kind": "activity",
+          "name": "com.tencent.android.tpush.XGPushActivity",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": null,
+          "intent_filters": [
+            {
+              "actions": [
+                "com.tencent.android.tpush.action.SDK",
+                "com.tencent.android.tpush.action.INTERNAL_PUSH_MESSAGE",
+                "android.net.conn.CONNECTIVITY_CHANGE",
+                "android.intent.action.USER_PRESENT",
+                "android.bluetooth.adapter.action.STATE_CHANGED",
+                "android.intent.action.ACTION_POWER_CONNECTED",
+                "android.intent.action.ACTION_POWER_DISCONNECTED"
+              ],
+              "categories": [],
+              "data": []
+            },
+            {
+              "actions": [
+                "android.intent.action.MEDIA_UNMOUNTED",
+                "android.intent.action.MEDIA_REMOVED",
+                "android.intent.action.MEDIA_CHECKING",
+                "android.intent.action.MEDIA_EJECT"
+              ],
+              "categories": [],
+              "data": [
+                "scheme=file"
+              ]
+            }
+          ],
+          "kind": "receiver",
+          "name": "com.tencent.android.tpush.XGPushReceiver",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [
+            {
+              "actions": [
+                "com.pinotnoirgames.stardustbl.PUSH_ACTION"
+              ],
+              "categories": [],
+              "data": []
+            }
+          ],
+          "kind": "service",
+          "name": "com.tencent.android.tpush.rpc.XGRemoteService",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [],
+          "kind": "service",
+          "name": "com.tencent.android.tpush.service.XGPushServiceV3",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": "com.pinotnoirgames.stardustbl.AUTH_XGPUSH",
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [],
+          "kind": "provider",
+          "name": "com.tencent.android.tpush.XGPushProvider",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": "com.pinotnoirgames.stardustbl.TPUSH_PROVIDER",
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": false,
+          "intent_filters": [],
+          "kind": "provider",
+          "name": "com.tencent.android.tpush.SettingsContentProvider",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": "com.pinotnoirgames.stardustbl.TENCENT.MID.V3",
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [],
+          "kind": "provider",
+          "name": "com.tencent.mid.api.MidProvider",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [],
+          "kind": "activity",
+          "name": "com.google.firebase.auth.internal.FederatedSignInActivity",
+          "permission": "com.google.firebase.auth.api.gms.permission.LAUNCH_FEDERATED_SIGN_IN",
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [
+            {
+              "actions": [
+                "com.google.firebase.MESSAGING_EVENT"
+              ],
+              "categories": [],
+              "data": []
+            }
+          ],
+          "kind": "service",
+          "name": "com.google.firebase.messaging.FirebaseMessagingService",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": null,
+          "intent_filters": [],
+          "kind": "activity",
+          "name": "com.facebook.CustomTabMainActivity",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": "com.pinotnoirgames.stardustbl.FacebookInitProvider",
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": false,
+          "intent_filters": [],
+          "kind": "provider",
+          "name": "com.facebook.internal.FacebookInitProvider",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": false,
+          "intent_filters": [],
+          "kind": "activity",
+          "name": "com.google.android.gms.common.api.GoogleApiActivity",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": true,
+          "exported": false,
+          "exported_attribute": false,
+          "intent_filters": [],
+          "kind": "receiver",
+          "name": "com.google.android.gms.measurement.AppMeasurementReceiver",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": true,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [
+            {
+              "actions": [
+                "com.android.vending.INSTALL_REFERRER"
+              ],
+              "categories": [],
+              "data": []
+            }
+          ],
+          "kind": "receiver",
+          "name": "com.google.android.gms.measurement.AppMeasurementInstallReferrerReceiver",
+          "permission": "android.permission.INSTALL_PACKAGES",
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": true,
+          "exported": false,
+          "exported_attribute": false,
+          "intent_filters": [],
+          "kind": "service",
+          "name": "com.google.android.gms.measurement.AppMeasurementService",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": true,
+          "exported": false,
+          "exported_attribute": false,
+          "intent_filters": [],
+          "kind": "service",
+          "name": "com.google.android.gms.measurement.AppMeasurementJobService",
+          "permission": "android.permission.BIND_JOB_SERVICE",
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [
+            {
+              "actions": [
+                "com.google.android.c2dm.intent.RECEIVE"
+              ],
+              "categories": [
+                "com.pinotnoirgames.stardustbl"
+              ],
+              "data": []
+            }
+          ],
+          "kind": "receiver",
+          "name": "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+          "permission": "com.google.android.c2dm.permission.SEND",
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": true,
+          "exported_attribute": true,
+          "intent_filters": [
+            {
+              "actions": [
+                "com.google.firebase.INSTANCE_ID_EVENT"
+              ],
+              "categories": [],
+              "data": []
+            }
+          ],
+          "kind": "service",
+          "name": "com.google.firebase.iid.FirebaseInstanceIdService",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": "com.pinotnoirgames.stardustbl.firebaseinitprovider",
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": false,
+          "intent_filters": [],
+          "kind": "provider",
+          "name": "com.google.firebase.provider.FirebaseInitProvider",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        },
+        {
+          "authorities": null,
+          "enabled": null,
+          "exported": false,
+          "exported_attribute": false,
+          "intent_filters": [],
+          "kind": "activity",
+          "name": "com.google.android.gms.ads.AdActivity",
+          "permission": null,
+          "read_permission": null,
+          "write_permission": null
+        }
+      ],
+      "declared_permissions": [
+        {
+          "name": "com.pinotnoirgames.stardustbl.permission.C2D_MESSAGE",
+          "protection_level": "0x2"
+        }
+      ],
+      "max_sdk": null,
+      "min_sdk": "15",
+      "package": "com.pinotnoirgames.stardustbl",
+      "target_sdk": "14",
+      "uses_features": [],
+      "uses_libraries": [],
+      "uses_permissions": [
+        "android.permission.INTERNET",
+        "android.permission.CHANGE_NETWORK_STATE",
+        "android.permission.CHANGE_WIFI_STATE",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.MOUNT_UNMOUNT_FILESYSTEMS",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.READ_LOGS",
+        "android.permission.INTERNET",
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "com.android.vending.BILLING",
+        "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+        "com.google.android.c2dm.permission.RECEIVE",
+        "android.permission.WAKE_LOCK",
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_USER_PRESENT",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.WRITE_SETTINGS",
+        "android.permission.BROADCAST_STICKY",
+        "android.permission.KILL_BACKGROUND_PROCESSES",
+        "android.permission.BLUETOOTH",
+        "android.permission.BATTERY_STATS",
+        "com.pinotnoirgames.stardustbl.permission.C2D_MESSAGE"
+      ],
+      "version_code": "7740",
+      "version_name": "0.2.30"
+    },
+    "manifest_xml": null,
+    "max_sdk": null,
+    "min_sdk": "15",
+    "native_libraries": {
+      "armeabi-v7a": [
+        {
+          "bytes": 144964,
+          "compression": "deflate",
+          "name": "libBugly.so"
+        },
+        {
+          "bytes": 24910684,
+          "compression": "deflate",
+          "name": "libcocos2djs.so"
+        },
+        {
+          "bytes": 374160,
+          "compression": "deflate",
+          "name": "libfmodevent.so"
+        },
+        {
+          "bytes": 1062604,
+          "compression": "deflate",
+          "name": "libfmodex.so"
+        },
+        {
+          "bytes": 25976,
+          "compression": "deflate",
+          "name": "libtpnsSecurity.so"
+        },
+        {
+          "bytes": 34164,
+          "compression": "deflate",
+          "name": "libxguardian.so"
+        }
+      ]
+    },
+    "package": "com.pinotnoirgames.stardustbl",
+    "res_files": 584,
+    "signing": {
+      "schemes": [
+        "v1"
+      ],
+      "signing_block": null,
+      "v1": [
+        {
+          "bytes": 1155,
+          "certificates": [
+            {
+              "bytes": 753,
+              "issuer": "OU=pinotnoir, CN=lijiejun",
+              "not_after": "430221082327Z",
+              "not_before": "180227082327Z",
+              "public_key_algorithm": "rsaEncryption",
+              "serial": "62532c35",
+              "sha256": "77a6c1d40f37b14bed7023f6969cc9c4b50a681b78ec34328c4768de2537709e",
+              "signature_algorithm": "sha256WithRSAEncryption",
+              "subject": "OU=pinotnoir, CN=lijiejun",
+              "version": 3
+            }
+          ],
+          "file": "META-INF/CERT.RSA",
+          "integrity": {
+            "files_listed": 2225,
+            "files_matched": 2223,
+            "files_mismatched": 0,
+            "files_unchecked": 2,
+            "manifest_digest_matches": true,
+            "mismatched_names": [],
+            "notes": []
+          },
+          "pkcs7": {
+            "certificate_sha256": "77a6c1d40f37b14bed7023f6969cc9c4b50a681b78ec34328c4768de2537709e",
+            "chain": {
+              "fully_linked": true,
+              "links": [
+                {
+                  "issuer": "OU=pinotnoir, CN=lijiejun",
+                  "self_signed": true,
+                  "sha256": "77a6c1d40f37b14bed7023f6969cc9c4b50a681b78ec34328c4768de2537709e",
+                  "signature_verified": {
+                    "status": "valid"
+                  },
+                  "subject": "OU=pinotnoir, CN=lijiejun"
+                }
+              ],
+              "notes": [
+                "chain not verified to a trusted root: the top certificate is self-signed but not a bundled Apple root"
+              ],
+              "root_sha256": "77a6c1d40f37b14bed7023f6969cc9c4b50a681b78ec34328c4768de2537709e",
+              "root_subject": "OU=pinotnoir, CN=lijiejun",
+              "trusted_root": null
+            },
+            "notes": [],
+            "signature_valid": {
+              "status": "valid"
+            },
+            "signer_subject": "OU=pinotnoir, CN=lijiejun"
+          },
+          "signature_file": "META-INF/CERT.SF"
+        }
+      ]
+    },
+    "target_sdk": "14",
+    "version_code": "7740",
+    "version_name": "0.2.30",
+    "warnings": []
+  },
+  "summary": "com.pinotnoirgames.stardustbl (xcrszd_v0.2.30_danji100.com.apk, version 0.2.30, SDK 15–14): 36 permissions, 29 components (15 exported), 1 DEX file(s), native code for armeabi-v7a; signed with scheme v1 (cryptographically VERIFIED).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "verification_scope",
+      "message": "Signatures ARE verified cryptographically here (v2/v3 signature over the signed data plus a recomputed APK content digest; v1 PKCS#7 over the .SF plus MANIFEST.MF per-file digests). NOT checked: certificate revocation, v3 key-rotation lineage/proof-of-rotation, rollback protection, source-stamp, and whether the signing certificate is one you trust (the certificate SHA-256 fingerprint is reported so you can compare it yourself)."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 2228,
+    "total": 2228
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "E:/fanmbianyi/xcrszd_v0.2.30_danji100.com.apk"
+    }
+  ],
+  "links": []
+}

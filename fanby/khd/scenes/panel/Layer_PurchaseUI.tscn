@@ -1,0 +1,162 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/loose/jpg/jp_0016.jpg" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_diamond_101.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_05.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_05_select.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_Corner_01.png" id="t10"]
+
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="PurchaseUI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panel_head" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 220.0
+[node name="Image_9" type="TextureRect" parent="panel_head"]
+layout_mode = 0
+offset_left = -106.0
+offset_top = 0.0
+offset_right = 746.0
+offset_bottom = 220.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_10" type="TextureRect" parent="panel_head/Image_9"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 218.0
+offset_right = 852.0
+offset_bottom = 220.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgDiamond" type="TextureRect" parent="panel_head"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 51.0
+offset_right = 208.0
+offset_bottom = 165.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="btnPurchase" type="Button" parent="panel_head"]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 140.0
+offset_right = 556.0
+offset_bottom = 198.0
+theme_override_styles/normal = SubResource("SB_4")
+theme_override_styles/pressed = SubResource("SB_6")
+theme_override_styles/disabled = SubResource("SB_8")
+text = "$ 30"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="Image_13" type="NinePatchRect" parent="panel_head/btnPurchase"]
+layout_mode = 0
+offset_left = 126.0
+offset_top = -15.0
+offset_right = 232.0
+offset_bottom = 15.0
+texture = ExtResource("t10")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 6
+patch_margin_bottom = 6
+[node name="txtRecommend" type="Label" parent="panel_head/btnPurchase"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = -13.0
+offset_right = 228.0
+offset_bottom = 15.0
+text = "RECOMMEND"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes" type="Label" parent="panel_head/btnPurchase"]
+layout_mode = 0
+offset_left = -91.0
+offset_top = -69.0
+offset_right = 184.0
+offset_bottom = -7.0
+text = "Give 150 precious stonesa day for30 days"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTitle" type="Label" parent="panel_head/btnPurchase"]
+layout_mode = 0
+offset_left = -54.0
+offset_top = -110.5
+offset_right = 182.0
+offset_bottom = -69.5
+text = "300 GEMS GIFT BAG"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblRemainTime" type="Label" parent="panel_head"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 190.0
+offset_right = 220.0
+offset_bottom = 218.0
+text = "Remain: 00:00:00"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_scroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 229.0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panel_purchases" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 762.0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panel_0" type="Control" parent="panel_purchases"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 312.0
+offset_bottom = 250.0
+[node name="panel_1" type="Control" parent="panel_purchases"]
+layout_mode = 0
+offset_left = 327.0
+offset_top = 8.0
+offset_right = 627.0
+offset_bottom = 250.0

@@ -1,0 +1,314 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_wood.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_iron.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_stone.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_food.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/separator.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t8"]
+
+[node name="MapSelectDown_NPC" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 550.0
+offset_bottom = 170.0
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = -2.5
+offset_top = 0.0
+offset_right = 552.5
+offset_bottom = 170.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Title_Reward_Res" type="Label" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 9.5
+offset_right = 207.0
+offset_bottom = 34.5
+text = "Firs Reward (All members)"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Res_0" type="Control" parent="."]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 43.0
+offset_right = 136.0
+offset_bottom = 73.0
+[node name="Image_3" type="NinePatchRect" parent="Res_0"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -10.0
+offset_right = 40.0
+offset_bottom = 36.0
+texture = ExtResource("t2")
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="ResIcon_0" type="TextureRect" parent="Res_0"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 29.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="ResNum_0" type="Label" parent="Res_0"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 2.5
+offset_right = 90.0
+offset_bottom = 27.5
+text = "10000"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Res_1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 44.0
+offset_right = 260.0
+offset_bottom = 74.0
+[node name="Image_3_0" type="NinePatchRect" parent="Res_1"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -10.0
+offset_right = 40.0
+offset_bottom = 36.0
+texture = ExtResource("t2")
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="ResIcon_0" type="TextureRect" parent="Res_1"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 1.5
+offset_right = 34.0
+offset_bottom = 26.5
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="ResNum_0" type="Label" parent="Res_1"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 2.5
+offset_right = 90.0
+offset_bottom = 27.5
+text = "10000"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Res_2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 43.0
+offset_right = 384.0
+offset_bottom = 73.0
+[node name="Image_3_1" type="NinePatchRect" parent="Res_2"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -10.0
+offset_right = 40.0
+offset_bottom = 36.0
+texture = ExtResource("t2")
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="ResIcon_0" type="TextureRect" parent="Res_2"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 1.0
+offset_right = 33.0
+offset_bottom = 27.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="ResNum_0" type="Label" parent="Res_2"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 2.5
+offset_right = 90.0
+offset_bottom = 27.5
+text = "10000"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Res_3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 43.0
+offset_right = 508.0
+offset_bottom = 73.0
+[node name="Image_3_2" type="NinePatchRect" parent="Res_3"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -10.0
+offset_right = 40.0
+offset_bottom = 36.0
+texture = ExtResource("t2")
+patch_margin_left = 14
+patch_margin_top = 19
+patch_margin_right = 1
+patch_margin_bottom = 2
+[node name="ResIcon_0" type="TextureRect" parent="Res_3"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 0.0
+offset_right = 33.0
+offset_bottom = 28.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="ResNum_0" type="Label" parent="Res_3"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 2.5
+offset_right = 90.0
+offset_bottom = 27.5
+text = "10000"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_12" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 84.0
+offset_right = 539.0
+offset_bottom = 88.0
+texture = ExtResource("t7")
+patch_margin_left = 2
+patch_margin_top = 1
+patch_margin_right = 4
+patch_margin_bottom = 2
+[node name="Title_Reward_Gold" type="Label" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 87.5
+offset_right = 176.0
+offset_bottom = 112.5
+text = "Firs Reward (Ranking)"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Reward_Kill" type="Control" parent="."]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 120.0
+offset_right = 257.0
+offset_bottom = 150.0
+[node name="Image_1" type="NinePatchRect" parent="Reward_Kill"]
+layout_mode = 0
+offset_left = 79.0
+offset_top = -6.0
+offset_right = 117.0
+offset_bottom = 40.0
+texture = ExtResource("t2")
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="RewardIcon" type="TextureRect" parent="Reward_Kill"]
+layout_mode = 0
+offset_left = 76.5
+offset_top = 1.0
+offset_right = 117.5
+offset_bottom = 31.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="KillRewardCondition" type="Label" parent="Reward_Kill"]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 2.5
+offset_right = 73.0
+offset_bottom = 27.5
+text = "Extermination"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="RewardGold" type="Label" parent="Reward_Kill"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 2.5
+offset_right = 161.0
+offset_bottom = 27.5
+text = "10000"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Reward_Siege" type="Control" parent="."]
+layout_mode = 0
+offset_left = 326.0
+offset_top = 121.0
+offset_right = 506.0
+offset_bottom = 151.0
+[node name="Image_2" type="NinePatchRect" parent="Reward_Siege"]
+layout_mode = 0
+offset_left = 81.0
+offset_top = -7.0
+offset_right = 119.0
+offset_bottom = 39.0
+texture = ExtResource("t2")
+patch_margin_left = 14
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 4
+[node name="RewardIcon" type="TextureRect" parent="Reward_Siege"]
+layout_mode = 0
+offset_left = 78.5
+offset_top = 1.0
+offset_right = 119.5
+offset_bottom = 31.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="SiegeRewardCondition" type="Label" parent="Reward_Siege"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 2.5
+offset_right = 74.0
+offset_bottom = 27.5
+text = "Kill"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="RewardGold" type="Label" parent="Reward_Siege"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 2.5
+offset_right = 162.0
+offset_bottom = 27.5
+text = "10000"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

@@ -1,0 +1,86 @@
+[
+{
+"buff_id": 106,
+"buff_type": 2,
+"name": "木材产量提升6小时",
+"effect_value": 100,
+"effect_time": 21600
+},
+{
+"buff_id": 112,
+"buff_type": 2,
+"name": "木材产量提升12小时",
+"effect_value": 100,
+"effect_time": 43200
+},
+{
+"buff_id": 124,
+"buff_type": 2,
+"name": "木材产量提升24小时",
+"effect_value": 100,
+"effect_time": 86400
+},
+{
+"buff_id": 206,
+"buff_type": 3,
+"name": "石料产量提升6小时",
+"effect_value": 100,
+"effect_time": 21600
+},
+{
+"buff_id": 212,
+"buff_type": 3,
+"name": "石料产量提升12小时",
+"effect_value": 100,
+"effect_time": 43200
+},
+{
+"buff_id": 224,
+"buff_type": 3,
+"name": "石料产量提升24小时",
+"effect_value": 100,
+"effect_time": 86400
+},
+{
+"buff_id": 306,
+"buff_type": 4,
+"name": "铁矿产量提升6小时",
+"effect_value": 100,
+"effect_time": 21600
+},
+{
+"buff_id": 312,
+"buff_type": 4,
+"name": "铁矿产量提升12小时",
+"effect_value": 100,
+"effect_time": 43200
+},
+{
+"buff_id": 324,
+"buff_type": 4,
+"name": "铁矿产量提升24小时",
+"effect_value": 100,
+"effect_time": 86400
+},
+{
+"buff_id": 406,
+"buff_type": 5,
+"name": "粮草产量提升6小时",
+"effect_value": 100,
+"effect_time": 21600
+},
+{
+"buff_id": 412,
+"buff_type": 5,
+"name": "粮草产量提升12小时",
+"effect_value": 100,
+"effect_time": 43200
+},
+{
+"buff_id": 424,
+"buff_type": 5,
+"name": "粮草产量提升24小时",
+"effect_value": 100,
+"effect_time": 86400
+}
+]

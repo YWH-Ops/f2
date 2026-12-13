@@ -1,0 +1,136 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Login_01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/task_icon.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t8"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 21
+texture_margin_top = 21
+texture_margin_right = 144
+texture_margin_bottom = 16
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 21
+texture_margin_top = 21
+texture_margin_right = 144
+texture_margin_bottom = 16
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 21
+texture_margin_top = 21
+texture_margin_right = 144
+texture_margin_bottom = 16
+
+[node name="TaskItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 612.0
+offset_bottom = 100.0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 612.0
+offset_bottom = 100.0
+texture = ExtResource("t1")
+patch_margin_left = 10
+patch_margin_top = 9
+patch_margin_right = 12
+patch_margin_bottom = 10
+[node name="img_icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 24.5
+offset_top = 21.5
+offset_right = 71.5
+offset_bottom = 78.5
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 8.0
+offset_right = 226.0
+offset_bottom = 41.0
+text = "March to Lv.1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7569, 0.5961, 0.3451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="progressLayout" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 612.0
+offset_bottom = 100.0
+[node name="lbl_progress1" type="Label" parent="progressLayout"]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 41.0
+offset_right = 372.0
+offset_bottom = 91.0
+text = "TILE wfsdjflsk fjklfjsdkl wwjfwklj kl"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_progress2" type="Label" parent="progressLayout"]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 98.0
+offset_right = 232.0
+offset_bottom = 126.0
+text = "Iron Res2: 0/350"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_progress3" type="Label" parent="progressLayout"]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 127.0
+offset_right = 282.0
+offset_bottom = 155.0
+text = "Iron Resource 3: 0/350"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="node_op" type="Control" parent="."]
+layout_mode = 0
+offset_left = 505.0
+offset_top = 50.0
+offset_right = 505.0
+offset_bottom = 50.0
+[node name="btn_op" type="Button" parent="node_op"]
+layout_mode = 0
+offset_left = -72.5
+offset_top = -16.0
+offset_right = 72.5
+offset_bottom = 32.0
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")
+text = "Complete"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="lbl_status" type="Label" parent="node_op"]
+layout_mode = 0
+offset_left = -43.5
+offset_top = -39.5
+offset_right = 43.5
+offset_bottom = -14.5
+text = "Lv.5 Update"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

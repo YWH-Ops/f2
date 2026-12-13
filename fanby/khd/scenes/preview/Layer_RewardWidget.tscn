@@ -1,0 +1,88 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/K_Tab_2.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/res_icon_coin.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_40.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/choose2.png" id="t4"]
+
+[node name="RewardWidget" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 98.0
+offset_bottom = 98.0
+[node name="img_reward" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 9.0
+offset_right = 89.0
+offset_bottom = 87.0
+texture = ExtResource("t1")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="icon_widget" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 86.0
+offset_bottom = 86.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="black_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 88.0
+offset_bottom = 87.0
+texture = ExtResource("t3")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="img_received" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 58.0
+offset_right = 110.0
+offset_bottom = 102.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="."]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 10.0
+offset_right = 27.0
+offset_bottom = 38.0
+text = "1"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="art_num" type="Label" parent="."]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 63.0
+offset_right = 84.0
+offset_bottom = 91.0
+text = "1"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_introduce" type="Label" parent="."]
+layout_mode = 0
+offset_left = -31.0
+offset_top = 91.0
+offset_right = 129.0
+offset_bottom = 141.0
+text = "BLADE OF CORROSION"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

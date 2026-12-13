@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/chouka_zhezhao.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_skill_exp.png" id="t2"]
+
+[node name="SummonCard" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 168.0
+offset_bottom = 238.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 168.0
+offset_bottom = 238.0
+[node name="panelBottom" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 168.0
+offset_bottom = 238.0
+[node name="panelCard" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 168.0
+offset_bottom = 238.0
+[node name="imgShade" type="NinePatchRect" parent="panel"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 167.0
+offset_bottom = 236.0
+texture = ExtResource("t1")
+patch_margin_left = 10
+patch_margin_top = 17
+patch_margin_right = 4
+patch_margin_bottom = 1
+[node name="txtConverted" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 19.5
+offset_top = 118.5
+offset_right = 144.5
+offset_bottom = 161.5
+text = "CONSCRIPT"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="imgSkillValue" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 85.0
+offset_right = 103.0
+offset_bottom = 127.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelTop" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 168.0
+offset_bottom = 238.0

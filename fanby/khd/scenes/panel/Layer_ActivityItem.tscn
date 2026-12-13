@@ -1,0 +1,75 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_card_frame/card_frame_tiny_gray_04.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Activity_03.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_notice_2.png" id="t3"]
+
+[node name="ActivityItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 170.0
+offset_bottom = 260.0
+[node name="img_bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 11.0
+offset_right = 165.0
+offset_bottom = 259.0
+modulate = Color(1, 1, 1, 0.7412)
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_3" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 11.0
+offset_right = 165.0
+offset_bottom = 259.0
+texture = ExtResource("t1")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_light" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 12.0
+offset_right = 165.0
+offset_bottom = 260.0
+texture = ExtResource("t2")
+patch_margin_left = 28
+patch_margin_top = 24
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lbl_1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 8.9
+offset_top = 101.4
+offset_right = 144.9
+offset_bottom = 225.2
+text = "RETURN 300%"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 235.5
+offset_right = 120.0
+offset_bottom = 257.5
+text = "A TOTAL OF 3240"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.5569, 0.5569, 0.5569, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_notice" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 5.7
+offset_right = 170.0
+offset_bottom = 23.7
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0

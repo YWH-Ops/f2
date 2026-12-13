@@ -1,0 +1,259 @@
+[gd_scene load_steps=81 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_03.png" id="t19"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t13")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t9")
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t11")
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t13")
+[sub_resource type="StyleBoxTexture" id="SB_17"]
+texture = ExtResource("t9")
+[sub_resource type="StyleBoxTexture" id="SB_18"]
+texture = ExtResource("t19")
+[sub_resource type="StyleBoxTexture" id="SB_20"]
+texture = ExtResource("t19")
+[sub_resource type="StyleBoxTexture" id="SB_21"]
+texture = ExtResource("t9")
+[sub_resource type="StyleBoxTexture" id="SB_22"]
+texture = ExtResource("t11")
+[sub_resource type="StyleBoxTexture" id="SB_23"]
+texture = ExtResource("t13")
+[sub_resource type="StyleBoxTexture" id="SB_24"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_25"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_26"]
+texture = ExtResource("t13")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="SetView" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 340.0
+offset_bottom = 470.0
+[node name="Panel_Set" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 340.0
+offset_bottom = 470.0
+[node name="Panal_bg" type="NinePatchRect" parent="Panel_Set"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 340.0
+offset_bottom = 470.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 64
+patch_margin_right = 10
+patch_margin_bottom = 10
+[node name="Panel_top" type="Control" parent="Panel_Set"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -4.1
+offset_right = 340.0
+offset_bottom = 55.9
+[node name="btn_close" type="Button" parent="Panel_Set/Panel_top"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 1.0
+offset_right = 340.0
+offset_bottom = 57.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="Text_Title" type="Label" parent="Panel_Set/Panel_top"]
+layout_mode = 0
+offset_left = 125.5
+offset_top = 13.7
+offset_right = 214.5
+offset_bottom = 54.7
+text = "Setting"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.2549, 0.2549, 0.2745, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_middle" type="Control" parent="Panel_Set"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 80.0
+offset_right = 302.0
+offset_bottom = 280.0
+[node name="checkbox_sound" type="CheckButton" parent="Panel_Set/Panel_middle"]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 88.0
+offset_right = 111.0
+offset_bottom = 118.0
+[node name="checkbox_music" type="CheckButton" parent="Panel_Set/Panel_middle"]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 33.0
+offset_right = 111.0
+offset_bottom = 63.0
+[node name="checkbox_record" type="CheckButton" parent="Panel_Set/Panel_middle"]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 144.0
+offset_right = 111.0
+offset_bottom = 174.0
+[node name="Text_music" type="Label" parent="Panel_Set/Panel_middle"]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 31.5
+offset_right = 217.0
+offset_bottom = 64.5
+text = "MUSIC"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.902, 0.7451, 0.3922, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_sound" type="Label" parent="Panel_Set/Panel_middle"]
+layout_mode = 0
+offset_left = 155.5
+offset_top = 86.5
+offset_right = 218.5
+offset_bottom = 119.5
+text = "SOUND"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.902, 0.7451, 0.3922, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_transcribe" type="Label" parent="Panel_Set/Panel_middle"]
+layout_mode = 0
+offset_left = 150.5
+offset_top = 142.5
+offset_right = 223.5
+offset_bottom = 175.5
+text = "RECORD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.902, 0.7451, 0.3922, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_bottom" type="Control" parent="Panel_Set"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 197.0
+offset_right = 310.0
+offset_bottom = 475.0
+[node name="btn_relationship" type="Button" parent="Panel_Set/Panel_bottom"]
+layout_mode = 0
+offset_left = 49.7
+offset_top = 78.0
+offset_right = 235.7
+offset_bottom = 136.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_10")
+theme_override_styles/disabled = SubResource("SB_12")
+text = "RELATION"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_usercenter" type="Button" parent="Panel_Set/Panel_bottom"]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 119.0
+offset_right = 233.0
+offset_bottom = 177.0
+theme_override_styles/normal = SubResource("SB_14")
+theme_override_styles/pressed = SubResource("SB_15")
+theme_override_styles/disabled = SubResource("SB_16")
+text = "USER CENTER"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_language" type="Button" parent="Panel_Set/Panel_bottom"]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 49.0
+offset_right = 233.0
+offset_bottom = 107.0
+theme_override_styles/normal = SubResource("SB_17")
+theme_override_styles/pressed = SubResource("SB_18")
+theme_override_styles/disabled = SubResource("SB_20")
+text = "LANGUAGE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_notification" type="Button" parent="Panel_Set/Panel_bottom"]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 189.0
+offset_right = 233.0
+offset_bottom = 247.0
+theme_override_styles/normal = SubResource("SB_21")
+theme_override_styles/pressed = SubResource("SB_22")
+theme_override_styles/disabled = SubResource("SB_23")
+text = "NOTIFICATION"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_gm" type="Button" parent="Panel_Set/Panel_bottom"]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 290.0
+offset_right = 233.0
+offset_bottom = 348.0
+theme_override_styles/normal = SubResource("SB_24")
+theme_override_styles/pressed = SubResource("SB_25")
+theme_override_styles/disabled = SubResource("SB_26")
+text = "GM"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

@@ -1,0 +1,82 @@
+[
+{
+"region_id": 1,
+"pos": "290,290",
+"left_down_pos": "21,3",
+"right_up_pos": "376,401",
+"scale_x": 100,
+"scale_y": 100
+},
+{
+"region_id": 2,
+"pos": "290,290",
+"left_down_pos": "13,12",
+"right_up_pos": "461,365",
+"scale_x": 100,
+"scale_y": 100
+},
+{
+"region_id": 3,
+"pos": "290,290",
+"left_down_pos": "12,11",
+"right_up_pos": "205,542",
+"scale_x": 100,
+"scale_y": 100
+},
+{
+"region_id": 4,
+"pos": "290,290",
+"left_down_pos": "12,12",
+"right_up_pos": "401,333",
+"scale_x": 100,
+"scale_y": 100
+},
+{
+"region_id": 5,
+"pos": "290,290",
+"left_down_pos": "99,89",
+"right_up_pos": "419,490",
+"scale_x": 100,
+"scale_y": 100
+},
+{
+"region_id": 6,
+"pos": "290,290",
+"left_down_pos": "12,172",
+"right_up_pos": "479,432",
+"scale_x": 100,
+"scale_y": 100
+},
+{
+"region_id": 7,
+"pos": "290,290",
+"left_down_pos": "13,77",
+"right_up_pos": "296,460",
+"scale_x": 100,
+"scale_y": 100
+},
+{
+"region_id": 8,
+"pos": "290,290",
+"left_down_pos": "11,12",
+"right_up_pos": "298,372",
+"scale_x": 100,
+"scale_y": 100
+},
+{
+"region_id": 9,
+"pos": "290,290",
+"left_down_pos": "13,13",
+"right_up_pos": "499,290",
+"scale_x": 100,
+"scale_y": 100
+},
+{
+"region_id": 10,
+"pos": "290,290",
+"left_down_pos": "113,13",
+"right_up_pos": "377,411",
+"scale_x": 100,
+"scale_y": 100
+}
+]

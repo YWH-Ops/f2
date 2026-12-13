@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "godot": {
+      "command": "D:\\nvm\\v24.5.0\\node.exe",
+      "args": [
+        "E:\\f2\\fanby\\godot_mcp\\node_modules\\godot-mcp\\build\\index.js"
+      ],
+      "env": {
+        "GODOT_PATH": "E:\\ly\\ly\\godot_cn.exe"
+      }
+    }
+  }
+}

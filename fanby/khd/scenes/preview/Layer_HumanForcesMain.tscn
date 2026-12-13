@@ -1,0 +1,370 @@
+[gd_scene load_steps=63 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0041.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0064.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_country/country_au_small.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_notice_2.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_edit.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/misc_2.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_tab_normal.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_tab_selected.png" id="t10"]
+
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_17"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+
+[node name="HumanForcesMain" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="Img_DT" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = -106.0
+offset_top = 0.0
+offset_right = 746.0
+offset_bottom = 270.0
+texture = ExtResource("t1")
+patch_margin_left = 0
+patch_margin_top = 270
+patch_margin_right = 852
+patch_margin_bottom = 65
+[node name="panelContent" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 268.0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="panelCommon" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 268.0
+[node name="Image_32" type="TextureRect" parent="panelCommon"]
+layout_mode = 0
+offset_left = 276.5
+offset_top = -18.0
+offset_right = 673.5
+offset_bottom = 330.0
+scale = Vector2(0.6300, 0.6300)
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_Country" type="TextureRect" parent="panelCommon"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 42.0
+offset_right = 88.0
+offset_bottom = 76.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgNotice" type="TextureRect" parent="panelCommon/img_Country"]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -9.0
+offset_right = 4.0
+offset_bottom = 9.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="label_user_help_id_title" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 95.5
+offset_right = 71.0
+offset_bottom = 128.5
+text = "ID"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_user_help_id" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 95.5
+offset_right = 217.0
+offset_bottom = 128.5
+text = "10925"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_renown_title" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 125.5
+offset_right = 110.0
+offset_bottom = 158.5
+text = "MIGHT"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_renown" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 127.0
+offset_right = 213.0
+offset_bottom = 157.0
+text = "12345"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_region_title" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 155.3
+offset_right = 104.0
+offset_bottom = 188.3
+text = "State"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_region" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 157.0
+offset_right = 254.0
+offset_bottom = 187.0
+text = "Goden Bay"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_user_name" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 26.5
+offset_right = 307.0
+offset_bottom = 103.5
+text = "JumpEgg"
+theme_override_font_sizes/font_size = 56
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_Season_title" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 185.5
+offset_right = 119.0
+offset_bottom = 218.5
+text = "Season"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_season" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 187.0
+offset_right = 168.0
+offset_bottom = 217.0
+text = "1"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_Season_title_0" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 215.5
+offset_right = 99.0
+offset_bottom = 248.5
+text = "Guild"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_season_0" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 217.0
+offset_right = 287.0
+offset_bottom = 247.0
+text = "[Independent]"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.3804, 0.8863, 0.9333, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_officer_title" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 215.5
+offset_right = 467.0
+offset_bottom = 248.5
+text = "RANK"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_officer" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 215.5
+offset_right = 579.0
+offset_bottom = 248.5
+text = "Goden Bay"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_group_title" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 185.5
+offset_right = 467.0
+offset_bottom = 218.5
+text = "GROUP"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_group" type="Label" parent="panelCommon"]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 185.5
+offset_right = 579.0
+offset_bottom = 218.5
+text = "Goden Bay"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_change_name" type="Control" parent="panelCommon"]
+layout_mode = 0
+offset_left = 308.0
+offset_top = 24.0
+offset_right = 358.0
+offset_bottom = 74.0
+[node name="Image_25" type="TextureRect" parent="panelCommon/btn_change_name"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 40.0
+offset_bottom = 39.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelBtm" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1136.0
+offset_right = 640.0
+offset_bottom = 1200.0
+[node name="img_spe_left" type="NinePatchRect" parent="panelBtm"]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 0.0
+offset_right = 638.0
+offset_bottom = 64.0
+texture = ExtResource("t6")
+patch_margin_left = 12
+patch_margin_top = 9
+patch_margin_right = 1
+patch_margin_bottom = 46
+[node name="btn_1" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 0.0
+offset_right = 282.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_7")
+theme_override_styles/pressed = SubResource("SB_9")
+theme_override_styles/disabled = SubResource("SB_11")
+text = "Basic"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_2" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 0.0
+offset_right = 469.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_12")
+theme_override_styles/pressed = SubResource("SB_13")
+theme_override_styles/disabled = SubResource("SB_14")
+text = "Territory"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_3" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 0.0
+offset_right = 656.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_15")
+theme_override_styles/pressed = SubResource("SB_16")
+theme_override_styles/disabled = SubResource("SB_17")
+text = "Resource"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

@@ -1,0 +1,56 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_40.png" id="t1"]
+
+[node name="SystemEventItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 169.0
+[node name="lblDate" type="Label" parent="."]
+layout_mode = 0
+offset_left = 559.0
+offset_top = 6.5
+offset_right = 604.0
+offset_bottom = 39.5
+text = "9-22"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtEvents" type="Label" parent="."]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 6.5
+offset_right = 98.0
+offset_bottom = 39.5
+text = "EVENTS"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 47.0
+offset_right = 612.0
+offset_bottom = 169.0
+texture = ExtResource("t1")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="lblContent" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 65.0
+offset_right = 585.0
+offset_bottom = 151.0
+text = "The Internet is full of cool people;"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.5686, 0.5686, 0.5686, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

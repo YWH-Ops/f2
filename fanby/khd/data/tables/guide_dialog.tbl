@@ -1,0 +1,576 @@
+[
+{
+"dialog_id": 1,
+"npc_state": 0,
+"icon_name": "",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_1"
+},
+{
+"dialog_id": 2,
+"npc_state": 0,
+"icon_name": "",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_2"
+},
+{
+"dialog_id": 3,
+"npc_state": 0,
+"icon_name": "",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_3"
+},
+{
+"dialog_id": 4,
+"npc_state": 0,
+"icon_name": "",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_4"
+},
+{
+"dialog_id": 5,
+"npc_state": 1,
+"icon_name": "guide_hero_2",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_5"
+},
+{
+"dialog_id": 6,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_6"
+},
+{
+"dialog_id": 7,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_7"
+},
+{
+"dialog_id": 8,
+"npc_state": 0,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_8"
+},
+{
+"dialog_id": 9,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_9"
+},
+{
+"dialog_id": 10,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_10"
+},
+{
+"dialog_id": 11,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_11"
+},
+{
+"dialog_id": 12,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_12"
+},
+{
+"dialog_id": 13,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_13"
+},
+{
+"dialog_id": 14,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_14"
+},
+{
+"dialog_id": 15,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_15"
+},
+{
+"dialog_id": 16,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_16"
+},
+{
+"dialog_id": 17,
+"npc_state": 1,
+"icon_name": "",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_17"
+},
+{
+"dialog_id": 18,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_18"
+},
+{
+"dialog_id": 19,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_19"
+},
+{
+"dialog_id": 20,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_20"
+},
+{
+"dialog_id": 21,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_21"
+},
+{
+"dialog_id": 22,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_22"
+},
+{
+"dialog_id": 23,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_23"
+},
+{
+"dialog_id": 24,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_24"
+},
+{
+"dialog_id": 25,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_25"
+},
+{
+"dialog_id": 26,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_26"
+},
+{
+"dialog_id": 27,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_27"
+},
+{
+"dialog_id": 28,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_28"
+},
+{
+"dialog_id": 29,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_29"
+},
+{
+"dialog_id": 30,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_30"
+},
+{
+"dialog_id": 31,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_31"
+},
+{
+"dialog_id": 32,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_32"
+},
+{
+"dialog_id": 33,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_33"
+},
+{
+"dialog_id": 34,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_34"
+},
+{
+"dialog_id": 35,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_35"
+},
+{
+"dialog_id": 36,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_36"
+},
+{
+"dialog_id": 37,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_37"
+},
+{
+"dialog_id": 38,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_38"
+},
+{
+"dialog_id": 39,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_39"
+},
+{
+"dialog_id": 40,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_40"
+},
+{
+"dialog_id": 41,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_41"
+},
+{
+"dialog_id": 42,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_42"
+},
+{
+"dialog_id": 43,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_43"
+},
+{
+"dialog_id": 44,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_44"
+},
+{
+"dialog_id": 45,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_45"
+},
+{
+"dialog_id": 46,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_46"
+},
+{
+"dialog_id": 47,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_47"
+},
+{
+"dialog_id": 48,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_48"
+},
+{
+"dialog_id": 49,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_49"
+},
+{
+"dialog_id": 202,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_202"
+},
+{
+"dialog_id": 203,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_203"
+},
+{
+"dialog_id": 204,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_204"
+},
+{
+"dialog_id": 205,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_205"
+},
+{
+"dialog_id": 206,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_206"
+},
+{
+"dialog_id": 207,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_207"
+},
+{
+"dialog_id": 208,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_208"
+},
+{
+"dialog_id": 209,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_209"
+},
+{
+"dialog_id": 210,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_210"
+},
+{
+"dialog_id": 211,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_211"
+},
+{
+"dialog_id": 212,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_212"
+},
+{
+"dialog_id": 213,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_213"
+},
+{
+"dialog_id": 214,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_214"
+},
+{
+"dialog_id": 215,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_215"
+},
+{
+"dialog_id": 216,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_216"
+},
+{
+"dialog_id": 217,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_217"
+},
+{
+"dialog_id": 218,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_218"
+},
+{
+"dialog_id": 219,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_219"
+},
+{
+"dialog_id": 220,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_220"
+},
+{
+"dialog_id": 221,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_221"
+},
+{
+"dialog_id": 222,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_222"
+},
+{
+"dialog_id": 223,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_223"
+},
+{
+"dialog_id": 224,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_224"
+},
+{
+"dialog_id": 225,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_225"
+},
+{
+"dialog_id": 226,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_226"
+},
+{
+"dialog_id": 227,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_227"
+},
+{
+"dialog_id": 228,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_228"
+},
+{
+"dialog_id": 238,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_238"
+},
+{
+"dialog_id": 239,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_239"
+},
+{
+"dialog_id": 240,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_240"
+},
+{
+"dialog_id": 404,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_404"
+},
+{
+"dialog_id": 405,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_405"
+},
+{
+"dialog_id": 406,
+"npc_state": 1,
+"icon_name": "guide_hero_1",
+"replace_state": 0,
+"dialog_content": "dialog_cfg_info_406"
+}
+]

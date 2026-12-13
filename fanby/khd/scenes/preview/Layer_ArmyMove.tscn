@@ -1,0 +1,237 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/zimenban.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/Black_text_base_new_q.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Word_01.png" id="t4"]
+
+[node name="ArmyMove" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="PanelMain" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="Frame_Title" type="Control" parent="PanelMain"]
+layout_mode = 0
+offset_left = 119.6
+offset_top = 402.0
+offset_right = 519.6
+offset_bottom = 450.0
+[node name="Image_5" type="NinePatchRect" parent="PanelMain/Frame_Title"]
+layout_mode = 0
+offset_left = 135.5
+offset_top = 4.0
+offset_right = 264.5
+offset_bottom = 44.0
+texture = ExtResource("t1")
+patch_margin_left = 13
+patch_margin_top = 10
+patch_margin_right = 3
+patch_margin_bottom = 20
+[node name="Text_Title" type="Label" parent="PanelMain/Frame_Title"]
+layout_mode = 0
+offset_left = 163.5
+offset_top = 3.5
+offset_right = 236.5
+offset_bottom = 44.5
+text = "March"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Army" type="Control" parent="PanelMain"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 917.0
+offset_right = 640.0
+offset_bottom = 1083.0
+[node name="Image_7" type="TextureRect" parent="PanelMain/Panel_Army"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 24.0
+offset_right = 640.0
+offset_bottom = 166.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Panel_Dangerous" type="Control" parent="PanelMain/Panel_Army"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -2.0
+offset_right = 640.0
+offset_bottom = 24.0
+[node name="Image_0" type="TextureRect" parent="PanelMain/Panel_Army/Panel_Dangerous"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = -1.0
+offset_right = 121.0
+offset_bottom = 25.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="Text_Dangerous" type="Label" parent="PanelMain/Panel_Army/Panel_Dangerous/Image_0"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 23.0
+text = "Dangerous"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_1" type="TextureRect" parent="PanelMain/Panel_Army/Panel_Dangerous"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = -1.0
+offset_right = 241.0
+offset_bottom = 25.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="Text_Dangerous" type="Label" parent="PanelMain/Panel_Army/Panel_Dangerous/Image_1"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 23.0
+text = "Dangerous"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_2" type="TextureRect" parent="PanelMain/Panel_Army/Panel_Dangerous"]
+layout_mode = 0
+offset_left = 281.0
+offset_top = -1.0
+offset_right = 361.0
+offset_bottom = 25.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="Text_Dangerous" type="Label" parent="PanelMain/Panel_Army/Panel_Dangerous/Image_2"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 23.0
+text = "Dangerous"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_3" type="TextureRect" parent="PanelMain/Panel_Army/Panel_Dangerous"]
+layout_mode = 0
+offset_left = 401.0
+offset_top = -1.0
+offset_right = 481.0
+offset_bottom = 25.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="Text_Dangerous" type="Label" parent="PanelMain/Panel_Army/Panel_Dangerous/Image_3"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 23.0
+text = "Dangerous"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_4" type="TextureRect" parent="PanelMain/Panel_Army/Panel_Dangerous"]
+layout_mode = 0
+offset_left = 521.0
+offset_top = -1.0
+offset_right = 601.0
+offset_bottom = 25.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="Text_Dangerous" type="Label" parent="PanelMain/Panel_Army/Panel_Dangerous/Image_4"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 75.0
+offset_bottom = 23.0
+text = "Dangerous"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Frame_Botton" type="Control" parent="PanelMain"]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 861.0
+offset_right = 451.0
+offset_bottom = 911.0
+[node name="Image_6" type="NinePatchRect" parent="PanelMain/Frame_Botton"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 4.0
+offset_right = 242.0
+offset_bottom = 44.0
+texture = ExtResource("t4")
+patch_margin_left = 12
+patch_margin_top = 15
+patch_margin_right = 1
+patch_margin_bottom = 10
+[node name="Text_SelectTroops" type="Label" parent="PanelMain/Frame_Botton"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 40.0
+text = "SELECT TROOPS"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_City" type="Control" parent="PanelMain"]
+layout_mode = 0
+offset_left = 399.0
+offset_top = 496.0
+offset_right = 639.0
+offset_bottom = 835.0
+[node name="Frame_BG_red" type="NinePatchRect" parent="PanelMain/Panel_City"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 240.0
+offset_bottom = 41.0
+texture = ExtResource("t4")
+patch_margin_left = 12
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="Text_CityList" type="Label" parent="PanelMain/Panel_City"]
+layout_mode = 0
+offset_left = 45.5
+offset_top = 7.0
+offset_right = 220.5
+offset_bottom = 37.0
+text = "SELECT MARCH CITY"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_CityList" type="Control" parent="PanelMain/Panel_City"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 45.0
+offset_right = 240.0
+offset_bottom = 339.0

@@ -1,0 +1,137 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H74_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t10"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="InputNameLogin" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 309.0
+offset_right = 623.0
+offset_bottom = 686.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 68
+patch_margin_right = 16
+patch_margin_bottom = 3
+[node name="lbl_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 259.5
+offset_top = 321.0
+offset_right = 380.5
+offset_bottom = 357.0
+text = "THE AWARD"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_9" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 413.0
+offset_right = 567.0
+offset_bottom = 487.0
+modulate = Color(1, 1, 1, 0.2824)
+texture = ExtResource("t2")
+patch_margin_left = 15
+patch_margin_top = 13
+patch_margin_right = 2
+patch_margin_bottom = 48
+[node name="lbl_born_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 171.0
+offset_top = 508.5
+offset_right = 322.0
+offset_bottom = 541.5
+text = "PLACE OF FIRTH"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_born" type="Label" parent="."]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 507.0
+offset_right = 472.0
+offset_bottom = 543.0
+text = "STORM PLAIN"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_create" type="Button" parent="."]
+layout_mode = 0
+offset_left = 229.0
+offset_top = 570.0
+offset_right = 415.0
+offset_bottom = 628.0
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.9412, 0.9412, 0.9412, 1)
+[node name="panelInput" type="Control" parent="."]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 416.0
+offset_right = 553.0
+offset_bottom = 483.0
+[node name="btnBack" type="Button" parent="."]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 312.0
+offset_right = 620.0
+offset_bottom = 368.0
+theme_override_styles/normal = SubResource("SB_9")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_12")

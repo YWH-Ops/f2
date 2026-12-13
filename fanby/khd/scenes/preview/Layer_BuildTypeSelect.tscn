@@ -1,0 +1,210 @@
+[gd_scene load_steps=64 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_40.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/img_build_branchcity.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/img_build_stronghold.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t17"]
+
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t15")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t17")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_18"]
+texture = ExtResource("t15")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+
+[node name="BuildTypeSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 602.0
+offset_bottom = 408.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 602.0
+offset_bottom = 408.0
+texture = ExtResource("t1")
+patch_margin_left = -6
+patch_margin_top = 69
+patch_margin_right = 56
+patch_margin_bottom = 1
+[node name="imgTitle" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 599.0
+offset_bottom = 55.0
+[node name="lblTitle" type="Label" parent="imgTitle"]
+layout_mode = 0
+offset_left = 178.9
+offset_top = 8.4
+offset_right = 418.9
+offset_bottom = 44.4
+text = "CHOOSE BUILDING TYPE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img1" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 79.0
+offset_right = 291.0
+offset_bottom = 376.0
+texture = ExtResource("t2")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="imgBuildBg" type="Control" parent="img1"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 266.0
+offset_bottom = 307.0
+[node name="imgBuild" type="TextureRect" parent="img1/imgBuildBg"]
+layout_mode = 0
+offset_left = 72.5
+offset_top = 35.5
+offset_right = 175.5
+offset_bottom = 138.5
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="btn" type="Button" parent="img1/imgBuildBg"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 156.0
+offset_right = 221.0
+offset_bottom = 214.0
+theme_override_styles/normal = SubResource("SB_4")
+theme_override_styles/pressed = SubResource("SB_6")
+theme_override_styles/disabled = SubResource("SB_8")
+text = "NEW CITY"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="lblDesc" type="Label" parent="img1"]
+layout_mode = 0
+offset_left = 31.5
+offset_top = 226.0
+offset_right = 244.5
+offset_bottom = 276.0
+text = "Having"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img2" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 309.0
+offset_top = 79.0
+offset_right = 565.0
+offset_bottom = 376.0
+texture = ExtResource("t2")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="imgBuildBg" type="Control" parent="img2"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 266.0
+offset_bottom = 307.0
+[node name="imgBuild" type="TextureRect" parent="img2/imgBuildBg"]
+layout_mode = 0
+offset_left = 72.5
+offset_top = 35.5
+offset_right = 175.5
+offset_bottom = 138.5
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="btn" type="Button" parent="img2/imgBuildBg"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 156.0
+offset_right = 221.0
+offset_bottom = 214.0
+theme_override_styles/normal = SubResource("SB_11")
+theme_override_styles/pressed = SubResource("SB_12")
+theme_override_styles/disabled = SubResource("SB_13")
+text = "NEW CITY"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="lblDesc" type="Label" parent="img2"]
+layout_mode = 0
+offset_left = 27.5
+offset_top = 226.0
+offset_right = 240.5
+offset_bottom = 276.0
+text = "Having"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnNotice" type="Button" parent="."]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 7.0
+offset_right = 595.0
+offset_bottom = 51.0
+theme_override_styles/normal = SubResource("SB_14")
+theme_override_styles/pressed = SubResource("SB_16")
+theme_override_styles/disabled = SubResource("SB_18")

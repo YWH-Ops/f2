@@ -1,0 +1,9 @@
+# account	user_id	name	region	x	y	guide	level	lands	deploys	heroes	banned	reports_read
+# 角色持久化数据（制表符分隔）。删除账号行即可重新走创建势力流程。
+# guide: 0=未开始新手指导；1-14=NewbiePhases 阶段（登录恢复点）；15=PHASE_FINISH 完成
+# 阶段推进：招募 2/6/12，部署 3/7/13，占领第1/2/3/4块地 4/8/11/14，第5次出征=15
+# 战报检查点（cmd 504）：1=看过主城 5=读完第一份战报 9=读完第二份战报
+# level: 城市等级，决定 facade 阶梯（data/city_facades.txt）
+# reports_read: 已读战报数（cmd 10/11/91 推进；心跳 90005 重推时生成 read 字段）
+88888	10001	TestLord	7	1112	457	3	1				0	0
+10001	10001	本地领主	10	148	917	9	1	1490916:1794412913	1:1	1:100003:1:0:1	0	0

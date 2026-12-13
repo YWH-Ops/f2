@@ -1,0 +1,293 @@
+[gd_scene load_steps=47 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H46_ICON_02.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_wood.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t16"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="TaskInfoDetail" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 602.0
+offset_bottom = 644.0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 603.0
+offset_bottom = 645.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 67
+patch_margin_right = 7
+patch_margin_bottom = 7
+[node name="lbl_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 256.9
+offset_top = 18.8
+offset_right = 340.9
+offset_bottom = 54.8
+text = "DETAILS"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 542.0
+offset_top = 2.0
+offset_right = 602.0
+offset_bottom = 58.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="lbl_taskName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 85.3
+offset_right = 198.0
+offset_bottom = 124.3
+text = "March to Lv.1"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.7922, 0.6235, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_head" type="Control" parent="."]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 122.0
+offset_right = 515.0
+offset_bottom = 152.0
+[node name="lbl_des" type="Label" parent="panel_head"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 0.5
+offset_right = 202.0
+offset_bottom = 33.5
+text = "Resource production"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7569, 0.5961, 0.3451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_progress3" type="Label" parent="panel_head"]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 6.0
+offset_right = 401.0
+offset_bottom = 34.0
+text = "Iron: 0/350"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_progress2" type="Label" parent="panel_head"]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 6.0
+offset_right = 247.0
+offset_bottom = 34.0
+text = "Iron: 0/350"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_progress1" type="Label" parent="panel_head"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 6.0
+offset_right = 68.0
+offset_bottom = 34.0
+text = "TILE: 1/2"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_detail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 173.0
+offset_right = 551.0
+offset_bottom = 313.0
+[node name="spr_arrow_up" type="TextureRect" parent="panel_detail"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = -17.0
+offset_right = 282.0
+offset_bottom = 15.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="ScrollView" type="ScrollContainer" parent="panel_detail"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -1.0
+offset_right = 521.0
+offset_bottom = 139.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="panel_detail/ScrollView"]
+layout_mode = 2
+custom_minimum_size = Vector2(51200.0, 220.0)
+[node name="spr_arrow_down" type="TextureRect" parent="panel_detail"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 124.0
+offset_right = 282.0
+offset_bottom = 156.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel_reward" type="Control" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 352.0
+offset_right = 514.0
+offset_bottom = 518.0
+[node name="lbl_reward" type="Label" parent="panel_reward"]
+layout_mode = 0
+offset_left = 9.1
+offset_top = -1.5
+offset_right = 101.1
+offset_bottom = 31.5
+text = "REWARDS"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7569, 0.6039, 0.3137, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="reward1" type="Control" parent="panel_reward"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 49.0
+offset_right = 161.0
+offset_bottom = 95.0
+[node name="reward2" type="Control" parent="panel_reward"]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 49.0
+offset_right = 344.0
+offset_bottom = 95.0
+[node name="reward3" type="Control" parent="panel_reward"]
+layout_mode = 0
+offset_left = 372.0
+offset_top = 48.0
+offset_right = 527.0
+offset_bottom = 94.0
+[node name="reward4" type="Control" parent="panel_reward"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 108.0
+offset_right = 162.0
+offset_bottom = 154.0
+[node name="reward5" type="Control" parent="panel_reward"]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 108.0
+offset_right = 344.0
+offset_bottom = 154.0
+[node name="reward6" type="Control" parent="panel_reward"]
+layout_mode = 0
+offset_left = 372.0
+offset_top = 108.0
+offset_right = 527.0
+offset_bottom = 154.0
+[node name="reward_item_template" type="Control" parent="."]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 597.0
+offset_right = 169.0
+offset_bottom = 643.0
+[node name="Image_3" type="NinePatchRect" parent="reward_item_template"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 5.5
+offset_right = 32.0
+offset_bottom = 42.5
+texture = ExtResource("t9")
+patch_margin_left = 10
+patch_margin_top = 15
+patch_margin_right = 2
+patch_margin_bottom = 16
+[node name="img_icon" type="TextureRect" parent="reward_item_template"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 11.0
+offset_right = 27.5
+offset_bottom = 43.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_rewarddes" type="Label" parent="reward_item_template"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = -3.0
+offset_right = 183.0
+offset_bottom = 47.0
+text = "Attack reinforcemen"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnGO" type="Button" parent="."]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 541.0
+offset_right = 395.0
+offset_bottom = 599.0
+theme_override_styles/normal = SubResource("SB_11")
+theme_override_styles/pressed = SubResource("SB_13")
+theme_override_styles/disabled = SubResource("SB_15")
+text = "GO"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)

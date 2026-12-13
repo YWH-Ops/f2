@@ -1,0 +1,261 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_card_frame/heroavatar_purple.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_soldier_bubing.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/jixian_tubiao.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/zimenban.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/xinde_xingxing.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/jinjie_xingxing.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/k_xiaotouX.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t8"]
+
+[node name="HeroAvatar" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 120.0
+offset_bottom = 120.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 120.0
+[node name="panelHero" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 120.0
+[node name="node_card" type="Control" parent="panel/panelHero"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 51.0
+offset_right = 59.0
+offset_bottom = 51.0
+[node name="Image_case" type="NinePatchRect" parent="panel/panelHero"]
+layout_mode = 0
+offset_left = 3.5
+offset_top = 3.5
+offset_right = 116.5
+offset_bottom = 116.5
+scale = Vector2(1.0000, 0.9791)
+texture = ExtResource("t1")
+patch_margin_left = 10
+patch_margin_top = 36
+patch_margin_right = 93
+patch_margin_bottom = 41
+[node name="soldier_bg" type="Control" parent="panel/panelHero"]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 91.0
+offset_right = 117.0
+offset_bottom = 111.0
+[node name="spr_soldier" type="TextureRect" parent="panel/panelHero/soldier_bg"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -4.0
+offset_right = 20.0
+offset_bottom = 30.0
+scale = Vector2(0.4500, 0.4500)
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_range" type="Label" parent="panel/panelHero/soldier_bg"]
+layout_mode = 0
+offset_left = 11.5
+offset_top = 0.5
+offset_right = 22.5
+offset_bottom = 25.5
+text = "4"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="bg_name" type="Control" parent="panel/panelHero"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 92.0
+offset_right = 90.0
+offset_bottom = 112.0
+[node name="lbl_name" type="Label" parent="panel/panelHero/bg_name"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 2.5
+offset_right = 79.0
+offset_bottom = 21.5
+text = "BLADE OF W..."
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_awaken" type="TextureRect" parent="panel/panelHero"]
+layout_mode = 0
+offset_left = 89.5
+offset_top = -7.5
+offset_right = 126.5
+offset_bottom = 37.5
+scale = Vector2(0.8000, 0.8000)
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_level" type="Label" parent="panel/panelHero"]
+layout_mode = 0
+offset_left = 5.5
+offset_top = 6.0
+offset_right = 24.5
+offset_bottom = 28.0
+text = "24"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_stars" type="Control" parent="panel/panelHero"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 74.5
+offset_right = 110.0
+offset_bottom = 89.5
+[node name="Image_3" type="TextureRect" parent="panel/panelHero/panel_stars"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -2.5
+offset_right = 92.0
+offset_bottom = 16.5
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_star_5" type="TextureRect" parent="panel/panelHero/panel_stars"]
+layout_mode = 0
+offset_left = 55.5
+offset_top = -7.0
+offset_right = 86.5
+offset_bottom = 21.0
+scale = Vector2(0.6500, 0.6500)
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_star_4" type="TextureRect" parent="panel/panelHero/panel_stars"]
+layout_mode = 0
+offset_left = 41.5
+offset_top = -7.0
+offset_right = 72.5
+offset_bottom = 21.0
+scale = Vector2(0.6500, 0.6500)
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_star_3" type="TextureRect" parent="panel/panelHero/panel_stars"]
+layout_mode = 0
+offset_left = 29.5
+offset_top = -7.0
+offset_right = 60.5
+offset_bottom = 21.0
+scale = Vector2(0.6500, 0.6500)
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_star_2" type="TextureRect" parent="panel/panelHero/panel_stars"]
+layout_mode = 0
+offset_left = 16.5
+offset_top = -7.0
+offset_right = 47.5
+offset_bottom = 21.0
+scale = Vector2(0.6500, 0.6500)
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_star_1" type="TextureRect" parent="panel/panelHero/panel_stars"]
+layout_mode = 0
+offset_left = 2.5
+offset_top = -7.0
+offset_right = 33.5
+offset_bottom = 21.0
+scale = Vector2(0.6500, 0.6500)
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_highlight" type="NinePatchRect" parent="panel/panelHero"]
+layout_mode = 0
+offset_left = -1.5
+offset_top = -3.5
+offset_right = 121.5
+offset_bottom = 121.5
+texture = ExtResource("t7")
+patch_margin_left = 26
+patch_margin_top = 26
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="img_state_bg" type="TextureRect" parent="panel/panelHero"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 108.0
+offset_bottom = 46.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_state" type="Label" parent="panel/panelHero/img_state_bg"]
+layout_mode = 0
+offset_left = 18.5
+offset_top = -2.5
+offset_right = 81.5
+offset_bottom = 22.5
+text = "INJURED"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_status_bg" type="TextureRect" parent="panel/panelHero"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 48.0
+offset_right = 108.0
+offset_bottom = 70.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_status" type="Label" parent="panel/panelHero/img_status_bg"]
+layout_mode = 0
+offset_left = 17.5
+offset_top = -2.5
+offset_right = 82.5
+offset_bottom = 22.5
+text = "00:00:00"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelUnset" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 120.0
+[node name="Image_1" type="NinePatchRect" parent="panel/panelUnset"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 120.0
+texture = ExtResource("t8")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lblUnset" type="Label" parent="panel/panelUnset"]
+layout_mode = 0
+offset_left = 13.5
+offset_top = 18.0
+offset_right = 106.5
+offset_bottom = 102.0
+text = "UNSET"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

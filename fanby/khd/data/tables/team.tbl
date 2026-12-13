@@ -1,0 +1,5770 @@
+[
+{
+"teamid": 11001,
+"modelid": 1,
+"difficulty": 1,
+"hero_index_b": 10001,
+"hero_index_m": 0,
+"hero_index_f": 0
+},
+{
+"teamid": 11002,
+"modelid": 1,
+"difficulty": 1,
+"hero_index_b": 10005,
+"hero_index_m": 0,
+"hero_index_f": 0
+},
+{
+"teamid": 11003,
+"modelid": 1,
+"difficulty": 1,
+"hero_index_b": 10004,
+"hero_index_m": 0,
+"hero_index_f": 0
+},
+{
+"teamid": 11004,
+"modelid": 1,
+"difficulty": 1,
+"hero_index_b": 10008,
+"hero_index_m": 0,
+"hero_index_f": 0
+},
+{
+"teamid": 11005,
+"modelid": 1,
+"difficulty": 1,
+"hero_index_b": 10006,
+"hero_index_m": 0,
+"hero_index_f": 0
+},
+{
+"teamid": 11006,
+"modelid": 1,
+"difficulty": 1,
+"hero_index_b": 10002,
+"hero_index_m": 0,
+"hero_index_f": 0
+},
+{
+"teamid": 11007,
+"modelid": 1,
+"difficulty": 1,
+"hero_index_b": 10003,
+"hero_index_m": 0,
+"hero_index_f": 0
+},
+{
+"teamid": 11008,
+"modelid": 1,
+"difficulty": 1,
+"hero_index_b": 10007,
+"hero_index_m": 0,
+"hero_index_f": 0
+},
+{
+"teamid": 12001,
+"modelid": 1,
+"difficulty": 2,
+"hero_index_b": 10010,
+"hero_index_m": 10009,
+"hero_index_f": 0
+},
+{
+"teamid": 12002,
+"modelid": 1,
+"difficulty": 2,
+"hero_index_b": 10012,
+"hero_index_m": 10011,
+"hero_index_f": 0
+},
+{
+"teamid": 12003,
+"modelid": 1,
+"difficulty": 2,
+"hero_index_b": 10014,
+"hero_index_m": 10013,
+"hero_index_f": 0
+},
+{
+"teamid": 12004,
+"modelid": 1,
+"difficulty": 2,
+"hero_index_b": 10016,
+"hero_index_m": 10015,
+"hero_index_f": 0
+},
+{
+"teamid": 12005,
+"modelid": 1,
+"difficulty": 2,
+"hero_index_b": 10017,
+"hero_index_m": 10013,
+"hero_index_f": 0
+},
+{
+"teamid": 12006,
+"modelid": 1,
+"difficulty": 2,
+"hero_index_b": 10138,
+"hero_index_m": 10137,
+"hero_index_f": 0
+},
+{
+"teamid": 12007,
+"modelid": 1,
+"difficulty": 2,
+"hero_index_b": 10140,
+"hero_index_m": 10139,
+"hero_index_f": 0
+},
+{
+"teamid": 13001,
+"modelid": 1,
+"difficulty": 3,
+"hero_index_b": 10019,
+"hero_index_m": 10018,
+"hero_index_f": 0
+},
+{
+"teamid": 13002,
+"modelid": 1,
+"difficulty": 3,
+"hero_index_b": 10021,
+"hero_index_m": 10020,
+"hero_index_f": 0
+},
+{
+"teamid": 13003,
+"modelid": 1,
+"difficulty": 3,
+"hero_index_b": 10028,
+"hero_index_m": 10020,
+"hero_index_f": 0
+},
+{
+"teamid": 13004,
+"modelid": 1,
+"difficulty": 3,
+"hero_index_b": 10023,
+"hero_index_m": 10022,
+"hero_index_f": 0
+},
+{
+"teamid": 13005,
+"modelid": 1,
+"difficulty": 3,
+"hero_index_b": 10025,
+"hero_index_m": 10024,
+"hero_index_f": 0
+},
+{
+"teamid": 13006,
+"modelid": 1,
+"difficulty": 3,
+"hero_index_b": 10027,
+"hero_index_m": 10026,
+"hero_index_f": 0
+},
+{
+"teamid": 13007,
+"modelid": 1,
+"difficulty": 3,
+"hero_index_b": 10029,
+"hero_index_m": 10028,
+"hero_index_f": 0
+},
+{
+"teamid": 13008,
+"modelid": 1,
+"difficulty": 3,
+"hero_index_b": 10031,
+"hero_index_m": 10030,
+"hero_index_f": 0
+},
+{
+"teamid": 14001,
+"modelid": 1,
+"difficulty": 4,
+"hero_index_b": 10032,
+"hero_index_m": 10039,
+"hero_index_f": 0
+},
+{
+"teamid": 14002,
+"modelid": 1,
+"difficulty": 4,
+"hero_index_b": 10034,
+"hero_index_m": 10033,
+"hero_index_f": 0
+},
+{
+"teamid": 14003,
+"modelid": 1,
+"difficulty": 4,
+"hero_index_b": 10036,
+"hero_index_m": 10035,
+"hero_index_f": 0
+},
+{
+"teamid": 14004,
+"modelid": 1,
+"difficulty": 4,
+"hero_index_b": 10038,
+"hero_index_m": 10037,
+"hero_index_f": 0
+},
+{
+"teamid": 14005,
+"modelid": 1,
+"difficulty": 4,
+"hero_index_b": 10040,
+"hero_index_m": 10039,
+"hero_index_f": 0
+},
+{
+"teamid": 14006,
+"modelid": 1,
+"difficulty": 4,
+"hero_index_b": 10042,
+"hero_index_m": 10041,
+"hero_index_f": 0
+},
+{
+"teamid": 14007,
+"modelid": 1,
+"difficulty": 4,
+"hero_index_b": 10160,
+"hero_index_m": 10159,
+"hero_index_f": 0
+},
+{
+"teamid": 15001,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10045,
+"hero_index_m": 10044,
+"hero_index_f": 10043
+},
+{
+"teamid": 15002,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10048,
+"hero_index_m": 10047,
+"hero_index_f": 10046
+},
+{
+"teamid": 15003,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10050,
+"hero_index_m": 10048,
+"hero_index_f": 10049
+},
+{
+"teamid": 15004,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10047,
+"hero_index_m": 10052,
+"hero_index_f": 10051
+},
+{
+"teamid": 15005,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10055,
+"hero_index_m": 10054,
+"hero_index_f": 10053
+},
+{
+"teamid": 15006,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10058,
+"hero_index_m": 10057,
+"hero_index_f": 10056
+},
+{
+"teamid": 15007,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10061,
+"hero_index_m": 10060,
+"hero_index_f": 10059
+},
+{
+"teamid": 15008,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10064,
+"hero_index_m": 10063,
+"hero_index_f": 10062
+},
+{
+"teamid": 15009,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10143,
+"hero_index_m": 10142,
+"hero_index_f": 10141
+},
+{
+"teamid": 15010,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10146,
+"hero_index_m": 10145,
+"hero_index_f": 10144
+},
+{
+"teamid": 15011,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10149,
+"hero_index_m": 10148,
+"hero_index_f": 10147
+},
+{
+"teamid": 15012,
+"modelid": 1,
+"difficulty": 5,
+"hero_index_b": 10152,
+"hero_index_m": 10151,
+"hero_index_f": 10150
+},
+{
+"teamid": 16001,
+"modelid": 1,
+"difficulty": 6,
+"hero_index_b": 10067,
+"hero_index_m": 10066,
+"hero_index_f": 10065
+},
+{
+"teamid": 16002,
+"modelid": 1,
+"difficulty": 6,
+"hero_index_b": 10070,
+"hero_index_m": 10069,
+"hero_index_f": 10068
+},
+{
+"teamid": 16003,
+"modelid": 1,
+"difficulty": 6,
+"hero_index_b": 10073,
+"hero_index_m": 10072,
+"hero_index_f": 10071
+},
+{
+"teamid": 16004,
+"modelid": 1,
+"difficulty": 6,
+"hero_index_b": 10076,
+"hero_index_m": 10075,
+"hero_index_f": 10074
+},
+{
+"teamid": 16005,
+"modelid": 1,
+"difficulty": 6,
+"hero_index_b": 10079,
+"hero_index_m": 10078,
+"hero_index_f": 10077
+},
+{
+"teamid": 16006,
+"modelid": 1,
+"difficulty": 6,
+"hero_index_b": 10082,
+"hero_index_m": 10081,
+"hero_index_f": 10080
+},
+{
+"teamid": 16007,
+"modelid": 1,
+"difficulty": 6,
+"hero_index_b": 10085,
+"hero_index_m": 10084,
+"hero_index_f": 10083
+},
+{
+"teamid": 16008,
+"modelid": 1,
+"difficulty": 6,
+"hero_index_b": 10155,
+"hero_index_m": 10154,
+"hero_index_f": 10153
+},
+{
+"teamid": 16009,
+"modelid": 1,
+"difficulty": 6,
+"hero_index_b": 10158,
+"hero_index_m": 10157,
+"hero_index_f": 10156
+},
+{
+"teamid": 17001,
+"modelid": 1,
+"difficulty": 7,
+"hero_index_b": 10088,
+"hero_index_m": 10087,
+"hero_index_f": 10086
+},
+{
+"teamid": 17002,
+"modelid": 1,
+"difficulty": 7,
+"hero_index_b": 10091,
+"hero_index_m": 10090,
+"hero_index_f": 10089
+},
+{
+"teamid": 17003,
+"modelid": 1,
+"difficulty": 7,
+"hero_index_b": 10094,
+"hero_index_m": 10093,
+"hero_index_f": 10092
+},
+{
+"teamid": 17004,
+"modelid": 1,
+"difficulty": 7,
+"hero_index_b": 10097,
+"hero_index_m": 10096,
+"hero_index_f": 10095
+},
+{
+"teamid": 17005,
+"modelid": 1,
+"difficulty": 7,
+"hero_index_b": 10100,
+"hero_index_m": 10099,
+"hero_index_f": 10098
+},
+{
+"teamid": 17006,
+"modelid": 1,
+"difficulty": 7,
+"hero_index_b": 10103,
+"hero_index_m": 10102,
+"hero_index_f": 10101
+},
+{
+"teamid": 17007,
+"modelid": 1,
+"difficulty": 7,
+"hero_index_b": 10166,
+"hero_index_m": 10165,
+"hero_index_f": 10164
+},
+{
+"teamid": 18001,
+"modelid": 1,
+"difficulty": 8,
+"hero_index_b": 10106,
+"hero_index_m": 10105,
+"hero_index_f": 10104
+},
+{
+"teamid": 18002,
+"modelid": 1,
+"difficulty": 8,
+"hero_index_b": 10109,
+"hero_index_m": 10108,
+"hero_index_f": 10107
+},
+{
+"teamid": 18003,
+"modelid": 1,
+"difficulty": 8,
+"hero_index_b": 10112,
+"hero_index_m": 10111,
+"hero_index_f": 10110
+},
+{
+"teamid": 19001,
+"modelid": 1,
+"difficulty": 9,
+"hero_index_b": 10115,
+"hero_index_m": 10114,
+"hero_index_f": 10113
+},
+{
+"teamid": 19002,
+"modelid": 1,
+"difficulty": 9,
+"hero_index_b": 10118,
+"hero_index_m": 10117,
+"hero_index_f": 10116
+},
+{
+"teamid": 19003,
+"modelid": 1,
+"difficulty": 9,
+"hero_index_b": 10121,
+"hero_index_m": 10120,
+"hero_index_f": 10119
+},
+{
+"teamid": 19004,
+"modelid": 1,
+"difficulty": 9,
+"hero_index_b": 10124,
+"hero_index_m": 10123,
+"hero_index_f": 10122
+},
+{
+"teamid": 19005,
+"modelid": 1,
+"difficulty": 9,
+"hero_index_b": 10127,
+"hero_index_m": 10126,
+"hero_index_f": 10125
+},
+{
+"teamid": 19006,
+"modelid": 1,
+"difficulty": 9,
+"hero_index_b": 10130,
+"hero_index_m": 10129,
+"hero_index_f": 10128
+},
+{
+"teamid": 19008,
+"modelid": 1,
+"difficulty": 9,
+"hero_index_b": 10136,
+"hero_index_m": 10135,
+"hero_index_f": 10134
+},
+{
+"teamid": 19009,
+"modelid": 1,
+"difficulty": 9,
+"hero_index_b": 10163,
+"hero_index_m": 10162,
+"hero_index_f": 10161
+},
+{
+"teamid": 3701001,
+"modelid": 3,
+"difficulty": 701,
+"hero_index_b": 30003,
+"hero_index_m": 30002,
+"hero_index_f": 30001
+},
+{
+"teamid": 3702001,
+"modelid": 3,
+"difficulty": 702,
+"hero_index_b": 30006,
+"hero_index_m": 30005,
+"hero_index_f": 30004
+},
+{
+"teamid": 3703001,
+"modelid": 3,
+"difficulty": 703,
+"hero_index_b": 30009,
+"hero_index_m": 30008,
+"hero_index_f": 30007
+},
+{
+"teamid": 3704001,
+"modelid": 3,
+"difficulty": 704,
+"hero_index_b": 30011,
+"hero_index_m": 30011,
+"hero_index_f": 30010
+},
+{
+"teamid": 3705001,
+"modelid": 3,
+"difficulty": 705,
+"hero_index_b": 30012,
+"hero_index_m": 30012,
+"hero_index_f": 30012
+},
+{
+"teamid": 3706001,
+"modelid": 3,
+"difficulty": 706,
+"hero_index_b": 30013,
+"hero_index_m": 30013,
+"hero_index_f": 30013
+},
+{
+"teamid": 3706002,
+"modelid": 3,
+"difficulty": 706,
+"hero_index_b": 30015,
+"hero_index_m": 30014,
+"hero_index_f": 30014
+},
+{
+"teamid": 3707001,
+"modelid": 3,
+"difficulty": 707,
+"hero_index_b": 30017,
+"hero_index_m": 30017,
+"hero_index_f": 30016
+},
+{
+"teamid": 3708001,
+"modelid": 3,
+"difficulty": 708,
+"hero_index_b": 30019,
+"hero_index_m": 30018,
+"hero_index_f": 30018
+},
+{
+"teamid": 3708002,
+"modelid": 3,
+"difficulty": 708,
+"hero_index_b": 30019,
+"hero_index_m": 30020,
+"hero_index_f": 30020
+},
+{
+"teamid": 3708003,
+"modelid": 3,
+"difficulty": 708,
+"hero_index_b": 30022,
+"hero_index_m": 30021,
+"hero_index_f": 30021
+},
+{
+"teamid": 3709001,
+"modelid": 3,
+"difficulty": 709,
+"hero_index_b": 30023,
+"hero_index_m": 30023,
+"hero_index_f": 30023
+},
+{
+"teamid": 3709002,
+"modelid": 3,
+"difficulty": 709,
+"hero_index_b": 30026,
+"hero_index_m": 30025,
+"hero_index_f": 30024
+},
+{
+"teamid": 3710001,
+"modelid": 3,
+"difficulty": 710,
+"hero_index_b": 30029,
+"hero_index_m": 30028,
+"hero_index_f": 30027
+},
+{
+"teamid": 3711001,
+"modelid": 3,
+"difficulty": 711,
+"hero_index_b": 30032,
+"hero_index_m": 30031,
+"hero_index_f": 30030
+},
+{
+"teamid": 3712001,
+"modelid": 3,
+"difficulty": 712,
+"hero_index_b": 30035,
+"hero_index_m": 30034,
+"hero_index_f": 30033
+},
+{
+"teamid": 3713001,
+"modelid": 3,
+"difficulty": 713,
+"hero_index_b": 30038,
+"hero_index_m": 30037,
+"hero_index_f": 30036
+},
+{
+"teamid": 3714001,
+"modelid": 3,
+"difficulty": 714,
+"hero_index_b": 30041,
+"hero_index_m": 30040,
+"hero_index_f": 30039
+},
+{
+"teamid": 3715001,
+"modelid": 3,
+"difficulty": 715,
+"hero_index_b": 30044,
+"hero_index_m": 30043,
+"hero_index_f": 30042
+},
+{
+"teamid": 210401,
+"modelid": 2,
+"difficulty": 104,
+"hero_index_b": 20017,
+"hero_index_m": 20016,
+"hero_index_f": 0
+},
+{
+"teamid": 210402,
+"modelid": 2,
+"difficulty": 104,
+"hero_index_b": 20033,
+"hero_index_m": 20032,
+"hero_index_f": 0
+},
+{
+"teamid": 210403,
+"modelid": 2,
+"difficulty": 104,
+"hero_index_b": 20050,
+"hero_index_m": 20049,
+"hero_index_f": 0
+},
+{
+"teamid": 210404,
+"modelid": 2,
+"difficulty": 104,
+"hero_index_b": 20063,
+"hero_index_m": 20062,
+"hero_index_f": 0
+},
+{
+"teamid": 210405,
+"modelid": 2,
+"difficulty": 104,
+"hero_index_b": 20203,
+"hero_index_m": 20202,
+"hero_index_f": 0
+},
+{
+"teamid": 210701,
+"modelid": 2,
+"difficulty": 107,
+"hero_index_b": 20015,
+"hero_index_m": 20014,
+"hero_index_f": 0
+},
+{
+"teamid": 210702,
+"modelid": 2,
+"difficulty": 107,
+"hero_index_b": 20031,
+"hero_index_m": 20030,
+"hero_index_f": 0
+},
+{
+"teamid": 210703,
+"modelid": 2,
+"difficulty": 107,
+"hero_index_b": 20048,
+"hero_index_m": 20047,
+"hero_index_f": 0
+},
+{
+"teamid": 210704,
+"modelid": 2,
+"difficulty": 107,
+"hero_index_b": 20201,
+"hero_index_m": 20200,
+"hero_index_f": 0
+},
+{
+"teamid": 210705,
+"modelid": 2,
+"difficulty": 107,
+"hero_index_b": 20216,
+"hero_index_m": 20215,
+"hero_index_f": 0
+},
+{
+"teamid": 210706,
+"modelid": 2,
+"difficulty": 107,
+"hero_index_b": 20229,
+"hero_index_m": 20228,
+"hero_index_f": 0
+},
+{
+"teamid": 210201,
+"modelid": 2,
+"difficulty": 102,
+"hero_index_b": 20013,
+"hero_index_m": 20012,
+"hero_index_f": 0
+},
+{
+"teamid": 210202,
+"modelid": 2,
+"difficulty": 102,
+"hero_index_b": 20029,
+"hero_index_m": 20028,
+"hero_index_f": 0
+},
+{
+"teamid": 210203,
+"modelid": 2,
+"difficulty": 102,
+"hero_index_b": 20046,
+"hero_index_m": 20045,
+"hero_index_f": 0
+},
+{
+"teamid": 210204,
+"modelid": 2,
+"difficulty": 102,
+"hero_index_b": 20061,
+"hero_index_m": 20060,
+"hero_index_f": 0
+},
+{
+"teamid": 210205,
+"modelid": 2,
+"difficulty": 102,
+"hero_index_b": 20214,
+"hero_index_m": 20213,
+"hero_index_f": 0
+},
+{
+"teamid": 210206,
+"modelid": 2,
+"difficulty": 102,
+"hero_index_b": 20227,
+"hero_index_m": 20226,
+"hero_index_f": 0
+},
+{
+"teamid": 211201,
+"modelid": 2,
+"difficulty": 112,
+"hero_index_b": 20011,
+"hero_index_m": 20010,
+"hero_index_f": 0
+},
+{
+"teamid": 211202,
+"modelid": 2,
+"difficulty": 112,
+"hero_index_b": 20027,
+"hero_index_m": 20026,
+"hero_index_f": 0
+},
+{
+"teamid": 211203,
+"modelid": 2,
+"difficulty": 112,
+"hero_index_b": 20044,
+"hero_index_m": 20043,
+"hero_index_f": 0
+},
+{
+"teamid": 211204,
+"modelid": 2,
+"difficulty": 112,
+"hero_index_b": 20059,
+"hero_index_m": 20058,
+"hero_index_f": 0
+},
+{
+"teamid": 211205,
+"modelid": 2,
+"difficulty": 112,
+"hero_index_b": 20212,
+"hero_index_m": 20211,
+"hero_index_f": 0
+},
+{
+"teamid": 211206,
+"modelid": 2,
+"difficulty": 112,
+"hero_index_b": 20225,
+"hero_index_m": 20224,
+"hero_index_f": 0
+},
+{
+"teamid": 210501,
+"modelid": 2,
+"difficulty": 105,
+"hero_index_b": 20009,
+"hero_index_m": 20008,
+"hero_index_f": 0
+},
+{
+"teamid": 210502,
+"modelid": 2,
+"difficulty": 105,
+"hero_index_b": 20025,
+"hero_index_m": 20008,
+"hero_index_f": 0
+},
+{
+"teamid": 210503,
+"modelid": 2,
+"difficulty": 105,
+"hero_index_b": 20199,
+"hero_index_m": 20198,
+"hero_index_f": 0
+},
+{
+"teamid": 210504,
+"modelid": 2,
+"difficulty": 105,
+"hero_index_b": 20042,
+"hero_index_m": 20041,
+"hero_index_f": 0
+},
+{
+"teamid": 210505,
+"modelid": 2,
+"difficulty": 105,
+"hero_index_b": 20223,
+"hero_index_m": 20222,
+"hero_index_f": 0
+},
+{
+"teamid": 211001,
+"modelid": 2,
+"difficulty": 110,
+"hero_index_b": 20007,
+"hero_index_m": 20006,
+"hero_index_f": 0
+},
+{
+"teamid": 211002,
+"modelid": 2,
+"difficulty": 110,
+"hero_index_b": 20024,
+"hero_index_m": 20023,
+"hero_index_f": 0
+},
+{
+"teamid": 211003,
+"modelid": 2,
+"difficulty": 110,
+"hero_index_b": 20040,
+"hero_index_m": 20039,
+"hero_index_f": 0
+},
+{
+"teamid": 211004,
+"modelid": 2,
+"difficulty": 110,
+"hero_index_b": 20057,
+"hero_index_m": 20056,
+"hero_index_f": 0
+},
+{
+"teamid": 211005,
+"modelid": 2,
+"difficulty": 110,
+"hero_index_b": 20197,
+"hero_index_m": 20196,
+"hero_index_f": 0
+},
+{
+"teamid": 211006,
+"modelid": 2,
+"difficulty": 110,
+"hero_index_b": 20210,
+"hero_index_m": 20209,
+"hero_index_f": 0
+},
+{
+"teamid": 211007,
+"modelid": 2,
+"difficulty": 110,
+"hero_index_b": 20221,
+"hero_index_m": 20220,
+"hero_index_f": 0
+},
+{
+"teamid": 211501,
+"modelid": 2,
+"difficulty": 115,
+"hero_index_b": 20005,
+"hero_index_m": 20004,
+"hero_index_f": 0
+},
+{
+"teamid": 211502,
+"modelid": 2,
+"difficulty": 115,
+"hero_index_b": 20022,
+"hero_index_m": 20021,
+"hero_index_f": 0
+},
+{
+"teamid": 211503,
+"modelid": 2,
+"difficulty": 115,
+"hero_index_b": 20038,
+"hero_index_m": 20037,
+"hero_index_f": 0
+},
+{
+"teamid": 211504,
+"modelid": 2,
+"difficulty": 115,
+"hero_index_b": 20055,
+"hero_index_m": 20054,
+"hero_index_f": 0
+},
+{
+"teamid": 211505,
+"modelid": 2,
+"difficulty": 115,
+"hero_index_b": 20005,
+"hero_index_m": 20004,
+"hero_index_f": 0
+},
+{
+"teamid": 211506,
+"modelid": 2,
+"difficulty": 115,
+"hero_index_b": 20208,
+"hero_index_m": 20207,
+"hero_index_f": 0
+},
+{
+"teamid": 211301,
+"modelid": 2,
+"difficulty": 113,
+"hero_index_b": 20003,
+"hero_index_m": 20002,
+"hero_index_f": 20001
+},
+{
+"teamid": 211302,
+"modelid": 2,
+"difficulty": 113,
+"hero_index_b": 20020,
+"hero_index_m": 20019,
+"hero_index_f": 20018
+},
+{
+"teamid": 211303,
+"modelid": 2,
+"difficulty": 113,
+"hero_index_b": 20036,
+"hero_index_m": 20035,
+"hero_index_f": 20034
+},
+{
+"teamid": 211304,
+"modelid": 2,
+"difficulty": 113,
+"hero_index_b": 20053,
+"hero_index_m": 20052,
+"hero_index_f": 20051
+},
+{
+"teamid": 211305,
+"modelid": 2,
+"difficulty": 113,
+"hero_index_b": 20195,
+"hero_index_m": 20194,
+"hero_index_f": 20193
+},
+{
+"teamid": 211306,
+"modelid": 2,
+"difficulty": 113,
+"hero_index_b": 20206,
+"hero_index_m": 20205,
+"hero_index_f": 20204
+},
+{
+"teamid": 211307,
+"modelid": 2,
+"difficulty": 113,
+"hero_index_b": 20219,
+"hero_index_m": 20218,
+"hero_index_f": 20217
+},
+{
+"teamid": 220401,
+"modelid": 2,
+"difficulty": 204,
+"hero_index_b": 20087,
+"hero_index_m": 20086,
+"hero_index_f": 20085
+},
+{
+"teamid": 220402,
+"modelid": 2,
+"difficulty": 204,
+"hero_index_b": 20129,
+"hero_index_m": 20128,
+"hero_index_f": 20127
+},
+{
+"teamid": 220403,
+"modelid": 2,
+"difficulty": 204,
+"hero_index_b": 20147,
+"hero_index_m": 20146,
+"hero_index_f": 20145
+},
+{
+"teamid": 220404,
+"modelid": 2,
+"difficulty": 204,
+"hero_index_b": 20129,
+"hero_index_m": 20250,
+"hero_index_f": 20128
+},
+{
+"teamid": 220405,
+"modelid": 2,
+"difficulty": 204,
+"hero_index_b": 20265,
+"hero_index_m": 20264,
+"hero_index_f": 20263
+},
+{
+"teamid": 220406,
+"modelid": 2,
+"difficulty": 204,
+"hero_index_b": 20280,
+"hero_index_m": 20279,
+"hero_index_f": 20278
+},
+{
+"teamid": 220407,
+"modelid": 2,
+"difficulty": 204,
+"hero_index_b": 20108,
+"hero_index_m": 20107,
+"hero_index_f": 20106
+},
+{
+"teamid": 220701,
+"modelid": 2,
+"difficulty": 207,
+"hero_index_b": 20084,
+"hero_index_m": 20083,
+"hero_index_f": 20082
+},
+{
+"teamid": 220702,
+"modelid": 2,
+"difficulty": 207,
+"hero_index_b": 20105,
+"hero_index_m": 20104,
+"hero_index_f": 20103
+},
+{
+"teamid": 220703,
+"modelid": 2,
+"difficulty": 207,
+"hero_index_b": 20126,
+"hero_index_m": 20125,
+"hero_index_f": 20124
+},
+{
+"teamid": 220704,
+"modelid": 2,
+"difficulty": 207,
+"hero_index_b": 20144,
+"hero_index_m": 20143,
+"hero_index_f": 20142
+},
+{
+"teamid": 220705,
+"modelid": 2,
+"difficulty": 207,
+"hero_index_b": 20249,
+"hero_index_m": 20248,
+"hero_index_f": 20247
+},
+{
+"teamid": 220706,
+"modelid": 2,
+"difficulty": 207,
+"hero_index_b": 20262,
+"hero_index_m": 20261,
+"hero_index_f": 20260
+},
+{
+"teamid": 220707,
+"modelid": 2,
+"difficulty": 207,
+"hero_index_b": 20292,
+"hero_index_m": 20291,
+"hero_index_f": 20290
+},
+{
+"teamid": 220201,
+"modelid": 2,
+"difficulty": 202,
+"hero_index_b": 20081,
+"hero_index_m": 20080,
+"hero_index_f": 20079
+},
+{
+"teamid": 220202,
+"modelid": 2,
+"difficulty": 202,
+"hero_index_b": 20102,
+"hero_index_m": 20101,
+"hero_index_f": 20100
+},
+{
+"teamid": 220203,
+"modelid": 2,
+"difficulty": 202,
+"hero_index_b": 20081,
+"hero_index_m": 20080,
+"hero_index_f": 20079
+},
+{
+"teamid": 220204,
+"modelid": 2,
+"difficulty": 202,
+"hero_index_b": 20123,
+"hero_index_m": 20246,
+"hero_index_f": 20245
+},
+{
+"teamid": 220205,
+"modelid": 2,
+"difficulty": 202,
+"hero_index_b": 20123,
+"hero_index_m": 20122,
+"hero_index_f": 20121
+},
+{
+"teamid": 220206,
+"modelid": 2,
+"difficulty": 202,
+"hero_index_b": 20277,
+"hero_index_m": 20276,
+"hero_index_f": 20275
+},
+{
+"teamid": 221201,
+"modelid": 2,
+"difficulty": 212,
+"hero_index_b": 20078,
+"hero_index_m": 20077,
+"hero_index_f": 20076
+},
+{
+"teamid": 221202,
+"modelid": 2,
+"difficulty": 212,
+"hero_index_b": 20099,
+"hero_index_m": 20098,
+"hero_index_f": 20097
+},
+{
+"teamid": 221203,
+"modelid": 2,
+"difficulty": 212,
+"hero_index_b": 20141,
+"hero_index_m": 20140,
+"hero_index_f": 20139
+},
+{
+"teamid": 221204,
+"modelid": 2,
+"difficulty": 212,
+"hero_index_b": 20244,
+"hero_index_m": 20243,
+"hero_index_f": 20242
+},
+{
+"teamid": 221205,
+"modelid": 2,
+"difficulty": 212,
+"hero_index_b": 20120,
+"hero_index_m": 20119,
+"hero_index_f": 20118
+},
+{
+"teamid": 221206,
+"modelid": 2,
+"difficulty": 212,
+"hero_index_b": 20141,
+"hero_index_m": 20140,
+"hero_index_f": 20139
+},
+{
+"teamid": 220501,
+"modelid": 2,
+"difficulty": 205,
+"hero_index_b": 20075,
+"hero_index_m": 20074,
+"hero_index_f": 20073
+},
+{
+"teamid": 220502,
+"modelid": 2,
+"difficulty": 205,
+"hero_index_b": 20117,
+"hero_index_m": 20116,
+"hero_index_f": 20115
+},
+{
+"teamid": 220503,
+"modelid": 2,
+"difficulty": 205,
+"hero_index_b": 20138,
+"hero_index_m": 20137,
+"hero_index_f": 20136
+},
+{
+"teamid": 220504,
+"modelid": 2,
+"difficulty": 205,
+"hero_index_b": 20241,
+"hero_index_m": 20240,
+"hero_index_f": 20239
+},
+{
+"teamid": 220505,
+"modelid": 2,
+"difficulty": 205,
+"hero_index_b": 20259,
+"hero_index_m": 20258,
+"hero_index_f": 20257
+},
+{
+"teamid": 220506,
+"modelid": 2,
+"difficulty": 205,
+"hero_index_b": 20096,
+"hero_index_m": 20095,
+"hero_index_f": 20094
+},
+{
+"teamid": 220507,
+"modelid": 2,
+"difficulty": 205,
+"hero_index_b": 20138,
+"hero_index_m": 20137,
+"hero_index_f": 20136
+},
+{
+"teamid": 221001,
+"modelid": 2,
+"difficulty": 210,
+"hero_index_b": 20072,
+"hero_index_m": 20071,
+"hero_index_f": 20070
+},
+{
+"teamid": 221002,
+"modelid": 2,
+"difficulty": 210,
+"hero_index_b": 20093,
+"hero_index_m": 20092,
+"hero_index_f": 20091
+},
+{
+"teamid": 221003,
+"modelid": 2,
+"difficulty": 210,
+"hero_index_b": 20135,
+"hero_index_m": 20134,
+"hero_index_f": 20133
+},
+{
+"teamid": 221004,
+"modelid": 2,
+"difficulty": 210,
+"hero_index_b": 20238,
+"hero_index_m": 20237,
+"hero_index_f": 20236
+},
+{
+"teamid": 221005,
+"modelid": 2,
+"difficulty": 210,
+"hero_index_b": 20274,
+"hero_index_m": 20273,
+"hero_index_f": 20272
+},
+{
+"teamid": 221006,
+"modelid": 2,
+"difficulty": 210,
+"hero_index_b": 20289,
+"hero_index_m": 20288,
+"hero_index_f": 20287
+},
+{
+"teamid": 221501,
+"modelid": 2,
+"difficulty": 215,
+"hero_index_b": 20069,
+"hero_index_m": 20068,
+"hero_index_f": 20067
+},
+{
+"teamid": 221502,
+"modelid": 2,
+"difficulty": 215,
+"hero_index_b": 20114,
+"hero_index_m": 20113,
+"hero_index_f": 20112
+},
+{
+"teamid": 221503,
+"modelid": 2,
+"difficulty": 215,
+"hero_index_b": 20235,
+"hero_index_m": 20234,
+"hero_index_f": 20233
+},
+{
+"teamid": 221504,
+"modelid": 2,
+"difficulty": 215,
+"hero_index_b": 20256,
+"hero_index_m": 20255,
+"hero_index_f": 20254
+},
+{
+"teamid": 221505,
+"modelid": 2,
+"difficulty": 215,
+"hero_index_b": 20271,
+"hero_index_m": 20270,
+"hero_index_f": 20269
+},
+{
+"teamid": 221506,
+"modelid": 2,
+"difficulty": 215,
+"hero_index_b": 20286,
+"hero_index_m": 20285,
+"hero_index_f": 20284
+},
+{
+"teamid": 221301,
+"modelid": 2,
+"difficulty": 213,
+"hero_index_b": 20066,
+"hero_index_m": 20065,
+"hero_index_f": 20064
+},
+{
+"teamid": 221302,
+"modelid": 2,
+"difficulty": 213,
+"hero_index_b": 20090,
+"hero_index_m": 20089,
+"hero_index_f": 20088
+},
+{
+"teamid": 221303,
+"modelid": 2,
+"difficulty": 213,
+"hero_index_b": 20111,
+"hero_index_m": 20110,
+"hero_index_f": 20109
+},
+{
+"teamid": 221304,
+"modelid": 2,
+"difficulty": 213,
+"hero_index_b": 20132,
+"hero_index_m": 20131,
+"hero_index_f": 20130
+},
+{
+"teamid": 221305,
+"modelid": 2,
+"difficulty": 213,
+"hero_index_b": 20232,
+"hero_index_m": 20231,
+"hero_index_f": 20230
+},
+{
+"teamid": 221306,
+"modelid": 2,
+"difficulty": 213,
+"hero_index_b": 20253,
+"hero_index_m": 20252,
+"hero_index_f": 20251
+},
+{
+"teamid": 221307,
+"modelid": 2,
+"difficulty": 213,
+"hero_index_b": 20268,
+"hero_index_m": 20267,
+"hero_index_f": 20266
+},
+{
+"teamid": 221308,
+"modelid": 2,
+"difficulty": 213,
+"hero_index_b": 20283,
+"hero_index_m": 20282,
+"hero_index_f": 20281
+},
+{
+"teamid": 230401,
+"modelid": 2,
+"difficulty": 304,
+"hero_index_b": 20316,
+"hero_index_m": 20315,
+"hero_index_f": 20314
+},
+{
+"teamid": 230402,
+"modelid": 2,
+"difficulty": 304,
+"hero_index_b": 20338,
+"hero_index_m": 20337,
+"hero_index_f": 20336
+},
+{
+"teamid": 230403,
+"modelid": 2,
+"difficulty": 304,
+"hero_index_b": 20359,
+"hero_index_m": 20358,
+"hero_index_f": 20357
+},
+{
+"teamid": 230404,
+"modelid": 2,
+"difficulty": 304,
+"hero_index_b": 20379,
+"hero_index_m": 20378,
+"hero_index_f": 20377
+},
+{
+"teamid": 230405,
+"modelid": 2,
+"difficulty": 304,
+"hero_index_b": 20396,
+"hero_index_m": 20395,
+"hero_index_f": 20394
+},
+{
+"teamid": 230406,
+"modelid": 2,
+"difficulty": 304,
+"hero_index_b": 20416,
+"hero_index_m": 20415,
+"hero_index_f": 20414
+},
+{
+"teamid": 230701,
+"modelid": 2,
+"difficulty": 307,
+"hero_index_b": 20313,
+"hero_index_m": 20312,
+"hero_index_f": 20311
+},
+{
+"teamid": 230702,
+"modelid": 2,
+"difficulty": 307,
+"hero_index_b": 20313,
+"hero_index_m": 20335,
+"hero_index_f": 20334
+},
+{
+"teamid": 230703,
+"modelid": 2,
+"difficulty": 307,
+"hero_index_b": 20356,
+"hero_index_m": 20311,
+"hero_index_f": 20312
+},
+{
+"teamid": 230704,
+"modelid": 2,
+"difficulty": 307,
+"hero_index_b": 20376,
+"hero_index_m": 20375,
+"hero_index_f": 20374
+},
+{
+"teamid": 230705,
+"modelid": 2,
+"difficulty": 307,
+"hero_index_b": 20393,
+"hero_index_m": 20392,
+"hero_index_f": 20391
+},
+{
+"teamid": 230706,
+"modelid": 2,
+"difficulty": 307,
+"hero_index_b": 20413,
+"hero_index_m": 20374,
+"hero_index_f": 20412
+},
+{
+"teamid": 230707,
+"modelid": 2,
+"difficulty": 307,
+"hero_index_b": 20435,
+"hero_index_m": 20434,
+"hero_index_f": 20433
+},
+{
+"teamid": 230201,
+"modelid": 2,
+"difficulty": 302,
+"hero_index_b": 20310,
+"hero_index_m": 20309,
+"hero_index_f": 20308
+},
+{
+"teamid": 230202,
+"modelid": 2,
+"difficulty": 302,
+"hero_index_b": 20333,
+"hero_index_m": 20332,
+"hero_index_f": 20331
+},
+{
+"teamid": 230203,
+"modelid": 2,
+"difficulty": 302,
+"hero_index_b": 20355,
+"hero_index_m": 20354,
+"hero_index_f": 20353
+},
+{
+"teamid": 230204,
+"modelid": 2,
+"difficulty": 302,
+"hero_index_b": 20373,
+"hero_index_m": 20372,
+"hero_index_f": 20371
+},
+{
+"teamid": 230205,
+"modelid": 2,
+"difficulty": 302,
+"hero_index_b": 20411,
+"hero_index_m": 20410,
+"hero_index_f": 20409
+},
+{
+"teamid": 230206,
+"modelid": 2,
+"difficulty": 302,
+"hero_index_b": 20432,
+"hero_index_m": 20431,
+"hero_index_f": 20410
+},
+{
+"teamid": 231201,
+"modelid": 2,
+"difficulty": 312,
+"hero_index_b": 20307,
+"hero_index_m": 20306,
+"hero_index_f": 20305
+},
+{
+"teamid": 231202,
+"modelid": 2,
+"difficulty": 312,
+"hero_index_b": 20330,
+"hero_index_m": 20329,
+"hero_index_f": 20328
+},
+{
+"teamid": 231203,
+"modelid": 2,
+"difficulty": 312,
+"hero_index_b": 20330,
+"hero_index_m": 20352,
+"hero_index_f": 20351
+},
+{
+"teamid": 231204,
+"modelid": 2,
+"difficulty": 312,
+"hero_index_b": 20305,
+"hero_index_m": 20370,
+"hero_index_f": 20369
+},
+{
+"teamid": 231205,
+"modelid": 2,
+"difficulty": 312,
+"hero_index_b": 20390,
+"hero_index_m": 20389,
+"hero_index_f": 20388
+},
+{
+"teamid": 231206,
+"modelid": 2,
+"difficulty": 312,
+"hero_index_b": 20430,
+"hero_index_m": 20429,
+"hero_index_f": 20428
+},
+{
+"teamid": 230501,
+"modelid": 2,
+"difficulty": 305,
+"hero_index_b": 20304,
+"hero_index_m": 20303,
+"hero_index_f": 20302
+},
+{
+"teamid": 230502,
+"modelid": 2,
+"difficulty": 305,
+"hero_index_b": 20327,
+"hero_index_m": 20326,
+"hero_index_f": 20325
+},
+{
+"teamid": 230503,
+"modelid": 2,
+"difficulty": 305,
+"hero_index_b": 20350,
+"hero_index_m": 20349,
+"hero_index_f": 20348
+},
+{
+"teamid": 230504,
+"modelid": 2,
+"difficulty": 305,
+"hero_index_b": 20368,
+"hero_index_m": 20367,
+"hero_index_f": 20366
+},
+{
+"teamid": 230505,
+"modelid": 2,
+"difficulty": 305,
+"hero_index_b": 20325,
+"hero_index_m": 20387,
+"hero_index_f": 20386
+},
+{
+"teamid": 230506,
+"modelid": 2,
+"difficulty": 305,
+"hero_index_b": 20408,
+"hero_index_m": 20407,
+"hero_index_f": 20406
+},
+{
+"teamid": 230507,
+"modelid": 2,
+"difficulty": 305,
+"hero_index_b": 20427,
+"hero_index_m": 20426,
+"hero_index_f": 20408
+},
+{
+"teamid": 231001,
+"modelid": 2,
+"difficulty": 310,
+"hero_index_b": 20301,
+"hero_index_m": 20300,
+"hero_index_f": 20299
+},
+{
+"teamid": 231002,
+"modelid": 2,
+"difficulty": 310,
+"hero_index_b": 20324,
+"hero_index_m": 20323,
+"hero_index_f": 20322
+},
+{
+"teamid": 231003,
+"modelid": 2,
+"difficulty": 310,
+"hero_index_b": 20347,
+"hero_index_m": 20346,
+"hero_index_f": 20345
+},
+{
+"teamid": 231004,
+"modelid": 2,
+"difficulty": 310,
+"hero_index_b": 20365,
+"hero_index_m": 20364,
+"hero_index_f": 20363
+},
+{
+"teamid": 231005,
+"modelid": 2,
+"difficulty": 310,
+"hero_index_b": 20385,
+"hero_index_m": 20384,
+"hero_index_f": 20383
+},
+{
+"teamid": 231006,
+"modelid": 2,
+"difficulty": 310,
+"hero_index_b": 20405,
+"hero_index_m": 20404,
+"hero_index_f": 20403
+},
+{
+"teamid": 231007,
+"modelid": 2,
+"difficulty": 310,
+"hero_index_b": 20425,
+"hero_index_m": 20424,
+"hero_index_f": 20423
+},
+{
+"teamid": 231501,
+"modelid": 2,
+"difficulty": 315,
+"hero_index_b": 20298,
+"hero_index_m": 20297,
+"hero_index_f": 20296
+},
+{
+"teamid": 231502,
+"modelid": 2,
+"difficulty": 315,
+"hero_index_b": 20321,
+"hero_index_m": 20320,
+"hero_index_f": 20319
+},
+{
+"teamid": 231503,
+"modelid": 2,
+"difficulty": 315,
+"hero_index_b": 20344,
+"hero_index_m": 20343,
+"hero_index_f": 20342
+},
+{
+"teamid": 231504,
+"modelid": 2,
+"difficulty": 315,
+"hero_index_b": 20402,
+"hero_index_m": 20401,
+"hero_index_f": 20400
+},
+{
+"teamid": 231505,
+"modelid": 2,
+"difficulty": 315,
+"hero_index_b": 20422,
+"hero_index_m": 20421,
+"hero_index_f": 20420
+},
+{
+"teamid": 231301,
+"modelid": 2,
+"difficulty": 313,
+"hero_index_b": 20295,
+"hero_index_m": 20294,
+"hero_index_f": 20293
+},
+{
+"teamid": 231302,
+"modelid": 2,
+"difficulty": 313,
+"hero_index_b": 20318,
+"hero_index_m": 20295,
+"hero_index_f": 20317
+},
+{
+"teamid": 231303,
+"modelid": 2,
+"difficulty": 313,
+"hero_index_b": 20341,
+"hero_index_m": 20340,
+"hero_index_f": 20339
+},
+{
+"teamid": 231304,
+"modelid": 2,
+"difficulty": 313,
+"hero_index_b": 20362,
+"hero_index_m": 20361,
+"hero_index_f": 20360
+},
+{
+"teamid": 231305,
+"modelid": 2,
+"difficulty": 313,
+"hero_index_b": 20382,
+"hero_index_m": 20381,
+"hero_index_f": 20380
+},
+{
+"teamid": 231306,
+"modelid": 2,
+"difficulty": 313,
+"hero_index_b": 20399,
+"hero_index_m": 20398,
+"hero_index_f": 20397
+},
+{
+"teamid": 231307,
+"modelid": 2,
+"difficulty": 313,
+"hero_index_b": 20419,
+"hero_index_m": 20418,
+"hero_index_f": 20417
+},
+{
+"teamid": 250401,
+"modelid": 2,
+"difficulty": 504,
+"hero_index_b": 20171,
+"hero_index_m": 20170,
+"hero_index_f": 20169
+},
+{
+"teamid": 250402,
+"modelid": 2,
+"difficulty": 504,
+"hero_index_b": 20192,
+"hero_index_m": 20191,
+"hero_index_f": 20190
+},
+{
+"teamid": 250403,
+"modelid": 2,
+"difficulty": 504,
+"hero_index_b": 20480,
+"hero_index_m": 20479,
+"hero_index_f": 20478
+},
+{
+"teamid": 250404,
+"modelid": 2,
+"difficulty": 504,
+"hero_index_b": 20498,
+"hero_index_m": 20497,
+"hero_index_f": 20496
+},
+{
+"teamid": 250405,
+"modelid": 2,
+"difficulty": 504,
+"hero_index_b": 20459,
+"hero_index_m": 20458,
+"hero_index_f": 20457
+},
+{
+"teamid": 250406,
+"modelid": 2,
+"difficulty": 504,
+"hero_index_b": 20556,
+"hero_index_m": 20555,
+"hero_index_f": 20554
+},
+{
+"teamid": 250407,
+"modelid": 2,
+"difficulty": 504,
+"hero_index_b": 20571,
+"hero_index_m": 20570,
+"hero_index_f": 20569
+},
+{
+"teamid": 250408,
+"modelid": 2,
+"difficulty": 504,
+"hero_index_b": 20497,
+"hero_index_m": 20592,
+"hero_index_f": 20591
+},
+{
+"teamid": 250701,
+"modelid": 2,
+"difficulty": 507,
+"hero_index_b": 20168,
+"hero_index_m": 20167,
+"hero_index_f": 20166
+},
+{
+"teamid": 250702,
+"modelid": 2,
+"difficulty": 507,
+"hero_index_b": 20456,
+"hero_index_m": 20455,
+"hero_index_f": 20454
+},
+{
+"teamid": 250703,
+"modelid": 2,
+"difficulty": 507,
+"hero_index_b": 20166,
+"hero_index_m": 20477,
+"hero_index_f": 20476
+},
+{
+"teamid": 250704,
+"modelid": 2,
+"difficulty": 507,
+"hero_index_b": 20495,
+"hero_index_m": 20494,
+"hero_index_f": 20493
+},
+{
+"teamid": 250705,
+"modelid": 2,
+"difficulty": 507,
+"hero_index_b": 20553,
+"hero_index_m": 20552,
+"hero_index_f": 20551
+},
+{
+"teamid": 250706,
+"modelid": 2,
+"difficulty": 507,
+"hero_index_b": 20568,
+"hero_index_m": 20567,
+"hero_index_f": 20566
+},
+{
+"teamid": 250707,
+"modelid": 2,
+"difficulty": 507,
+"hero_index_b": 20590,
+"hero_index_m": 20589,
+"hero_index_f": 20588
+},
+{
+"teamid": 250201,
+"modelid": 2,
+"difficulty": 502,
+"hero_index_b": 20165,
+"hero_index_m": 20164,
+"hero_index_f": 20163
+},
+{
+"teamid": 250202,
+"modelid": 2,
+"difficulty": 502,
+"hero_index_b": 20189,
+"hero_index_m": 20188,
+"hero_index_f": 20187
+},
+{
+"teamid": 250203,
+"modelid": 2,
+"difficulty": 502,
+"hero_index_b": 20453,
+"hero_index_m": 20452,
+"hero_index_f": 20451
+},
+{
+"teamid": 250204,
+"modelid": 2,
+"difficulty": 502,
+"hero_index_b": 20475,
+"hero_index_m": 20474,
+"hero_index_f": 20473
+},
+{
+"teamid": 250205,
+"modelid": 2,
+"difficulty": 502,
+"hero_index_b": 20492,
+"hero_index_m": 20491,
+"hero_index_f": 20451
+},
+{
+"teamid": 250206,
+"modelid": 2,
+"difficulty": 502,
+"hero_index_b": 20511,
+"hero_index_m": 20510,
+"hero_index_f": 20509
+},
+{
+"teamid": 250207,
+"modelid": 2,
+"difficulty": 502,
+"hero_index_b": 20587,
+"hero_index_m": 20586,
+"hero_index_f": 20585
+},
+{
+"teamid": 251201,
+"modelid": 2,
+"difficulty": 512,
+"hero_index_b": 20162,
+"hero_index_m": 20161,
+"hero_index_f": 20160
+},
+{
+"teamid": 251202,
+"modelid": 2,
+"difficulty": 512,
+"hero_index_b": 20186,
+"hero_index_m": 20185,
+"hero_index_f": 20184
+},
+{
+"teamid": 251203,
+"modelid": 2,
+"difficulty": 512,
+"hero_index_b": 20450,
+"hero_index_m": 20449,
+"hero_index_f": 20448
+},
+{
+"teamid": 251204,
+"modelid": 2,
+"difficulty": 512,
+"hero_index_b": 20472,
+"hero_index_m": 20471,
+"hero_index_f": 20470
+},
+{
+"teamid": 251205,
+"modelid": 2,
+"difficulty": 512,
+"hero_index_b": 20184,
+"hero_index_m": 20508,
+"hero_index_f": 20507
+},
+{
+"teamid": 251206,
+"modelid": 2,
+"difficulty": 512,
+"hero_index_b": 20550,
+"hero_index_m": 20549,
+"hero_index_f": 20548
+},
+{
+"teamid": 251207,
+"modelid": 2,
+"difficulty": 512,
+"hero_index_b": 20186,
+"hero_index_m": 20565,
+"hero_index_f": 20564
+},
+{
+"teamid": 251208,
+"modelid": 2,
+"difficulty": 512,
+"hero_index_b": 20584,
+"hero_index_m": 20583,
+"hero_index_f": 20582
+},
+{
+"teamid": 250501,
+"modelid": 2,
+"difficulty": 505,
+"hero_index_b": 20159,
+"hero_index_m": 20158,
+"hero_index_f": 20157
+},
+{
+"teamid": 250502,
+"modelid": 2,
+"difficulty": 505,
+"hero_index_b": 20183,
+"hero_index_m": 20182,
+"hero_index_f": 20181
+},
+{
+"teamid": 250503,
+"modelid": 2,
+"difficulty": 505,
+"hero_index_b": 20447,
+"hero_index_m": 20446,
+"hero_index_f": 20445
+},
+{
+"teamid": 250504,
+"modelid": 2,
+"difficulty": 505,
+"hero_index_b": 20469,
+"hero_index_m": 20159,
+"hero_index_f": 20468
+},
+{
+"teamid": 250505,
+"modelid": 2,
+"difficulty": 505,
+"hero_index_b": 20490,
+"hero_index_m": 20489,
+"hero_index_f": 20488
+},
+{
+"teamid": 250506,
+"modelid": 2,
+"difficulty": 505,
+"hero_index_b": 20447,
+"hero_index_m": 20506,
+"hero_index_f": 20505
+},
+{
+"teamid": 250507,
+"modelid": 2,
+"difficulty": 505,
+"hero_index_b": 20547,
+"hero_index_m": 20546,
+"hero_index_f": 20545
+},
+{
+"teamid": 250508,
+"modelid": 2,
+"difficulty": 505,
+"hero_index_b": 20581,
+"hero_index_m": 20580,
+"hero_index_f": 20579
+},
+{
+"teamid": 251001,
+"modelid": 2,
+"difficulty": 510,
+"hero_index_b": 20156,
+"hero_index_m": 20155,
+"hero_index_f": 20154
+},
+{
+"teamid": 251002,
+"modelid": 2,
+"difficulty": 510,
+"hero_index_b": 20180,
+"hero_index_m": 20179,
+"hero_index_f": 20178
+},
+{
+"teamid": 251003,
+"modelid": 2,
+"difficulty": 510,
+"hero_index_b": 20444,
+"hero_index_m": 20443,
+"hero_index_f": 20442
+},
+{
+"teamid": 251004,
+"modelid": 2,
+"difficulty": 510,
+"hero_index_b": 20467,
+"hero_index_m": 20466,
+"hero_index_f": 20465
+},
+{
+"teamid": 251005,
+"modelid": 2,
+"difficulty": 510,
+"hero_index_b": 20156,
+"hero_index_m": 20466,
+"hero_index_f": 20487
+},
+{
+"teamid": 251006,
+"modelid": 2,
+"difficulty": 510,
+"hero_index_b": 20504,
+"hero_index_m": 20503,
+"hero_index_f": 20502
+},
+{
+"teamid": 251007,
+"modelid": 2,
+"difficulty": 510,
+"hero_index_b": 20544,
+"hero_index_m": 20543,
+"hero_index_f": 20542
+},
+{
+"teamid": 251008,
+"modelid": 2,
+"difficulty": 510,
+"hero_index_b": 20563,
+"hero_index_m": 20544,
+"hero_index_f": 20562
+},
+{
+"teamid": 251009,
+"modelid": 2,
+"difficulty": 510,
+"hero_index_b": 20578,
+"hero_index_m": 20577,
+"hero_index_f": 20442
+},
+{
+"teamid": 251501,
+"modelid": 2,
+"difficulty": 515,
+"hero_index_b": 20153,
+"hero_index_m": 20152,
+"hero_index_f": 20151
+},
+{
+"teamid": 251502,
+"modelid": 2,
+"difficulty": 515,
+"hero_index_b": 20177,
+"hero_index_m": 20176,
+"hero_index_f": 20175
+},
+{
+"teamid": 251503,
+"modelid": 2,
+"difficulty": 515,
+"hero_index_b": 20441,
+"hero_index_m": 20440,
+"hero_index_f": 20439
+},
+{
+"teamid": 251504,
+"modelid": 2,
+"difficulty": 515,
+"hero_index_b": 20464,
+"hero_index_m": 20439,
+"hero_index_f": 20463
+},
+{
+"teamid": 251505,
+"modelid": 2,
+"difficulty": 515,
+"hero_index_b": 20486,
+"hero_index_m": 20485,
+"hero_index_f": 20484
+},
+{
+"teamid": 251506,
+"modelid": 2,
+"difficulty": 515,
+"hero_index_b": 20501,
+"hero_index_m": 20500,
+"hero_index_f": 20499
+},
+{
+"teamid": 251507,
+"modelid": 2,
+"difficulty": 515,
+"hero_index_b": 20541,
+"hero_index_m": 20540,
+"hero_index_f": 20539
+},
+{
+"teamid": 251508,
+"modelid": 2,
+"difficulty": 515,
+"hero_index_b": 20561,
+"hero_index_m": 20560,
+"hero_index_f": 20559
+},
+{
+"teamid": 251509,
+"modelid": 2,
+"difficulty": 515,
+"hero_index_b": 20576,
+"hero_index_m": 20575,
+"hero_index_f": 20574
+},
+{
+"teamid": 251301,
+"modelid": 2,
+"difficulty": 513,
+"hero_index_b": 20150,
+"hero_index_m": 20149,
+"hero_index_f": 20148
+},
+{
+"teamid": 251302,
+"modelid": 2,
+"difficulty": 513,
+"hero_index_b": 20174,
+"hero_index_m": 20173,
+"hero_index_f": 20172
+},
+{
+"teamid": 251303,
+"modelid": 2,
+"difficulty": 513,
+"hero_index_b": 20438,
+"hero_index_m": 20437,
+"hero_index_f": 20436
+},
+{
+"teamid": 251304,
+"modelid": 2,
+"difficulty": 513,
+"hero_index_b": 20462,
+"hero_index_m": 20461,
+"hero_index_f": 20460
+},
+{
+"teamid": 251305,
+"modelid": 2,
+"difficulty": 513,
+"hero_index_b": 20483,
+"hero_index_m": 20482,
+"hero_index_f": 20481
+},
+{
+"teamid": 251306,
+"modelid": 2,
+"difficulty": 513,
+"hero_index_b": 20481,
+"hero_index_m": 20461,
+"hero_index_f": 20436
+},
+{
+"teamid": 251307,
+"modelid": 2,
+"difficulty": 513,
+"hero_index_b": 20538,
+"hero_index_m": 20537,
+"hero_index_f": 20536
+},
+{
+"teamid": 251308,
+"modelid": 2,
+"difficulty": 513,
+"hero_index_b": 20558,
+"hero_index_m": 20536,
+"hero_index_f": 20557
+},
+{
+"teamid": 251309,
+"modelid": 2,
+"difficulty": 513,
+"hero_index_b": 20573,
+"hero_index_m": 20572,
+"hero_index_f": 20148
+},
+{
+"teamid": 240401,
+"modelid": 2,
+"difficulty": 404,
+"hero_index_b": 20616,
+"hero_index_m": 20615,
+"hero_index_f": 20614
+},
+{
+"teamid": 240402,
+"modelid": 2,
+"difficulty": 404,
+"hero_index_b": 20535,
+"hero_index_m": 20534,
+"hero_index_f": 20533
+},
+{
+"teamid": 240403,
+"modelid": 2,
+"difficulty": 404,
+"hero_index_b": 20639,
+"hero_index_m": 20638,
+"hero_index_f": 20637
+},
+{
+"teamid": 240404,
+"modelid": 2,
+"difficulty": 404,
+"hero_index_b": 20658,
+"hero_index_m": 20657,
+"hero_index_f": 20656
+},
+{
+"teamid": 240405,
+"modelid": 2,
+"difficulty": 404,
+"hero_index_b": 20535,
+"hero_index_m": 20534,
+"hero_index_f": 20533
+},
+{
+"teamid": 240406,
+"modelid": 2,
+"difficulty": 404,
+"hero_index_b": 20694,
+"hero_index_m": 20693,
+"hero_index_f": 20692
+},
+{
+"teamid": 240701,
+"modelid": 2,
+"difficulty": 407,
+"hero_index_b": 20613,
+"hero_index_m": 20612,
+"hero_index_f": 20611
+},
+{
+"teamid": 240702,
+"modelid": 2,
+"difficulty": 407,
+"hero_index_b": 20532,
+"hero_index_m": 20531,
+"hero_index_f": 20530
+},
+{
+"teamid": 240703,
+"modelid": 2,
+"difficulty": 407,
+"hero_index_b": 20636,
+"hero_index_m": 20635,
+"hero_index_f": 20634
+},
+{
+"teamid": 240704,
+"modelid": 2,
+"difficulty": 407,
+"hero_index_b": 20655,
+"hero_index_m": 20654,
+"hero_index_f": 20653
+},
+{
+"teamid": 240705,
+"modelid": 2,
+"difficulty": 407,
+"hero_index_b": 20691,
+"hero_index_m": 20690,
+"hero_index_f": 20689
+},
+{
+"teamid": 240201,
+"modelid": 2,
+"difficulty": 402,
+"hero_index_b": 20610,
+"hero_index_m": 20609,
+"hero_index_f": 20608
+},
+{
+"teamid": 240202,
+"modelid": 2,
+"difficulty": 402,
+"hero_index_b": 20529,
+"hero_index_m": 20528,
+"hero_index_f": 20527
+},
+{
+"teamid": 240203,
+"modelid": 2,
+"difficulty": 402,
+"hero_index_b": 20633,
+"hero_index_m": 20632,
+"hero_index_f": 20631
+},
+{
+"teamid": 240204,
+"modelid": 2,
+"difficulty": 402,
+"hero_index_b": 20688,
+"hero_index_m": 20687,
+"hero_index_f": 20686
+},
+{
+"teamid": 241201,
+"modelid": 2,
+"difficulty": 412,
+"hero_index_b": 20607,
+"hero_index_m": 20606,
+"hero_index_f": 20605
+},
+{
+"teamid": 241202,
+"modelid": 2,
+"difficulty": 412,
+"hero_index_b": 20526,
+"hero_index_m": 20525,
+"hero_index_f": 20524
+},
+{
+"teamid": 241203,
+"modelid": 2,
+"difficulty": 412,
+"hero_index_b": 20630,
+"hero_index_m": 20629,
+"hero_index_f": 20628
+},
+{
+"teamid": 241204,
+"modelid": 2,
+"difficulty": 412,
+"hero_index_b": 20652,
+"hero_index_m": 20651,
+"hero_index_f": 20650
+},
+{
+"teamid": 241205,
+"modelid": 2,
+"difficulty": 412,
+"hero_index_b": 20526,
+"hero_index_m": 20672,
+"hero_index_f": 20671
+},
+{
+"teamid": 241206,
+"modelid": 2,
+"difficulty": 412,
+"hero_index_b": 20685,
+"hero_index_m": 20684,
+"hero_index_f": 20683
+},
+{
+"teamid": 240501,
+"modelid": 2,
+"difficulty": 405,
+"hero_index_b": 20604,
+"hero_index_m": 20603,
+"hero_index_f": 20602
+},
+{
+"teamid": 240502,
+"modelid": 2,
+"difficulty": 405,
+"hero_index_b": 20523,
+"hero_index_m": 20522,
+"hero_index_f": 20521
+},
+{
+"teamid": 240503,
+"modelid": 2,
+"difficulty": 405,
+"hero_index_b": 20627,
+"hero_index_m": 20626,
+"hero_index_f": 20625
+},
+{
+"teamid": 240504,
+"modelid": 2,
+"difficulty": 405,
+"hero_index_b": 20649,
+"hero_index_m": 20648,
+"hero_index_f": 20647
+},
+{
+"teamid": 240505,
+"modelid": 2,
+"difficulty": 405,
+"hero_index_b": 20670,
+"hero_index_m": 20669,
+"hero_index_f": 20668
+},
+{
+"teamid": 240506,
+"modelid": 2,
+"difficulty": 405,
+"hero_index_b": 20682,
+"hero_index_m": 20521,
+"hero_index_f": 20681
+},
+{
+"teamid": 241001,
+"modelid": 2,
+"difficulty": 410,
+"hero_index_b": 20601,
+"hero_index_m": 20600,
+"hero_index_f": 20599
+},
+{
+"teamid": 241002,
+"modelid": 2,
+"difficulty": 410,
+"hero_index_b": 20520,
+"hero_index_m": 20519,
+"hero_index_f": 20518
+},
+{
+"teamid": 241003,
+"modelid": 2,
+"difficulty": 410,
+"hero_index_b": 20624,
+"hero_index_m": 20623,
+"hero_index_f": 20622
+},
+{
+"teamid": 241004,
+"modelid": 2,
+"difficulty": 410,
+"hero_index_b": 20646,
+"hero_index_m": 20645,
+"hero_index_f": 20644
+},
+{
+"teamid": 241005,
+"modelid": 2,
+"difficulty": 410,
+"hero_index_b": 20667,
+"hero_index_m": 20666,
+"hero_index_f": 20665
+},
+{
+"teamid": 241006,
+"modelid": 2,
+"difficulty": 410,
+"hero_index_b": 20680,
+"hero_index_m": 20679,
+"hero_index_f": 20678
+},
+{
+"teamid": 241501,
+"modelid": 2,
+"difficulty": 415,
+"hero_index_b": 20598,
+"hero_index_m": 20597,
+"hero_index_f": 20596
+},
+{
+"teamid": 241502,
+"modelid": 2,
+"difficulty": 415,
+"hero_index_b": 20517,
+"hero_index_m": 20516,
+"hero_index_f": 20515
+},
+{
+"teamid": 241503,
+"modelid": 2,
+"difficulty": 415,
+"hero_index_b": 20621,
+"hero_index_m": 20620,
+"hero_index_f": 20515
+},
+{
+"teamid": 241504,
+"modelid": 2,
+"difficulty": 415,
+"hero_index_b": 20643,
+"hero_index_m": 20642,
+"hero_index_f": 20641
+},
+{
+"teamid": 241505,
+"modelid": 2,
+"difficulty": 415,
+"hero_index_b": 20664,
+"hero_index_m": 20663,
+"hero_index_f": 20662
+},
+{
+"teamid": 241506,
+"modelid": 2,
+"difficulty": 415,
+"hero_index_b": 20664,
+"hero_index_m": 20677,
+"hero_index_f": 20676
+},
+{
+"teamid": 241301,
+"modelid": 2,
+"difficulty": 413,
+"hero_index_b": 20595,
+"hero_index_m": 20594,
+"hero_index_f": 20593
+},
+{
+"teamid": 241302,
+"modelid": 2,
+"difficulty": 413,
+"hero_index_b": 20514,
+"hero_index_m": 20513,
+"hero_index_f": 20512
+},
+{
+"teamid": 241303,
+"modelid": 2,
+"difficulty": 413,
+"hero_index_b": 20619,
+"hero_index_m": 20618,
+"hero_index_f": 20617
+},
+{
+"teamid": 241304,
+"modelid": 2,
+"difficulty": 413,
+"hero_index_b": 20514,
+"hero_index_m": 20640,
+"hero_index_f": 20512
+},
+{
+"teamid": 241305,
+"modelid": 2,
+"difficulty": 413,
+"hero_index_b": 20661,
+"hero_index_m": 20660,
+"hero_index_f": 20659
+},
+{
+"teamid": 241306,
+"modelid": 2,
+"difficulty": 413,
+"hero_index_b": 20675,
+"hero_index_m": 20674,
+"hero_index_f": 20673
+},
+{
+"teamid": 6110401,
+"modelid": 6,
+"difficulty": 1104,
+"hero_index_b": 60001,
+"hero_index_m": 0,
+"hero_index_f": 0
+},
+{
+"teamid": 6110801,
+"modelid": 6,
+"difficulty": 1108,
+"hero_index_b": 60002,
+"hero_index_m": 0,
+"hero_index_f": 0
+},
+{
+"teamid": 6111101,
+"modelid": 6,
+"difficulty": 1111,
+"hero_index_b": 60003,
+"hero_index_m": 60004,
+"hero_index_f": 0
+},
+{
+"teamid": 6120301,
+"modelid": 6,
+"difficulty": 1203,
+"hero_index_b": 60005,
+"hero_index_m": 60005,
+"hero_index_f": 0
+},
+{
+"teamid": 6120701,
+"modelid": 6,
+"difficulty": 1207,
+"hero_index_b": 60006,
+"hero_index_m": 60006,
+"hero_index_f": 0
+},
+{
+"teamid": 6121101,
+"modelid": 6,
+"difficulty": 1211,
+"hero_index_b": 60007,
+"hero_index_m": 60008,
+"hero_index_f": 0
+},
+{
+"teamid": 6130301,
+"modelid": 6,
+"difficulty": 1303,
+"hero_index_b": 60009,
+"hero_index_m": 60009,
+"hero_index_f": 0
+},
+{
+"teamid": 6130701,
+"modelid": 6,
+"difficulty": 1307,
+"hero_index_b": 60010,
+"hero_index_m": 60010,
+"hero_index_f": 0
+},
+{
+"teamid": 6131101,
+"modelid": 6,
+"difficulty": 1311,
+"hero_index_b": 60011,
+"hero_index_m": 60011,
+"hero_index_f": 0
+},
+{
+"teamid": 6140301,
+"modelid": 6,
+"difficulty": 1403,
+"hero_index_b": 60012,
+"hero_index_m": 60012,
+"hero_index_f": 0
+},
+{
+"teamid": 6140701,
+"modelid": 6,
+"difficulty": 1407,
+"hero_index_b": 60013,
+"hero_index_m": 60013,
+"hero_index_f": 0
+},
+{
+"teamid": 6141101,
+"modelid": 6,
+"difficulty": 1411,
+"hero_index_b": 60014,
+"hero_index_m": 60014,
+"hero_index_f": 0
+},
+{
+"teamid": 6150401,
+"modelid": 6,
+"difficulty": 1504,
+"hero_index_b": 60015,
+"hero_index_m": 60016,
+"hero_index_f": 0
+},
+{
+"teamid": 6150701,
+"modelid": 6,
+"difficulty": 1507,
+"hero_index_b": 60017,
+"hero_index_m": 60018,
+"hero_index_f": 0
+},
+{
+"teamid": 6151001,
+"modelid": 6,
+"difficulty": 1510,
+"hero_index_b": 60019,
+"hero_index_m": 60020,
+"hero_index_f": 0
+},
+{
+"teamid": 6151401,
+"modelid": 6,
+"difficulty": 1514,
+"hero_index_b": 60021,
+"hero_index_m": 60022,
+"hero_index_f": 0
+},
+{
+"teamid": 6160401,
+"modelid": 6,
+"difficulty": 1604,
+"hero_index_b": 60023,
+"hero_index_m": 60024,
+"hero_index_f": 0
+},
+{
+"teamid": 6160701,
+"modelid": 6,
+"difficulty": 1607,
+"hero_index_b": 60025,
+"hero_index_m": 60026,
+"hero_index_f": 0
+},
+{
+"teamid": 6161001,
+"modelid": 6,
+"difficulty": 1610,
+"hero_index_b": 60027,
+"hero_index_m": 60028,
+"hero_index_f": 0
+},
+{
+"teamid": 6161401,
+"modelid": 6,
+"difficulty": 1614,
+"hero_index_b": 60029,
+"hero_index_m": 60030,
+"hero_index_f": 0
+},
+{
+"teamid": 6170201,
+"modelid": 6,
+"difficulty": 1702,
+"hero_index_b": 60031,
+"hero_index_m": 60032,
+"hero_index_f": 0
+},
+{
+"teamid": 6170701,
+"modelid": 6,
+"difficulty": 1707,
+"hero_index_b": 60033,
+"hero_index_m": 60034,
+"hero_index_f": 0
+},
+{
+"teamid": 6171201,
+"modelid": 6,
+"difficulty": 1712,
+"hero_index_b": 60035,
+"hero_index_m": 60036,
+"hero_index_f": 0
+},
+{
+"teamid": 6171501,
+"modelid": 6,
+"difficulty": 1715,
+"hero_index_b": 60037,
+"hero_index_m": 60038,
+"hero_index_f": 0
+},
+{
+"teamid": 6180301,
+"modelid": 6,
+"difficulty": 1803,
+"hero_index_b": 60039,
+"hero_index_m": 60040,
+"hero_index_f": 0
+},
+{
+"teamid": 6180601,
+"modelid": 6,
+"difficulty": 1806,
+"hero_index_b": 60041,
+"hero_index_m": 60042,
+"hero_index_f": 0
+},
+{
+"teamid": 6180801,
+"modelid": 6,
+"difficulty": 1808,
+"hero_index_b": 60043,
+"hero_index_m": 60044,
+"hero_index_f": 0
+},
+{
+"teamid": 6180901,
+"modelid": 6,
+"difficulty": 1809,
+"hero_index_b": 60045,
+"hero_index_m": 60046,
+"hero_index_f": 0
+},
+{
+"teamid": 6181101,
+"modelid": 6,
+"difficulty": 1811,
+"hero_index_b": 60047,
+"hero_index_m": 60048,
+"hero_index_f": 0
+},
+{
+"teamid": 6181301,
+"modelid": 6,
+"difficulty": 1813,
+"hero_index_b": 60049,
+"hero_index_m": 60050,
+"hero_index_f": 0
+},
+{
+"teamid": 6181401,
+"modelid": 6,
+"difficulty": 1814,
+"hero_index_b": 60051,
+"hero_index_m": 60052,
+"hero_index_f": 0
+},
+{
+"teamid": 6190301,
+"modelid": 6,
+"difficulty": 1903,
+"hero_index_b": 60053,
+"hero_index_m": 60054,
+"hero_index_f": 0
+},
+{
+"teamid": 6190801,
+"modelid": 6,
+"difficulty": 1908,
+"hero_index_b": 60055,
+"hero_index_m": 60056,
+"hero_index_f": 0
+},
+{
+"teamid": 6191001,
+"modelid": 6,
+"difficulty": 1910,
+"hero_index_b": 60057,
+"hero_index_m": 60076,
+"hero_index_f": 0
+},
+{
+"teamid": 6191101,
+"modelid": 6,
+"difficulty": 1911,
+"hero_index_b": 60058,
+"hero_index_m": 60059,
+"hero_index_f": 0
+},
+{
+"teamid": 6200301,
+"modelid": 6,
+"difficulty": 2003,
+"hero_index_b": 60060,
+"hero_index_m": 60061,
+"hero_index_f": 0
+},
+{
+"teamid": 6200401,
+"modelid": 6,
+"difficulty": 2004,
+"hero_index_b": 60062,
+"hero_index_m": 60063,
+"hero_index_f": 0
+},
+{
+"teamid": 6200601,
+"modelid": 6,
+"difficulty": 2006,
+"hero_index_b": 60064,
+"hero_index_m": 60065,
+"hero_index_f": 0
+},
+{
+"teamid": 6200801,
+"modelid": 6,
+"difficulty": 2008,
+"hero_index_b": 60066,
+"hero_index_m": 60067,
+"hero_index_f": 0
+},
+{
+"teamid": 6200901,
+"modelid": 6,
+"difficulty": 2009,
+"hero_index_b": 60068,
+"hero_index_m": 60069,
+"hero_index_f": 0
+},
+{
+"teamid": 6201101,
+"modelid": 6,
+"difficulty": 2011,
+"hero_index_b": 60070,
+"hero_index_m": 60071,
+"hero_index_f": 0
+},
+{
+"teamid": 6201301,
+"modelid": 6,
+"difficulty": 2013,
+"hero_index_b": 60072,
+"hero_index_m": 60073,
+"hero_index_f": 0
+},
+{
+"teamid": 6201401,
+"modelid": 6,
+"difficulty": 2014,
+"hero_index_b": 60074,
+"hero_index_m": 60075,
+"hero_index_f": 0
+},
+{
+"teamid": 77001,
+"modelid": 7,
+"difficulty": 1,
+"hero_index_b": 701002,
+"hero_index_m": 701001,
+"hero_index_f": 701001
+},
+{
+"teamid": 77002,
+"modelid": 7,
+"difficulty": 2,
+"hero_index_b": 701002,
+"hero_index_m": 701001,
+"hero_index_f": 701001
+},
+{
+"teamid": 77003,
+"modelid": 7,
+"difficulty": 3,
+"hero_index_b": 703003,
+"hero_index_m": 703002,
+"hero_index_f": 703001
+},
+{
+"teamid": 77004,
+"modelid": 7,
+"difficulty": 4,
+"hero_index_b": 704003,
+"hero_index_m": 704002,
+"hero_index_f": 704001
+},
+{
+"teamid": 77005,
+"modelid": 7,
+"difficulty": 5,
+"hero_index_b": 705003,
+"hero_index_m": 705002,
+"hero_index_f": 705001
+},
+{
+"teamid": 77006,
+"modelid": 7,
+"difficulty": 6,
+"hero_index_b": 706003,
+"hero_index_m": 706002,
+"hero_index_f": 706001
+},
+{
+"teamid": 77007,
+"modelid": 7,
+"difficulty": 7,
+"hero_index_b": 707003,
+"hero_index_m": 707002,
+"hero_index_f": 707001
+},
+{
+"teamid": 77008,
+"modelid": 7,
+"difficulty": 8,
+"hero_index_b": 708003,
+"hero_index_m": 708002,
+"hero_index_f": 708001
+},
+{
+"teamid": 77009,
+"modelid": 7,
+"difficulty": 9,
+"hero_index_b": 709003,
+"hero_index_m": 709002,
+"hero_index_f": 709001
+},
+{
+"teamid": 77010,
+"modelid": 7,
+"difficulty": 10,
+"hero_index_b": 710003,
+"hero_index_m": 710002,
+"hero_index_f": 710001
+},
+{
+"teamid": 41001,
+"modelid": 4,
+"difficulty": 1,
+"hero_index_b": 40002,
+"hero_index_m": 40001,
+"hero_index_f": 0
+},
+{
+"teamid": 41002,
+"modelid": 4,
+"difficulty": 1,
+"hero_index_b": 40004,
+"hero_index_m": 40003,
+"hero_index_f": 0
+},
+{
+"teamid": 41003,
+"modelid": 4,
+"difficulty": 1,
+"hero_index_b": 40011,
+"hero_index_m": 40003,
+"hero_index_f": 0
+},
+{
+"teamid": 41004,
+"modelid": 4,
+"difficulty": 1,
+"hero_index_b": 40006,
+"hero_index_m": 40005,
+"hero_index_f": 0
+},
+{
+"teamid": 41005,
+"modelid": 4,
+"difficulty": 1,
+"hero_index_b": 40008,
+"hero_index_m": 40007,
+"hero_index_f": 0
+},
+{
+"teamid": 41006,
+"modelid": 4,
+"difficulty": 1,
+"hero_index_b": 40010,
+"hero_index_m": 40009,
+"hero_index_f": 0
+},
+{
+"teamid": 41007,
+"modelid": 4,
+"difficulty": 1,
+"hero_index_b": 40012,
+"hero_index_m": 40011,
+"hero_index_f": 0
+},
+{
+"teamid": 41008,
+"modelid": 4,
+"difficulty": 1,
+"hero_index_b": 40014,
+"hero_index_m": 40013,
+"hero_index_f": 0
+},
+{
+"teamid": 42001,
+"modelid": 4,
+"difficulty": 2,
+"hero_index_b": 40015,
+"hero_index_m": 40022,
+"hero_index_f": 0
+},
+{
+"teamid": 42002,
+"modelid": 4,
+"difficulty": 2,
+"hero_index_b": 40017,
+"hero_index_m": 40016,
+"hero_index_f": 0
+},
+{
+"teamid": 42003,
+"modelid": 4,
+"difficulty": 2,
+"hero_index_b": 40019,
+"hero_index_m": 40018,
+"hero_index_f": 0
+},
+{
+"teamid": 42004,
+"modelid": 4,
+"difficulty": 2,
+"hero_index_b": 40021,
+"hero_index_m": 40020,
+"hero_index_f": 0
+},
+{
+"teamid": 42005,
+"modelid": 4,
+"difficulty": 2,
+"hero_index_b": 40023,
+"hero_index_m": 40022,
+"hero_index_f": 0
+},
+{
+"teamid": 42006,
+"modelid": 4,
+"difficulty": 2,
+"hero_index_b": 40025,
+"hero_index_m": 40024,
+"hero_index_f": 0
+},
+{
+"teamid": 43001,
+"modelid": 4,
+"difficulty": 3,
+"hero_index_b": 40028,
+"hero_index_m": 40027,
+"hero_index_f": 40026
+},
+{
+"teamid": 43002,
+"modelid": 4,
+"difficulty": 3,
+"hero_index_b": 40031,
+"hero_index_m": 40030,
+"hero_index_f": 40029
+},
+{
+"teamid": 43003,
+"modelid": 4,
+"difficulty": 3,
+"hero_index_b": 40038,
+"hero_index_m": 40035,
+"hero_index_f": 40034
+},
+{
+"teamid": 43004,
+"modelid": 4,
+"difficulty": 3,
+"hero_index_b": 40038,
+"hero_index_m": 40037,
+"hero_index_f": 40036
+},
+{
+"teamid": 43005,
+"modelid": 4,
+"difficulty": 3,
+"hero_index_b": 40033,
+"hero_index_m": 40035,
+"hero_index_f": 40032
+},
+{
+"teamid": 43006,
+"modelid": 4,
+"difficulty": 3,
+"hero_index_b": 40041,
+"hero_index_m": 40040,
+"hero_index_f": 40039
+},
+{
+"teamid": 43007,
+"modelid": 4,
+"difficulty": 3,
+"hero_index_b": 40044,
+"hero_index_m": 40043,
+"hero_index_f": 40042
+},
+{
+"teamid": 43008,
+"modelid": 4,
+"difficulty": 3,
+"hero_index_b": 40047,
+"hero_index_m": 40046,
+"hero_index_f": 40045
+},
+{
+"teamid": 44001,
+"modelid": 4,
+"difficulty": 4,
+"hero_index_b": 40050,
+"hero_index_m": 40049,
+"hero_index_f": 40048
+},
+{
+"teamid": 44002,
+"modelid": 4,
+"difficulty": 4,
+"hero_index_b": 40053,
+"hero_index_m": 40052,
+"hero_index_f": 40051
+},
+{
+"teamid": 44003,
+"modelid": 4,
+"difficulty": 4,
+"hero_index_b": 40056,
+"hero_index_m": 40055,
+"hero_index_f": 40054
+},
+{
+"teamid": 44004,
+"modelid": 4,
+"difficulty": 4,
+"hero_index_b": 40059,
+"hero_index_m": 40058,
+"hero_index_f": 40057
+},
+{
+"teamid": 44005,
+"modelid": 4,
+"difficulty": 4,
+"hero_index_b": 40062,
+"hero_index_m": 40061,
+"hero_index_f": 40060
+},
+{
+"teamid": 44006,
+"modelid": 4,
+"difficulty": 4,
+"hero_index_b": 40065,
+"hero_index_m": 40064,
+"hero_index_f": 40063
+},
+{
+"teamid": 44007,
+"modelid": 4,
+"difficulty": 4,
+"hero_index_b": 40068,
+"hero_index_m": 40067,
+"hero_index_f": 40066
+},
+{
+"teamid": 45001,
+"modelid": 4,
+"difficulty": 5,
+"hero_index_b": 40071,
+"hero_index_m": 40070,
+"hero_index_f": 40069
+},
+{
+"teamid": 45002,
+"modelid": 4,
+"difficulty": 5,
+"hero_index_b": 40074,
+"hero_index_m": 40073,
+"hero_index_f": 40072
+},
+{
+"teamid": 46001,
+"modelid": 4,
+"difficulty": 6,
+"hero_index_b": 40077,
+"hero_index_m": 40076,
+"hero_index_f": 40075
+},
+{
+"teamid": 46002,
+"modelid": 4,
+"difficulty": 6,
+"hero_index_b": 40080,
+"hero_index_m": 40079,
+"hero_index_f": 40078
+},
+{
+"teamid": 91001,
+"modelid": 9,
+"difficulty": 1,
+"hero_index_b": 10168,
+"hero_index_m": 10167,
+"hero_index_f": 0
+},
+{
+"teamid": 92001,
+"modelid": 9,
+"difficulty": 2,
+"hero_index_b": 10170,
+"hero_index_m": 10169,
+"hero_index_f": 0
+},
+{
+"teamid": 93001,
+"modelid": 9,
+"difficulty": 3,
+"hero_index_b": 10172,
+"hero_index_m": 10171,
+"hero_index_f": 0
+},
+{
+"teamid": 94001,
+"modelid": 9,
+"difficulty": 4,
+"hero_index_b": 10174,
+"hero_index_m": 10173,
+"hero_index_f": 0
+},
+{
+"teamid": 95001,
+"modelid": 9,
+"difficulty": 5,
+"hero_index_b": 10176,
+"hero_index_m": 10175,
+"hero_index_f": 0
+},
+{
+"teamid": 96001,
+"modelid": 9,
+"difficulty": 6,
+"hero_index_b": 10178,
+"hero_index_m": 10177,
+"hero_index_f": 0
+},
+{
+"teamid": 813001,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813004,
+"hero_index_m": 813003,
+"hero_index_f": 813002
+},
+{
+"teamid": 813002,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813007,
+"hero_index_m": 813006,
+"hero_index_f": 813005
+},
+{
+"teamid": 813003,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813010,
+"hero_index_m": 813009,
+"hero_index_f": 813008
+},
+{
+"teamid": 813004,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813013,
+"hero_index_m": 813012,
+"hero_index_f": 813011
+},
+{
+"teamid": 813005,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813016,
+"hero_index_m": 813015,
+"hero_index_f": 813014
+},
+{
+"teamid": 813006,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813019,
+"hero_index_m": 813018,
+"hero_index_f": 813017
+},
+{
+"teamid": 813007,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813022,
+"hero_index_m": 813021,
+"hero_index_f": 813020
+},
+{
+"teamid": 813008,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813025,
+"hero_index_m": 813024,
+"hero_index_f": 813023
+},
+{
+"teamid": 813009,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813028,
+"hero_index_m": 813027,
+"hero_index_f": 813026
+},
+{
+"teamid": 813010,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813031,
+"hero_index_m": 813030,
+"hero_index_f": 813029
+},
+{
+"teamid": 813011,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813034,
+"hero_index_m": 813033,
+"hero_index_f": 813032
+},
+{
+"teamid": 813012,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813037,
+"hero_index_m": 813036,
+"hero_index_f": 813035
+},
+{
+"teamid": 813013,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813040,
+"hero_index_m": 813039,
+"hero_index_f": 813038
+},
+{
+"teamid": 813014,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813043,
+"hero_index_m": 813042,
+"hero_index_f": 813041
+},
+{
+"teamid": 813015,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813046,
+"hero_index_m": 813045,
+"hero_index_f": 813044
+},
+{
+"teamid": 813016,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813049,
+"hero_index_m": 813048,
+"hero_index_f": 813047
+},
+{
+"teamid": 813017,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813052,
+"hero_index_m": 813051,
+"hero_index_f": 813050
+},
+{
+"teamid": 813018,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813055,
+"hero_index_m": 813054,
+"hero_index_f": 813053
+},
+{
+"teamid": 813019,
+"modelid": 8,
+"difficulty": 13,
+"hero_index_b": 813058,
+"hero_index_m": 813057,
+"hero_index_f": 813056
+},
+{
+"teamid": 812001,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812061,
+"hero_index_m": 812060,
+"hero_index_f": 812059
+},
+{
+"teamid": 812002,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812064,
+"hero_index_m": 812063,
+"hero_index_f": 812062
+},
+{
+"teamid": 812003,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812067,
+"hero_index_m": 812066,
+"hero_index_f": 812065
+},
+{
+"teamid": 812004,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812070,
+"hero_index_m": 812069,
+"hero_index_f": 812068
+},
+{
+"teamid": 812005,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812073,
+"hero_index_m": 812072,
+"hero_index_f": 812071
+},
+{
+"teamid": 812006,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812076,
+"hero_index_m": 812075,
+"hero_index_f": 812074
+},
+{
+"teamid": 812007,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812079,
+"hero_index_m": 812078,
+"hero_index_f": 812077
+},
+{
+"teamid": 812008,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812082,
+"hero_index_m": 812081,
+"hero_index_f": 812080
+},
+{
+"teamid": 812009,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812085,
+"hero_index_m": 812084,
+"hero_index_f": 812083
+},
+{
+"teamid": 812010,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812088,
+"hero_index_m": 812087,
+"hero_index_f": 812086
+},
+{
+"teamid": 812011,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812091,
+"hero_index_m": 812090,
+"hero_index_f": 812089
+},
+{
+"teamid": 812012,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812094,
+"hero_index_m": 812093,
+"hero_index_f": 812092
+},
+{
+"teamid": 812013,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812097,
+"hero_index_m": 812096,
+"hero_index_f": 812095
+},
+{
+"teamid": 812014,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812100,
+"hero_index_m": 812099,
+"hero_index_f": 812098
+},
+{
+"teamid": 812015,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812103,
+"hero_index_m": 812102,
+"hero_index_f": 812101
+},
+{
+"teamid": 812016,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812106,
+"hero_index_m": 812105,
+"hero_index_f": 812104
+},
+{
+"teamid": 812017,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812109,
+"hero_index_m": 812108,
+"hero_index_f": 812107
+},
+{
+"teamid": 812018,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812112,
+"hero_index_m": 812111,
+"hero_index_f": 812110
+},
+{
+"teamid": 812019,
+"modelid": 8,
+"difficulty": 12,
+"hero_index_b": 812115,
+"hero_index_m": 812114,
+"hero_index_f": 812113
+},
+{
+"teamid": 811001,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811118,
+"hero_index_m": 811117,
+"hero_index_f": 811116
+},
+{
+"teamid": 811002,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811121,
+"hero_index_m": 811120,
+"hero_index_f": 811119
+},
+{
+"teamid": 811003,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811124,
+"hero_index_m": 811123,
+"hero_index_f": 811122
+},
+{
+"teamid": 811004,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811127,
+"hero_index_m": 811126,
+"hero_index_f": 811125
+},
+{
+"teamid": 811005,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811130,
+"hero_index_m": 811129,
+"hero_index_f": 811128
+},
+{
+"teamid": 811006,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811133,
+"hero_index_m": 811132,
+"hero_index_f": 811131
+},
+{
+"teamid": 811007,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811136,
+"hero_index_m": 811135,
+"hero_index_f": 811134
+},
+{
+"teamid": 811008,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811139,
+"hero_index_m": 811138,
+"hero_index_f": 811137
+},
+{
+"teamid": 811009,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811142,
+"hero_index_m": 811141,
+"hero_index_f": 811140
+},
+{
+"teamid": 811010,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811145,
+"hero_index_m": 811144,
+"hero_index_f": 811143
+},
+{
+"teamid": 811011,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811148,
+"hero_index_m": 811147,
+"hero_index_f": 811146
+},
+{
+"teamid": 811012,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811151,
+"hero_index_m": 811150,
+"hero_index_f": 811149
+},
+{
+"teamid": 811013,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811154,
+"hero_index_m": 811153,
+"hero_index_f": 811152
+},
+{
+"teamid": 811014,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811157,
+"hero_index_m": 811156,
+"hero_index_f": 811155
+},
+{
+"teamid": 811015,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811160,
+"hero_index_m": 811159,
+"hero_index_f": 811158
+},
+{
+"teamid": 811016,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811163,
+"hero_index_m": 811162,
+"hero_index_f": 811161
+},
+{
+"teamid": 811017,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811166,
+"hero_index_m": 811165,
+"hero_index_f": 811164
+},
+{
+"teamid": 811018,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811169,
+"hero_index_m": 811168,
+"hero_index_f": 811167
+},
+{
+"teamid": 811019,
+"modelid": 8,
+"difficulty": 11,
+"hero_index_b": 811172,
+"hero_index_m": 811171,
+"hero_index_f": 811170
+},
+{
+"teamid": 810001,
+"modelid": 8,
+"difficulty": 10,
+"hero_index_b": 810175,
+"hero_index_m": 810174,
+"hero_index_f": 810173
+},
+{
+"teamid": 810002,
+"modelid": 8,
+"difficulty": 10,
+"hero_index_b": 810178,
+"hero_index_m": 810177,
+"hero_index_f": 810176
+},
+{
+"teamid": 810003,
+"modelid": 8,
+"difficulty": 10,
+"hero_index_b": 810181,
+"hero_index_m": 810180,
+"hero_index_f": 810179
+},
+{
+"teamid": 810004,
+"modelid": 8,
+"difficulty": 10,
+"hero_index_b": 810184,
+"hero_index_m": 810183,
+"hero_index_f": 810182
+},
+{
+"teamid": 810005,
+"modelid": 8,
+"difficulty": 10,
+"hero_index_b": 810187,
+"hero_index_m": 810186,
+"hero_index_f": 810185
+},
+{
+"teamid": 810006,
+"modelid": 8,
+"difficulty": 10,
+"hero_index_b": 810190,
+"hero_index_m": 810189,
+"hero_index_f": 810188
+},
+{
+"teamid": 809001,
+"modelid": 8,
+"difficulty": 9,
+"hero_index_b": 809193,
+"hero_index_m": 809192,
+"hero_index_f": 809191
+},
+{
+"teamid": 809002,
+"modelid": 8,
+"difficulty": 9,
+"hero_index_b": 809196,
+"hero_index_m": 809195,
+"hero_index_f": 809194
+},
+{
+"teamid": 809003,
+"modelid": 8,
+"difficulty": 9,
+"hero_index_b": 809199,
+"hero_index_m": 809198,
+"hero_index_f": 809197
+},
+{
+"teamid": 809004,
+"modelid": 8,
+"difficulty": 9,
+"hero_index_b": 809202,
+"hero_index_m": 809201,
+"hero_index_f": 809200
+},
+{
+"teamid": 809005,
+"modelid": 8,
+"difficulty": 9,
+"hero_index_b": 809205,
+"hero_index_m": 809204,
+"hero_index_f": 809203
+},
+{
+"teamid": 809006,
+"modelid": 8,
+"difficulty": 9,
+"hero_index_b": 809208,
+"hero_index_m": 809207,
+"hero_index_f": 809206
+},
+{
+"teamid": 808001,
+"modelid": 8,
+"difficulty": 8,
+"hero_index_b": 808211,
+"hero_index_m": 808210,
+"hero_index_f": 808209
+},
+{
+"teamid": 808002,
+"modelid": 8,
+"difficulty": 8,
+"hero_index_b": 808214,
+"hero_index_m": 808213,
+"hero_index_f": 808212
+},
+{
+"teamid": 808003,
+"modelid": 8,
+"difficulty": 8,
+"hero_index_b": 808217,
+"hero_index_m": 808216,
+"hero_index_f": 808215
+},
+{
+"teamid": 808004,
+"modelid": 8,
+"difficulty": 8,
+"hero_index_b": 808220,
+"hero_index_m": 808219,
+"hero_index_f": 808218
+},
+{
+"teamid": 808005,
+"modelid": 8,
+"difficulty": 8,
+"hero_index_b": 808223,
+"hero_index_m": 808222,
+"hero_index_f": 808221
+},
+{
+"teamid": 808006,
+"modelid": 8,
+"difficulty": 8,
+"hero_index_b": 808226,
+"hero_index_m": 808225,
+"hero_index_f": 808224
+},
+{
+"teamid": 807001,
+"modelid": 8,
+"difficulty": 7,
+"hero_index_b": 807229,
+"hero_index_m": 807228,
+"hero_index_f": 807227
+},
+{
+"teamid": 807002,
+"modelid": 8,
+"difficulty": 7,
+"hero_index_b": 807232,
+"hero_index_m": 807231,
+"hero_index_f": 807230
+},
+{
+"teamid": 807003,
+"modelid": 8,
+"difficulty": 7,
+"hero_index_b": 807235,
+"hero_index_m": 807234,
+"hero_index_f": 807233
+},
+{
+"teamid": 807004,
+"modelid": 8,
+"difficulty": 7,
+"hero_index_b": 807238,
+"hero_index_m": 807237,
+"hero_index_f": 807236
+},
+{
+"teamid": 807005,
+"modelid": 8,
+"difficulty": 7,
+"hero_index_b": 807241,
+"hero_index_m": 807240,
+"hero_index_f": 807239
+},
+{
+"teamid": 807006,
+"modelid": 8,
+"difficulty": 7,
+"hero_index_b": 807244,
+"hero_index_m": 807243,
+"hero_index_f": 807242
+},
+{
+"teamid": 806001,
+"modelid": 8,
+"difficulty": 6,
+"hero_index_b": 806247,
+"hero_index_m": 806246,
+"hero_index_f": 806245
+},
+{
+"teamid": 806002,
+"modelid": 8,
+"difficulty": 6,
+"hero_index_b": 806250,
+"hero_index_m": 806249,
+"hero_index_f": 806248
+},
+{
+"teamid": 806003,
+"modelid": 8,
+"difficulty": 6,
+"hero_index_b": 806253,
+"hero_index_m": 806252,
+"hero_index_f": 806251
+},
+{
+"teamid": 806004,
+"modelid": 8,
+"difficulty": 6,
+"hero_index_b": 806256,
+"hero_index_m": 806255,
+"hero_index_f": 806254
+},
+{
+"teamid": 806005,
+"modelid": 8,
+"difficulty": 6,
+"hero_index_b": 806259,
+"hero_index_m": 806258,
+"hero_index_f": 806257
+},
+{
+"teamid": 806006,
+"modelid": 8,
+"difficulty": 6,
+"hero_index_b": 806262,
+"hero_index_m": 806261,
+"hero_index_f": 806260
+},
+{
+"teamid": 513001,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513265,
+"hero_index_m": 513264,
+"hero_index_f": 513263
+},
+{
+"teamid": 513002,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513268,
+"hero_index_m": 513267,
+"hero_index_f": 513266
+},
+{
+"teamid": 513003,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513271,
+"hero_index_m": 513270,
+"hero_index_f": 513269
+},
+{
+"teamid": 513004,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513274,
+"hero_index_m": 513273,
+"hero_index_f": 513272
+},
+{
+"teamid": 513005,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513277,
+"hero_index_m": 513276,
+"hero_index_f": 513275
+},
+{
+"teamid": 513006,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513280,
+"hero_index_m": 513279,
+"hero_index_f": 513278
+},
+{
+"teamid": 513007,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513283,
+"hero_index_m": 513282,
+"hero_index_f": 513281
+},
+{
+"teamid": 513008,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513286,
+"hero_index_m": 513285,
+"hero_index_f": 513284
+},
+{
+"teamid": 513009,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513289,
+"hero_index_m": 513288,
+"hero_index_f": 513287
+},
+{
+"teamid": 513010,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513292,
+"hero_index_m": 513291,
+"hero_index_f": 513290
+},
+{
+"teamid": 513011,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513295,
+"hero_index_m": 513294,
+"hero_index_f": 513293
+},
+{
+"teamid": 513012,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513298,
+"hero_index_m": 513297,
+"hero_index_f": 513296
+},
+{
+"teamid": 513013,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513301,
+"hero_index_m": 513300,
+"hero_index_f": 513299
+},
+{
+"teamid": 513014,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513304,
+"hero_index_m": 513303,
+"hero_index_f": 513302
+},
+{
+"teamid": 513015,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513307,
+"hero_index_m": 513306,
+"hero_index_f": 513305
+},
+{
+"teamid": 513016,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513310,
+"hero_index_m": 513309,
+"hero_index_f": 513308
+},
+{
+"teamid": 513017,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513313,
+"hero_index_m": 513312,
+"hero_index_f": 513311
+},
+{
+"teamid": 513018,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513316,
+"hero_index_m": 513315,
+"hero_index_f": 513314
+},
+{
+"teamid": 513019,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513319,
+"hero_index_m": 513318,
+"hero_index_f": 513317
+},
+{
+"teamid": 513020,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513322,
+"hero_index_m": 513321,
+"hero_index_f": 513320
+},
+{
+"teamid": 513021,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513325,
+"hero_index_m": 513324,
+"hero_index_f": 513323
+},
+{
+"teamid": 513022,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513328,
+"hero_index_m": 513327,
+"hero_index_f": 513326
+},
+{
+"teamid": 513023,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513331,
+"hero_index_m": 513330,
+"hero_index_f": 513329
+},
+{
+"teamid": 513024,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513334,
+"hero_index_m": 513333,
+"hero_index_f": 513332
+},
+{
+"teamid": 513025,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513337,
+"hero_index_m": 513336,
+"hero_index_f": 513335
+},
+{
+"teamid": 513026,
+"modelid": 5,
+"difficulty": 13,
+"hero_index_b": 513340,
+"hero_index_m": 513339,
+"hero_index_f": 513338
+},
+{
+"teamid": 512001,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512343,
+"hero_index_m": 512342,
+"hero_index_f": 512341
+},
+{
+"teamid": 512002,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512346,
+"hero_index_m": 512345,
+"hero_index_f": 512344
+},
+{
+"teamid": 512003,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512349,
+"hero_index_m": 512348,
+"hero_index_f": 512347
+},
+{
+"teamid": 512004,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512352,
+"hero_index_m": 512351,
+"hero_index_f": 512350
+},
+{
+"teamid": 512005,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512355,
+"hero_index_m": 512354,
+"hero_index_f": 512353
+},
+{
+"teamid": 512006,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512358,
+"hero_index_m": 512357,
+"hero_index_f": 512356
+},
+{
+"teamid": 512007,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512361,
+"hero_index_m": 512360,
+"hero_index_f": 512359
+},
+{
+"teamid": 512008,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512364,
+"hero_index_m": 512363,
+"hero_index_f": 512362
+},
+{
+"teamid": 512009,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512367,
+"hero_index_m": 512366,
+"hero_index_f": 512365
+},
+{
+"teamid": 512010,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512370,
+"hero_index_m": 512369,
+"hero_index_f": 512368
+},
+{
+"teamid": 512011,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512373,
+"hero_index_m": 512372,
+"hero_index_f": 512371
+},
+{
+"teamid": 512012,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512376,
+"hero_index_m": 512375,
+"hero_index_f": 512374
+},
+{
+"teamid": 512013,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512379,
+"hero_index_m": 512378,
+"hero_index_f": 512377
+},
+{
+"teamid": 512014,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512382,
+"hero_index_m": 512381,
+"hero_index_f": 512380
+},
+{
+"teamid": 512015,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512385,
+"hero_index_m": 512384,
+"hero_index_f": 512383
+},
+{
+"teamid": 512016,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512388,
+"hero_index_m": 512387,
+"hero_index_f": 512386
+},
+{
+"teamid": 512017,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512391,
+"hero_index_m": 512390,
+"hero_index_f": 512389
+},
+{
+"teamid": 512018,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512394,
+"hero_index_m": 512393,
+"hero_index_f": 512392
+},
+{
+"teamid": 512019,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512397,
+"hero_index_m": 512396,
+"hero_index_f": 512395
+},
+{
+"teamid": 512020,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512400,
+"hero_index_m": 512399,
+"hero_index_f": 512398
+},
+{
+"teamid": 512021,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512403,
+"hero_index_m": 512402,
+"hero_index_f": 512401
+},
+{
+"teamid": 512022,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512406,
+"hero_index_m": 512405,
+"hero_index_f": 512404
+},
+{
+"teamid": 512023,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512409,
+"hero_index_m": 512408,
+"hero_index_f": 512407
+},
+{
+"teamid": 512024,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512412,
+"hero_index_m": 512411,
+"hero_index_f": 512410
+},
+{
+"teamid": 512025,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512415,
+"hero_index_m": 512414,
+"hero_index_f": 512413
+},
+{
+"teamid": 512026,
+"modelid": 5,
+"difficulty": 12,
+"hero_index_b": 512418,
+"hero_index_m": 512417,
+"hero_index_f": 512416
+},
+{
+"teamid": 511001,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511421,
+"hero_index_m": 511420,
+"hero_index_f": 511419
+},
+{
+"teamid": 511002,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511424,
+"hero_index_m": 511423,
+"hero_index_f": 511422
+},
+{
+"teamid": 511003,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511427,
+"hero_index_m": 511426,
+"hero_index_f": 511425
+},
+{
+"teamid": 511004,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511430,
+"hero_index_m": 511429,
+"hero_index_f": 511428
+},
+{
+"teamid": 511005,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511433,
+"hero_index_m": 511432,
+"hero_index_f": 511431
+},
+{
+"teamid": 511006,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511436,
+"hero_index_m": 511435,
+"hero_index_f": 511434
+},
+{
+"teamid": 511007,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511439,
+"hero_index_m": 511438,
+"hero_index_f": 511437
+},
+{
+"teamid": 511008,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511442,
+"hero_index_m": 511441,
+"hero_index_f": 511440
+},
+{
+"teamid": 511009,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511445,
+"hero_index_m": 511444,
+"hero_index_f": 511443
+},
+{
+"teamid": 511010,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511448,
+"hero_index_m": 511447,
+"hero_index_f": 511446
+},
+{
+"teamid": 511011,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511451,
+"hero_index_m": 511450,
+"hero_index_f": 511449
+},
+{
+"teamid": 511012,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511454,
+"hero_index_m": 511453,
+"hero_index_f": 511452
+},
+{
+"teamid": 511013,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511457,
+"hero_index_m": 511456,
+"hero_index_f": 511455
+},
+{
+"teamid": 511014,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511460,
+"hero_index_m": 511459,
+"hero_index_f": 511458
+},
+{
+"teamid": 511015,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511463,
+"hero_index_m": 511462,
+"hero_index_f": 511461
+},
+{
+"teamid": 511016,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511466,
+"hero_index_m": 511465,
+"hero_index_f": 511464
+},
+{
+"teamid": 511017,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511469,
+"hero_index_m": 511468,
+"hero_index_f": 511467
+},
+{
+"teamid": 511018,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511472,
+"hero_index_m": 511471,
+"hero_index_f": 511470
+},
+{
+"teamid": 511019,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511475,
+"hero_index_m": 511474,
+"hero_index_f": 511473
+},
+{
+"teamid": 511020,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511478,
+"hero_index_m": 511477,
+"hero_index_f": 511476
+},
+{
+"teamid": 511021,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511481,
+"hero_index_m": 511480,
+"hero_index_f": 511479
+},
+{
+"teamid": 511022,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511484,
+"hero_index_m": 511483,
+"hero_index_f": 511482
+},
+{
+"teamid": 511023,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511487,
+"hero_index_m": 511486,
+"hero_index_f": 511485
+},
+{
+"teamid": 511024,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511490,
+"hero_index_m": 511489,
+"hero_index_f": 511488
+},
+{
+"teamid": 511025,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511493,
+"hero_index_m": 511492,
+"hero_index_f": 511491
+},
+{
+"teamid": 511026,
+"modelid": 5,
+"difficulty": 11,
+"hero_index_b": 511496,
+"hero_index_m": 511495,
+"hero_index_f": 511494
+},
+{
+"teamid": 510001,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510499,
+"hero_index_m": 510498,
+"hero_index_f": 510497
+},
+{
+"teamid": 510002,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510502,
+"hero_index_m": 510501,
+"hero_index_f": 510500
+},
+{
+"teamid": 510003,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510505,
+"hero_index_m": 510504,
+"hero_index_f": 510503
+},
+{
+"teamid": 510004,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510508,
+"hero_index_m": 510507,
+"hero_index_f": 510506
+},
+{
+"teamid": 510005,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510511,
+"hero_index_m": 510510,
+"hero_index_f": 510509
+},
+{
+"teamid": 510006,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510514,
+"hero_index_m": 510513,
+"hero_index_f": 510512
+},
+{
+"teamid": 510007,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510517,
+"hero_index_m": 510516,
+"hero_index_f": 510515
+},
+{
+"teamid": 510008,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510520,
+"hero_index_m": 510519,
+"hero_index_f": 510518
+},
+{
+"teamid": 510009,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510523,
+"hero_index_m": 510522,
+"hero_index_f": 510521
+},
+{
+"teamid": 510010,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510526,
+"hero_index_m": 510525,
+"hero_index_f": 510524
+},
+{
+"teamid": 510011,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510529,
+"hero_index_m": 510528,
+"hero_index_f": 510527
+},
+{
+"teamid": 510012,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510532,
+"hero_index_m": 510531,
+"hero_index_f": 510530
+},
+{
+"teamid": 510013,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510535,
+"hero_index_m": 510534,
+"hero_index_f": 510533
+},
+{
+"teamid": 510014,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510538,
+"hero_index_m": 510537,
+"hero_index_f": 510536
+},
+{
+"teamid": 510015,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510541,
+"hero_index_m": 510540,
+"hero_index_f": 510539
+},
+{
+"teamid": 510016,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510544,
+"hero_index_m": 510543,
+"hero_index_f": 510542
+},
+{
+"teamid": 510017,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510547,
+"hero_index_m": 510546,
+"hero_index_f": 510545
+},
+{
+"teamid": 510018,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510550,
+"hero_index_m": 510549,
+"hero_index_f": 510548
+},
+{
+"teamid": 510019,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510553,
+"hero_index_m": 510552,
+"hero_index_f": 510551
+},
+{
+"teamid": 510020,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510556,
+"hero_index_m": 510555,
+"hero_index_f": 510554
+},
+{
+"teamid": 510021,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510559,
+"hero_index_m": 510558,
+"hero_index_f": 510557
+},
+{
+"teamid": 510022,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510562,
+"hero_index_m": 510561,
+"hero_index_f": 510560
+},
+{
+"teamid": 510023,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510565,
+"hero_index_m": 510564,
+"hero_index_f": 510563
+},
+{
+"teamid": 510024,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510568,
+"hero_index_m": 510567,
+"hero_index_f": 510566
+},
+{
+"teamid": 510025,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510571,
+"hero_index_m": 510570,
+"hero_index_f": 510569
+},
+{
+"teamid": 510026,
+"modelid": 5,
+"difficulty": 10,
+"hero_index_b": 510574,
+"hero_index_m": 510573,
+"hero_index_f": 510572
+},
+{
+"teamid": 509001,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509577,
+"hero_index_m": 509576,
+"hero_index_f": 509575
+},
+{
+"teamid": 509002,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509580,
+"hero_index_m": 509579,
+"hero_index_f": 509578
+},
+{
+"teamid": 509003,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509583,
+"hero_index_m": 509582,
+"hero_index_f": 509581
+},
+{
+"teamid": 509004,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509586,
+"hero_index_m": 509585,
+"hero_index_f": 509584
+},
+{
+"teamid": 509005,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509589,
+"hero_index_m": 509588,
+"hero_index_f": 509587
+},
+{
+"teamid": 509006,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509592,
+"hero_index_m": 509591,
+"hero_index_f": 509590
+},
+{
+"teamid": 509007,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509595,
+"hero_index_m": 509594,
+"hero_index_f": 509593
+},
+{
+"teamid": 509008,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509598,
+"hero_index_m": 509597,
+"hero_index_f": 509596
+},
+{
+"teamid": 509009,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509601,
+"hero_index_m": 509600,
+"hero_index_f": 509599
+},
+{
+"teamid": 509010,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509604,
+"hero_index_m": 509603,
+"hero_index_f": 509602
+},
+{
+"teamid": 509011,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509607,
+"hero_index_m": 509606,
+"hero_index_f": 509605
+},
+{
+"teamid": 509012,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509610,
+"hero_index_m": 509609,
+"hero_index_f": 509608
+},
+{
+"teamid": 508001,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508613,
+"hero_index_m": 508612,
+"hero_index_f": 508611
+},
+{
+"teamid": 508002,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508616,
+"hero_index_m": 508615,
+"hero_index_f": 508614
+},
+{
+"teamid": 508003,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508619,
+"hero_index_m": 508618,
+"hero_index_f": 508617
+},
+{
+"teamid": 508004,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508622,
+"hero_index_m": 508621,
+"hero_index_f": 508620
+},
+{
+"teamid": 508005,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508625,
+"hero_index_m": 508624,
+"hero_index_f": 508623
+},
+{
+"teamid": 508006,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508628,
+"hero_index_m": 508627,
+"hero_index_f": 508626
+},
+{
+"teamid": 508007,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508631,
+"hero_index_m": 508630,
+"hero_index_f": 508629
+},
+{
+"teamid": 508008,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508634,
+"hero_index_m": 508633,
+"hero_index_f": 508632
+},
+{
+"teamid": 508009,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508637,
+"hero_index_m": 508636,
+"hero_index_f": 508635
+},
+{
+"teamid": 508010,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508640,
+"hero_index_m": 508639,
+"hero_index_f": 508638
+},
+{
+"teamid": 508011,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508643,
+"hero_index_m": 508642,
+"hero_index_f": 508641
+},
+{
+"teamid": 508012,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508646,
+"hero_index_m": 508645,
+"hero_index_f": 508644
+},
+{
+"teamid": 507001,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507649,
+"hero_index_m": 507648,
+"hero_index_f": 507647
+},
+{
+"teamid": 507002,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507652,
+"hero_index_m": 507651,
+"hero_index_f": 507650
+},
+{
+"teamid": 507003,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507655,
+"hero_index_m": 507654,
+"hero_index_f": 507653
+},
+{
+"teamid": 507004,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507658,
+"hero_index_m": 507657,
+"hero_index_f": 507656
+},
+{
+"teamid": 507005,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507661,
+"hero_index_m": 507660,
+"hero_index_f": 507659
+},
+{
+"teamid": 507006,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507664,
+"hero_index_m": 507663,
+"hero_index_f": 507662
+},
+{
+"teamid": 507007,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507667,
+"hero_index_m": 507666,
+"hero_index_f": 507665
+},
+{
+"teamid": 507008,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507670,
+"hero_index_m": 507669,
+"hero_index_f": 507668
+},
+{
+"teamid": 507009,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507673,
+"hero_index_m": 507672,
+"hero_index_f": 507671
+},
+{
+"teamid": 507010,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507676,
+"hero_index_m": 507675,
+"hero_index_f": 507674
+},
+{
+"teamid": 507011,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507679,
+"hero_index_m": 507678,
+"hero_index_f": 507677
+},
+{
+"teamid": 507012,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507682,
+"hero_index_m": 507681,
+"hero_index_f": 507680
+},
+{
+"teamid": 506001,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506685,
+"hero_index_m": 506684,
+"hero_index_f": 506683
+},
+{
+"teamid": 506002,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506688,
+"hero_index_m": 506687,
+"hero_index_f": 506686
+},
+{
+"teamid": 506003,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506691,
+"hero_index_m": 506690,
+"hero_index_f": 506689
+},
+{
+"teamid": 506004,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506694,
+"hero_index_m": 506693,
+"hero_index_f": 506692
+},
+{
+"teamid": 506005,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506697,
+"hero_index_m": 506696,
+"hero_index_f": 506695
+},
+{
+"teamid": 506006,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506700,
+"hero_index_m": 506699,
+"hero_index_f": 506698
+},
+{
+"teamid": 506007,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506703,
+"hero_index_m": 506702,
+"hero_index_f": 506701
+},
+{
+"teamid": 506008,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506706,
+"hero_index_m": 506705,
+"hero_index_f": 506704
+},
+{
+"teamid": 506009,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506709,
+"hero_index_m": 506708,
+"hero_index_f": 506707
+},
+{
+"teamid": 506010,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506712,
+"hero_index_m": 506711,
+"hero_index_f": 506710
+},
+{
+"teamid": 506011,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506715,
+"hero_index_m": 506714,
+"hero_index_f": 506713
+},
+{
+"teamid": 506012,
+"modelid": 5,
+"difficulty": 6,
+"hero_index_b": 506718,
+"hero_index_m": 506717,
+"hero_index_f": 506716
+},
+{
+"teamid": 55001,
+"modelid": 5,
+"difficulty": 5,
+"hero_index_b": 50045,
+"hero_index_m": 50044,
+"hero_index_f": 50043
+},
+{
+"teamid": 55002,
+"modelid": 5,
+"difficulty": 5,
+"hero_index_b": 50048,
+"hero_index_m": 50047,
+"hero_index_f": 50046
+},
+{
+"teamid": 55003,
+"modelid": 5,
+"difficulty": 5,
+"hero_index_b": 50050,
+"hero_index_m": 50048,
+"hero_index_f": 50049
+},
+{
+"teamid": 55004,
+"modelid": 5,
+"difficulty": 5,
+"hero_index_b": 50047,
+"hero_index_m": 50052,
+"hero_index_f": 50051
+},
+{
+"teamid": 55005,
+"modelid": 5,
+"difficulty": 5,
+"hero_index_b": 50055,
+"hero_index_m": 50054,
+"hero_index_f": 50053
+},
+{
+"teamid": 55006,
+"modelid": 5,
+"difficulty": 5,
+"hero_index_b": 50058,
+"hero_index_m": 50057,
+"hero_index_f": 50056
+},
+{
+"teamid": 55007,
+"modelid": 5,
+"difficulty": 5,
+"hero_index_b": 50061,
+"hero_index_m": 50060,
+"hero_index_f": 50059
+},
+{
+"teamid": 55008,
+"modelid": 5,
+"difficulty": 5,
+"hero_index_b": 50064,
+"hero_index_m": 50063,
+"hero_index_f": 50062
+},
+{
+"teamid": 54001,
+"modelid": 5,
+"difficulty": 4,
+"hero_index_b": 50032,
+"hero_index_m": 50039,
+"hero_index_f": 0
+},
+{
+"teamid": 54002,
+"modelid": 5,
+"difficulty": 4,
+"hero_index_b": 50034,
+"hero_index_m": 50033,
+"hero_index_f": 0
+},
+{
+"teamid": 54003,
+"modelid": 5,
+"difficulty": 4,
+"hero_index_b": 50036,
+"hero_index_m": 50035,
+"hero_index_f": 0
+},
+{
+"teamid": 54004,
+"modelid": 5,
+"difficulty": 4,
+"hero_index_b": 50038,
+"hero_index_m": 50037,
+"hero_index_f": 0
+},
+{
+"teamid": 54005,
+"modelid": 5,
+"difficulty": 4,
+"hero_index_b": 50040,
+"hero_index_m": 50039,
+"hero_index_f": 0
+},
+{
+"teamid": 54006,
+"modelid": 5,
+"difficulty": 4,
+"hero_index_b": 50042,
+"hero_index_m": 50041,
+"hero_index_f": 0
+},
+{
+"teamid": 509013,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509613,
+"hero_index_m": 509612,
+"hero_index_f": 509611
+},
+{
+"teamid": 509014,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509616,
+"hero_index_m": 509615,
+"hero_index_f": 509614
+},
+{
+"teamid": 509015,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509619,
+"hero_index_m": 509618,
+"hero_index_f": 509617
+},
+{
+"teamid": 509016,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509622,
+"hero_index_m": 509621,
+"hero_index_f": 509620
+},
+{
+"teamid": 509017,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509625,
+"hero_index_m": 509624,
+"hero_index_f": 509623
+},
+{
+"teamid": 509018,
+"modelid": 5,
+"difficulty": 9,
+"hero_index_b": 509628,
+"hero_index_m": 509627,
+"hero_index_f": 509626
+},
+{
+"teamid": 508013,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508649,
+"hero_index_m": 508648,
+"hero_index_f": 508647
+},
+{
+"teamid": 508014,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508652,
+"hero_index_m": 508651,
+"hero_index_f": 508650
+},
+{
+"teamid": 508015,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508655,
+"hero_index_m": 508654,
+"hero_index_f": 508653
+},
+{
+"teamid": 508016,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508658,
+"hero_index_m": 508657,
+"hero_index_f": 508656
+},
+{
+"teamid": 508017,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508661,
+"hero_index_m": 508660,
+"hero_index_f": 508659
+},
+{
+"teamid": 508018,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508664,
+"hero_index_m": 508663,
+"hero_index_f": 508662
+},
+{
+"teamid": 508019,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508667,
+"hero_index_m": 508666,
+"hero_index_f": 508665
+},
+{
+"teamid": 508020,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508670,
+"hero_index_m": 508669,
+"hero_index_f": 508668
+},
+{
+"teamid": 508021,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508673,
+"hero_index_m": 508672,
+"hero_index_f": 508671
+},
+{
+"teamid": 508022,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508676,
+"hero_index_m": 508675,
+"hero_index_f": 508674
+},
+{
+"teamid": 508023,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508679,
+"hero_index_m": 508678,
+"hero_index_f": 508677
+},
+{
+"teamid": 508024,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508682,
+"hero_index_m": 508681,
+"hero_index_f": 508680
+},
+{
+"teamid": 508025,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508685,
+"hero_index_m": 508684,
+"hero_index_f": 508683
+},
+{
+"teamid": 508026,
+"modelid": 5,
+"difficulty": 8,
+"hero_index_b": 508688,
+"hero_index_m": 508687,
+"hero_index_f": 508686
+},
+{
+"teamid": 507013,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507685,
+"hero_index_m": 507484,
+"hero_index_f": 507683
+},
+{
+"teamid": 507014,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507688,
+"hero_index_m": 507687,
+"hero_index_f": 507686
+},
+{
+"teamid": 507015,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507691,
+"hero_index_m": 507690,
+"hero_index_f": 507689
+},
+{
+"teamid": 507016,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507694,
+"hero_index_m": 507693,
+"hero_index_f": 507692
+},
+{
+"teamid": 507017,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507697,
+"hero_index_m": 507696,
+"hero_index_f": 507695
+},
+{
+"teamid": 507018,
+"modelid": 5,
+"difficulty": 7,
+"hero_index_b": 507700,
+"hero_index_m": 507699,
+"hero_index_f": 507698
+}
+]

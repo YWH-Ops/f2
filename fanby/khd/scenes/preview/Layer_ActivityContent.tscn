@@ -1,0 +1,68 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_009.png" id="t1"]
+
+[node name="ActivityContent" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 572.0
+offset_bottom = 455.0
+[node name="scroll_view" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 572.0
+offset_bottom = 455.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="scroll_view"]
+layout_mode = 2
+custom_minimum_size = Vector2(574.0, 484.0)
+[node name="panel_content" type="Control" parent="scroll_view/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 284.0
+offset_right = 572.0
+offset_bottom = 484.0
+[node name="panel_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 572.0
+offset_bottom = 255.0
+[node name="img_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -0.5
+offset_right = 572.0
+offset_bottom = 54.5
+[node name="Image_3" type="NinePatchRect" parent="img_bg"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 12.0
+offset_right = 434.0
+offset_bottom = 52.0
+texture = ExtResource("t1")
+patch_margin_left = 18
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="lbl_title" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 11.5
+offset_right = 168.0
+offset_bottom = 52.5
+text = "INTRODUCE"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 55.0
+offset_right = 572.0
+offset_bottom = 255.0

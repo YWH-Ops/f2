@@ -1,0 +1,189 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/Radio_01.png" id="t1"]
+
+[node name="LanguageSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="panel_touch" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="listview" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 387.0
+offset_right = 420.0
+offset_bottom = 749.0
+clip_contents = true
+layout_mode = 0
+
+[node name="Inner" type="VBoxContainer" parent="listview"]
+layout_mode = 2
+custom_minimum_size = Vector2(200.0, 0)
+[node name="en" type="Control" parent="listview/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 60.0
+[node name="img_radio" type="TextureRect" parent="listview/Inner/en"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 14.0
+offset_right = 61.0
+offset_bottom = 46.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_code" type="Label" parent="listview/Inner/en"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 16.0
+offset_right = 131.0
+offset_bottom = 44.0
+text = "English"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="ru" type="Control" parent="listview/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 60.0
+offset_right = 200.0
+offset_bottom = 120.0
+[node name="img_radio" type="TextureRect" parent="listview/Inner/ru"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 14.0
+offset_right = 61.0
+offset_bottom = 46.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_code" type="Label" parent="listview/Inner/ru"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 16.0
+offset_right = 139.0
+offset_bottom = 44.0
+text = "Русский"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="zh" type="Control" parent="listview/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 120.0
+offset_right = 200.0
+offset_bottom = 180.0
+[node name="img_radio" type="TextureRect" parent="listview/Inner/zh"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 14.0
+offset_right = 61.0
+offset_bottom = 46.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_code" type="Label" parent="listview/Inner/zh"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 44.0
+text = "简体中文"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="zhT" type="Control" parent="listview/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 180.0
+offset_right = 200.0
+offset_bottom = 240.0
+[node name="img_radio" type="TextureRect" parent="listview/Inner/zhT"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 14.0
+offset_right = 61.0
+offset_bottom = 46.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_code" type="Label" parent="listview/Inner/zhT"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 44.0
+text = "繁體中文"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="ja" type="Control" parent="listview/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 240.0
+offset_right = 200.0
+offset_bottom = 300.0
+[node name="img_radio" type="TextureRect" parent="listview/Inner/ja"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 14.0
+offset_right = 61.0
+offset_bottom = 46.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_code" type="Label" parent="listview/Inner/ja"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 16.0
+offset_right = 114.0
+offset_bottom = 44.0
+text = "日本語"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="es" type="Control" parent="listview/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 300.0
+offset_right = 200.0
+offset_bottom = 360.0
+[node name="img_radio" type="TextureRect" parent="listview/Inner/es"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 14.0
+offset_right = 61.0
+offset_bottom = 46.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_code" type="Label" parent="listview/Inner/es"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 16.0
+offset_right = 134.0
+offset_bottom = 44.0
+text = "Español"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

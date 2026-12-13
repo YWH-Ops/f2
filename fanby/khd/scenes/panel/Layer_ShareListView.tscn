@@ -1,0 +1,35 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="ShareListView" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 200.0
+[node name="ListView" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+clip_contents = true
+layout_mode = 0
+
+[node name="Inner" type="VBoxContainer" parent="ListView"]
+layout_mode = 2
+custom_minimum_size = Vector2(200.0, 0)
+[node name="spr_arrow_up" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 0.0
+offset_right = 121.0
+offset_bottom = 16.0
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_arrow_down" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 184.0
+offset_right = 121.0
+offset_bottom = 200.0
+expand_mode = 1
+stretch_mode = 0

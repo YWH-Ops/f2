@@ -1,0 +1,219 @@
+[gd_scene load_steps=51 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/icon_drop.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/icon_drop_2.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/icon_share.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/icon_share_2.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/icon_mark.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/icon_mark_2.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/icon_guild_mark.png" id="t23"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/icon_guild_mark_2.png" id="t25"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t2")
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t4")
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t4")
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t4")
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t10")
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t15")
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t17")
+[sub_resource type="StyleBoxTexture" id="SB_18"]
+texture = ExtResource("t15")
+[sub_resource type="StyleBoxTexture" id="SB_19"]
+texture = ExtResource("t17")
+[sub_resource type="StyleBoxTexture" id="SB_20"]
+texture = ExtResource("t17")
+[sub_resource type="StyleBoxTexture" id="SB_21"]
+texture = ExtResource("t17")
+[sub_resource type="StyleBoxTexture" id="SB_22"]
+texture = ExtResource("t23")
+[sub_resource type="StyleBoxTexture" id="SB_24"]
+texture = ExtResource("t25")
+[sub_resource type="StyleBoxTexture" id="SB_26"]
+texture = ExtResource("t23")
+[sub_resource type="StyleBoxTexture" id="SB_27"]
+texture = ExtResource("t25")
+[sub_resource type="StyleBoxTexture" id="SB_28"]
+texture = ExtResource("t25")
+[sub_resource type="StyleBoxTexture" id="SB_29"]
+texture = ExtResource("t25")
+
+[node name="MapSelectDown" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 106.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 106.0
+[node name="btnDrop" type="Button" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 86.0
+offset_right = 80.0
+offset_bottom = 166.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+[node name="lblDrop" type="Label" parent="panel/btnDrop"]
+layout_mode = 0
+offset_left = 18.5
+offset_top = 49.0
+offset_right = 61.5
+offset_bottom = 81.0
+text = "Drop"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="btnCancel" type="Button" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 86.0
+offset_right = 80.0
+offset_bottom = 166.0
+theme_override_styles/normal = SubResource("SB_6")
+theme_override_styles/pressed = SubResource("SB_7")
+theme_override_styles/disabled = SubResource("SB_8")
+[node name="lblCancel" type="Label" parent="panel/btnCancel"]
+layout_mode = 0
+offset_left = 9.5
+offset_top = 48.0
+offset_right = 70.5
+offset_bottom = 82.0
+text = "Cancel"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="btnShare" type="Button" parent="panel"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 86.0
+offset_right = 160.0
+offset_bottom = 166.0
+theme_override_styles/normal = SubResource("SB_9")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_13")
+[node name="lblShare" type="Label" parent="panel/btnShare"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 48.0
+offset_right = 67.0
+offset_bottom = 82.0
+text = "Share"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="btnMark" type="Button" parent="panel"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 86.0
+offset_right = 240.0
+offset_bottom = 166.0
+theme_override_styles/normal = SubResource("SB_14")
+theme_override_styles/pressed = SubResource("SB_16")
+theme_override_styles/disabled = SubResource("SB_18")
+[node name="lblMark" type="Label" parent="panel/btnMark"]
+layout_mode = 0
+offset_left = 16.5
+offset_top = 49.0
+offset_right = 63.5
+offset_bottom = 81.0
+text = "Mark"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="btnUnmark" type="Button" parent="panel"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 86.0
+offset_right = 240.0
+offset_bottom = 166.0
+theme_override_styles/normal = SubResource("SB_19")
+theme_override_styles/pressed = SubResource("SB_20")
+theme_override_styles/disabled = SubResource("SB_21")
+[node name="lblUnmark" type="Label" parent="panel/btnUnmark"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 48.0
+offset_right = 76.0
+offset_bottom = 82.0
+text = "Unmark"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="btnGuildMark" type="Button" parent="panel"]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 86.0
+offset_right = 320.0
+offset_bottom = 166.0
+theme_override_styles/normal = SubResource("SB_22")
+theme_override_styles/pressed = SubResource("SB_24")
+theme_override_styles/disabled = SubResource("SB_26")
+[node name="lblGuildMark" type="Label" parent="panel/btnGuildMark"]
+layout_mode = 0
+offset_left = -8.5
+offset_top = 49.0
+offset_right = 88.5
+offset_bottom = 81.0
+text = "Guild Mark"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="btnGuildUnmark" type="Button" parent="panel"]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 86.0
+offset_right = 320.0
+offset_bottom = 166.0
+theme_override_styles/normal = SubResource("SB_27")
+theme_override_styles/pressed = SubResource("SB_28")
+theme_override_styles/disabled = SubResource("SB_29")
+[node name="lblGuildUnmark" type="Label" parent="panel/btnGuildUnmark"]
+layout_mode = 0
+offset_left = -21.0
+offset_top = 48.0
+offset_right = 101.0
+offset_bottom = 82.0
+text = "Guild Unmark"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2

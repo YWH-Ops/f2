@@ -1,0 +1,207 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Login_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_location.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t9"]
+
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="GuildMarkInputName" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 148.0
+offset_right = 546.0
+offset_bottom = 676.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 70
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="imgBgHeader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 149.0
+offset_right = 547.0
+offset_bottom = 206.0
+[node name="lblTitle" type="Label" parent="imgBgHeader"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 15.0
+offset_right = 289.0
+offset_bottom = 51.0
+text = "GUILD MARK"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 264.5
+offset_top = 233.5
+offset_right = 375.5
+offset_bottom = 272.5
+text = "TAG NAME"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBgName" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 277.0
+offset_right = 506.0
+offset_bottom = 326.0
+texture = ExtResource("t2")
+patch_margin_left = 15
+patch_margin_top = 9
+patch_margin_right = 2
+patch_margin_bottom = 10
+[node name="lblMark" type="Label" parent="."]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 364.5
+offset_right = 440.0
+offset_bottom = 403.5
+text = "MARKUP DESCRIPTION"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBgMark" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 413.0
+offset_right = 504.0
+offset_bottom = 462.0
+texture = ExtResource("t2")
+patch_margin_left = 15
+patch_margin_top = 9
+patch_margin_right = 2
+patch_margin_bottom = 10
+[node name="lblMarkTargetTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 498.0
+offset_right = 317.0
+offset_bottom = 526.0
+text = "Mark Target Land"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblMarkTarget" type="Label" parent="."]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 498.0
+offset_right = 353.0
+offset_bottom = 526.0
+text = "Lv.1"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgPosIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 499.0
+offset_right = 376.0
+offset_bottom = 521.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblPos" type="Label" parent="."]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 494.5
+offset_right = 479.0
+offset_bottom = 527.5
+text = "(1120,800)"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnCancel" type="Button" parent="."]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 581.0
+offset_right = 315.0
+offset_bottom = 639.0
+theme_override_styles/normal = SubResource("SB_4")
+theme_override_styles/pressed = SubResource("SB_6")
+theme_override_styles/disabled = SubResource("SB_8")
+text = "CANCEL"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnConfirm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 581.0
+offset_right = 509.0
+offset_bottom = 639.0
+theme_override_styles/normal = SubResource("SB_10")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_12")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="panelInputName" type="Control" parent="."]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 280.0
+offset_right = 500.0
+offset_bottom = 323.0
+[node name="panelInputDes" type="Control" parent="."]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 416.0
+offset_right = 497.0
+offset_bottom = 459.0

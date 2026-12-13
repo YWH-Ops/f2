@@ -1,0 +1,361 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_009.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_20.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_40.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_JD_01.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t6"]
+
+[node name="ArmySimpleUI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 400.0
+[node name="imgBgFrame" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 400.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 66
+patch_margin_right = 10
+patch_margin_bottom = 1
+[node name="imgTitleBg2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 597.0
+offset_bottom = 56.0
+[node name="lblTitle2" type="Label" parent="imgTitleBg2"]
+layout_mode = 0
+offset_left = 211.5
+offset_top = 11.0
+offset_right = 385.5
+offset_bottom = 47.0
+text = "Battle Formation"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgTitleBg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 44.0
+offset_right = 597.0
+offset_bottom = 84.0
+[node name="Image_15" type="NinePatchRect" parent="imgTitleBg"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 0.0
+offset_right = 330.0
+offset_bottom = 40.0
+texture = ExtResource("t2")
+patch_margin_left = 20
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="lblTitle" type="Label" parent="imgTitleBg"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 2.0
+offset_right = 207.0
+offset_bottom = 38.0
+text = "MATCH CONFIRM"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelHeros" type="Control" parent="."]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 86.0
+offset_right = 575.0
+offset_bottom = 376.0
+[node name="Image_12" type="NinePatchRect" parent="panelHeros"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 44.0
+offset_right = 548.0
+offset_bottom = 234.0
+texture = ExtResource("t3")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="Image_11" type="NinePatchRect" parent="panelHeros"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 234.0
+offset_right = 548.0
+offset_bottom = 281.0
+texture = ExtResource("t4")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="hero1" type="Control" parent="panelHeros"]
+layout_mode = 0
+offset_left = 13.5
+offset_top = 4.0
+offset_right = 150.5
+offset_bottom = 230.0
+[node name="heroContainer" type="Control" parent="panelHeros/hero1"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 56.0
+offset_right = 129.0
+offset_bottom = 176.0
+[node name="lblPos_1" type="Label" parent="panelHeros/hero1"]
+layout_mode = 0
+offset_left = 47.5
+offset_top = -0.5
+offset_right = 96.5
+offset_bottom = 32.5
+text = "REAR"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblEnergy" type="Label" parent="panelHeros/hero1"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 198.5
+offset_right = 94.0
+offset_bottom = 223.5
+text = "90/100"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgProgressBg" type="NinePatchRect" parent="panelHeros/hero1"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 183.0
+offset_right = 126.0
+offset_bottom = 197.0
+texture = ExtResource("t5")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="progressEnergy" type="ProgressBar" parent="panelHeros/hero1"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 183.0
+offset_right = 127.0
+offset_bottom = 197.0
+value = 100.0
+[node name="hero2" type="Control" parent="panelHeros"]
+layout_mode = 0
+offset_left = 205.5
+offset_top = 4.0
+offset_right = 342.5
+offset_bottom = 230.0
+[node name="heroContainer" type="Control" parent="panelHeros/hero2"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 56.0
+offset_right = 129.0
+offset_bottom = 176.0
+[node name="lblPos_2" type="Label" parent="panelHeros/hero2"]
+layout_mode = 0
+offset_left = 47.5
+offset_top = -0.5
+offset_right = 96.5
+offset_bottom = 32.5
+text = "REAR"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblEnergy" type="Label" parent="panelHeros/hero2"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 198.5
+offset_right = 94.0
+offset_bottom = 223.5
+text = "90/100"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgProgressBg" type="NinePatchRect" parent="panelHeros/hero2"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 183.0
+offset_right = 126.0
+offset_bottom = 197.0
+texture = ExtResource("t5")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="progressEnergy" type="ProgressBar" parent="panelHeros/hero2"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 183.0
+offset_right = 127.0
+offset_bottom = 197.0
+value = 100.0
+[node name="hero3" type="Control" parent="panelHeros"]
+layout_mode = 0
+offset_left = 397.5
+offset_top = 4.0
+offset_right = 534.5
+offset_bottom = 230.0
+[node name="heroContainer" type="Control" parent="panelHeros/hero3"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 56.0
+offset_right = 129.0
+offset_bottom = 176.0
+[node name="lblPos_3" type="Label" parent="panelHeros/hero3"]
+layout_mode = 0
+offset_left = 47.5
+offset_top = -0.5
+offset_right = 96.5
+offset_bottom = 32.5
+text = "REAR"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblEnergy" type="Label" parent="panelHeros/hero3"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 198.5
+offset_right = 94.0
+offset_bottom = 223.5
+text = "90/100"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgProgressBg" type="NinePatchRect" parent="panelHeros/hero3"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 183.0
+offset_right = 126.0
+offset_bottom = 197.0
+texture = ExtResource("t5")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="progressEnergy" type="ProgressBar" parent="panelHeros/hero3"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 183.0
+offset_right = 127.0
+offset_bottom = 197.0
+value = 100.0
+[node name="lblHp" type="Label" parent="panelHeros"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 239.5
+offset_right = 170.0
+offset_bottom = 272.5
+text = "30000"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblSeige" type="Label" parent="panelHeros"]
+layout_mode = 0
+offset_left = 469.0
+offset_top = 239.5
+offset_right = 507.0
+offset_bottom = 272.5
+text = "456"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblSpeed" type="Label" parent="panelHeros"]
+layout_mode = 0
+offset_left = 297.0
+offset_top = 239.5
+offset_right = 330.0
+offset_bottom = 272.5
+text = "125"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTroops" type="Label" parent="panelHeros"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 239.5
+offset_right = 102.0
+offset_bottom = 272.5
+text = "TROOPS"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8392, 0.5686, 0.2902, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblSpeed_2" type="Label" parent="panelHeros"]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 239.5
+offset_right = 291.0
+offset_bottom = 272.5
+text = "SPEED"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8392, 0.5686, 0.2902, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblAttack" type="Label" parent="panelHeros"]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 239.5
+offset_right = 465.0
+offset_bottom = 272.5
+text = "ATTACK"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8392, 0.5686, 0.2902, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelTips" type="Control" parent="."]
+layout_mode = 0
+offset_left = 33.5
+offset_top = 406.5
+offset_right = 572.5
+offset_bottom = 467.5
+[node name="imgTip" type="TextureRect" parent="panelTips"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 17.0
+offset_right = 84.0
+offset_bottom = 47.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTips" type="Label" parent="panelTips/imgTip"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = -2.0
+offset_right = 148.0
+offset_bottom = 31.0
+text = "(Higher tier"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

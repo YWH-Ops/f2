@@ -1,0 +1,412 @@
+[
+{
+"build_id": 10,
+"city_type": 1,
+"name": "BiuldingTec_10",
+"area": 1,
+"pre_condition": "",
+"max_level": 8,
+"description": "BiuldingDes_10",
+"description_max": "BiuldingMaxDes_10"
+},
+{
+"build_id": 11,
+"city_type": 4,
+"name": "BiuldingTec_11",
+"area": 1,
+"pre_condition": "",
+"max_level": 5,
+"description": "BiuldingDes_11",
+"description_max": "BiuldingMaxDes_11"
+},
+{
+"build_id": 12,
+"city_type": 3,
+"name": "BiuldingTec_12",
+"area": 1,
+"pre_condition": "",
+"max_level": 8,
+"description": "BiuldingDes_12",
+"description_max": "BiuldingMaxDes_12"
+},
+{
+"build_id": 13,
+"city_type": 1,
+"name": "BiuldingTec_13",
+"area": 3,
+"pre_condition": "10,1;",
+"max_level": 20,
+"description": "BiuldingDes_13",
+"description_max": "BiuldingMaxDes_13"
+},
+{
+"build_id": 20,
+"city_type": 1,
+"name": "BiuldingTec_20",
+"area": 3,
+"pre_condition": "10,2;13,1;",
+"max_level": 20,
+"description": "BiuldingDes_20",
+"description_max": "BiuldingMaxDes_20"
+},
+{
+"build_id": 21,
+"city_type": 1,
+"name": "BiuldingTec_21",
+"area": 3,
+"pre_condition": "10,2;",
+"max_level": 20,
+"description": "BiuldingDes_21",
+"description_max": "BiuldingMaxDes_21"
+},
+{
+"build_id": 22,
+"city_type": 1,
+"name": "BiuldingTec_22",
+"area": 3,
+"pre_condition": "10,3;",
+"max_level": 20,
+"description": "BiuldingDes_22",
+"description_max": "BiuldingMaxDes_22"
+},
+{
+"build_id": 23,
+"city_type": 1,
+"name": "BiuldingTec_23",
+"area": 3,
+"pre_condition": "10,2;",
+"max_level": 20,
+"description": "BiuldingDes_23",
+"description_max": "BiuldingMaxDes_23"
+},
+{
+"build_id": 24,
+"city_type": 1,
+"name": "BiuldingTec_24",
+"area": 3,
+"pre_condition": "10,3;",
+"max_level": 20,
+"description": "BiuldingDes_24",
+"description_max": "BiuldingMaxDes_24"
+},
+{
+"build_id": 25,
+"city_type": 1,
+"name": "BiuldingTec_25",
+"area": 3,
+"pre_condition": "10,5;",
+"max_level": 1,
+"description": "BiuldingDes_25",
+"description_max": "BiuldingMaxDes_25"
+},
+{
+"build_id": 30,
+"city_type": 1,
+"name": "BiuldingTec_30",
+"area": 2,
+"pre_condition": "10,7;",
+"max_level": 20,
+"description": "BiuldingDes_30",
+"description_max": "BiuldingMaxDes_30"
+},
+{
+"build_id": 31,
+"city_type": 1,
+"name": "BiuldingTec_31",
+"area": 2,
+"pre_condition": "10,4;",
+"max_level": 10,
+"description": "BiuldingDes_31",
+"description_max": "BiuldingMaxDes_31"
+},
+{
+"build_id": 32,
+"city_type": 1,
+"name": "BiuldingTec_32",
+"area": 2,
+"pre_condition": "10,5;",
+"max_level": 10,
+"description": "BiuldingDes_32",
+"description_max": "BiuldingMaxDes_32"
+},
+{
+"build_id": 33,
+"city_type": 1,
+"name": "BiuldingTec_33",
+"area": 2,
+"pre_condition": "10,5;",
+"max_level": 10,
+"description": "BiuldingDes_33",
+"description_max": "BiuldingMaxDes_33"
+},
+{
+"build_id": 34,
+"city_type": 1,
+"name": "BiuldingTec_34",
+"area": 2,
+"pre_condition": "10,5;",
+"max_level": 10,
+"description": "BiuldingDes_34",
+"description_max": "BiuldingMaxDes_34"
+},
+{
+"build_id": 35,
+"city_type": 1,
+"name": "BiuldingTec_35",
+"area": 2,
+"pre_condition": "10,6;32,1;33,1;34,1;",
+"max_level": 10,
+"description": "BiuldingDes_35",
+"description_max": "BiuldingMaxDes_35"
+},
+{
+"build_id": 36,
+"city_type": 1,
+"name": "BiuldingTec_36",
+"area": 2,
+"pre_condition": "10,6;",
+"max_level": 20,
+"description": "BiuldingDes_36",
+"description_max": "BiuldingMaxDes_36"
+},
+{
+"build_id": 37,
+"city_type": 1,
+"name": "BiuldingTec_37",
+"area": 2,
+"pre_condition": "10,2;40,2;",
+"max_level": 10,
+"description": "BiuldingDes_37",
+"description_max": "BiuldingMaxDes_37"
+},
+{
+"build_id": 40,
+"city_type": 1,
+"name": "BiuldingTec_40",
+"area": 2,
+"pre_condition": "10,1;",
+"max_level": 5,
+"description": "BiuldingDes_40",
+"description_max": "BiuldingMaxDes_40"
+},
+{
+"build_id": 42,
+"city_type": 1,
+"name": "BiuldingTec_42",
+"area": 2,
+"pre_condition": "10,4;37,5;",
+"max_level": 5,
+"description": "BiuldingDes_42",
+"description_max": "BiuldingMaxDes_42"
+},
+{
+"build_id": 43,
+"city_type": 1,
+"name": "BiuldingTec_43",
+"area": 3,
+"pre_condition": "10,8;64,4;65,4;",
+"max_level": 5,
+"description": "BiuldingDes_43",
+"description_max": "BiuldingMaxDes_43"
+},
+{
+"build_id": 44,
+"city_type": 1,
+"name": "BiuldingTec_44",
+"area": 2,
+"pre_condition": "10,8;30,10;",
+"max_level": 3,
+"description": "BiuldingDes_44",
+"description_max": "BiuldingMaxDes_44"
+},
+{
+"build_id": 51,
+"city_type": 1,
+"name": "BiuldingTec_51",
+"area": 2,
+"pre_condition": "10,3;",
+"max_level": 10,
+"description": "BiuldingDes_51",
+"description_max": "BiuldingMaxDes_51"
+},
+{
+"build_id": 52,
+"city_type": 1,
+"name": "BiuldingTec_52",
+"area": 2,
+"pre_condition": "10,2;",
+"max_level": 10,
+"description": "BiuldingDes_52",
+"description_max": "BiuldingMaxDes_52"
+},
+{
+"build_id": 53,
+"city_type": 1,
+"name": "BiuldingTec_53",
+"area": 2,
+"pre_condition": "10,3;",
+"max_level": 10,
+"description": "BiuldingDes_53",
+"description_max": "BiuldingMaxDes_53"
+},
+{
+"build_id": 54,
+"city_type": 1,
+"name": "BiuldingTec_54",
+"area": 2,
+"pre_condition": "10,2;",
+"max_level": 10,
+"description": "BiuldingDes_54",
+"description_max": "BiuldingMaxDes_54"
+},
+{
+"build_id": 61,
+"city_type": 1,
+"name": "BiuldingTec_61",
+"area": 3,
+"pre_condition": "10,4;",
+"max_level": 5,
+"description": "BiuldingDes_61",
+"description_max": "BiuldingMaxDes_61"
+},
+{
+"build_id": 63,
+"city_type": 1,
+"name": "BiuldingTec_63",
+"area": 3,
+"pre_condition": "10,6;66,3;",
+"max_level": 5,
+"description": "BiuldingDes_63",
+"description_max": "BiuldingMaxDes_63"
+},
+{
+"build_id": 64,
+"city_type": 1,
+"name": "BiuldingTec_64",
+"area": 3,
+"pre_condition": "10,7;",
+"max_level": 5,
+"description": "BiuldingDes_64",
+"description_max": "BiuldingMaxDes_64"
+},
+{
+"build_id": 65,
+"city_type": 1,
+"name": "BiuldingTec_65",
+"area": 3,
+"pre_condition": "10,7;",
+"max_level": 5,
+"description": "BiuldingDes_65",
+"description_max": "BiuldingMaxDes_65"
+},
+{
+"build_id": 66,
+"city_type": 1,
+"name": "BiuldingTec_66",
+"area": 3,
+"pre_condition": "10,5;61,2;",
+"max_level": 5,
+"description": "BiuldingDes_66",
+"description_max": "BiuldingMaxDes_66"
+},
+{
+"build_id": 81,
+"city_type": 1,
+"name": "BiuldingTec_81",
+"area": 3,
+"pre_condition": "10,6;",
+"max_level": 5,
+"description": "BiuldingDes_81",
+"description_max": "BiuldingMaxDes_81"
+},
+{
+"build_id": 82,
+"city_type": 1,
+"name": "BiuldingTec_82",
+"area": 3,
+"pre_condition": "10,4;",
+"max_level": 5,
+"description": "BiuldingDes_82",
+"description_max": "BiuldingMaxDes_82"
+},
+{
+"build_id": 83,
+"city_type": 1,
+"name": "BiuldingTec_83",
+"area": 3,
+"pre_condition": "10,7;",
+"max_level": 3,
+"description": "BiuldingDes_83",
+"description_max": "BiuldingMaxDes_83"
+},
+{
+"build_id": 84,
+"city_type": 1,
+"name": "BiuldingTec_84",
+"area": 2,
+"pre_condition": "10,7;",
+"max_level": 5,
+"description": "BiuldingDes_84",
+"description_max": "BiuldingMaxDes_84"
+},
+{
+"build_id": 90,
+"city_type": 8,
+"name": "BiuldingTec_90",
+"area": 2,
+"pre_condition": "",
+"max_level": 1,
+"description": "BiuldingDes_90",
+"description_max": "BiuldingMaxDes_90"
+},
+{
+"build_id": 95,
+"city_type": 8,
+"name": "BiuldingTec_95",
+"area": 2,
+"pre_condition": "",
+"max_level": 1,
+"description": "BiuldingDes_95",
+"description_max": "BiuldingMaxDes_95"
+},
+{
+"build_id": 96,
+"city_type": 8,
+"name": "BiuldingTec_96",
+"area": 2,
+"pre_condition": "",
+"max_level": 1,
+"description": "BiuldingDes_96",
+"description_max": "BiuldingMaxDes_96"
+},
+{
+"build_id": 97,
+"city_type": 8,
+"name": "BiuldingTec_97",
+"area": 2,
+"pre_condition": "",
+"max_level": 1,
+"description": "BiuldingDes_97",
+"description_max": "BiuldingMaxDes_97"
+},
+{
+"build_id": 98,
+"city_type": 8,
+"name": "BiuldingTec_98",
+"area": 2,
+"pre_condition": "",
+"max_level": 1,
+"description": "BiuldingDes_98",
+"description_max": "BiuldingMaxDes_98"
+},
+{
+"build_id": 99,
+"city_type": 8,
+"name": "BiuldingTec_99",
+"area": 2,
+"pre_condition": "",
+"max_level": 1,
+"description": "BiuldingDes_99",
+"description_max": "BiuldingMaxDes_99"
+}
+]

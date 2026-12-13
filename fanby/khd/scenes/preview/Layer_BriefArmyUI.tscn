@@ -1,0 +1,39 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t1"]
+
+[node name="BriefArmyUI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 216.0
+[node name="panelTouch" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 150.0
+offset_bottom = 200.0
+[node name="imgUp" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 49.0
+offset_top = -24.0
+offset_right = 101.0
+offset_bottom = 8.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgDown" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 184.0
+offset_right = 101.0
+offset_bottom = 216.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelContent" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 150.0
+offset_bottom = 200.0

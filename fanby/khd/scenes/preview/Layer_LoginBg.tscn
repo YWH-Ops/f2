@@ -1,0 +1,32 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="LoginBg" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="img_background" type="Control" parent="."]
+layout_mode = 0
+offset_left = -106.0
+offset_top = -125.0
+offset_right = 746.0
+offset_bottom = 1261.0
+
+[node name="PH" type="ColorRect" parent="img_background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="img_background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "loading_bg.jpg | Normal"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

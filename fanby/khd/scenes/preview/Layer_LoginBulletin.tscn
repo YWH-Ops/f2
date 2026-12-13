@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_broadcast.png" id="t1"]
+
+[node name="LoginBulletin" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 50.0
+[node name="imgNotice" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -46.0
+offset_top = 6.5
+offset_right = 10.0
+offset_bottom = 43.5
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelMain" type="Control" parent="."]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 50.0
+clip_contents = true
+[node name="item1" type="Control" parent="panelMain"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 560.0
+offset_bottom = 50.0
+[node name="panelContent" type="Control" parent="panelMain/item1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 550.0
+offset_bottom = 45.0
+[node name="item2" type="Control" parent="panelMain"]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 0.0
+offset_right = 1120.0
+offset_bottom = 50.0
+[node name="panelContent" type="Control" parent="panelMain/item2"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 550.0
+offset_bottom = 45.0

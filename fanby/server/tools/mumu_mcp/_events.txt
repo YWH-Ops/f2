@@ -1,0 +1,38 @@
+[1794491278] [127.0.0.1:51262] CGJsonCmd cmd=504 json=[1]
+[1794491278] [127.0.0.1:51262] -> GCJsonCmd cmd=504 json={"result":0} pb=0 bytes
+[1794493195] [127.0.0.1:51262] conquer field wid=1490916 (149,916) armyId=14809171 slot=1 protect_until=1794496795
+[1794493195] [127.0.0.1:51262] army slot=1 marching to 1490916 begin=1794493195 arrive=1794493203 (~8s)
+[1794493730] [127.0.0.1:51262] CGJsonCmd cmd=11 json=[1,1]
+[1794493730] [127.0.0.1:51262] -> GCJsonCmd cmd=11 json={} pb=116 bytes
+[1794493879] [127.0.0.1:51262] CGJsonCmd cmd=11 json=[1,1]
+[1794493879] [127.0.0.1:51262] -> GCJsonCmd cmd=11 json={} pb=116 bytes
+[1794495641] [127.0.0.1:51262] CGJsonCmd cmd=11 json=[1,1]
+[1794495641] [127.0.0.1:51262] -> GCJsonCmd cmd=11 json={} pb=116 bytes
+[1794496512] [127.0.0.1:51262] CGJsonCmd cmd=11 json=[1,1]
+[1794496512] [127.0.0.1:51262] -> GCJsonCmd cmd=11 json={} pb=116 bytes
+[1794496602] [127.0.0.1:51262] CGJsonCmd cmd=11 json=[1,1]
+[1794496602] [127.0.0.1:51262] -> GCJsonCmd cmd=11 json={} pb=116 bytes
+[1794496689] [127.0.0.1:51262] CGJsonCmd cmd=11 json=[1,1]
+[1794496689] [127.0.0.1:51262] -> GCJsonCmd cmd=11 json={} pb=116 bytes
+[1794497521] [127.0.0.1:51262] CGJsonCmd cmd=11 json=[1,1]
+[1794497521] [127.0.0.1:51262] -> GCJsonCmd cmd=11 json={} pb=116 bytes
+[1794570043] [127.0.0.1:63050] CGJsonCmd cmd=11 json=[1,1]
+[1794570043] [127.0.0.1:63050] -> GCJsonCmd cmd=11 json={} pb=15 bytes
+[1794570339] [127.0.0.1:63050] CGJsonCmd cmd=11 json=[1,1]
+[1794570339] [127.0.0.1:63050] -> GCJsonCmd cmd=11 json={} pb=15 bytes
+[1794576501] [127.0.0.1:64023] CGJsonCmd cmd=504 json=[1]
+[1794576501] [127.0.0.1:64023] -> GCJsonCmd cmd=504 json={"result":0} pb=0 bytes
+[1794576525] [127.0.0.1:64023] conquer field wid=1490916 (149,916) armyId=14809171 slot=1 protect_until=1794580125
+[1794576525] [127.0.0.1:64023] army slot=1 marching to 1490916 begin=1794576525 arrive=1794576533 (~8s)
+[1794577011] [127.0.0.1:64023] CGJsonCmd cmd=11 json=[1,1]
+[1794577011] [127.0.0.1:64023] -> GCJsonCmd cmd=11 json={} pb=76 bytes
+[1794585427] [127.0.0.1:60935] conquer field wid=1480915 (148,915) armyId=14809173 slot=3 protect_until=1794589027
+[1794585427] [127.0.0.1:60935] army slot=3 marching to 1480915 begin=1794585427 arrive=1794585435 (~8s)
+[1794585435] [127.0.0.1:60935] conquer field wid=1500915 (150,915) armyId=14809171 slot=1 protect_until=1794589035
+[1794585435] [127.0.0.1:60935] army slot=1 marching to 1500915 begin=1794585435 arrive=1794585443 (~8s)
+[1794585478] [127.0.0.1:61052] conquer field wid=1490915 (149,915) armyId=14809173 slot=3 protect_until=1794589078
+[1794585478] [127.0.0.1:61052] army slot=3 marching to 1490915 begin=1794585478 arrive=1794585486 (~8s)
+[1794585521] [127.0.0.1:61052] conquer field wid=1490918 (149,918) armyId=14809171 slot=1 protect_until=1794589121
+[1794585521] [127.0.0.1:61052] army slot=1 marching to 1490918 begin=1794585521 arrive=1794585529 (~8s)
+[1794585531] [127.0.0.1:61052] conquer field wid=1470918 (147,918) armyId=14809173 slot=3 protect_until=1794589131
+[1794585531] [127.0.0.1:61052] army slot=3 marching to 1470918 begin=1794585531 arrive=1794585539 (~8s)

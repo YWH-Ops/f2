@@ -1,0 +1,592 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/City_information_and_click_the_icon_2.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_force_small.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_046.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_skeleton.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_guard.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_005.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/City_information_and_click_the_icon_1.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/chat.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_food.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t12"]
+
+[node name="MapSelectTop" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 394.0
+offset_bottom = 405.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 394.0
+offset_bottom = 405.0
+[node name="Panel_Main" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -16.0
+offset_right = 394.0
+offset_bottom = 403.0
+[node name="Image_Bg" type="NinePatchRect" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 2.0
+offset_right = 398.0
+offset_bottom = 421.0
+modulate = Color(1, 1, 1, 0.8)
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Panel_OwnerNull_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -30.0
+offset_right = 394.0
+offset_bottom = 10.0
+[node name="OwnerNull_Text" type="Label" parent="panel/Panel_Main/Panel_OwnerNull_Item"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 7.5
+offset_right = 133.0
+offset_bottom = 32.5
+text = "No owner"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_AllianceNull_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 394.0
+offset_bottom = 45.0
+[node name="Image_Icon" type="TextureRect" parent="panel/Panel_Main/Panel_AllianceNull_Item"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 3.0
+offset_right = 57.0
+offset_bottom = 37.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="AllianceNull_Text" type="Label" parent="panel/Panel_Main/Panel_AllianceNull_Item"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 3.5
+offset_right = 171.0
+offset_bottom = 36.5
+text = "No Alliance"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.3804, 0.8863, 0.9333, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Militia_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -63.0
+offset_right = 394.0
+offset_bottom = -23.0
+[node name="Image_Icon" type="TextureRect" parent="panel/Panel_Main/Panel_Militia_Item"]
+layout_mode = 0
+offset_left = 23.5
+offset_top = 4.5
+offset_right = 50.5
+offset_bottom = 35.5
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="Militia_Text" type="Label" parent="panel/Panel_Main/Panel_Militia_Item"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 4.2
+offset_right = 116.0
+offset_bottom = 34.2
+text = "Militia"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.8353, 0.4314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Militia_Num" type="Label" parent="panel/Panel_Main/Panel_Militia_Item"]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 4.2
+offset_right = 340.0
+offset_bottom = 34.2
+text = "500/500"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_DefenderRecovered_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 370.0
+offset_right = 394.0
+offset_bottom = 410.0
+[node name="DefenderRecovered_Text" type="Label" parent="panel/Panel_Main/Panel_DefenderRecovered_Item"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 13.0
+offset_right = 154.0
+offset_bottom = 41.0
+text = "Army Recovered"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.8353, 0.4314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="DefenderRecovered_Time" type="Label" parent="panel/Panel_Main/Panel_DefenderRecovered_Item"]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 12.0
+offset_right = 270.0
+offset_bottom = 42.0
+text = "00:00:00"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_DefenderNumRecovered_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 339.0
+offset_right = 394.0
+offset_bottom = 379.0
+[node name="DefenderNumRecovered_Text" type="Label" parent="panel/Panel_Main/Panel_DefenderNumRecovered_Item"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 20.0
+offset_right = 221.0
+offset_bottom = 48.0
+text = "Army Number Recovered"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.8353, 0.4314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="DefenderNumRecovered_Time" type="Label" parent="panel/Panel_Main/Panel_DefenderNumRecovered_Item"]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 19.8
+offset_right = 270.0
+offset_bottom = 49.8
+text = "00:00:00"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Introduce_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 399.0
+offset_right = 394.0
+offset_bottom = 439.0
+[node name="Panel_OccupyRes_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 303.0
+offset_right = 394.0
+offset_bottom = 343.0
+[node name="OccupyRes_Text" type="Label" parent="panel/Panel_Main/Panel_OccupyRes_Item"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 6.0
+offset_right = 152.0
+offset_bottom = 34.0
+text = "(占领后增加200%)"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Defender_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 192.0
+offset_right = 394.0
+offset_bottom = 232.0
+[node name="Image_Icon" type="TextureRect" parent="panel/Panel_Main/Panel_Defender_Item"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 3.0
+offset_right = 51.0
+offset_bottom = 37.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="Defender_Text" type="Label" parent="panel/Panel_Main/Panel_Defender_Item"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 5.0
+offset_right = 143.0
+offset_bottom = 35.0
+text = "Defender"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.8353, 0.4314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_Skeleton" type="TextureRect" parent="panel/Panel_Main/Panel_Defender_Item"]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 9.0
+offset_right = 250.0
+offset_bottom = 31.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="Defender_LvNum" type="Label" parent="panel/Panel_Main/Panel_Defender_Item"]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 5.0
+offset_right = 340.0
+offset_bottom = 35.0
+text = "Lv6 10/10"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Shield_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 156.0
+offset_right = 394.0
+offset_bottom = 196.0
+[node name="Image_Icon" type="TextureRect" parent="panel/Panel_Main/Panel_Shield_Item"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = -6.0
+offset_right = 62.0
+offset_bottom = 44.0
+scale = Vector2(0.6500, 0.6500)
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="Shield_Text" type="Label" parent="panel/Panel_Main/Panel_Shield_Item"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 5.0
+offset_right = 116.0
+offset_bottom = 35.0
+text = "Shield"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.8353, 0.4314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Truce_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 116.0
+offset_right = 394.0
+offset_bottom = 156.0
+[node name="Image_Icon" type="TextureRect" parent="panel/Panel_Main/Panel_Truce_Item"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 2.5
+offset_right = 51.0
+offset_bottom = 37.5
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="Truce_Text" type="Label" parent="panel/Panel_Main/Panel_Truce_Item"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 5.0
+offset_right = 112.0
+offset_bottom = 35.0
+text = "Truce"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.8353, 0.4314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Truce_Time" type="Label" parent="panel/Panel_Main/Panel_Truce_Item"]
+layout_mode = 0
+offset_left = 262.0
+offset_top = 5.0
+offset_right = 340.0
+offset_bottom = 35.0
+text = "00:00:00"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Alliance_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 77.0
+offset_right = 394.0
+offset_bottom = 117.0
+[node name="Image_Icon" type="TextureRect" parent="panel/Panel_Main/Panel_Alliance_Item"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 3.0
+offset_right = 57.0
+offset_bottom = 37.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="AllianceName_Text" type="Label" parent="panel/Panel_Main/Panel_Alliance_Item"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 3.5
+offset_right = 200.0
+offset_bottom = 36.5
+text = "Alliance Name"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.3804, 0.8863, 0.9333, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Relation_Text" type="Label" parent="panel/Panel_Main/Panel_Alliance_Item"]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 2.0
+offset_right = 340.0
+offset_bottom = 32.0
+text = "Friendly"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Owner_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 26.0
+offset_right = 394.0
+offset_bottom = 66.0
+[node name="Image_Icon" type="TextureRect" parent="panel/Panel_Main/Panel_Owner_Item"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 5.0
+offset_right = 53.0
+offset_bottom = 35.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="OwnerName_Text" type="Label" parent="panel/Panel_Main/Panel_Owner_Item"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 3.5
+offset_right = 162.0
+offset_bottom = 36.5
+text = "Lightroom"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 0.4588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Fallen_Text" type="Label" parent="panel/Panel_Main/Panel_Owner_Item"]
+layout_mode = 0
+offset_left = 247.3
+offset_top = 5.0
+offset_right = 300.3
+offset_bottom = 35.0
+text = "Fallen"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8118, 0.2824, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Button_Chat" type="Control" parent="panel/Panel_Main/Panel_Owner_Item"]
+layout_mode = 0
+offset_left = 318.0
+offset_top = -5.0
+offset_right = 381.0
+offset_bottom = 45.0
+[node name="Image_3" type="TextureRect" parent="panel/Panel_Main/Panel_Owner_Item/Button_Chat"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 9.5
+offset_right = 51.0
+offset_bottom = 44.5
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="Panel_AllianceOnly_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 229.0
+offset_right = 394.0
+offset_bottom = 269.0
+[node name="Image_Icon" type="TextureRect" parent="panel/Panel_Main/Panel_AllianceOnly_Item"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 3.0
+offset_right = 57.0
+offset_bottom = 37.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Text_AllianceOnly" type="Label" parent="panel/Panel_Main/Panel_AllianceOnly_Item"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 5.0
+offset_right = 275.0
+offset_bottom = 35.0
+text = "Only Allican Can Occupy"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8118, 0.2824, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Res_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 268.0
+offset_right = 394.0
+offset_bottom = 318.0
+[node name="Image_29" type="NinePatchRect" parent="panel/Panel_Main/Panel_Res_Item"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 2.0
+offset_right = 55.0
+offset_bottom = 48.0
+texture = ExtResource("t10")
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="Image_Icon" type="TextureRect" parent="panel/Panel_Main/Panel_Res_Item"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 11.0
+offset_right = 49.0
+offset_bottom = 39.0
+texture = ExtResource("t11")
+expand_mode = 1
+stretch_mode = 0
+[node name="Res_Text" type="Label" parent="panel/Panel_Main/Panel_Res_Item"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 10.0
+offset_right = 152.0
+offset_bottom = 40.0
+text = "Stone Res"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.8353, 0.4314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Res_Num" type="Label" parent="panel/Panel_Main/Panel_Res_Item"]
+layout_mode = 0
+offset_left = 273.0
+offset_top = 10.0
+offset_right = 340.0
+offset_bottom = 40.0
+text = "+1200..."
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_City_Item" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 329.0
+offset_right = 394.0
+offset_bottom = 369.0
+[node name="CityType_Text" type="Label" parent="panel/Panel_Main/Panel_City_Item"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 5.0
+offset_right = 91.0
+offset_bottom = 35.0
+text = "Big city"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.8353, 0.4314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_LineSplite" type="TextureRect" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 353.0
+offset_right = 377.0
+offset_bottom = 354.0
+texture = ExtResource("t12")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_LineSplite_0" type="TextureRect" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 353.0
+offset_right = 377.0
+offset_bottom = 354.0
+texture = ExtResource("t12")
+expand_mode = 1
+stretch_mode = 0
+[node name="Button_NpcCity" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 287.0
+offset_top = 364.0
+offset_right = 331.0
+offset_bottom = 408.0
+scale = Vector2(0.8800, 0.8800)
+[node name="Button_Help" type="Control" parent="panel/Panel_Main"]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 364.0
+offset_right = 386.0
+offset_bottom = 408.0
+scale = Vector2(0.8800, 0.8800)
+[node name="Panel_Mark" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 300.0
+offset_right = 394.0
+offset_bottom = 400.0
+[node name="Image_Bg" type="NinePatchRect" parent="panel/Panel_Mark"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 2.0
+offset_right = 398.0
+offset_bottom = 104.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Image_Icon" type="TextureRect" parent="panel/Panel_Mark/Image_Bg"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 20.0
+offset_right = 57.0
+offset_bottom = 54.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Panel_Content" type="Control" parent="panel/Panel_Mark"]
+layout_mode = 0
+offset_left = 62.5
+offset_top = 17.0
+offset_right = 385.5
+offset_bottom = 83.0
+clip_contents = true
+[node name="AllianceMark_Text" type="Label" parent="panel/Panel_Mark"]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 21.0
+offset_right = 192.0
+offset_bottom = 51.0
+text = "Traget:Frida"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

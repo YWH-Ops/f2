@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stardust 运营后台</title>
+<style>
+  :root {
+    --bg:#0e131f; --panel:#171f2f; --panel2:#1f2940; --panel3:#26314a;
+    --line:#2b364f; --text:#e7edf8; --dim:#8b9cbb;
+    --acc:#4f8cff; --acc2:#2563eb; --ok:#34c77b; --warn:#f0a13c; --bad:#ef5b6e;
+    --radius:10px;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif; }
+  a { color:var(--acc); }
+  .wrap { max-width:1200px; margin:0 auto; padding:20px 18px 70px; }
+
+  /* ---------- 登录 ---------- */
+  #loginView { max-width:400px; margin:9vh auto 0; }
+  .login-card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px; }
+  .login-card h1 { font-size:19px; margin-bottom:4px; }
+  .login-card .sub { color:var(--dim); font-size:12px; margin-bottom:22px; }
+  .hint { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:10px 12px;
+          color:var(--dim); font-size:12px; margin-top:16px; line-height:1.7; }
+  .hint b { color:var(--text); font-weight:600; }
+
+  /* ---------- 通用 ---------- */
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:16px; }
+  .top { display:flex; align-items:center; gap:14px; margin-bottom:18px; flex-wrap:wrap; }
+  .brand { font-weight:600; font-size:16px; letter-spacing:.3px; }
+  .brand span { color:var(--acc); }
+  .tabs { display:flex; gap:4px; flex:1; }
+  .tabs button { background:transparent; border:none; color:var(--dim); padding:8px 15px; border-radius:8px;
+                 cursor:pointer; font-size:14px; font-family:inherit; }
+  .tabs button:hover { color:var(--text); }
+  .tabs button.on { background:var(--panel2); color:var(--text); }
+  .who { color:var(--dim); font-size:12px; }
+  button.btn { background:var(--acc); border:1px solid transparent; color:#fff; padding:8px 16px; border-radius:8px;
+               cursor:pointer; font-size:13px; font-family:inherit; transition:.15s;
+               white-space:nowrap; flex:0 0 auto; }
+  button.btn:hover:not(:disabled) { background:var(--acc2); }
+  button.btn.ghost { background:var(--panel2); color:var(--text); border-color:var(--line); }
+  button.btn.ghost:hover:not(:disabled) { background:var(--panel3); }
+  button.btn.danger { background:transparent; color:var(--bad); border-color:#5a2630; }
+  button.btn.danger:hover:not(:disabled) { background:#3a1a20; }
+  button.btn.ok { background:transparent; color:var(--ok); border-color:#1f5a3c; }
+  button.btn.ok:hover:not(:disabled) { background:#123c28; }
+  button.btn.small { padding:4px 10px; font-size:12px; }
+  button.btn:disabled { opacity:.45; cursor:default; }
+  input,select { background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:8px;
+                 padding:8px 10px; font-size:13px; outline:none; font-family:inherit; }
+  input:focus,select:focus { border-color:var(--acc); }
+  label.f { display:block; color:var(--dim); font-size:12px; margin:12px 0 5px; }
+  input.w,select.w { width:100%; }
+
+  /* ---------- 统计条 ---------- */
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:16px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; }
+  .stat .k { color:var(--dim); font-size:12px; }
+  .stat .v { font-size:22px; font-weight:600; margin-top:2px; }
+  .stat .v small { font-size:12px; color:var(--dim); font-weight:400; margin-left:4px; }
+
+  /* ---------- 表格 ---------- */
+  .toolbar { display:flex; gap:10px; align-items:center; margin-bottom:14px; flex-wrap:wrap; }
+  .toolbar .grow { flex:1; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; min-width:640px; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; color:var(--dim); font-weight:500; padding:8px 10px; border-bottom:1px solid var(--line);
+       white-space:nowrap; }
+  td { padding:10px; border-bottom:1px solid #212b40; vertical-align:middle; }
+  tbody tr:hover td { background:#1c2438; }
+  tbody tr:last-child td { border-bottom:none; }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+  .muted { color:var(--dim); }
+  td.nowrap, .nowrap { white-space:nowrap; }
+  .row-actions { display:flex; gap:6px; flex-wrap:nowrap; }
+  /* 窄屏（面板/手机）把次要列收起来，保证操作按钮不被挤到屏幕外 */
+  @media (max-width:980px) {
+    .col-host, .col-xy { display:none; }
+    table { min-width:0; }
+    td, th { padding:8px 7px; }
+    .wrap { padding:16px 10px 60px; }
+  }
+
+  /* ---------- 标签 ---------- */
+  .tag { display:inline-block; padding:2px 9px; border-radius:99px; font-size:12px; white-space:nowrap; }
+  .tag.open { background:#123c28; color:var(--ok); }
+  .tag.maintenance { background:#3d2f14; color:var(--warn); }
+  .tag.closed { background:#3d1a20; color:var(--bad); }
+  .tag.banned { background:#3d1a20; color:var(--bad); }
+  .tag.normal { background:#1c2438; color:var(--dim); }
+  .dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; vertical-align:1px; }
+  .dot.on { background:var(--ok); box-shadow:0 0 0 3px rgba(52,199,123,.15); }
+  .dot.off { background:#4a5772; }
+  .dot.bad { background:var(--bad); box-shadow:0 0 0 3px rgba(239,91,110,.15); }
+
+  /* ---------- 弹窗 ---------- */
+  dialog { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:12px;
+           padding:24px; width:480px; max-width:92vw; }
+  dialog::backdrop { background:rgba(6,9,16,.66); }
+  dialog h3 { margin-bottom:6px; font-size:16px; }
+  dialog .sub { color:var(--dim); font-size:12px; margin-bottom:6px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 12px; }
+  .dlg-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
+  @media (max-width:640px) { .grid2,.grid3 { grid-template-columns:1fr; } }
+
+  /* ---------- 提示 ---------- */
+  #msg { position:fixed; top:18px; left:50%; transform:translateX(-50%); background:var(--panel3);
+         border:1px solid var(--line); padding:10px 20px; border-radius:9px; font-size:13px;
+         display:none; z-index:99; box-shadow:0 8px 30px rgba(0,0,0,.45); max-width:80vw; }
+  #msg.err { border-color:var(--bad); color:#ffb3bd; }
+  #msg.ok { border-color:var(--ok); color:#a8f0cb; }
+  .empty { text-align:center; color:var(--dim); padding:34px 0; font-size:13px; }
+
+  /* ---------- 诊断 ---------- */
+  #diagDlg { width:680px; }
+  .diag-row { display:flex; gap:10px; font-size:13px; margin-top:8px; align-items:baseline; }
+  .diag-row .k { color:var(--dim); flex:0 0 110px; }
+  .diag-row .v { flex:1; word-break:break-all; }
+  .diag-log { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px 12px;
+              font-family:ui-monospace,Consolas,monospace; font-size:12px; color:var(--dim);
+              max-height:200px; overflow:auto; white-space:pre-wrap; word-break:break-all; }
+</style>
+</head>
+<body>
+<div id="msg"></div>
+
+<!-- ======================= 登录 ======================= -->
+<div id="loginView" style="display:none">
+  <div class="login-card">
+    <h1>Stardust 运营后台</h1>
+    <div class="sub">管理员登录 · 一个后台管理所有区服</div>
+    <label class="f">用户名</label>
+    <input id="lgUser" class="w" autocomplete="username" placeholder="admin">
+    <label class="f">密码</label>
+    <input id="lgPass" class="w" type="password" autocomplete="current-password" placeholder="至少 4 位">
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn" style="flex:1" id="btnLogin" onclick="doLogin()">登 录</button>
+      <button class="btn ghost" style="flex:1" id="btnRegister" onclick="doRegister()">注册管理员</button>
+    </div>
+    <div class="hint" id="loginHint"></div>
+  </div>
+</div>
+
+<!-- ======================= 主界面 ======================= -->
+<div id="mainView" class="wrap" style="display:none">
+  <div class="top">
+    <span class="brand">Stardust <span>运营后台</span></span>
+    <div class="tabs">
+      <button id="tabServers" class="on" onclick="showTab('servers')">区服管理</button>
+      <button id="tabPlayers" onclick="showTab('players')">玩家管理</button>
+      <button id="tabAi" onclick="showTab('ai')">AI 管理</button>
+    </div>
+    <span class="who" id="whoami"></span>
+    <button class="btn ghost small" onclick="refreshAll()">刷新</button>
+    <button class="btn ghost small" onclick="doLogout()">退出</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">区服总数</div><div class="v" id="stTotal">0</div></div>
+    <div class="stat"><div class="k">运行中</div><div class="v" id="stRunning">0</div></div>
+    <div class="stat"><div class="k">开放中</div><div class="v" id="stOpen">0</div></div>
+    <div class="stat"><div class="k">角色总数</div><div class="v" id="stPlayers">0</div></div>
+  </div>
+
+  <!-- 区服管理 -->
+  <div id="viewServers">
+    <div class="card">
+      <div class="toolbar">
+        <b>区服列表</b>
+        <span class="muted">注册表 data/servers.txt · 每个区服是同一进程内独立的一套监听与数据目录</span>
+        <span class="grow"></span>
+        <button class="btn" onclick="openServerDlg()">+ 创建区服</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th style="width:56px">ID</th><th>区服名称</th><th style="width:86px">状态</th>
+            <th style="width:96px">运行</th><th style="width:124px">客户端连接</th>
+            <th class="col-host">对外地址</th><th>端口 (游戏/登录/更新)</th>
+            <th style="width:70px">角色</th><th>操作</th>
+          </tr></thead>
+          <tbody id="serverRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="serverEmpty" style="display:none">还没有区服，点右上角「创建区服」</div>
+    </div>
+  </div>
+
+  <!-- 玩家管理 -->
+  <div id="viewPlayers" style="display:none">
+    <div class="card">
+      <div class="toolbar">
+        <b>玩家账号</b>
+        <select id="pServer" style="min-width:190px"></select>
+        <input id="pSearch" placeholder="搜索 账号 / UID / 昵称" style="width:230px">
+        <button class="btn ghost" onclick="loadPlayers()">搜索</button>
+        <span class="grow"></span>
+        <span class="muted" id="pCount"></span>
+      </div>
+      <div class="muted" id="pNotice" style="font-size:12px;margin-bottom:10px"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>账号</th><th style="width:80px">UID</th><th>昵称</th><th class="col-xy">坐标</th>
+            <th style="width:54px">等级</th><th style="width:60px">引导</th>
+            <th style="width:56px">领地</th><th style="width:52px">武将</th>
+            <th style="width:76px">状态</th><th>操作</th>
+          </tr></thead>
+          <tbody id="playerRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="playerEmpty" style="display:none">该区服还没有角色（玩家首次登录并创建势力后才会出现）</div>
+    </div>
+  </div>
+
+  <!-- AI 管理 -->
+  <div id="viewAi" style="display:none">
+    <div class="card">
+      <div class="toolbar">
+        <b>AI 玩家</b>
+        <select id="aiServer" style="min-width:190px"></select>
+        <button class="btn ghost" onclick="loadAi()">刷新</button>
+        <span class="grow"></span>
+        <span class="muted" id="aiCount"></span>
+      </div>
+      <div class="grid3" style="align-items:end">
+        <div><label class="f">落地数量</label><input id="aiCountIn" class="w" type="number" min="0" max="300"></div>
+        <div><label class="f">落地州（逗号分隔）</label><input id="aiRegions" class="w" placeholder="1,3"></div>
+        <div><label class="f">强度</label>
+          <select id="aiStrength" class="w">
+            <option value="mixed">混合</option><option value="weak">弱</option>
+            <option value="normal">中</option><option value="strong">强</option>
+          </select>
+        </div>
+        <div><label class="f">会员比例 %</label><input id="aiMember" class="w" type="number" min="0" max="100"></div>
+        <div><label class="f">每州上限</label><input id="aiMaxPer" class="w" type="number" min="1" max="100"></div>
+        <div><label class="f">tick 秒</label><input id="aiTick" class="w" type="number" min="1" max="300"></div>
+      </div>
+      <div class="toolbar" style="margin-top:10px">
+        <label class="muted"><input type="checkbox" id="aiEnabled"> 启用 AI</label>
+        <label class="muted"><input type="checkbox" id="aiGuild"> 自动建会</label>
+        <span class="grow"></span>
+        <button class="btn" onclick="saveAiPlan()">保存配置</button>
+      </div>
+      <div class="hint">配置写入该区服 data/ai_plan.txt，重启区服后按新数量补号/停用；运行中调整会立即生效。</div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr>
+            <th>账号</th><th>昵称</th><th style="width:56px">州</th>
+            <th style="width:92px">坐标</th>
+            <th style="width:54px">等级</th><th style="width:54px">领地</th>
+            <th style="width:64px">公会</th><th style="width:56px">强度</th>
+            <th style="width:64px">会员</th><th style="width:64px">状态</th><th>操作</th>
+          </tr></thead>
+          <tbody id="aiRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="aiEmpty" style="display:none">该区服没有 AI（先在配置里设数量并保存，再重启区服）</div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="toolbar">
+        <b>代管真实账号</b>
+        <input id="aiHostIn" class="w" style="max-width:190px" placeholder="账号，例如 10001">
+        <button class="btn small" onclick="aiHost($('aiHostIn').value.trim(), true)">开启托管</button>
+        <span class="grow"></span>
+        <span class="muted" id="aiHostCount"></span>
+      </div>
+      <div id="aiHosts" style="margin-top:6px;min-height:24px"></div>
+      <div class="hint">被托管的账号由 AI 线程按同一套策略驱动，玩家本人仍可登录操作（不顶号）。关闭托管时在途行军会交接回该玩家的存档。名单写在 data/ai_host.txt。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= 区服弹窗 ======================= -->
+<dialog id="serverDlg">
+  <h3 id="serverDlgTitle">创建区服</h3>
+  <div class="sub" id="serverDlgSub">新服会自动分配一组空闲端口与独立数据目录</div>
+  <input type="hidden" id="fId">
+  <label class="f">区服名称</label>
+  <input id="fName" class="w" placeholder="例如 S2 烈焰之地">
+  <div class="grid2">
+    <div>
+      <label class="f">初始状态</label>
+      <select id="fStatus" class="w">
+        <option value="open">开放</option>
+        <option value="maintenance">维护中</option>
+        <option value="closed">关闭</option>
+      </select>
+    </div>
+    <div>
+      <label class="f">对外 host（写进服务器列表）</label>
+      <input id="fHost" class="w" placeholder="10.0.2.2">
+    </div>
+  </div>
+  <div class="grid3">
+    <div><label class="f">游戏端口</label><input id="fPort" class="w" placeholder="9100"></div>
+    <div><label class="f">登录 HTTP</label><input id="fHttp" class="w" placeholder="8090"></div>
+    <div><label class="f">更新 HTTP</label><input id="fUpdate" class="w" placeholder="8800"></div>
+  </div>
+  <label class="f">备注</label>
+  <input id="fNote" class="w" placeholder="可选">
+  <div class="dlg-actions">
+    <button class="btn ghost" onclick="serverDlg.close()">取消</button>
+    <button class="btn" id="btnSaveServer" onclick="saveServer()">保存</button>
+  </div>
+</dialog>
+
+<!-- ======================= 玩家弹窗 ======================= -->
+<dialog id="playerDlg">
+  <h3>编辑玩家</h3>
+  <div class="sub" id="pdAccount"></div>
+  <div class="grid2">
+    <div><label class="f">昵称</label><input id="pdName" class="w"></div>
+    <div><label class="f">等级</label><input id="pdLevel" class="w" type="number" min="1"></div>
+    <div><label class="f">坐标 X</label><input id="pdX" class="w" type="number"></div>
+    <div><label class="f">坐标 Y</label><input id="pdY" class="w" type="number"></div>
+    <div><label class="f">引导进度 (0-15)</label><input id="pdGuide" class="w" type="number" min="0" max="15"></div>
+    <div><label class="f">州 region</label><input id="pdRegion" class="w" type="number"></div>
+  </div>
+  <div class="hint">只改你填的字段；领地、部队、武将保持原样。引导阶段里 15 = 新手引导完成。</div>
+  <div class="dlg-actions">
+    <button class="btn ghost" onclick="playerDlg.close()">取消</button>
+    <button class="btn" onclick="savePlayer()">保存</button>
+  </div>
+</dialog>
+
+<!-- ======================= 区服诊断弹窗 ======================= -->
+<dialog id="diagDlg">
+  <h3 id="diagTitle">区服诊断</h3>
+  <div class="sub" id="diagSub"></div>
+  <div id="diagBody"></div>
+  <div class="dlg-actions">
+    <button class="btn ghost" onclick="diagDlg.close()">关闭</button>
+  </div>
+</dialog>
+
+<script>
+const S = { token:'', me:'', servers:[], players:[], cur:null, tab:'servers' };
+const $ = id => document.getElementById(id);
+
+/* ---------------- 基础 ---------------- */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g,
+    c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function msg(text, kind) {
+  const m = $('msg');
+  m.textContent = text;
+  m.className = kind || '';
+  m.style.display = 'block';
+  clearTimeout(m._t);
+  m._t = setTimeout(() => m.style.display = 'none', 2800);
+}
+
+async function api(path, opts) {
+  opts = opts || {};
+  const r = await fetch(path, Object.assign({
+    headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + S.token }
+  }, opts));
+  let j;
+  try { j = await r.json(); } catch (e) { throw new Error('响应解析失败'); }
+  if (!j.ok) throw new Error(j.error || '请求失败');
+  return j;
+}
+
+function post(path, body) {
+  return api(path, { method:'POST', body: JSON.stringify(body || {}) });
+}
+
+/* ---------------- 认证 ---------------- */
+async function loadBootstrap() {
+  try {
+    const j = await api('/api/bootstrap');
+    const el = $('loginHint');
+    if (j.hasAdmin) {
+      el.innerHTML = '本机可直接注册新管理员。<br>忘了密码？删掉 <b>data/admins.txt</b> 里对应那行再注册。';
+    } else {
+      el.innerHTML = '还没有任何管理员，<b>第一次注册的账号就是你的管理员账号</b>。';
+    }
+    if (!j.hasAdmin) { $('btnLogin').disabled = true; }
+  } catch (e) { /* 忽略 */ }
+}
+
+async function doLogin() {
+  const u = $('lgUser').value.trim(), p = $('lgPass').value;
+  if (!u || !p) return msg('请输入用户名和密码', 'err');
+  try {
+    const j = await post('/api/login', { username:u, password:p });
+    S.token = j.token; S.me = j.user;
+    sessionStorage.setItem('adm_token', S.token);
+    sessionStorage.setItem('adm_user', S.me);
+    enter();
+  } catch (e) { msg(e.message, 'err'); }
+}
+
+async function doRegister() {
+  const u = $('lgUser').value.trim(), p = $('lgPass').value;
+  if (!u || p.length < 4) return msg('用户名不能为空，密码至少 4 位', 'err');
+  try {
+    await post('/api/register', { username:u, password:p });
+    msg('注册成功，正在登录…', 'ok');
+    doLogin();
+  } catch (e) { msg(e.message, 'err'); }
+}
+
+function doLogout() {
+  post('/api/logout').catch(() => {});
+  S.token = ''; S.me = '';
+  sessionStorage.clear();
+  location.reload();
+}
+
+function enter() {
+  $('loginView').style.display = 'none';
+  $('mainView').style.display = 'block';
+  $('whoami').textContent = '管理员：' + S.me;
+  refreshAll();
+}
+
+/* ---------------- 导航 ---------------- */
+function showTab(t) {
+  S.tab = t;
+  $('viewServers').style.display = t === 'servers' ? '' : 'none';
+  $('viewPlayers').style.display = t === 'players' ? '' : 'none';
+  $('viewAi').style.display = t === 'ai' ? '' : 'none';
+  $('tabServers').className = t === 'servers' ? 'on' : '';
+  $('tabPlayers').className = t === 'players' ? 'on' : '';
+  $('tabAi').className = t === 'ai' ? 'on' : '';
+  if (t === 'players') loadPlayers();
+  if (t === 'ai') loadAi();
+}
+
+async function refreshAll() {
+  await loadServers();
+  if (S.tab === 'players') await loadPlayers();
+  if (S.tab === 'ai') await loadAi();
+}
+
+/* ---------------- 区服 ---------------- */
+const STATUS_TXT = { open:'开放', maintenance:'维护中', closed:'关闭' };
+
+async function loadServers() {
+  try {
+    const j = await api('/api/servers');
+    S.servers = j.servers;
+    renderServers();
+    renderStats();
+    fillServerSelect();
+    fillAiServer();
+  } catch (e) { msg(e.message, 'err'); }
+}
+
+function renderStats() {
+  const hv = s => s.health || (s.running ? 'running' : 'stopped');
+  const run = S.servers.filter(s => hv(s) === 'running').length;
+  const fault = S.servers.filter(s => hv(s) === 'faulty').length;
+  const open = S.servers.filter(s => s.status === 'open').length;
+  const pl = S.servers.reduce((a, s) => a + (s.players || 0), 0);
+  $('stTotal').textContent = S.servers.length;
+  $('stRunning').innerHTML = run + (fault ? `<small style="color:var(--bad)">异常 ${fault}</small>` : '');
+  $('stOpen').textContent = open;
+  $('stPlayers').textContent = pl;
+}
+
+function renderServers() {
+  const tb = $('serverRows');
+  tb.innerHTML = '';
+  $('serverEmpty').style.display = S.servers.length ? 'none' : 'block';
+  S.servers.forEach(s => {
+    const tr = document.createElement('tr');
+    const hv = s.health || (s.running ? 'running' : 'stopped');
+    const isRun = hv === 'running';
+    const isFault = hv === 'faulty';
+    const dotCls = isRun ? 'on' : isFault ? 'bad' : 'off';
+    const runTxt = isRun ? '运行中' : isFault ? '异常' : '已停止';
+    const connTxt = `活跃 ${s.game_conns || 0} / 累计 ${s.game_conns_total || 0}`;
+    const lastAgo = s.last_game_conn_ago || '从未';
+    tr.innerHTML = `
+      <td class="mono">${s.id}</td>
+      <td><b>${esc(s.name)}</b>${s.note ? `<div class="muted" style="font-size:12px">${esc(s.note)}</div>` : ''}</td>
+      <td class="nowrap"><span class="tag ${esc(s.status)}">${STATUS_TXT[s.status] || esc(s.status)}</span></td>
+      <td class="nowrap" title="${esc(isFault ? (s.health_msg || '') : '')}"><span class="dot ${dotCls}"></span>${runTxt}</td>
+      <td class="mono muted nowrap" title="最后一次客户端连接：${esc(lastAgo)}">
+        <div>${connTxt}</div><div style="font-size:12px">最后 ${esc(lastAgo)}</div>
+      </td>
+      <td class="mono muted nowrap col-host">${esc(s.host)}</td>
+      <td class="mono muted nowrap">${s.port} / ${s.http_port} / ${s.update_port}</td>
+      <td>${s.players}</td>
+      <td><div class="row-actions">
+        ${isRun || isFault
+          ? `<button class="btn small ghost" data-act="stop" data-id="${s.id}">停止</button>`
+          : `<button class="btn small ok" data-act="start" data-id="${s.id}">启动</button>`}
+        <button class="btn small ghost" data-act="edit" data-id="${s.id}">编辑</button>
+        <button class="btn small ghost" data-act="diag" data-id="${s.id}">诊断</button>
+        <button class="btn small ghost" data-act="players" data-id="${s.id}">玩家</button>
+        <button class="btn small danger" data-act="del" data-id="${s.id}">删除</button>
+      </div></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+$('serverRows').addEventListener('click', async e => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  const id = +btn.dataset.id;
+  const s = S.servers.find(x => x.id === id);
+  if (!s) return;
+  const act = btn.dataset.act;
+  if (act === 'start' || act === 'stop') {
+    btn.disabled = true;
+    btn.textContent = act === 'start' ? '启动中…' : '停止中…';
+    try {
+      await post('/api/servers/' + act, { id });
+      msg(act === 'start' ? `区服 #${id} 已启动` : `区服 #${id} 已停止`, 'ok');
+    } catch (err) { msg(err.message, 'err'); }
+    await loadServers();
+  } else if (act === 'edit') {
+    openServerDlg(s);
+  } else if (act === 'del') {
+    if (!confirm(`确定删除区服 #${id}「${s.name}」？\n\n只删除注册表条目，data 目录与角色存档会保留。`)) return;
+    try { await post('/api/servers/delete?id=' + id); msg('已删除', 'ok'); }
+    catch (err) { msg(err.message, 'err'); }
+    await loadServers();
+  } else if (act === 'players') {
+    showTab('players');
+    $('pServer').value = String(id);
+    loadPlayers();
+  } else if (act === 'diag') {
+    diagnose(id);
+  }
+});
+
+function nextId() {
+  return S.servers.reduce((a, s) => Math.max(a, s.id), 0) + 1;
+}
+
+function openServerDlg(s) {
+  const creating = !s;
+  const id = creating ? nextId() : s.id;
+  $('serverDlgTitle').textContent = creating ? '创建区服' : `编辑区服 #${id}`;
+  $('serverDlgSub').textContent = creating
+    ? `将创建 data/server_${id}/ 作为该区服独立存档目录`
+    : `数据目录 ${s.data_dir}`;
+  $('fId').value = creating ? '' : s.id;
+  $('fName').value = creating ? '' : s.name;
+  $('fHost').value = creating ? (S.servers[0] ? S.servers[0].host : '10.0.2.2') : s.host;
+  $('fStatus').value = creating ? 'open' : s.status;
+  $('fNote').value = creating ? '' : (s.note || '');
+  const base = id - 1;
+  $('fPort').value = creating ? 9100 + base * 10 : s.port;
+  $('fHttp').value = creating ? 8090 + base * 10 : s.http_port;
+  $('fUpdate').value = creating ? 8800 + base * 10 : s.update_port;
+  serverDlg.showModal();
+}
+
+async function saveServer() {
+  const name = $('fName').value.trim();
+  if (!name) return msg('请填写区服名称', 'err');
+  const body = {
+    id: $('fId').value || 0,
+    name,
+    status: $('fStatus').value,
+    host: $('fHost').value.trim(),
+    port: +$('fPort').value,
+    http_port: +$('fHttp').value,
+    update_port: +$('fUpdate').value,
+    note: $('fNote').value.trim()
+  };
+  $('btnSaveServer').disabled = true;
+  try {
+    const j = await post('/api/servers/save', body);
+    serverDlg.close();
+    msg('区服 #' + j.id + ' 已保存', 'ok');
+    await loadServers();
+  } catch (e) { msg(e.message, 'err'); }
+  finally { $('btnSaveServer').disabled = false; }
+}
+
+/* ---------------- AI ---------------- */
+function fillAiServer() {
+  const sel = $('aiServer');
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = '';
+  S.servers.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s.id;
+    o.textContent = `#${s.id} ${s.name}`;
+    sel.appendChild(o);
+  });
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  else if (S.servers[0]) sel.value = String(S.servers[0].id);
+}
+function aiSid() { return $('aiServer').value; }
+const TIER_TXT = {1:'弱', 2:'中', 3:'强'};
+const MEMBER_TXT = {0:'无', 1:'月卡', 2:'首充'};
+
+async function loadAi() {
+  const sid = aiSid();
+  if (!sid) return;
+  try {
+    const j = await api('/api/ai/list?server=' + sid);
+    const p = j.plan;
+    if (p) {
+      $('aiEnabled').checked = !!p.enabled;
+      $('aiCountIn').value = p.count || 0;
+      $('aiRegions').value = (p.regions || []).join(',');
+      $('aiStrength').value = p.strength || 'mixed';
+      $('aiMember').value = p.member_ratio || 0;
+      $('aiMaxPer').value = p.max_per_region || 10;
+      $('aiTick').value = p.tick_secs || 10;
+      $('aiGuild').checked = !!p.auto_guild;
+    }
+    renderAiRows(j.ai || []);
+    await loadAiHosts();
+  } catch (e) { msg(e.message, 'err'); }
+}
+
+// 代管名单：/api/ai/hosts 与列表分开拉，因为托管对象是真实账号，
+// 不在 /api/ai/list 的 ai_* 行里。
+async function loadAiHosts() {
+  const sid = aiSid();
+  if (!sid) return;
+  try {
+    const j = await api('/api/ai/hosts?server=' + sid);
+    const hs = j.hosts || [];
+    const box = $('aiHosts');
+    box.innerHTML = '';
+    $('aiHostCount').textContent = hs.length ? `共 ${hs.length} 个账号被托管` : '暂无托管账号';
+    hs.forEach(a => {
+      const t = document.createElement('span');
+      t.className = 'tag open';
+      t.style.marginRight = '6px';
+      const code = document.createElement('span');
+      code.className = 'mono';
+      code.textContent = a;
+      const x = document.createElement('a');
+      x.href = 'javascript:void(0)';
+      x.textContent = ' ×';
+      x.onclick = () => aiHost(a, false);
+      t.appendChild(code);
+      t.appendChild(x);
+      box.appendChild(t);
+    });
+    if (!j.running) {
+      const w = document.createElement('div');
+      w.className = 'muted';
+      w.style.marginTop = '6px';
+      w.textContent = '区服未运行：名单仍可读写，AI 线程启动后生效。';
+      box.appendChild(w);
+    }
+  } catch (e) { msg(e.message, 'err'); }
+}
+
+async function aiHost(account, on) {
+  if (!account) { msg('账号不能为空', 'err'); return; }
+  try {
+    await post('/api/ai/host', { server: +aiSid(), account, on: on ? 1 : 0 });
+    msg(on ? '已开启托管' : '已关闭托管', 'ok');
+    $('aiHostIn').value = '';
+    await loadAiHosts();
+  } catch (e) { msg(e.message, 'err'); }
+}
+
+function renderAiRows(rows) {
+  const tb = $('aiRows');
+  tb.innerHTML = '';
+  $('aiEmpty').style.display = rows.length ? 'none' : 'block';
+  $('aiCount').textContent = `共 ${rows.length} 个 AI`;
+  rows.forEach(a => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="mono muted">${esc(a.account)}</td>
+      <td>${esc(a.name)}</td>
+      <td class="mono">${a.region}</td>
+      <td class="mono muted">${a.x != null ? a.x : '-'},${a.y != null ? a.y : '-'}</td>
+      <td>${a.level}</td>
+      <td>${a.lands}</td>
+      <td class="mono">${a.guild_id || '-'}</td>
+      <td>${TIER_TXT[a.tier] || a.tier}</td>
+      <td>${MEMBER_TXT[a.member] || a.member}</td>
+      <td>${a.active ? '<span class="tag open">在线</span>' : '<span class="tag closed">停用</span>'}</td>
+      <td class="nowrap">
+        <button class="btn ghost small" onclick="aiSet('${esc(a.account)}','member',1)">月卡</button>
+        <button class="btn ghost small" onclick="aiSet('${esc(a.account)}','member',2)">首充</button>
+        <button class="btn ghost small" onclick="aiSet('${esc(a.account)}','tier',${a.tier === 3 ? 1 : a.tier + 1})">改强度</button>
+        <button class="btn ghost small" onclick="aiSet('${esc(a.account)}','active',${a.active ? 0 : 1})">${a.active ? '停用' : '启用'}</button>
+        <button class="btn ghost small" onclick="aiSet('${esc(a.account)}','trigger',1)">立即行动</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+}
+
+async function aiSet(account, key, value) {
+  try {
+    const body = { server: +aiSid(), account };
+    body[key] = value;
+    await post('/api/ai/update', body);
+    await loadAi();
+  } catch (e) { msg(e.message, 'err'); }
+}
+
+async function saveAiPlan() {
+  try {
+    await post('/api/ai/plan', {
+      server: +aiSid(),
+      enabled: $('aiEnabled').checked ? 1 : 0,
+      count: +$('aiCountIn').value || 0,
+      regions: $('aiRegions').value.trim() || '1',
+      strength: $('aiStrength').value,
+      member_ratio: +$('aiMember').value || 0,
+      max_per_region: +$('aiMaxPer').value || 10,
+      tick_secs: +$('aiTick').value || 10,
+      auto_guild: $('aiGuild').checked ? 1 : 0
+    });
+    msg('AI 配置已保存（重启区服后按新配置补号）', 'ok');
+    await loadAi();
+  } catch (e) { msg(e.message, 'err'); }
+}
+
+/* ---------------- 玩家 ---------------- */
+function fillServerSelect() {
+  const sel = $('pServer');
+  const cur = sel.value || (S.cur != null ? String(S.cur) : '');
+  sel.innerHTML = '';
+  S.servers.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s.id;
+    const hv = s.health || (s.running ? 'running' : 'stopped');
+    o.textContent = `#${s.id} ${s.name}${hv === 'running' ? '' : (hv === 'faulty' ? '（异常）' : '（未运行）')}`;
+    sel.appendChild(o);
+  });
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  S.cur = sel.value ? +sel.value : null;
+}
+
+$('pServer').addEventListener('change', () => { S.cur = +$('pServer').value; loadPlayers(); });
+$('pSearch').addEventListener('keydown', e => { if (e.key === 'Enter') loadPlayers(); });
+
+async function loadPlayers() {
+  const sid = $('pServer').value;
+  if (!sid) return;
+  S.cur = +sid;
+  try {
+    const q = encodeURIComponent($('pSearch').value.trim());
+    const j = await api(`/api/players?server=${sid}&q=${q}`);
+    S.players = j.players;
+    renderPlayers(j);
+  } catch (e) { msg(e.message, 'err'); }
+}
+
+function renderPlayers(j) {
+  const tb = $('playerRows');
+  tb.innerHTML = '';
+  $('playerEmpty').style.display = S.players.length ? 'none' : 'block';
+  $('pCount').textContent = `共 ${S.players.length} 个角色`;
+  const s = S.servers.find(x => x.id === S.cur);
+  const hv = s ? (s.health || (s.running ? 'running' : 'stopped')) : 'stopped';
+  $('pNotice').textContent = s
+    ? (hv === 'running'
+        ? `区服 #${s.id}「${s.name}」运行中 · 改动立即生效，玩家重登后可见`
+        : `区服 #${s.id}「${s.name}」未运行 · 改动已写入存档，启动后生效`)
+    : '';
+  S.players.forEach(p => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="mono muted">${esc(p.account)}</td>
+      <td class="mono">${p.user_id}</td>
+      <td>${esc(p.name)}</td>
+      <td class="mono muted col-xy">${p.x},${p.y}</td>
+      <td>${p.level}</td>
+      <td class="muted">${p.guide}</td>
+      <td>${p.lands}</td>
+      <td>${p.heroes}</td>
+      <td class="nowrap">${p.banned
+        ? '<span class="tag banned">已封禁</span>'
+        : '<span class="tag normal">正常</span>'}</td>
+      <td><div class="row-actions">
+        <button class="btn small ghost" data-act="edit" data-acc="${esc(p.account)}">编辑</button>
+        <button class="btn small ${p.banned ? 'ok' : 'danger'}" data-act="ban" data-acc="${esc(p.account)}"
+                data-banned="${p.banned ? 0 : 1}">${p.banned ? '解封' : '封禁'}</button>
+        <button class="btn small danger" data-act="del" data-acc="${esc(p.account)}">删除</button>
+      </div></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+$('playerRows').addEventListener('click', async e => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  const acc = btn.dataset.acc;
+  const p = S.players.find(x => x.account === acc);
+  if (!p) return;
+  const act = btn.dataset.act;
+  if (act === 'edit') {
+    openPlayerDlg(p);
+  } else if (act === 'ban') {
+    const banned = +btn.dataset.banned;
+    btn.disabled = true;
+    try {
+      await post('/api/players/save', { server:S.cur, account:acc, banned });
+      msg(banned ? `已封禁 ${acc}` : `已解封 ${acc}`, 'ok');
+    } catch (err) { msg(err.message, 'err'); }
+    await loadPlayers();
+  } else if (act === 'del') {
+    if (!confirm(`确定删除角色 ${acc}「${p.name}」？\n该操作不可恢复。`)) return;
+    try {
+      await post(`/api/players/delete?server=${S.cur}&account=${encodeURIComponent(acc)}`);
+      msg('已删除', 'ok');
+    } catch (err) { msg(err.message, 'err'); }
+    await loadPlayers();
+  }
+});
+
+function openPlayerDlg(p) {
+  $('pdAccount').textContent = `账号 ${p.account} · UID ${p.user_id}`;
+  $('pdName').value = p.name;
+  $('pdLevel').value = p.level;
+  $('pdX').value = p.x;
+  $('pdY').value = p.y;
+  $('pdGuide').value = p.guide;
+  $('pdRegion').value = p.region;
+  playerDlg._acc = p.account;
+  playerDlg.showModal();
+}
+
+async function savePlayer() {
+  const body = {
+    server: S.cur,
+    account: playerDlg._acc,
+    name: $('pdName').value.trim(),
+    level: $('pdLevel').value,
+    x: $('pdX').value,
+    y: $('pdY').value,
+    guide: $('pdGuide').value,
+    region: $('pdRegion').value
+  };
+  try {
+    await post('/api/players/save', body);
+    playerDlg.close();
+    msg('玩家数据已保存', 'ok');
+    await loadPlayers();
+    await loadServers();
+  } catch (e) { msg(e.message, 'err'); }
+}
+
+/* ---------------- 诊断 ---------------- */
+const HEALTH_TXT = { running:'运行中', faulty:'异常', stopped:'已停止' };
+
+async function diagnose(id) {
+  const s = S.servers.find(x => x.id === id);
+  $('diagTitle').textContent = `区服 #${id} ${s ? s.name : ''} 诊断`;
+  $('diagSub').textContent = s
+    ? `对外 ${s.advertise || (s.host + ':' + s.port)} · 端口 ${s.port} / ${s.http_port} / ${s.update_port} · 数据目录 ${s.data_dir}`
+    : '';
+  $('diagBody').innerHTML = '<div class="muted">检测中…</div>';
+  diagDlg.showModal();
+  try {
+    const d = await api('/api/servers/diagnose?id=' + id);
+    renderDiag(d);
+  } catch (e) {
+    $('diagBody').innerHTML = `<div class="muted">${esc(e.message)}</div>`;
+  }
+}
+
+function diagRow(k, v) {
+  return `<div class="diag-row"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+}
+
+function renderDiag(d) {
+  const h = HEALTH_TXT[d.health] || d.health;
+  const ok = v => v ? '<span style="color:var(--ok)">通</span>' : '<span style="color:var(--bad)">不通</span>';
+  const probeTxt = Object.entries(d.probes || {}).map(([k, v]) => `${k} ${ok(v)}`).join(' · ');
+  const threadTxt = Object.entries(d.threads || {}).map(([k, v]) =>
+    `${k} ${v === 'alive' ? '<span style="color:var(--ok)">存活</span>' : '<span style="color:var(--bad)">已退出</span>'}`).join(' · ');
+  const peers = (d.peers || []).length ? d.peers.map(esc).join('<br>') : '<span class="muted">（没有客户端连上来过）</span>';
+  const logs = (d.recent_log || []).length ? d.recent_log.map(esc).join('\n') : '（server.log 中没有该实例的记录）';
+  let html = '';
+  html += diagRow('综合状态', `<b>${h}</b>${d.health_msg ? ` — ${esc(d.health_msg)}` : ''}`);
+  html += diagRow('端口探测(本机)', probeTxt);
+  html += diagRow('服务线程', threadTxt);
+  html += diagRow('对外地址', `<span class="mono">${esc(d.advertise)}</span>（监听 ${esc(d.bind)}）`);
+  html += diagRow('地址提示', esc(d.advertise_hint));
+  html += diagRow('运行时长', esc(d.uptime || '—'));
+  html += diagRow('游戏连接', `活跃 ${d.game_conns} · 累计 ${d.game_conns_total} · 最后 ${esc(d.last_game_conn_ago)}`);
+  html += diagRow('HTTP 请求', `${d.http_reqs} 次`);
+  html += diagRow('最近客户端来源', peers);
+  html += `<div class="diag-row"><div class="k">最近日志</div><div class="v"><div class="diag-log">${logs}</div></div></div>`;
+  $('diagBody').innerHTML = html;
+}
+
+/* ---------------- 启动 ---------------- */
+S.token = sessionStorage.getItem('adm_token') || '';
+if (S.token) {
+  S.me = sessionStorage.getItem('adm_user') || '';
+  api('/api/me')
+    .then(j => { S.me = j.user || S.me; enter(); })
+    .catch(() => { S.token = ''; sessionStorage.clear(); showLogin(); });
+} else {
+  showLogin();
+}
+
+function showLogin() {
+  $('loginView').style.display = 'block';
+  loadBootstrap();
+}
+
+$('lgPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+// 每 5 秒自动刷新区服状态（页面可见时）：线程崩溃/端口失活会及时从「运行中」变成「异常/已停止」
+setInterval(() => {
+  if (S.token && $('mainView').style.display !== 'none'
+      && document.visibilityState === 'visible') {
+    loadServers().catch(() => {});
+  }
+}, 5000);
+</script>
+</body>
+</html>

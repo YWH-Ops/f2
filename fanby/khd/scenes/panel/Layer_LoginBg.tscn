@@ -1,0 +1,15 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="LoginBg" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="img_background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -106.0
+offset_top = -125.0
+offset_right = 746.0
+offset_bottom = 1261.0
+expand_mode = 1
+stretch_mode = 0

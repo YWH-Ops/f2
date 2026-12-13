@@ -1,0 +1,169 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_20.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Icon.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_diamond.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t10"]
+
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="UITribute" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 504.0
+offset_bottom = 324.0
+[node name="panel_main" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 504.0
+offset_bottom = 324.0
+[node name="panel_content" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 504.0
+offset_bottom = 324.0
+[node name="img_bg" type="NinePatchRect" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 504.0
+offset_bottom = 324.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 64
+patch_margin_right = 10
+patch_margin_bottom = 1
+[node name="panel_info" type="Control" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 81.0
+offset_right = 477.0
+offset_bottom = 211.0
+[node name="img_bginfo" type="NinePatchRect" parent="panel_main/panel_content/panel_info"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 451.0
+offset_bottom = 130.0
+modulate = Color(1, 1, 1, 0.298)
+texture = ExtResource("t2")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="img_diabg" type="NinePatchRect" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 114.0
+offset_right = 170.0
+offset_bottom = 177.0
+texture = ExtResource("t3")
+patch_margin_left = 13
+patch_margin_top = 13
+patch_margin_right = 52
+patch_margin_bottom = 52
+[node name="img_diamond" type="TextureRect" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 125.0
+offset_right = 161.0
+offset_bottom = 157.0
+scale = Vector2(0.8400, 0.8400)
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="text_num" type="Label" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 151.0
+offset_right = 170.0
+offset_bottom = 183.0
+text = "150"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="btn_get" type="Button" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 234.0
+offset_right = 345.0
+offset_bottom = 292.0
+theme_override_styles/normal = SubResource("SB_5")
+theme_override_styles/pressed = SubResource("SB_7")
+theme_override_styles/disabled = SubResource("SB_9")
+text = "GOT"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="text_tips" type="Label" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 130.0
+offset_right = 287.0
+offset_bottom = 163.0
+text = "REMAIN"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_time" type="Label" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 130.5
+offset_right = 363.0
+offset_bottom = 163.5
+text = "62"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_dayorhours" type="Label" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 130.0
+offset_right = 401.0
+offset_bottom = 163.0
+text = "DAY"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_title" type="Label" parent="panel_main"]
+layout_mode = 0
+offset_left = 119.5
+offset_top = 10.0
+offset_right = 384.5
+offset_bottom = 46.0
+text = "MOUTHLY BONUS REWARD"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

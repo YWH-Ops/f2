@@ -1,0 +1,450 @@
+[
+{
+"id": 1121,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 1131,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 1141,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 1142,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 1221,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 1231,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 1241,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 1242,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 1321,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 1331,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 1341,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 1342,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 2121,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 2131,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 2141,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 2142,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 2221,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 2231,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 2241,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 2242,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 2321,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 2331,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 2341,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 2342,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 3121,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 3131,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 3141,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 3142,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 3221,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 3231,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 3241,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 3242,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 3321,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 3331,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 3341,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 3342,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 4121,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 4131,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 4141,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 4142,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 4221,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 4231,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 4241,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 4242,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 4321,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 4331,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 4341,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 4342,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 5221,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 5231,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 5241,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 5242,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 5321,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 5331,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 5341,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 5342,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 8221,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 8231,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 8241,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 8242,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+},
+{
+"id": 8321,
+"hero_quality": "2,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 8331,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 2
+},
+{
+"id": 8341,
+"hero_quality": "4,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 1
+},
+{
+"id": 8342,
+"hero_quality": "3,",
+"hero_country": "",
+"hero_type": "",
+"hero_count": 10
+}
+]

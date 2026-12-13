@@ -1,0 +1,101 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/kuang_brown.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/kuang_brown_2.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_reward_new.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/mail_2.png" id="t4"]
+
+[node name="MailItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 132.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 3.0
+offset_right = 625.0
+offset_bottom = 127.0
+[node name="imgBg" type="NinePatchRect" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 609.0
+offset_bottom = 124.0
+texture = ExtResource("t1")
+patch_margin_left = 40
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 84
+[node name="imgHighlight" type="NinePatchRect" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 609.0
+offset_bottom = 124.0
+texture = ExtResource("t2")
+patch_margin_left = 40
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 84
+[node name="panelTitle" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 13.5
+offset_right = 448.0
+offset_bottom = 46.5
+clip_contents = true
+[node name="txtSender" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 62.0
+offset_right = 187.0
+offset_bottom = 90.0
+text = "SEND OUT"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblSender" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 62.0
+offset_right = 261.0
+offset_bottom = 90.0
+text = "SYSTEM"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDate" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 525.0
+offset_top = 13.5
+offset_right = 570.0
+offset_bottom = 46.5
+text = "9-22"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgAttachment" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 529.0
+offset_top = 55.5
+offset_right = 571.0
+offset_bottom = 96.5
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgMail" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 36.0
+offset_right = 83.0
+offset_bottom = 74.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0

@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/loose/jpg/jp_0009.jpg" id="t1"]
+
+[node name="Cities_bg" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="Cities_bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -106.0
+offset_top = 0.0
+offset_right = 746.0
+offset_bottom = 1136.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0

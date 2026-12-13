@@ -1,0 +1,394 @@
+[
+{
+"junxian_id": 101,
+"center_wid": 6260626,
+"name": "juncheng_101",
+"x": 187,
+"y": 205
+},
+{
+"junxian_id": 102,
+"center_wid": 5740589,
+"name": "juncheng_102",
+"x": 90,
+"y": 136
+},
+{
+"junxian_id": 103,
+"center_wid": 5940675,
+"name": "juncheng_103",
+"x": 127,
+"y": 296
+},
+{
+"junxian_id": 104,
+"center_wid": 6630680,
+"name": "juncheng_104",
+"x": 256,
+"y": 305
+},
+{
+"junxian_id": 105,
+"center_wid": 6610581,
+"name": "juncheng_105",
+"x": 252,
+"y": 121
+},
+{
+"junxian_id": 201,
+"center_wid": 6720495,
+"name": "juncheng_201",
+"x": 354,
+"y": 177
+},
+{
+"junxian_id": 202,
+"center_wid": 6140451,
+"name": "juncheng_202",
+"x": 270,
+"y": 113
+},
+{
+"junxian_id": 203,
+"center_wid": 5810492,
+"name": "juncheng_203",
+"x": 223,
+"y": 172
+},
+{
+"junxian_id": 204,
+"center_wid": 4890522,
+"name": "juncheng_204",
+"x": 91,
+"y": 216
+},
+{
+"junxian_id": 205,
+"center_wid": 5040571,
+"name": "juncheng_205",
+"x": 113,
+"y": 287
+},
+{
+"junxian_id": 301,
+"center_wid": 7150717,
+"name": "juncheng_301",
+"x": 43,
+"y": 417
+},
+{
+"junxian_id": 302,
+"center_wid": 7450774,
+"name": "juncheng_302",
+"x": 81,
+"y": 490
+},
+{
+"junxian_id": 303,
+"center_wid": 7880622,
+"name": "juncheng_303",
+"x": 140,
+"y": 300
+},
+{
+"junxian_id": 304,
+"center_wid": 7570602,
+"name": "juncheng_304",
+"x": 90,
+"y": 251
+},
+{
+"junxian_id": 305,
+"center_wid": 7410494,
+"name": "juncheng_305",
+"x": 76,
+"y": 133
+},
+{
+"junxian_id": 401,
+"center_wid": 4950667,
+"name": "juncheng_401",
+"x": 84,
+"y": 86
+},
+{
+"junxian_id": 402,
+"center_wid": 5150740,
+"name": "juncheng_402",
+"x": 112,
+"y": 188
+},
+{
+"junxian_id": 403,
+"center_wid": 5920783,
+"name": "juncheng_403",
+"x": 218,
+"y": 248
+},
+{
+"junxian_id": 404,
+"center_wid": 6620753,
+"name": "juncheng_404",
+"x": 315,
+"y": 206
+},
+{
+"junxian_id": 405,
+"center_wid": 5570733,
+"name": "juncheng_405",
+"x": 170,
+"y": 178
+},
+{
+"junxian_id": 501,
+"center_wid": 1050085,
+"name": "juncheng_501",
+"x": 148,
+"y": 145
+},
+{
+"junxian_id": 502,
+"center_wid": 820282,
+"name": "juncheng_502",
+"x": 135,
+"y": 262
+},
+{
+"junxian_id": 503,
+"center_wid": 790534,
+"name": "juncheng_503",
+"x": 133,
+"y": 412
+},
+{
+"junxian_id": 504,
+"center_wid": 2630548,
+"name": "juncheng_504",
+"x": 242,
+"y": 420
+},
+{
+"junxian_id": 505,
+"center_wid": 1850356,
+"name": "juncheng_505",
+"x": 196,
+"y": 306
+},
+{
+"junxian_id": 506,
+"center_wid": 4000451,
+"name": "juncheng_506",
+"x": 323,
+"y": 362
+},
+{
+"junxian_id": 601,
+"center_wid": 4730112,
+"name": "juncheng_601",
+"x": 136,
+"y": 242
+},
+{
+"junxian_id": 602,
+"center_wid": 4440330,
+"name": "juncheng_602",
+"x": 119,
+"y": 367
+},
+{
+"junxian_id": 603,
+"center_wid": 6220358,
+"name": "juncheng_603",
+"x": 221,
+"y": 383
+},
+{
+"junxian_id": 604,
+"center_wid": 5840263,
+"name": "juncheng_604",
+"x": 200,
+"y": 329
+},
+{
+"junxian_id": 605,
+"center_wid": 8650093,
+"name": "juncheng_605",
+"x": 362,
+"y": 231
+},
+{
+"junxian_id": 606,
+"center_wid": 6350094,
+"name": "juncheng_606",
+"x": 229,
+"y": 232
+},
+{
+"junxian_id": 701,
+"center_wid": 9080348,
+"name": "juncheng_701",
+"x": 96,
+"y": 272
+},
+{
+"junxian_id": 702,
+"center_wid": 10320421,
+"name": "juncheng_702",
+"x": 164,
+"y": 312
+},
+{
+"junxian_id": 703,
+"center_wid": 10550490,
+"name": "juncheng_703",
+"x": 188,
+"y": 360
+},
+{
+"junxian_id": 704,
+"center_wid": 11720579,
+"name": "juncheng_704",
+"x": 240,
+"y": 398
+},
+{
+"junxian_id": 705,
+"center_wid": 11460264,
+"name": "juncheng_705",
+"x": 226,
+"y": 227
+},
+{
+"junxian_id": 706,
+"center_wid": 10880099,
+"name": "juncheng_706",
+"x": 195,
+"y": 137
+},
+{
+"junxian_id": 801,
+"center_wid": 8210857,
+"name": "juncheng_801",
+"x": 57,
+"y": 171
+},
+{
+"junxian_id": 802,
+"center_wid": 9640972,
+"name": "juncheng_802",
+"x": 133,
+"y": 231
+},
+{
+"junxian_id": 803,
+"center_wid": 11101198,
+"name": "juncheng_803",
+"x": 211,
+"y": 351
+},
+{
+"junxian_id": 804,
+"center_wid": 9990712,
+"name": "juncheng_804",
+"x": 152,
+"y": 94
+},
+{
+"junxian_id": 805,
+"center_wid": 10930875,
+"name": "juncheng_805",
+"x": 202,
+"y": 180
+},
+{
+"junxian_id": 806,
+"center_wid": 11790982,
+"name": "juncheng_806",
+"x": 247,
+"y": 237
+},
+{
+"junxian_id": 901,
+"center_wid": 4640999,
+"name": "juncheng_901",
+"x": 149,
+"y": 148
+},
+{
+"junxian_id": 902,
+"center_wid": 3791197,
+"name": "juncheng_902",
+"x": 99,
+"y": 265
+},
+{
+"junxian_id": 903,
+"center_wid": 5331052,
+"name": "juncheng_903",
+"x": 220,
+"y": 209
+},
+{
+"junxian_id": 904,
+"center_wid": 7221185,
+"name": "juncheng_904",
+"x": 303,
+"y": 258
+},
+{
+"junxian_id": 905,
+"center_wid": 9291155,
+"name": "juncheng_905",
+"x": 426,
+"y": 240
+},
+{
+"junxian_id": 906,
+"center_wid": 6370895,
+"name": "juncheng_906",
+"x": 252,
+"y": 86
+},
+{
+"junxian_id": 1001,
+"center_wid": 620810,
+"name": "juncheng_1001",
+"x": 136,
+"y": 165
+},
+{
+"junxian_id": 1002,
+"center_wid": 711029,
+"name": "juncheng_1002",
+"x": 141,
+"y": 290
+},
+{
+"junxian_id": 1003,
+"center_wid": 641197,
+"name": "juncheng_1003",
+"x": 137,
+"y": 387
+},
+{
+"junxian_id": 1004,
+"center_wid": 1560939,
+"name": "juncheng_1004",
+"x": 190,
+"y": 239
+},
+{
+"junxian_id": 1005,
+"center_wid": 2691012,
+"name": "juncheng_1005",
+"x": 256,
+"y": 280
+},
+{
+"junxian_id": 1006,
+"center_wid": 3670745,
+"name": "juncheng_1006",
+"x": 312,
+"y": 127
+}
+]

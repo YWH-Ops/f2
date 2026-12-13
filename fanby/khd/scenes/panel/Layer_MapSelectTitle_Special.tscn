@@ -1,0 +1,114 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/Line_0.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/Line_1.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_location.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t5"]
+
+[node name="MapSelectTitle_Special" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 375.0
+offset_bottom = 250.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 375.0
+offset_bottom = 250.0
+[node name="Line" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 241.5
+offset_right = 306.0
+offset_bottom = 244.5
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_1" type="TextureRect" parent="panel/Line"]
+layout_mode = 0
+offset_left = -13.0
+offset_top = -6.0
+offset_right = 1.0
+offset_bottom = 8.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Frame" type="NinePatchRect" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 6.0
+offset_right = 372.0
+offset_bottom = 146.0
+texture = ExtResource("t3")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Name_lbl" type="Label" parent="panel/Frame"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 20.0
+offset_right = 118.0
+offset_bottom = 50.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Region_lbl" type="Label" parent="panel/Frame"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 55.0
+offset_right = 118.0
+offset_bottom = 85.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Coordinate_lbl" type="Label" parent="panel/Frame"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 55.0
+offset_right = 276.0
+offset_bottom = 85.0
+text = "(8888,8888)"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_3" type="TextureRect" parent="panel/Frame"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 59.0
+offset_right = 164.0
+offset_bottom = 81.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_3_0" type="TextureRect" parent="panel/Frame"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 90.0
+offset_right = 56.0
+offset_bottom = 120.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="LandExplain" type="Label" parent="panel/Frame"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 90.0
+offset_right = 173.0
+offset_bottom = 120.0
+text = "Special land"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

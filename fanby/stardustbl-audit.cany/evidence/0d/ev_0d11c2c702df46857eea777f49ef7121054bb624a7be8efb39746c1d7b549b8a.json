@@ -1,0 +1,49 @@
+{
+  "id": "ev_0d11c2c702df46857eea777f49ef7121054bb624a7be8efb39746c1d7b549b8a",
+  "subject": {
+    "kind": "raw-binary",
+    "sha256": "bd513403608f318d82ce3bd015a082865b46b2ddb30953526566abda238069d0",
+    "name": "314v70598926791745I59617gcvX6jJCCo639968cJ83.jsc"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 12,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "ENABLE_GM"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x333",
+        "references": [],
+        "section": "code",
+        "text": "ENABLE_GM"
+      }
+    ],
+    "total": 1
+  },
+  "summary": "1 strings match \"ENABLE_GM\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [],
+  "links": []
+}

@@ -1,0 +1,188 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_tech_tree/BG_Tech_1.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_tech_tree/BG_Tech_2.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_tech_tree/B_03.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_backgrounds/highlight_frame.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/jixian_tubiao.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/uparrow.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_tech_tree/arrow1.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_tech_tree/arrow2.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_Corner_01.png" id="t10"]
+
+[node name="TechnologyTreeItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 156.0
+offset_bottom = 182.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 156.0
+offset_bottom = 182.0
+[node name="panel_bg" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 156.0
+offset_bottom = 182.0
+[node name="panel_item" type="Control" parent="panel/panel_bg"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 0.0
+offset_right = 143.0
+offset_bottom = 130.0
+[node name="img_bg" type="TextureRect" parent="panel/panel_bg/panel_item"]
+layout_mode = 0
+offset_left = 7.6
+offset_top = 7.9
+offset_right = 121.6
+offset_bottom = 135.9
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_light" type="TextureRect" parent="panel/panel_bg/panel_item"]
+layout_mode = 0
+offset_left = 8.6
+offset_top = 7.9
+offset_right = 122.6
+offset_bottom = 135.9
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_item" type="TextureRect" parent="panel/panel_bg/panel_item"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 26.0
+offset_right = 112.0
+offset_bottom = 120.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_highlight" type="TextureRect" parent="panel/panel_bg/panel_item"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 9.5
+offset_right = 125.0
+offset_bottom = 120.5
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel_timer" type="Control" parent="panel/panel_bg/panel_item"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 22.0
+offset_right = 115.0
+offset_bottom = 120.0
+[node name="lbl_countDown" type="Label" parent="panel/panel_bg/panel_item/panel_timer"]
+layout_mode = 0
+offset_left = 6.5
+offset_top = 31.5
+offset_right = 91.5
+offset_bottom = 66.5
+text = "00:00:00"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="img_value" type="NinePatchRect" parent="panel/panel_bg/panel_item"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 111.4
+offset_right = 108.0
+offset_bottom = 151.4
+texture = ExtResource("t5")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="spr_star" type="TextureRect" parent="panel/panel_bg/panel_item"]
+layout_mode = 0
+offset_left = 102.5
+offset_top = 5.5
+offset_right = 139.5
+offset_bottom = 50.5
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_upgrade" type="TextureRect" parent="panel/panel_bg/panel_item"]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 104.0
+offset_right = 114.0
+offset_bottom = 134.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel_name" type="Control" parent="panel/panel_bg/panel_item"]
+layout_mode = 0
+offset_left = -13.0
+offset_top = 145.0
+offset_right = 143.0
+offset_bottom = 185.0
+[node name="img_right" type="NinePatchRect" parent="panel/panel_bg"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 176.0
+offset_right = 275.0
+offset_bottom = 259.0
+texture = ExtResource("t8")
+patch_margin_left = 28
+patch_margin_top = 33
+patch_margin_right = 18
+patch_margin_bottom = 3
+[node name="img_left" type="Control" parent="panel/panel_bg"]
+layout_mode = 0
+offset_left = -118.0
+offset_top = 177.0
+offset_right = 89.0
+offset_bottom = 258.0
+[node name="Image" type="NinePatchRect" parent="panel/panel_bg/img_left"]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 0.0
+offset_right = 414.0
+offset_bottom = 81.0
+texture = ExtResource("t8")
+patch_margin_left = 28
+patch_margin_top = 33
+patch_margin_right = 18
+patch_margin_bottom = 3
+[node name="img_down" type="NinePatchRect" parent="panel/panel_bg"]
+layout_mode = 0
+offset_left = 58.4
+offset_top = 177.0
+offset_right = 97.4
+offset_bottom = 258.0
+texture = ExtResource("t9")
+patch_margin_left = 12
+patch_margin_top = 18
+patch_margin_right = 15
+patch_margin_bottom = 1
+[node name="spr_level" type="NinePatchRect" parent="panel/panel_bg"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 180.0
+offset_right = 191.0
+offset_bottom = 210.0
+texture = ExtResource("t10")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lbl_level" type="Label" parent="panel/panel_bg/spr_level"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 0.0
+offset_right = 19.0
+offset_bottom = 30.0
+text = "1"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

@@ -1,0 +1,194 @@
+[gd_scene load_steps=44 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H68_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_location.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t10"]
+
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="CreateBuildInfo" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 602.0
+offset_bottom = 389.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 602.0
+offset_bottom = 389.0
+texture = ExtResource("t1")
+patch_margin_left = 18
+patch_margin_top = 65
+patch_margin_right = 7
+patch_margin_bottom = 1
+[node name="imgTitle" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 602.0
+offset_bottom = 58.0
+[node name="lblTitle" type="Label" parent="imgTitle"]
+layout_mode = 0
+offset_left = 252.3
+offset_top = 10.5
+offset_right = 349.3
+offset_bottom = 46.5
+text = "BUILDING"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgInputBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 48.5
+offset_top = 105.0
+offset_right = 551.5
+offset_bottom = 173.0
+texture = ExtResource("t2")
+patch_margin_left = 33
+patch_margin_top = 15
+patch_margin_right = 2
+patch_margin_bottom = 38
+[node name="panelInput" type="Control" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 112.0
+offset_right = 533.0
+offset_bottom = 166.0
+[node name="imgCaution" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 407.0
+offset_right = 54.0
+offset_bottom = 439.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblCaution" type="Label" parent="."]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 409.0
+offset_right = 580.0
+offset_bottom = 530.0
+text = "(Build"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelTip" type="Control" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 196.0
+offset_right = 463.0
+offset_bottom = 276.0
+[node name="lblTipQuestion" type="Label" parent="panelTip"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 23.5
+offset_right = 140.0
+offset_bottom = 56.5
+text = "YES OR NO "
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="iconCoordinate" type="TextureRect" parent="panelTip"]
+layout_mode = 0
+offset_left = 153.0
+offset_top = 29.0
+offset_right = 167.0
+offset_bottom = 51.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblCoordinate" type="Label" parent="panelTip"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 23.5
+offset_right = 290.0
+offset_bottom = 56.5
+text = "(1125, 1245)"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblBuildName" type="Label" parent="panelTip"]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 23.5
+offset_right = 498.0
+offset_bottom = 56.5
+text = "BUILDING FORTRESS"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnCancel" type="Button" parent="."]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 281.0
+offset_right = 268.0
+offset_bottom = 339.0
+theme_override_styles/normal = SubResource("SB_5")
+theme_override_styles/pressed = SubResource("SB_7")
+theme_override_styles/disabled = SubResource("SB_9")
+text = "CANCEL"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="btnConfirm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 281.0
+offset_right = 528.0
+offset_bottom = 339.0
+theme_override_styles/normal = SubResource("SB_11")
+theme_override_styles/pressed = SubResource("SB_12")
+theme_override_styles/disabled = SubResource("SB_13")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)

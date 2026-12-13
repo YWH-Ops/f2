@@ -1,0 +1,251 @@
+[gd_scene load_steps=47 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Login_01.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_HighLight.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t16"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="GuildMemberOfficialList" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 189.0
+offset_right = 518.0
+offset_bottom = 855.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 68
+patch_margin_right = 10
+patch_margin_bottom = 1
+[node name="imgBgHeader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 192.0
+offset_right = 515.0
+offset_bottom = 248.0
+[node name="lblTitle" type="Label" parent="imgBgHeader"]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 15.0
+offset_right = 327.0
+offset_bottom = 51.0
+text = "OFFICIAL APPOINTMENT"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnTips" type="Button" parent="."]
+layout_mode = 0
+offset_left = 461.0
+offset_top = 200.0
+offset_right = 505.0
+offset_bottom = 244.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="lblOfficialTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 172.5
+offset_top = 270.5
+offset_right = 257.5
+offset_bottom = 303.5
+text = "OFFICIAL"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9216, 0.749, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblMemberTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 363.0
+offset_top = 270.5
+offset_right = 441.0
+offset_bottom = 303.5
+text = "MEMBER"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9216, 0.749, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelOfficialList" type="Control" parent="."]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 314.0
+offset_right = 482.0
+offset_bottom = 700.0
+[node name="imgBg" type="NinePatchRect" parent="panelOfficialList"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 342.0
+offset_bottom = 386.0
+modulate = Color(1, 1, 1, 0.6)
+texture = ExtResource("t7")
+patch_margin_left = 10
+patch_margin_top = 9
+patch_margin_right = 12
+patch_margin_bottom = 10
+[node name="panelOfficialItem" type="Control" parent="panelOfficialList"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 280.0
+offset_right = 342.0
+offset_bottom = 349.0
+[node name="Image_4" type="TextureRect" parent="panelOfficialList/panelOfficialItem"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 67.0
+offset_right = 324.0
+offset_bottom = 69.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgSelf" type="NinePatchRect" parent="panelOfficialList/panelOfficialItem"]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -6.0
+offset_right = 345.0
+offset_bottom = 74.0
+texture = ExtResource("t9")
+patch_margin_left = 26
+patch_margin_top = 26
+patch_margin_right = 48
+patch_margin_bottom = 48
+[node name="lblOfficialTitle" type="Label" parent="panelOfficialList/panelOfficialItem"]
+layout_mode = 0
+offset_left = 32.5
+offset_top = 18.5
+offset_right = 117.5
+offset_bottom = 51.5
+text = "OFFICIAL"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblUserName" type="Label" parent="panelOfficialList/panelOfficialItem"]
+layout_mode = 0
+offset_left = 230.5
+offset_top = 17.5
+offset_right = 293.5
+offset_bottom = 50.5
+text = "BLANK"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblCDTitle" type="Label" parent="panelOfficialList/panelOfficialItem"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 19.5
+offset_right = 226.0
+offset_bottom = 52.5
+text = "CD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblCD" type="Label" parent="panelOfficialList/panelOfficialItem"]
+layout_mode = 0
+offset_left = 238.5
+offset_top = 19.5
+offset_right = 317.5
+offset_bottom = 52.5
+text = "00:12:34"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgDown" type="TextureRect" parent="panelOfficialList"]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 368.0
+offset_right = 198.0
+offset_bottom = 400.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgUp" type="TextureRect" parent="panelOfficialList"]
+layout_mode = 0
+offset_left = 146.0
+offset_top = -9.0
+offset_right = 198.0
+offset_bottom = 23.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTips" type="Label" parent="."]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 721.0
+offset_right = 447.0
+offset_bottom = 749.0
+text = "please choose the official position"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnOk" type="Button" parent="."]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 768.0
+offset_right = 406.0
+offset_bottom = 826.0
+theme_override_styles/normal = SubResource("SB_11")
+theme_override_styles/pressed = SubResource("SB_13")
+theme_override_styles/disabled = SubResource("SB_15")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

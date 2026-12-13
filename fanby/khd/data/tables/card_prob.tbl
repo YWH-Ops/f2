@@ -1,0 +1,5787 @@
+[
+{
+"refresh_way_heroid": 2100098,
+"prob": 999999,
+"appear": 0
+},
+{
+"refresh_way_heroid": 2100104,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100039,
+"prob": 210,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100040,
+"prob": 210,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100042,
+"prob": 210,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100043,
+"prob": 210,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100044,
+"prob": 210,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100049,
+"prob": 210,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100068,
+"prob": 210,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100081,
+"prob": 210,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100098,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100102,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100103,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100105,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100117,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100126,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100132,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100141,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100147,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100156,
+"prob": 210,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100161,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100178,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100179,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100180,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100181,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100182,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100183,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100189,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100190,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100191,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100198,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100199,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100200,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100205,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100206,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100207,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100208,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100210,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100211,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100212,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100213,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100214,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100215,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100216,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100218,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100219,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100223,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100224,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100225,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100226,
+"prob": 23193,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100229,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100233,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100234,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100240,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100241,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100242,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100247,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100249,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100258,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100266,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100267,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100270,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100279,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100280,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100281,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100283,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100284,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100285,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100286,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100288,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100321,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100335,
+"prob": 19843,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100414,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 101100439,
+"prob": 210,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100040,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100042,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100043,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100044,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100098,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100099,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100102,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100103,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100104,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100105,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100106,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100279,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100280,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100281,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100283,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100284,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100286,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 211100288,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100007,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100039,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100042,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100043,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100044,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100097,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100100,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100102,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100104,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100107,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100279,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100280,
+"prob": 33000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100281,
+"prob": 33000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100282,
+"prob": 33000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100283,
+"prob": 33000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100284,
+"prob": 33000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100285,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100286,
+"prob": 33000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100287,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100288,
+"prob": 33000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 212100414,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100024,
+"prob": 500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100025,
+"prob": 500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100078,
+"prob": 1875,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100079,
+"prob": 1125,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100081,
+"prob": 3750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100085,
+"prob": 1875,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100143,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100144,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100145,
+"prob": 1875,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100147,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100150,
+"prob": 3750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100151,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100152,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100153,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100208,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100209,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100211,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100213,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100229,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100230,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100232,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100233,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 221100421,
+"prob": 3750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100017,
+"prob": 666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100020,
+"prob": 333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100065,
+"prob": 1875,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100067,
+"prob": 1875,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100068,
+"prob": 3750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100073,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100129,
+"prob": 3750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100132,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100133,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100137,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100140,
+"prob": 1125,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100141,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100198,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100199,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100200,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100203,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100204,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100254,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100255,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100256,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100258,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100329,
+"prob": 1875,
+"appear": 0
+},
+{
+"refresh_way_heroid": 231100398,
+"prob": 3750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100031,
+"prob": 333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100033,
+"prob": 666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100086,
+"prob": 3396,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100089,
+"prob": 1018,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100091,
+"prob": 1698,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100092,
+"prob": 1698,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100157,
+"prob": 3396,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100160,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100161,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100163,
+"prob": 3396,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100164,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100165,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100166,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100217,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100218,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100222,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100223,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100240,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100241,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100246,
+"prob": 93750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100247,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100321,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 241100439,
+"prob": 3396,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100049,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100052,
+"prob": 2250,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100053,
+"prob": 2250,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100056,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100109,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100110,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100111,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100117,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100124,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100181,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100182,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100183,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100184,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100266,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100267,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100268,
+"prob": 4500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100270,
+"prob": 38500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 251100271,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100009,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100050,
+"prob": 5142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100054,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100056,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100062,
+"prob": 2571,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100110,
+"prob": 5142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100114,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100116,
+"prob": 5142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100117,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100126,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100127,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100181,
+"prob": 23100,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100182,
+"prob": 23100,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100183,
+"prob": 23100,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100184,
+"prob": 107142,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100185,
+"prob": 23100,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100187,
+"prob": 23100,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100188,
+"prob": 23100,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100266,
+"prob": 23100,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100267,
+"prob": 23100,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100270,
+"prob": 23100,
+"appear": 0
+},
+{
+"refresh_way_heroid": 252100272,
+"prob": 23100,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100006,
+"prob": 500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100062,
+"prob": 3157,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100089,
+"prob": 1894,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100099,
+"prob": 108222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100101,
+"prob": 500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100103,
+"prob": 108222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100104,
+"prob": 108222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100106,
+"prob": 108222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100107,
+"prob": 108222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100114,
+"prob": 108222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100116,
+"prob": 6315,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100127,
+"prob": 108222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100157,
+"prob": 6315,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100184,
+"prob": 108222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100248,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100268,
+"prob": 6315,
+"appear": 0
+},
+{
+"refresh_way_heroid": 253100285,
+"prob": 108222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100069,
+"prob": 3272,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100081,
+"prob": 3272,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100086,
+"prob": 3272,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100129,
+"prob": 3272,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100132,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100141,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100144,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100149,
+"prob": 3272,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100160,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100161,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100162,
+"prob": 1636,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100165,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100198,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100199,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100200,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100204,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100208,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100209,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100210,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100211,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100212,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100213,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100217,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100218,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100219,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100223,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100228,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100229,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100232,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100233,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100234,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100240,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100241,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100242,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100247,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100249,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100255,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100257,
+"prob": 50000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100258,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100321,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 261100335,
+"prob": 11550,
+"appear": 0
+},
+{
+"refresh_way_heroid": 301100003,
+"prob": 116279,
+"appear": 0
+},
+{
+"refresh_way_heroid": 301100013,
+"prob": 69767,
+"appear": 0
+},
+{
+"refresh_way_heroid": 301100016,
+"prob": 116279,
+"appear": 0
+},
+{
+"refresh_way_heroid": 301100021,
+"prob": 116279,
+"appear": 0
+},
+{
+"refresh_way_heroid": 301100022,
+"prob": 116279,
+"appear": 0
+},
+{
+"refresh_way_heroid": 301100023,
+"prob": 116279,
+"appear": 0
+},
+{
+"refresh_way_heroid": 301100030,
+"prob": 116279,
+"appear": 0
+},
+{
+"refresh_way_heroid": 301100031,
+"prob": 116279,
+"appear": 0
+},
+{
+"refresh_way_heroid": 301100035,
+"prob": 116279,
+"appear": 0
+},
+{
+"refresh_way_heroid": 302100358,
+"prob": 500000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 303100589,
+"prob": 500000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 501100038,
+"prob": 37037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 501100040,
+"prob": 123456,
+"appear": 0
+},
+{
+"refresh_way_heroid": 501100064,
+"prob": 61728,
+"appear": 0
+},
+{
+"refresh_way_heroid": 501100068,
+"prob": 123456,
+"appear": 0
+},
+{
+"refresh_way_heroid": 501100089,
+"prob": 37037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 501100110,
+"prob": 123456,
+"appear": 0
+},
+{
+"refresh_way_heroid": 501100148,
+"prob": 123456,
+"appear": 0
+},
+{
+"refresh_way_heroid": 501100150,
+"prob": 123456,
+"appear": 0
+},
+{
+"refresh_way_heroid": 501100157,
+"prob": 123456,
+"appear": 0
+},
+{
+"refresh_way_heroid": 501100268,
+"prob": 123456,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100004,
+"prob": 10000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100005,
+"prob": 5000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100015,
+"prob": 10000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100019,
+"prob": 5000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100020,
+"prob": 5000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100028,
+"prob": 10000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100036,
+"prob": 10000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100038,
+"prob": 52222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100046,
+"prob": 87037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100047,
+"prob": 87037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100048,
+"prob": 87037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100063,
+"prob": 87037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100064,
+"prob": 87037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100072,
+"prob": 5000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100077,
+"prob": 87037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100093,
+"prob": 87037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100094,
+"prob": 52222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100095,
+"prob": 52222,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100378,
+"prob": 87037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 701100379,
+"prob": 87037,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100007,
+"prob": 20689,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100008,
+"prob": 20689,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100021,
+"prob": 10344,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100022,
+"prob": 10344,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100027,
+"prob": 6206,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100031,
+"prob": 10344,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100035,
+"prob": 10344,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100039,
+"prob": 106024,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100040,
+"prob": 106024,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100041,
+"prob": 106024,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100051,
+"prob": 106024,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100065,
+"prob": 53012,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100083,
+"prob": 20689,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100092,
+"prob": 53012,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100140,
+"prob": 31807,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100163,
+"prob": 106024,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100421,
+"prob": 106024,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100430,
+"prob": 106024,
+"appear": 0
+},
+{
+"refresh_way_heroid": 702100442,
+"prob": 10344,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100004,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100006,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100007,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100015,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100022,
+"prob": 45454,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100034,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100037,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100083,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100090,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100101,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100435,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 703100442,
+"prob": 45454,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100003,
+"prob": 2173,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100009,
+"prob": 4347,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100017,
+"prob": 4347,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100024,
+"prob": 4347,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100031,
+"prob": 2173,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100045,
+"prob": 27522,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100049,
+"prob": 27522,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100060,
+"prob": 19266,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100069,
+"prob": 27522,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100071,
+"prob": 19266,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100078,
+"prob": 13761,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100092,
+"prob": 13761,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100104,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100109,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100134,
+"prob": 27522,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100150,
+"prob": 27522,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100154,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100160,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100204,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100330,
+"prob": 44666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100339,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100353,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100420,
+"prob": 19266,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100476,
+"prob": 3043,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100477,
+"prob": 3043,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100478,
+"prob": 3043,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100479,
+"prob": 1304,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100480,
+"prob": 2173,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100481,
+"prob": 19266,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100482,
+"prob": 19266,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100483,
+"prob": 19266,
+"appear": 0
+},
+{
+"refresh_way_heroid": 704100484,
+"prob": 19266,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100004,
+"prob": 15789,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100005,
+"prob": 7894,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100015,
+"prob": 15789,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100019,
+"prob": 7894,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100020,
+"prob": 7894,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100028,
+"prob": 15789,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100029,
+"prob": 15789,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100036,
+"prob": 15789,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100038,
+"prob": 35675,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100046,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100047,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100048,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100063,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100064,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100072,
+"prob": 7894,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100076,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100077,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100091,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100093,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100094,
+"prob": 35675,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100095,
+"prob": 35675,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100355,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100378,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100379,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100424,
+"prob": 4736,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100471,
+"prob": 59459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 707100474,
+"prob": 4736,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100004,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100005,
+"prob": 6451,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100015,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100019,
+"prob": 6451,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100020,
+"prob": 6451,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100028,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100029,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100032,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100036,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100038,
+"prob": 31428,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100046,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100047,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100048,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100063,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100064,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100072,
+"prob": 6451,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100076,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100077,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100091,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100093,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100094,
+"prob": 31428,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100095,
+"prob": 31428,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100326,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100329,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100355,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100378,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100379,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100424,
+"prob": 3870,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100471,
+"prob": 52380,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100474,
+"prob": 3870,
+"appear": 0
+},
+{
+"refresh_way_heroid": 708100494,
+"prob": 9032,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100004,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100005,
+"prob": 6451,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100015,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100019,
+"prob": 6451,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100020,
+"prob": 6451,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100028,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100029,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100032,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100036,
+"prob": 12903,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100038,
+"prob": 29662,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100046,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100047,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100048,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100063,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100064,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100072,
+"prob": 6451,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100076,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100077,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100091,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100093,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100094,
+"prob": 29662,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100095,
+"prob": 29662,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100326,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100329,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100355,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100378,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100379,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100424,
+"prob": 3870,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100471,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100474,
+"prob": 3870,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100494,
+"prob": 9032,
+"appear": 0
+},
+{
+"refresh_way_heroid": 709100520,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100016,
+"prob": 2500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100023,
+"prob": 2500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100030,
+"prob": 2500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100032,
+"prob": 5000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100062,
+"prob": 18750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100065,
+"prob": 18750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100068,
+"prob": 37500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100078,
+"prob": 18750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100115,
+"prob": 37500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100139,
+"prob": 18750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100154,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100157,
+"prob": 37500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100186,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100231,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100310,
+"prob": 5000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100330,
+"prob": 44666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100337,
+"prob": 1500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100339,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100353,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100358,
+"prob": 1500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100472,
+"prob": 2500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100488,
+"prob": 3500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100489,
+"prob": 37500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100490,
+"prob": 37500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100491,
+"prob": 37500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100492,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100493,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 710100494,
+"prob": 3500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100004,
+"prob": 15789,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100005,
+"prob": 7894,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100019,
+"prob": 7894,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100020,
+"prob": 7894,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100028,
+"prob": 15789,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100029,
+"prob": 15789,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100032,
+"prob": 15789,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100036,
+"prob": 15789,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100038,
+"prob": 29662,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100046,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100047,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100048,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100063,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100064,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100072,
+"prob": 7894,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100076,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100077,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100091,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100093,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100094,
+"prob": 29662,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100095,
+"prob": 29662,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100326,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100329,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100355,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100378,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100379,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100424,
+"prob": 4736,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100471,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100474,
+"prob": 4736,
+"appear": 0
+},
+{
+"refresh_way_heroid": 711100520,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100008,
+"prob": 2459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100009,
+"prob": 2459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100015,
+"prob": 2459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100016,
+"prob": 1229,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100019,
+"prob": 1229,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100020,
+"prob": 1229,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100023,
+"prob": 1229,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100025,
+"prob": 2459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100030,
+"prob": 1229,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100033,
+"prob": 2459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100034,
+"prob": 2459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100052,
+"prob": 8196,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100062,
+"prob": 8196,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100065,
+"prob": 8196,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100066,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100068,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100069,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100072,
+"prob": 1229,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100078,
+"prob": 8196,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100079,
+"prob": 4918,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100092,
+"prob": 8196,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100110,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100115,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100139,
+"prob": 8196,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100149,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100154,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100157,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100186,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100231,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100243,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100326,
+"prob": 8196,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100330,
+"prob": 44666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100331,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100339,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100340,
+"prob": 8196,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100353,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100354,
+"prob": 8196,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100355,
+"prob": 8196,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100473,
+"prob": 2459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100475,
+"prob": 1229,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100486,
+"prob": 2459,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100487,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100489,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100490,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100491,
+"prob": 16393,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100492,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100493,
+"prob": 89333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 712100494,
+"prob": 1721,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100003,
+"prob": 6896,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100004,
+"prob": 13793,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100023,
+"prob": 6896,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100024,
+"prob": 13793,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100029,
+"prob": 13793,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100030,
+"prob": 6896,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100045,
+"prob": 65671,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100052,
+"prob": 32835,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100065,
+"prob": 32835,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100067,
+"prob": 32835,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100078,
+"prob": 32835,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100085,
+"prob": 32835,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100092,
+"prob": 32835,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100094,
+"prob": 19701,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100095,
+"prob": 19701,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100115,
+"prob": 65671,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100123,
+"prob": 32835,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100139,
+"prob": 32835,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100140,
+"prob": 19701,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100149,
+"prob": 65671,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100150,
+"prob": 65671,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100157,
+"prob": 65671,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100163,
+"prob": 65671,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100268,
+"prob": 65671,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100337,
+"prob": 4137,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100354,
+"prob": 32835,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100369,
+"prob": 6896,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100421,
+"prob": 65671,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100474,
+"prob": 4137,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100475,
+"prob": 6896,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100488,
+"prob": 9655,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100582,
+"prob": 6896,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100583,
+"prob": 9655,
+"appear": 0
+},
+{
+"refresh_way_heroid": 714100589,
+"prob": 9655,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100004,
+"prob": 17171,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100005,
+"prob": 8585,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100015,
+"prob": 17171,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100019,
+"prob": 8585,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100020,
+"prob": 8585,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100028,
+"prob": 17171,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100029,
+"prob": 17171,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100032,
+"prob": 17171,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100036,
+"prob": 17171,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100038,
+"prob": 27977,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100046,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100047,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100048,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100063,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100064,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100072,
+"prob": 8585,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100076,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100077,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100091,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100093,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100094,
+"prob": 27977,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100095,
+"prob": 27977,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100326,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100329,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100355,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100358,
+"prob": 5151,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100372,
+"prob": 5151,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100378,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100379,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100424,
+"prob": 5151,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100471,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100474,
+"prob": 5151,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100494,
+"prob": 12020,
+"appear": 0
+},
+{
+"refresh_way_heroid": 715100520,
+"prob": 46629,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100004,
+"prob": 12121,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100005,
+"prob": 6060,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100015,
+"prob": 12121,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100019,
+"prob": 6060,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100020,
+"prob": 6060,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100028,
+"prob": 12121,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100029,
+"prob": 12121,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100032,
+"prob": 12121,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100036,
+"prob": 12121,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100038,
+"prob": 29662,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100046,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100047,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100048,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100063,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100064,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100072,
+"prob": 6060,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100076,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100077,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100091,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100093,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100094,
+"prob": 29662,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100095,
+"prob": 29662,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100326,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100329,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100355,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100358,
+"prob": 3636,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100372,
+"prob": 3636,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100378,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100379,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100424,
+"prob": 3636,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100471,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100474,
+"prob": 3636,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100494,
+"prob": 8484,
+"appear": 0
+},
+{
+"refresh_way_heroid": 716100520,
+"prob": 49438,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100060,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100071,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100342,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100343,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100344,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100345,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100346,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100347,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100348,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100352,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100420,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100476,
+"prob": 28965,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100477,
+"prob": 28965,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100478,
+"prob": 28965,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100479,
+"prob": 12413,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100480,
+"prob": 20689,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100481,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100482,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100483,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 791100484,
+"prob": 58666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100060,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100071,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100342,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100343,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100344,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100345,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100346,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100347,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100348,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100352,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100420,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100476,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100477,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100478,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 792100481,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100060,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100071,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100342,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100343,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100344,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100345,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100346,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100347,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100348,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100352,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100420,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100476,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100477,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100478,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 796100481,
+"prob": 73333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100003,
+"prob": 949,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100006,
+"prob": 1898,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100008,
+"prob": 1898,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100013,
+"prob": 569,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100016,
+"prob": 949,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100017,
+"prob": 1898,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100021,
+"prob": 949,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100022,
+"prob": 949,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100023,
+"prob": 949,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100024,
+"prob": 1898,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100030,
+"prob": 949,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100031,
+"prob": 949,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100035,
+"prob": 949,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100037,
+"prob": 1898,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100038,
+"prob": 1931,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100042,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100043,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100044,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100045,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100050,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100053,
+"prob": 3218,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100056,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100062,
+"prob": 3218,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100065,
+"prob": 3218,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100067,
+"prob": 3218,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100068,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100078,
+"prob": 3218,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100083,
+"prob": 1898,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100085,
+"prob": 3218,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100086,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100089,
+"prob": 1931,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100090,
+"prob": 1898,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100094,
+"prob": 1931,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100095,
+"prob": 1931,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100098,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100099,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100101,
+"prob": 1898,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100104,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100106,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100114,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100115,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100117,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100123,
+"prob": 3218,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100124,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100127,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100129,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100131,
+"prob": 1931,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100132,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100133,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100140,
+"prob": 1931,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100143,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100148,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100150,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100151,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100156,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100157,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100160,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100161,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100162,
+"prob": 3218,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100163,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100165,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100204,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100209,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100228,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100241,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100245,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100246,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100257,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100268,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100279,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100310,
+"prob": 1898,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100330,
+"prob": 16078,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100339,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100353,
+"prob": 32156,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100354,
+"prob": 3218,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100358,
+"prob": 569,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100435,
+"prob": 1898,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100439,
+"prob": 6437,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100442,
+"prob": 949,
+"appear": 0
+},
+{
+"refresh_way_heroid": 801100589,
+"prob": 1329,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100007,
+"prob": 4831,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100008,
+"prob": 4831,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100009,
+"prob": 4831,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100037,
+"prob": 4831,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100039,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100040,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100045,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100051,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100052,
+"prob": 20000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100054,
+"prob": 111666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100062,
+"prob": 20000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100099,
+"prob": 111666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100101,
+"prob": 4831,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100107,
+"prob": 111666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100111,
+"prob": 111676,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100126,
+"prob": 111666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100285,
+"prob": 111666,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100340,
+"prob": 20000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100430,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100474,
+"prob": 1008,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100486,
+"prob": 4831,
+"appear": 0
+},
+{
+"refresh_way_heroid": 901100487,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100001,
+"prob": 46153,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100005,
+"prob": 2830,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100006,
+"prob": 5660,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100009,
+"prob": 5660,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100011,
+"prob": 5660,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100041,
+"prob": 46153,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100088,
+"prob": 46153,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100097,
+"prob": 95714,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100100,
+"prob": 95714,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100102,
+"prob": 95714,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100103,
+"prob": 95714,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100105,
+"prob": 95714,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100110,
+"prob": 46153,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100116,
+"prob": 46153,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100287,
+"prob": 95725,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100354,
+"prob": 23076,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100355,
+"prob": 23076,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100378,
+"prob": 23076,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100414,
+"prob": 95714,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100424,
+"prob": 1698,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100473,
+"prob": 5660,
+"appear": 0
+},
+{
+"refresh_way_heroid": 902100582,
+"prob": 2830,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100004,
+"prob": 5660,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100015,
+"prob": 5660,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100021,
+"prob": 2830,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100027,
+"prob": 1698,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100033,
+"prob": 5660,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100047,
+"prob": 23076,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100058,
+"prob": 23076,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100059,
+"prob": 23076,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100064,
+"prob": 23076,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100066,
+"prob": 46153,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100069,
+"prob": 46153,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100077,
+"prob": 23076,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100081,
+"prob": 46153,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100092,
+"prob": 23076,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100101,
+"prob": 5660,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100141,
+"prob": 67007,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100147,
+"prob": 67000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100164,
+"prob": 67000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100166,
+"prob": 67000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100217,
+"prob": 67000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100232,
+"prob": 67000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100234,
+"prob": 67000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100255,
+"prob": 67000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100256,
+"prob": 67000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100396,
+"prob": 67000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100471,
+"prob": 23076,
+"appear": 0
+},
+{
+"refresh_way_heroid": 903100475,
+"prob": 2830,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100013,
+"prob": 1000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100019,
+"prob": 2000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100032,
+"prob": 6500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100034,
+"prob": 6500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100046,
+"prob": 20547,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100048,
+"prob": 20547,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100063,
+"prob": 20547,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100073,
+"prob": 83750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100079,
+"prob": 12328,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100083,
+"prob": 6500,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100137,
+"prob": 83750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100144,
+"prob": 83750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100145,
+"prob": 20547,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100146,
+"prob": 83750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100152,
+"prob": 83750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100227,
+"prob": 83750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100243,
+"prob": 41095,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100265,
+"prob": 83759,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100269,
+"prob": 83750,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100331,
+"prob": 41095,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100398,
+"prob": 41095,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100421,
+"prob": 41095,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100426,
+"prob": 41095,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100472,
+"prob": 3300,
+"appear": 0
+},
+{
+"refresh_way_heroid": 904100583,
+"prob": 4200,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100025,
+"prob": 9971,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100026,
+"prob": 5885,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100035,
+"prob": 1385,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100036,
+"prob": 9971,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100047,
+"prob": 21428,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100048,
+"prob": 21428,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100049,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100057,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100058,
+"prob": 21428,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100059,
+"prob": 21428,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100072,
+"prob": 2785,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100109,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100110,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100113,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100116,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100118,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100119,
+"prob": 74454,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100122,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100125,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100184,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100186,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100271,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 905100351,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100020,
+"prob": 3488,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100029,
+"prob": 6976,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100074,
+"prob": 6976,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100076,
+"prob": 20000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100084,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100087,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100091,
+"prob": 20000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100120,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100121,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100134,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100136,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100138,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100139,
+"prob": 20000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100149,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100153,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100154,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100159,
+"prob": 40000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100201,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100231,
+"prob": 74451,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100326,
+"prob": 20000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100337,
+"prob": 2093,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100338,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100369,
+"prob": 3488,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100379,
+"prob": 20000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 906100435,
+"prob": 6976,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100017,
+"prob": 8823,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100021,
+"prob": 4411,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100073,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100086,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100133,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100138,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100161,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100162,
+"prob": 21428,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100165,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100256,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100257,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100329,
+"prob": 21428,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100334,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100398,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100472,
+"prob": 4411,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100488,
+"prob": 6176,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100489,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100490,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100491,
+"prob": 42857,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100492,
+"prob": 74453,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100493,
+"prob": 74444,
+"appear": 0
+},
+{
+"refresh_way_heroid": 907100494,
+"prob": 6176,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1014100021,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1014100065,
+"prob": 13,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1014100068,
+"prob": 13,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1014100140,
+"prob": 13,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1014100442,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1024100017,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1024100087,
+"prob": 5,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1024100131,
+"prob": 5,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1034100005,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1034100009,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1034100105,
+"prob": 5,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1034100110,
+"prob": 20,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1044100037,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1044100038,
+"prob": 18,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1044100098,
+"prob": 2,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1044100414,
+"prob": 2,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1054100027,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1054100083,
+"prob": 8,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1054100143,
+"prob": 2,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1054100144,
+"prob": 2,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1054100421,
+"prob": 8,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1064100022,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1064100044,
+"prob": 300,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1064100065,
+"prob": 300,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1064100068,
+"prob": 300,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1074100011,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1074100048,
+"prob": 300,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1074100081,
+"prob": 300,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1074100268,
+"prob": 300,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1083100058,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1083100059,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1083100119,
+"prob": 12,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1083100123,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1093100089,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1093100116,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1093100217,
+"prob": 8,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1103100053,
+"prob": 2,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1103100110,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1103100113,
+"prob": 6,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1103100184,
+"prob": 6,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1113100051,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1113100052,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1113100054,
+"prob": 6,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1113100111,
+"prob": 6,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1113100430,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1123100084,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1123100111,
+"prob": 4,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1123100143,
+"prob": 4,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1133100160,
+"prob": 4,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1133100161,
+"prob": 4,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1133100163,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1143100050,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1143100109,
+"prob": 2,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1143100115,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1143100265,
+"prob": 2,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1143100269,
+"prob": 2,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1143100338,
+"prob": 2,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1152100057,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1152100114,
+"prob": 5,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1152100122,
+"prob": 5,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1162100042,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1162100118,
+"prob": 5,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1162100120,
+"prob": 5,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1172100057,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1172100120,
+"prob": 4,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1172100121,
+"prob": 4,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1172100186,
+"prob": 4,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1182100147,
+"prob": 4,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1182100148,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1182100151,
+"prob": 4,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1182100153,
+"prob": 4,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1192100134,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1192100136,
+"prob": 6,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1192100137,
+"prob": 6,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1192100138,
+"prob": 6,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1192100201,
+"prob": 6,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1201100073,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1201100097,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1201100132,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1201100164,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1201100231,
+"prob": 1,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1503100038,
+"prob": 56603,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1503100039,
+"prob": 188679,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1503100040,
+"prob": 188679,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1503100042,
+"prob": 188679,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1503100043,
+"prob": 188679,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1503100044,
+"prob": 188679,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1513100094,
+"prob": 65217,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1513100095,
+"prob": 65217,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1513100129,
+"prob": 217391,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1513100156,
+"prob": 217391,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1513100157,
+"prob": 217391,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1513100163,
+"prob": 217391,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1523100065,
+"prob": 90909,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1523100068,
+"prob": 181818,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1523100086,
+"prob": 181818,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1523100150,
+"prob": 181818,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1523100245,
+"prob": 181818,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1523100439,
+"prob": 181818,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1533100067,
+"prob": 161290,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1533100078,
+"prob": 161290,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1533100085,
+"prob": 161290,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1533100088,
+"prob": 322580,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1533100089,
+"prob": 96774,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1533100140,
+"prob": 96774,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1543100051,
+"prob": 200000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1543100053,
+"prob": 100000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1543100110,
+"prob": 200000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1543100116,
+"prob": 200000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1543100123,
+"prob": 100000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1543100430,
+"prob": 200000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1553100050,
+"prob": 232558,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1553100052,
+"prob": 116279,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1553100062,
+"prob": 116279,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1553100115,
+"prob": 232558,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1553100131,
+"prob": 69767,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1553100268,
+"prob": 232558,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100097,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100098,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100099,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100100,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100102,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100103,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100104,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100105,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100106,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100107,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100279,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1562100414,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100132,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100133,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100143,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100151,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100160,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100161,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100165,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100204,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100209,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100228,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100241,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1572100257,
+"prob": 83333,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1582100054,
+"prob": 125000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1582100056,
+"prob": 125000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1582100111,
+"prob": 125000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1582100114,
+"prob": 125000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1582100117,
+"prob": 125000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1582100124,
+"prob": 125000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1582100126,
+"prob": 125000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1582100127,
+"prob": 125000,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1603100041,
+"prob": 105263,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1603100044,
+"prob": 105263,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1603100068,
+"prob": 105263,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1603100081,
+"prob": 105263,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1603100092,
+"prob": 52631,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1603100110,
+"prob": 105263,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1603100129,
+"prob": 105263,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1603100148,
+"prob": 105263,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1603100268,
+"prob": 105263,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1603100439,
+"prob": 105263,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1613100040,
+"prob": 111111,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1613100042,
+"prob": 111111,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1613100053,
+"prob": 55555,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1613100077,
+"prob": 55555,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1613100116,
+"prob": 111111,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1613100156,
+"prob": 111111,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1613100163,
+"prob": 111111,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1613100245,
+"prob": 111111,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1613100331,
+"prob": 111111,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1613100398,
+"prob": 111111,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1623100039,
+"prob": 117647,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1623100043,
+"prob": 117647,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1623100050,
+"prob": 117647,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1623100064,
+"prob": 58823,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1623100065,
+"prob": 58823,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1623100069,
+"prob": 117647,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1623100145,
+"prob": 58823,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1623100157,
+"prob": 117647,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1623100426,
+"prob": 117647,
+"appear": 0
+},
+{
+"refresh_way_heroid": 1623100430,
+"prob": 117647,
+"appear": 0
+}
+]

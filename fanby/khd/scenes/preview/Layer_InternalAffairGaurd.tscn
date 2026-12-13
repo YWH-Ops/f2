@@ -1,0 +1,184 @@
+[gd_scene load_steps=51 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_04.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_04_select.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02_select.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02_gray.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t16"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t16")
+[sub_resource type="StyleBoxTexture" id="SB_17"]
+texture = ExtResource("t14")
+
+[node name="InternalAffairGaurd" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1013.0
+[node name="panel_main" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1013.0
+[node name="img_guard" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 24.0
+offset_right = 458.0
+offset_bottom = 300.0
+
+[node name="PH" type="ColorRect" parent="panel_main/img_guard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="panel_main/img_guard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "BG_NZ_03.png | Normal"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="btn_cancel" type="Button" parent="panel_main"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 755.0
+offset_right = 442.0
+offset_bottom = 823.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+text = "CANCEL"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_open" type="Button" parent="panel_main"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 755.0
+offset_right = 442.0
+offset_bottom = 823.0
+theme_override_styles/normal = SubResource("SB_7")
+theme_override_styles/pressed = SubResource("SB_9")
+theme_override_styles/disabled = SubResource("SB_11")
+text = "START"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_rule" type="Button" parent="panel_main"]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 24.0
+offset_right = 614.0
+offset_bottom = 68.0
+theme_override_styles/normal = SubResource("SB_13")
+theme_override_styles/pressed = SubResource("SB_15")
+theme_override_styles/disabled = SubResource("SB_17")
+[node name="text_time" type="Label" parent="panel_main"]
+layout_mode = 0
+offset_left = 227.5
+offset_top = 124.0
+offset_right = 412.5
+offset_bottom = 200.0
+text = "02:34:59"
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="panel_prepare" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 487.0
+offset_right = 640.0
+offset_bottom = 710.0
+[node name="text_prepare" type="Label" parent="panel_main/panel_prepare"]
+layout_mode = 0
+offset_left = 198.5
+offset_top = -140.5
+offset_right = 435.5
+offset_bottom = -71.5
+text = "IN PREPARE"
+theme_override_font_sizes/font_size = 50
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_desc" type="Label" parent="panel_main/panel_prepare"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = -58.5
+offset_right = 506.0
+offset_bottom = -19.5
+text = "Unable to be attacked in defense"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_info" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 354.0
+offset_right = 640.0
+offset_bottom = 577.0
+[node name="text_info" type="Label" parent="panel_main/panel_info"]
+layout_mode = 0
+offset_left = 72.5
+offset_top = 75.0
+offset_right = 563.5
+offset_bottom = 185.0
+text = "After 3 hours of preparation, the defense starts, the effect lasts for 5 hours"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

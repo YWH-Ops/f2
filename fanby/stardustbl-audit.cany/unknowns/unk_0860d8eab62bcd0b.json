@@ -1,0 +1,15 @@
+{
+  "id": "unk_0860d8eab62bcd0b",
+  "revision": 1,
+  "question": "resourceclient_encrypt 的目录 12 位名与文件 44 位名里，被哈希的字符串 X 到底是哪种拼写（前缀、大小写、是否逐段编码后再拼接、是否带构建期盐）",
+  "severity": "low",
+  "domain": "资源封装",
+  "status": "open",
+  "probes": [
+    "逐行读 getGameEncFilePath(0x908130) 的循环，确认累加字符串由哪几段拼成再送 encShortFilePath",
+    "读 rc4EncFileName(0x907894) 里 substr 的起止，确认送 MD5 的是 basename 还是整条相对路径",
+    "若仍不成，接受结论：名称映射可能只在打包机上生成，包内没有可离线复现的输入"
+  ],
+  "evidence_for": [],
+  "evidence_against": []
+}

@@ -1,0 +1,112 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/landinformation_top1.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_maincity.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_005.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/Black_text_base_new_q.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_notice.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_notice_2.png" id="t6"]
+
+[node name="CityNamePlayer" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 100.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = -100.0
+offset_top = 33.0
+offset_right = 100.0
+offset_bottom = 100.0
+scale = Vector2(0.8985, 0.9093)
+[node name="img_name_bg" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 35.0
+offset_right = 165.5
+offset_bottom = 67.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_name" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 40.5
+offset_top = 37.0
+offset_right = 125.5
+offset_bottom = 65.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.949, 0.9098, 0.7686, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_type" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 32.0
+offset_right = 28.0
+offset_bottom = 70.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_avoid" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = -47.0
+offset_top = 33.5
+offset_right = -19.0
+offset_bottom = 68.5
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_state" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 3.5
+offset_right = 113.0
+offset_bottom = 36.5
+modulate = Color(1, 1, 1, 0.498)
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_state" type="Label" parent="panel/img_state"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 2.0
+offset_right = 95.0
+offset_bottom = 30.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_num_bg" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 19.0
+offset_right = 180.0
+offset_bottom = 51.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="panel/img_num_bg"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 2.0
+offset_right = 25.0
+offset_bottom = 30.0
+text = "12"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_hint" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 24.0
+offset_right = 175.0
+offset_bottom = 42.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0

@@ -1,0 +1,584 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_20.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_009.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H46_ICON_02.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_wood.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_iron.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_stone.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_food.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_honor.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_edit.png" id="t11"]
+
+[node name="HumanForcesBase" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 868.0
+[node name="label_intro_none" type="Label" parent="."]
+layout_mode = 0
+offset_left = 181.4
+offset_top = 651.5
+offset_right = 419.4
+offset_bottom = 684.5
+text = "There is no personalinfo"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_images" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 868.0
+[node name="panelTable" type="Control" parent="panel_images"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 7.0
+offset_right = 640.0
+offset_bottom = 214.0
+[node name="Image_12" type="NinePatchRect" parent="panel_images/panelTable"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 5.0
+offset_right = 621.0
+offset_bottom = 47.0
+texture = ExtResource("t1")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Image_12_0" type="NinePatchRect" parent="panel_images/panelTable"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 105.0
+offset_right = 621.0
+offset_bottom = 147.0
+texture = ExtResource("t1")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Image_5" type="TextureRect" parent="panel_images/panelTable"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 4.0
+offset_right = 622.0
+offset_bottom = 6.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_5_0" type="TextureRect" parent="panel_images/panelTable"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 103.0
+offset_right = 622.0
+offset_bottom = 105.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_5_1" type="TextureRect" parent="panel_images/panelTable"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 202.0
+offset_right = 622.0
+offset_bottom = 204.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_5_2" type="TextureRect" parent="panel_images/panelTable"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 5.0
+offset_right = 17.0
+offset_bottom = 204.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_5_2_2" type="TextureRect" parent="panel_images/panelTable"]
+layout_mode = 0
+offset_left = 419.0
+offset_top = 5.0
+offset_right = 421.0
+offset_bottom = 204.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_5_2_1" type="TextureRect" parent="panel_images/panelTable"]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 5.0
+offset_right = 219.0
+offset_bottom = 204.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_5_2_0" type="TextureRect" parent="panel_images/panelTable"]
+layout_mode = 0
+offset_left = 621.0
+offset_top = 5.0
+offset_right = 623.0
+offset_bottom = 204.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_21" type="NinePatchRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 230.0
+offset_right = 440.0
+offset_bottom = 270.0
+texture = ExtResource("t3")
+patch_margin_left = 18
+patch_margin_top = 31
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Image_21_0" type="NinePatchRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 413.0
+offset_right = 440.0
+offset_bottom = 453.0
+texture = ExtResource("t3")
+patch_margin_left = 18
+patch_margin_top = 31
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Image_21_1" type="NinePatchRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 530.0
+offset_right = 440.0
+offset_bottom = 570.0
+texture = ExtResource("t3")
+patch_margin_left = 18
+patch_margin_top = 31
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Image_26" type="NinePatchRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 285.0
+offset_right = 72.0
+offset_bottom = 331.0
+texture = ExtResource("t4")
+patch_margin_left = 11
+patch_margin_top = 15
+patch_margin_right = 1
+patch_margin_bottom = 16
+[node name="Image_26_0" type="NinePatchRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 285.0
+offset_right = 298.0
+offset_bottom = 331.0
+texture = ExtResource("t4")
+patch_margin_left = 11
+patch_margin_top = 15
+patch_margin_right = 1
+patch_margin_bottom = 16
+[node name="Image_26_1" type="NinePatchRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 485.0
+offset_top = 285.0
+offset_right = 523.0
+offset_bottom = 331.0
+texture = ExtResource("t4")
+patch_margin_left = 11
+patch_margin_top = 15
+patch_margin_right = 1
+patch_margin_bottom = 16
+[node name="Image_26_2" type="NinePatchRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 345.0
+offset_right = 72.0
+offset_bottom = 391.0
+texture = ExtResource("t4")
+patch_margin_left = 11
+patch_margin_top = 15
+patch_margin_right = 1
+patch_margin_bottom = 16
+[node name="Image_26_3" type="NinePatchRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 345.0
+offset_right = 298.0
+offset_bottom = 391.0
+texture = ExtResource("t4")
+patch_margin_left = 11
+patch_margin_top = 15
+patch_margin_right = 1
+patch_margin_bottom = 16
+[node name="Image_26_4" type="NinePatchRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 466.0
+offset_right = 72.0
+offset_bottom = 512.0
+texture = ExtResource("t4")
+patch_margin_left = 11
+patch_margin_top = 15
+patch_margin_right = 1
+patch_margin_bottom = 16
+[node name="icon_res_wood" type="TextureRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 296.0
+offset_right = 66.0
+offset_bottom = 326.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_res_iron" type="TextureRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 298.5
+offset_right = 292.0
+offset_bottom = 323.5
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_res_stone" type="TextureRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 492.3
+offset_top = 297.4
+offset_right = 516.3
+offset_bottom = 323.4
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_res_food" type="TextureRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 41.3
+offset_top = 355.3
+offset_right = 65.3
+offset_bottom = 383.3
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_res_money" type="TextureRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 257.0
+offset_top = 353.3
+offset_right = 298.0
+offset_bottom = 383.3
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_res_honor" type="TextureRect" parent="panel_images"]
+layout_mode = 0
+offset_left = 41.3
+offset_top = 474.8
+offset_right = 65.3
+offset_bottom = 503.8
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel_labels" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 868.0
+[node name="label_total_cards_title" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 78.5
+offset_top = 17.5
+offset_right = 145.5
+offset_bottom = 50.5
+text = "Heroes"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_cards" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 64.0
+offset_right = 121.0
+offset_bottom = 100.0
+text = "--"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_army_title" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 289.5
+offset_top = 17.5
+offset_right = 354.5
+offset_bottom = 50.5
+text = "Troops"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_army" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 313.0
+offset_top = 64.0
+offset_right = 331.0
+offset_bottom = 100.0
+text = "--"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_soldier_title" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 457.0
+offset_top = 17.5
+offset_right = 591.0
+offset_bottom = 50.5
+text = "Total Soldiers"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_soldier" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 64.0
+offset_right = 533.0
+offset_bottom = 100.0
+text = "--"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_town_title" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 115.5
+offset_right = 162.0
+offset_bottom = 148.5
+text = "Sub-Cities"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_town" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 164.0
+offset_right = 121.0
+offset_bottom = 200.0
+text = "--"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_fort_title" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 269.0
+offset_top = 115.5
+offset_right = 375.0
+offset_bottom = 148.5
+text = "Stronghold"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_fort" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 313.0
+offset_top = 164.0
+offset_right = 331.0
+offset_bottom = 200.0
+text = "--"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_territory_title" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 481.5
+offset_top = 115.5
+offset_right = 566.5
+offset_bottom = 148.5
+text = "Territory"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_total_territory" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 164.0
+offset_right = 533.0
+offset_bottom = 200.0
+text = "--"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_production" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 46.2
+offset_top = 228.5
+offset_right = 194.2
+offset_bottom = 269.5
+text = "PRODUCTION"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_res_wood" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 291.0
+offset_right = 152.0
+offset_bottom = 327.0
+text = "12345"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_res_iron" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 291.0
+offset_right = 372.0
+offset_bottom = 327.0
+text = "12345"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_res_stone" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 537.0
+offset_top = 291.0
+offset_right = 599.0
+offset_bottom = 327.0
+text = "12345"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_res_food" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 350.0
+offset_right = 152.0
+offset_bottom = 386.0
+text = "12345"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_res_money" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 350.0
+offset_right = 372.0
+offset_bottom = 386.0
+text = "12345"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_current_honor" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 471.5
+offset_right = 177.0
+offset_bottom = 504.5
+text = "Current Honor"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.8353, 0.4314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_honor_title" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 411.5
+offset_right = 114.0
+offset_bottom = 452.5
+text = "Honor"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_res_wuxun" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 473.5
+offset_right = 107.0
+offset_bottom = 506.5
+text = "--"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_personal_introduction" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 44.3
+offset_top = 528.5
+offset_right = 307.3
+offset_bottom = 569.5
+text = "Personal Introduction"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_introduction" type="Label" parent="panel_labels"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 606.0
+offset_right = 564.0
+offset_bottom = 738.0
+text = "Personal Introduction Personal Introd"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="ch_ranking_button_1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 523.0
+offset_right = 616.0
+offset_bottom = 581.0
+[node name="btn_modify_signature" type="Control" parent="."]
+layout_mode = 0
+offset_left = 566.0
+offset_top = 594.0
+offset_right = 616.0
+offset_bottom = 644.0
+[node name="Image_24" type="TextureRect" parent="btn_modify_signature"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("t11")
+expand_mode = 1
+stretch_mode = 0

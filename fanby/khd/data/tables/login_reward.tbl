@@ -1,0 +1,282 @@
+[
+{
+"reward_id": 1,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 2,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 3,
+"big_award": 0,
+"rewards": "99,100;5,10000;"
+},
+{
+"reward_id": 4,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 5,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 6,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 7,
+"big_award": 1,
+"rewards": "99,200;5,10000;"
+},
+{
+"reward_id": 8,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 9,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 10,
+"big_award": 0,
+"rewards": "99,100;5,10000;"
+},
+{
+"reward_id": 11,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 12,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 13,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 14,
+"big_award": 1,
+"rewards": "99,200;5,10000;"
+},
+{
+"reward_id": 15,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 16,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 17,
+"big_award": 0,
+"rewards": "99,100;5,10000;"
+},
+{
+"reward_id": 18,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 19,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 20,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 21,
+"big_award": 1,
+"rewards": "99,200;5,10000;"
+},
+{
+"reward_id": 22,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 23,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 24,
+"big_award": 0,
+"rewards": "99,100;5,10000;"
+},
+{
+"reward_id": 25,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 26,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 27,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 28,
+"big_award": 1,
+"rewards": "99,200;5,10000;"
+},
+{
+"reward_id": 101,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 102,
+"big_award": 1,
+"rewards": "1000070508,1;"
+},
+{
+"reward_id": 103,
+"big_award": 0,
+"rewards": "1000440508,1;5,10000;"
+},
+{
+"reward_id": 104,
+"big_award": 0,
+"rewards": "1000400508,1;5,10000;"
+},
+{
+"reward_id": 105,
+"big_award": 0,
+"rewards": "1000430508,1;5,10000;"
+},
+{
+"reward_id": 106,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 107,
+"big_award": 1,
+"rewards": "1000061008,1;"
+},
+{
+"reward_id": 108,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 109,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 110,
+"big_award": 0,
+"rewards": "1000401008,1;5,10000;"
+},
+{
+"reward_id": 111,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 112,
+"big_award": 0,
+"rewards": "99,100;5,10000;"
+},
+{
+"reward_id": 113,
+"big_award": 0,
+"rewards": "1,15000;3,10000;2,10000;4,10000;5,20000;"
+},
+{
+"reward_id": 114,
+"big_award": 1,
+"rewards": "1104120108,1;"
+},
+{
+"reward_id": 115,
+"big_award": 0,
+"rewards": "3,20000;1,15000;2,15000;4,15000;5,20000;"
+},
+{
+"reward_id": 116,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 117,
+"big_award": 0,
+"rewards": "99,200;5,10000;"
+},
+{
+"reward_id": 118,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 119,
+"big_award": 0,
+"rewards": "99,200;5,10000;"
+},
+{
+"reward_id": 120,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 121,
+"big_award": 1,
+"rewards": "1104130108,1;"
+},
+{
+"reward_id": 122,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 123,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 124,
+"big_award": 0,
+"rewards": "99,100;5,10000;"
+},
+{
+"reward_id": 125,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 126,
+"big_award": 0,
+"rewards": "4,30000;1,20000;3,20000;2,20000;5,20000;"
+},
+{
+"reward_id": 127,
+"big_award": 0,
+"rewards": "5,10000;"
+},
+{
+"reward_id": 128,
+"big_award": 1,
+"rewards": "1001011008,1;"
+}
+]

@@ -1,0 +1,167 @@
+[
+{
+"id": 1101,
+"skill_id": 296001,
+"condition": 0
+},
+{
+"id": 1102,
+"skill_id": 296002,
+"condition": 0
+},
+{
+"id": 1103,
+"skill_id": 296020,
+"condition": 0
+},
+{
+"id": 1201,
+"skill_id": 296009,
+"condition": 0
+},
+{
+"id": 1202,
+"skill_id": 296010,
+"condition": 0
+},
+{
+"id": 1203,
+"skill_id": 296031,
+"condition": 0
+},
+{
+"id": 1301,
+"skill_id": 296017,
+"condition": 0
+},
+{
+"id": 1302,
+"skill_id": 296018,
+"condition": 0
+},
+{
+"id": 1303,
+"skill_id": 296031,
+"condition": 0
+},
+{
+"id": 2101,
+"skill_id": 296003,
+"condition": 0
+},
+{
+"id": 2201,
+"skill_id": 296011,
+"condition": 0
+},
+{
+"id": 2301,
+"skill_id": 296030,
+"condition": 0
+},
+{
+"id": 2302,
+"skill_id": 296019,
+"condition": 0
+},
+{
+"id": 2303,
+"skill_id": 296020,
+"condition": 0
+},
+{
+"id": 3101,
+"skill_id": 296014,
+"condition": 0
+},
+{
+"id": 3102,
+"skill_id": 296030,
+"condition": 0
+},
+{
+"id": 3201,
+"skill_id": 296013,
+"condition": 0
+},
+{
+"id": 3202,
+"skill_id": 296023,
+"condition": 0
+},
+{
+"id": 3301,
+"skill_id": 296021,
+"condition": 0
+},
+{
+"id": 3302,
+"skill_id": 296028,
+"condition": 0
+},
+{
+"id": 4101,
+"skill_id": 296006,
+"condition": 0
+},
+{
+"id": 4102,
+"skill_id": 296002,
+"condition": 0
+},
+{
+"id": 4103,
+"skill_id": 296005,
+"condition": 0
+},
+{
+"id": 4201,
+"skill_id": 296015,
+"condition": 0
+},
+{
+"id": 4202,
+"skill_id": 296016,
+"condition": 0
+},
+{
+"id": 4301,
+"skill_id": 296023,
+"condition": 0
+},
+{
+"id": 4302,
+"skill_id": 296024,
+"condition": 0
+},
+{
+"id": 5202,
+"skill_id": 296032,
+"condition": 0
+},
+{
+"id": 5203,
+"skill_id": 296033,
+"condition": 0
+},
+{
+"id": 5301,
+"skill_id": 296025,
+"condition": 0
+},
+{
+"id": 5302,
+"skill_id": 296026,
+"condition": 0
+},
+{
+"id": 8203,
+"skill_id": 296034,
+"condition": 0
+},
+{
+"id": 8301,
+"skill_id": 296035,
+"condition": 1
+}
+]

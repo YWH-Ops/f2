@@ -1,0 +1,15 @@
+{
+  "id": "unk_44af2b648dc7ce28",
+  "revision": 1,
+  "question": "47.92.86.109 这台服务器归谁、跑的是什么（开发方的阿里云测试机，还是第三方自建的服务端）",
+  "severity": "high",
+  "domain": "基础设施归属",
+  "status": "open",
+  "probes": [
+    "查该 IP 的 ASN/whois 归属（本轮 ipinfo 返回 429，未取到）",
+    "在用户同意且隔离的环境下探测 8800/8080 两个端口的响应指纹",
+    "与 danji100.com 站点解析的 IP 是否同一台"
+  ],
+  "evidence_for": [],
+  "evidence_against": []
+}

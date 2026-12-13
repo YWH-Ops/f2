@@ -1,0 +1,167 @@
+[gd_scene load_steps=62 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_edit_bg.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_warning_bg.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_icon_040.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_gongyonganniu_04.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_gongyonganniu_04_select.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_gongyonganniu_02.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_gongyonganniu_02_select.png" id="t12"]
+
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="LoginUnbindWarning" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBgUnbind" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 386.0
+offset_right = 605.0
+offset_bottom = 750.0
+texture = ExtResource("t1")
+patch_margin_left = 10
+patch_margin_top = 9
+patch_margin_right = 12
+patch_margin_bottom = 10
+[node name="imgBgLogin" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 367.0
+offset_right = 624.0
+offset_bottom = 769.0
+texture = ExtResource("t2")
+patch_margin_left = 44
+patch_margin_top = 45
+patch_margin_right = 18
+patch_margin_bottom = 17
+[node name="panelWarning" type="Control" parent="."]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 411.0
+offset_right = 330.0
+offset_bottom = 501.0
+[node name="lblWarning" type="Label" parent="panelWarning"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 17.5
+offset_right = 212.0
+offset_bottom = 72.5
+text = "WARNING"
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(0.9843, 0.3412, 0.2039, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgIconWarning" type="TextureRect" parent="panelWarning"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 22.0
+offset_right = 56.0
+offset_bottom = 62.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTip" type="Label" parent="."]
+layout_mode = 0
+offset_left = 82.5
+offset_top = 398.0
+offset_right = 557.5
+offset_bottom = 651.0
+text = "Unbinding an account puts it at risk, Are you sure you want to continue?"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.7294, 0.2314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnConfirm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 655.0
+offset_right = 288.0
+offset_bottom = 713.0
+theme_override_styles/normal = SubResource("SB_4")
+theme_override_styles/pressed = SubResource("SB_6")
+theme_override_styles/disabled = SubResource("SB_8")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnCancel" type="Button" parent="."]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 655.0
+offset_right = 538.0
+offset_bottom = 713.0
+theme_override_styles/normal = SubResource("SB_9")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_13")
+text = "CANCEL"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnOk" type="Button" parent="."]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 655.0
+offset_right = 413.0
+offset_bottom = 713.0
+theme_override_styles/normal = SubResource("SB_14")
+theme_override_styles/pressed = SubResource("SB_15")
+theme_override_styles/disabled = SubResource("SB_16")
+text = "OK"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)

@@ -1,0 +1,1477 @@
+[
+{
+"npc_army_type": 1,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 2,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 3,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 4,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 5,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 6,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 7,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 8,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 9,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 21,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 22,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 23,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 24,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 25,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 26,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 27,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 28,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 29,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 30,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 31,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 32,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 33,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 34,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 35,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 39,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 51,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 52,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 53,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 54,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 55,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 56,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 57,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 58,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 59,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 60,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 81,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 82,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 83,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 84,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 85,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 86,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 87,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 88,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 89,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 90,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 101,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 102,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 103,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 104,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 105,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 106,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 107,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 108,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 109,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 110,
+"count": 2,
+"recover_interval": 0
+},
+{
+"npc_army_type": 901,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 902,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 903,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 904,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 905,
+"count": 1,
+"recover_interval": 0
+},
+{
+"npc_army_type": 10110,
+"count": 60,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 10208,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 10308,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 10407,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 10507,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 10606,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 10706,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 10806,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 10905,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 11005,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 11105,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 11207,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 11309,
+"count": 45,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 11408,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 11508,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 11608,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 11707,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 11807,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 11906,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 12006,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 12106,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 12205,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 12305,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 12404,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 12504,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 12609,
+"count": 45,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 12708,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 12808,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 12908,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 13007,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 13107,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 13206,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 13306,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 13406,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 13505,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 13605,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 13704,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 13804,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 13909,
+"count": 45,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 14008,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 14108,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 14208,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 14307,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 14407,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 14506,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 14606,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 14706,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 14805,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 14905,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 15004,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 15104,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 15208,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 15307,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 15407,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 15507,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 15606,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 15706,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 15806,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 15906,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 16005,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 16105,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 16205,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 16305,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 16404,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 16504,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 16604,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 16704,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 16804,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 16903,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 17003,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 17103,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 17203,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 17303,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 17408,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 17507,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 17607,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 17707,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 17806,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 17906,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 18006,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 18106,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 18205,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 18305,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 18405,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 18505,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 18604,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 18704,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 18804,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 18904,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 19004,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 19103,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 19203,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 19303,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 19403,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 19503,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 19608,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 19707,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 19807,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 19907,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 20006,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 20106,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 20206,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 20306,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 20405,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 20505,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 20605,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 20705,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 20804,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 20904,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 21004,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 21104,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 21204,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 21303,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 21403,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 21503,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 21603,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 21703,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 21808,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 21907,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 22007,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 22107,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 22206,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 22306,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 22406,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 22506,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 22605,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 22705,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 22805,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 22905,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 23004,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 23104,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 23204,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 23304,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 23404,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 23503,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 23603,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 23703,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 23803,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 23903,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 24008,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 24107,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 24207,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 24307,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 24406,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 24506,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 24606,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 24706,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 24805,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 24905,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 25005,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 25105,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 25204,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 25304,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 25404,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 25504,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 25604,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 25703,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 25803,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 25903,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 26003,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 26103,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 26208,
+"count": 20,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 26307,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 26407,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 26507,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 26606,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 26706,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 26806,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 26906,
+"count": 16,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 27005,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 27105,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 27205,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 27305,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 27404,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 27504,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 27604,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 27704,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 27804,
+"count": 8,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 27903,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 28003,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 28103,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 28203,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 28303,
+"count": 4,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 60105,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 60205,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 60305,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 60405,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 60505,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 60605,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 60705,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 60805,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 60905,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 61005,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 61105,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 61205,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 61305,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 61405,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 61505,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 61605,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 61705,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 61805,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 61905,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 62005,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 62105,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 62205,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 62305,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 62405,
+"count": 12,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 62507,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 62607,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 62707,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 62807,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 62907,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 63007,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 63107,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 63207,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 63307,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 63407,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 63507,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 63607,
+"count": 18,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 63709,
+"count": 45,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 63809,
+"count": 45,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 63909,
+"count": 45,
+"recover_interval": 3600
+},
+{
+"npc_army_type": 70004,
+"count": 2,
+"recover_interval": 1800
+},
+{
+"npc_army_type": 71001,
+"count": 2,
+"recover_interval": 1800
+},
+{
+"npc_army_type": 72002,
+"count": 2,
+"recover_interval": 1800
+},
+{
+"npc_army_type": 80001,
+"count": 2,
+"recover_interval": 900
+},
+{
+"npc_army_type": 80002,
+"count": 2,
+"recover_interval": 900
+},
+{
+"npc_army_type": 80003,
+"count": 2,
+"recover_interval": 900
+},
+{
+"npc_army_type": 80004,
+"count": 2,
+"recover_interval": 900
+},
+{
+"npc_army_type": 80005,
+"count": 2,
+"recover_interval": 900
+},
+{
+"npc_army_type": 80006,
+"count": 2,
+"recover_interval": 900
+},
+{
+"npc_army_type": 80007,
+"count": 2,
+"recover_interval": 900
+},
+{
+"npc_army_type": 80008,
+"count": 2,
+"recover_interval": 900
+},
+{
+"npc_army_type": 80009,
+"count": 2,
+"recover_interval": 900
+},
+{
+"npc_army_type": 80010,
+"count": 2,
+"recover_interval": 900
+}
+]

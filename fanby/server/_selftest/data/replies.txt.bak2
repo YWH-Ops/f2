@@ -1,0 +1,8 @@
+# cmd=3 (PACKET_CREATECHARNAME) -> name check reply
+3={"result":0}
+# cmd=2 (PACKET_CREATECHAR) -> pb half carries Msg.Create; empty json skips
+# the json listener (it would load user data from {} and throw).
+2=
+# cmd=5 (GET_WORLD_INFO_CMD) -> view data array; empty keeps every loop skipped
+5=[]
+default={"result":0}

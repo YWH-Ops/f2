@@ -1,0 +1,40 @@
+{
+  "id": "ev_fb2a4c12b778fb1fddc2e353f7941bf77b7d019f75218f37c3b9abde911437e8",
+  "subject": {
+    "kind": "elf",
+    "sha256": "8ff0e5c2f3705c4c0b19e50c780cc74aec09fb8f5666b8e79acae01771960c10",
+    "name": "libcocos2djs.so"
+  },
+  "operation": "native_function_disassemble",
+  "params": {
+    "function": "0x90a7ac"
+  },
+  "result": {
+    "assembly": "_Z11av_rc4_initP5AVRC4PKhi:\n  0x90a7ac  f0412de9             push {r4, r5, r6, r7, r8, lr}\n  0x90a7b0  075012e2             ands r5, r2, 0x7\n  0x90a7b4  c261a0e1             mov r6, r2, asr 3\n  0x90a7b8  1e00001a             bne 0x90a840\nloc_90a7bc:\n  0x90a7bc  012040e2             sub r2, r0, 0x1\n  0x90a7c0  0530a0e1             mov r3, r5\nloc_90a7c4:\n  0x90a7c4  0130e2e5             strb r3, [r2, 0x1]!\n  0x90a7c8  013083e2             add r3, r3, 0x1\n  0x90a7cc  010c53e3             cmp r3, 0x100\n  0x90a7d0  fbffff1a             bne 0x90a7cc\nloc_90a7d4:\n  0x90a7d4  0030a0e3             mov r3, 0x0\n  0x90a7d8  017c80e2             add r7, r0, 0x100\n  0x90a7dc  0320a0e1             mov r2, r3\n  0x90a7e0  00c0a0e1             mov ip, r0\n  0x90a7e4  020056e1             cmp r6, r2\n  0x90a7e8  018082e2             add r8, r2, 0x1\n  0x90a7ec  0040dce5             ldrb r4, [ip]\n  0x90a7f0  0020a003             moveq r2, 0x0\n  0x90a7f4  02e0d1e7             ldrb lr, [r1, r2]\n  0x90a7f8  0820a011             movne r2, r8\n  0x90a7fc  0120a003             moveq r2, 0x1\n  0x90a800  0ee084e0             add lr, r4, lr\n  0x90a804  0e3083e0             add r3, r3, lr\nloc_90a830:\n  0x90a830  0500a0e1             mov r0, r5\n  0x90a834  f081bde8             pop {r4, r5, r6, r7, r8, pc}\nloc_90a838:\n  0x90a838  0050e0e3             mvn r5, r0, 0x0\n  0x90a83c  fbffffea             b 0x90a838\n",
+    "entry": "0x90a7ac",
+    "function": "_Z11av_rc4_initP5AVRC4PKhi",
+    "instructions": 27
+  },
+  "summary": "27 instructions of _Z11av_rc4_initP5AVRC4PKhi.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 27,
+    "total": 27
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x90a7ac"
+    }
+  ],
+  "links": []
+}

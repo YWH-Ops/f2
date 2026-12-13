@@ -1,0 +1,191 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Word_01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H68_01.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H68_02.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H68_03.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_061.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/flag.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_052.png" id="t9"]
+
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 9
+texture_margin_top = 11
+texture_margin_right = 4
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t9")
+texture_margin_left = 9
+texture_margin_top = 11
+texture_margin_right = 4
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t9")
+texture_margin_left = 9
+texture_margin_top = 11
+texture_margin_right = 4
+texture_margin_bottom = 1
+
+[node name="CityListAndMark" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 240.0
+offset_bottom = 344.0
+[node name="img_title_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 240.0
+offset_bottom = 45.0
+texture = ExtResource("t1")
+patch_margin_left = 10
+patch_margin_top = 13
+patch_margin_right = 4
+patch_margin_bottom = 14
+[node name="lblTitle" type="Label" parent="img_title_bg"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 3.5
+offset_right = 192.0
+offset_bottom = 36.5
+text = "CITIES AND MARK"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_scroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 56.0
+offset_right = 240.0
+offset_bottom = 336.0
+[node name="spr_arrow_up" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 40.0
+offset_right = 146.0
+offset_bottom = 72.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_arrow_down" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 320.0
+offset_right = 146.0
+offset_bottom = 352.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="mainCityPos" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 57.0
+offset_right = 240.0
+offset_bottom = 136.0
+[node name="item_template" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 127.0
+offset_right = 240.0
+offset_bottom = 206.0
+[node name="Image_1" type="NinePatchRect" parent="item_template"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.5
+offset_right = 235.0
+offset_bottom = 73.5
+texture = ExtResource("t3")
+patch_margin_left = 34
+patch_margin_top = 16
+patch_margin_right = 19
+patch_margin_bottom = 36
+[node name="imgHighlight" type="NinePatchRect" parent="item_template"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.5
+offset_right = 235.0
+offset_bottom = 73.5
+texture = ExtResource("t4")
+patch_margin_left = 34
+patch_margin_top = 22
+patch_margin_right = 19
+patch_margin_bottom = 24
+[node name="Image_5" type="NinePatchRect" parent="item_template/imgHighlight"]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 235.0
+offset_bottom = 73.0
+texture = ExtResource("t5")
+patch_margin_left = 28
+patch_margin_top = 30
+patch_margin_right = 2
+patch_margin_bottom = 18
+[node name="imgIcon" type="TextureRect" parent="item_template"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 14.7
+offset_right = 57.0
+offset_bottom = 40.7
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblName" type="Label" parent="item_template"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 10.0
+offset_right = 173.0
+offset_bottom = 44.0
+text = "ShadowCity"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="lblCoords" type="Label" parent="item_template"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 41.0
+offset_right = 123.0
+offset_bottom = 69.0
+text = "(9999,9999)"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_2" type="TextureRect" parent="item_template"]
+layout_mode = 0
+offset_left = 148.5
+offset_top = 42.0
+offset_right = 171.5
+offset_bottom = 68.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbltroop" type="Label" parent="item_template"]
+layout_mode = 0
+offset_left = 170.5
+offset_top = 41.0
+offset_right = 199.5
+offset_bottom = 69.0
+text = "5/5"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnDelete" type="Button" parent="item_template"]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 44.0
+offset_right = 196.0
+offset_bottom = 66.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_10")
+theme_override_styles/disabled = SubResource("SB_11")

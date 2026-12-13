@@ -1,0 +1,389 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_card_frame/card_in_black.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_card_frame/icon_race_dead.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/jixian_tubiao.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/xinde_xingxing.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_cost.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_soldier_bubing.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_card_frame/card_frame_highlight_outside.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_card_frame/card_frame_highlight_inside.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_040.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/zimenban.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_lock.png" id="t12"]
+
+[node name="HeroCardMiddle" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 172.0
+offset_bottom = 240.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 172.0
+offset_bottom = 240.0
+[node name="panel_root" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 172.0
+offset_bottom = 240.0
+[node name="panel_card" type="Control" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 165.0
+offset_bottom = 216.0
+[node name="img_card_frame" type="TextureRect" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 172.0
+offset_bottom = 240.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_race" type="TextureRect" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = -7.0
+offset_top = -3.0
+offset_right = 41.0
+offset_bottom = 47.0
+scale = Vector2(0.5000, 0.5000)
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="txtLv" type="Label" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 194.5
+offset_right = 25.0
+offset_bottom = 213.5
+text = "Lv"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_level" type="Label" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 194.5
+offset_right = 42.0
+offset_bottom = 213.5
+text = "24"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_awake" type="TextureRect" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 143.5
+offset_top = -10.5
+offset_right = 180.5
+offset_bottom = 34.5
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_soldier_num" type="Label" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 10.0
+offset_right = 162.0
+offset_bottom = 34.0
+text = "9999"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="panel_stars" type="Control" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 195.0
+offset_right = 161.0
+offset_bottom = 211.0
+[node name="img_star_5" type="TextureRect" parent="panel/panel_root/panel_stars"]
+layout_mode = 0
+offset_left = 46.5
+offset_top = -6.0
+offset_right = 77.5
+offset_bottom = 22.0
+scale = Vector2(0.5000, 0.5000)
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_star_4" type="TextureRect" parent="panel/panel_root/panel_stars"]
+layout_mode = 0
+offset_left = 36.5
+offset_top = -6.0
+offset_right = 67.5
+offset_bottom = 22.0
+scale = Vector2(0.5000, 0.5000)
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_star_3" type="TextureRect" parent="panel/panel_root/panel_stars"]
+layout_mode = 0
+offset_left = 26.5
+offset_top = -6.0
+offset_right = 57.5
+offset_bottom = 22.0
+scale = Vector2(0.5000, 0.5000)
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_star_2" type="TextureRect" parent="panel/panel_root/panel_stars"]
+layout_mode = 0
+offset_left = 16.5
+offset_top = -6.0
+offset_right = 47.5
+offset_bottom = 22.0
+scale = Vector2(0.5000, 0.5000)
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_star_1" type="TextureRect" parent="panel/panel_root/panel_stars"]
+layout_mode = 0
+offset_left = 5.5
+offset_top = -6.0
+offset_right = 36.5
+offset_bottom = 22.0
+scale = Vector2(0.5000, 0.5000)
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_name" type="Label" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 215.5
+offset_right = 128.0
+offset_bottom = 234.5
+text = "BLADE OF CORROSION"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelCost" type="Control" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 193.0
+offset_right = 92.0
+offset_bottom = 214.0
+[node name="lbl_cost" type="Label" parent="panel/panel_root/panelCost"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 1.5
+offset_right = 52.0
+offset_bottom = 20.5
+text = "2.5"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_cost" type="TextureRect" parent="panel/panel_root/panelCost"]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -8.0
+offset_right = 30.5
+offset_bottom = 30.0
+scale = Vector2(0.4000, 0.4000)
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="tet_cost" type="Label" parent="panel/panel_root/panelCost"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.5
+offset_right = 30.0
+offset_bottom = 20.5
+text = "Cost"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelSoldier" type="Control" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 215.0
+offset_right = 163.0
+offset_bottom = 235.0
+[node name="img_soldier" type="TextureRect" parent="panel/panel_root/panelSoldier"]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -7.0
+offset_right = 25.0
+offset_bottom = 27.0
+scale = Vector2(0.5000, 0.5000)
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_range" type="Label" parent="panel/panel_root/panelSoldier"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 0.0
+offset_right = 29.0
+offset_bottom = 19.0
+text = "4"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_highlight_out" type="TextureRect" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -8.0
+offset_right = 171.0
+offset_bottom = 246.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_highlight_in" type="NinePatchRect" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 169.0
+offset_bottom = 236.0
+texture = ExtResource("t8")
+patch_margin_left = 52
+patch_margin_top = 73
+patch_margin_right = 66
+patch_margin_bottom = 95
+[node name="img_selected" type="TextureRect" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 61.7
+offset_top = 103.0
+offset_right = 105.7
+offset_bottom = 143.0
+scale = Vector2(1.5000, 1.5000)
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_state_bg_2" type="Control" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 116.0
+offset_right = 172.0
+offset_bottom = 149.0
+[node name="lbl_state" type="Label" parent="panel/panel_root/img_state_bg_2"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -6.0
+offset_right = 133.0
+offset_bottom = 39.0
+text = "In troop"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="img_state_bg" type="Control" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 142.0
+offset_right = 168.0
+offset_bottom = 175.0
+[node name="Image" type="TextureRect" parent="panel/panel_root/img_state_bg"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 8.5
+offset_right = 153.0
+offset_bottom = 32.5
+modulate = Color(1, 1, 1, 0.898)
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_state" type="Label" parent="panel/panel_root/img_state_bg"]
+layout_mode = 0
+offset_left = 44.5
+offset_top = 6.5
+offset_right = 121.5
+offset_bottom = 34.5
+text = "JumpEgg"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_state_time_bg" type="Control" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 143.0
+offset_right = 168.0
+offset_bottom = 176.0
+[node name="Image" type="TextureRect" parent="panel/panel_root/img_state_time_bg"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 7.6
+offset_right = 153.0
+offset_bottom = 30.6
+modulate = Color(1, 1, 1, 0.898)
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_time" type="Label" parent="panel/panel_root/img_state_time_bg"]
+layout_mode = 0
+offset_left = 40.5
+offset_top = 6.5
+offset_right = 125.5
+offset_bottom = 34.5
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_hp" type="Label" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 7.0
+offset_right = 160.0
+offset_bottom = 31.0
+text = "9999"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="imgEmpty" type="NinePatchRect" parent="panel/panel_root"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 172.0
+offset_bottom = 240.0
+texture = ExtResource("t11")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="condition_label" type="Label" parent="panel/panel_root/imgEmpty"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 145.0
+offset_right = 166.0
+offset_bottom = 215.0
+text = "Commander hall Lv.3"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6549, 0.2431, 0.2627, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="add_card_icon_lock" type="TextureRect" parent="panel/panel_root/imgEmpty"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 49.0
+offset_right = 117.0
+offset_bottom = 111.0
+texture = ExtResource("t12")
+expand_mode = 1
+stretch_mode = 0

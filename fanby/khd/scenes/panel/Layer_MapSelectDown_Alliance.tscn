@@ -1,0 +1,261 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/City_information_and_click_the_icon_2.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t3"]
+
+[node name="MapSelectDown_Alliance" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 555.0
+offset_bottom = 195.0
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -1.0
+offset_right = 555.5
+offset_bottom = 194.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Frame_Alliance" type="Control" parent="."]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 7.0
+offset_right = 350.0
+offset_bottom = 37.0
+[node name="AllianceIcon" type="TextureRect" parent="Frame_Alliance"]
+layout_mode = 0
+offset_left = 79.0
+offset_top = -1.0
+offset_right = 119.0
+offset_bottom = 33.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Title_FirstAlliance" type="Label" parent="Frame_Alliance"]
+layout_mode = 0
+offset_left = -100.0
+offset_top = 2.5
+offset_right = 78.0
+offset_bottom = 27.5
+text = "First occupation Alliance"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="AllianceName" type="Label" parent="Frame_Alliance"]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 2.5
+offset_right = 238.0
+offset_bottom = 27.5
+text = "Name Of Alliance"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Frame_Leader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 40.0
+offset_right = 350.0
+offset_bottom = 70.0
+[node name="LeaderIcon" type="TextureRect" parent="Frame_Leader"]
+layout_mode = 0
+offset_left = 79.0
+offset_top = -1.0
+offset_right = 119.0
+offset_bottom = 33.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Title_GuildLeader" type="Label" parent="Frame_Leader"]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 2.5
+offset_right = 78.0
+offset_bottom = 27.5
+text = "Alliance leader"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="LeaderName" type="Label" parent="Frame_Leader"]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 2.5
+offset_right = 231.0
+offset_bottom = 27.5
+text = "Name Of Leader"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_12" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 73.0
+offset_right = 540.0
+offset_bottom = 75.0
+texture = ExtResource("t3")
+patch_margin_left = 0
+patch_margin_top = 1
+patch_margin_right = 2
+patch_margin_bottom = 1
+[node name="FirstDetail" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 75.5
+offset_right = 121.0
+offset_bottom = 94.5
+text = "first occupy detail"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Detail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 95.0
+offset_right = 535.0
+offset_bottom = 125.0
+[node name="Panel_Kill" type="Control" parent="Panel_Detail"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 260.0
+offset_bottom = 29.0
+[node name="Text_Rank" type="Label" parent="Panel_Detail/Panel_Kill"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 5.5
+offset_right = 11.0
+offset_bottom = 24.5
+text = "1"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_Name" type="Label" parent="Panel_Detail/Panel_Kill"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 6.5
+offset_right = 93.0
+offset_bottom = 25.5
+text = "Player Name"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_Killed" type="Label" parent="Panel_Detail/Panel_Kill"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 5.5
+offset_right = 187.0
+offset_bottom = 24.5
+text = "Kill"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_KillNum" type="Label" parent="Panel_Detail/Panel_Kill"]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 6.5
+offset_right = 242.0
+offset_bottom = 25.5
+text = "9999999"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Siege" type="Control" parent="Panel_Detail"]
+layout_mode = 0
+offset_left = 261.0
+offset_top = 0.0
+offset_right = 521.0
+offset_bottom = 30.0
+[node name="Text_Rank" type="Label" parent="Panel_Detail/Panel_Siege"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 5.5
+offset_right = 11.0
+offset_bottom = 24.5
+text = "1"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_Name" type="Label" parent="Panel_Detail/Panel_Siege"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 6.5
+offset_right = 93.0
+offset_bottom = 25.5
+text = "Player Name"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_Sieged" type="Label" parent="Panel_Detail/Panel_Siege"]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 5.5
+offset_right = 187.0
+offset_bottom = 24.5
+text = "Siege"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_SiegeNum" type="Label" parent="Panel_Detail/Panel_Siege"]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 6.5
+offset_right = 242.0
+offset_bottom = 25.5
+text = "9999999"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_kill_null" type="Label" parent="."]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 113.5
+offset_right = 156.0
+offset_bottom = 132.5
+text = "No Kill"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_seige_null" type="Label" parent="."]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 113.5
+offset_right = 409.0
+offset_bottom = 132.5
+text = "No Kill"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

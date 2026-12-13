@@ -1,0 +1,3 @@
+# wid	owner_guild	hp_cur	dmg	chief_uid	captured_at	guard_pm	repair_at
+711029	0	25000		0	0	1000	1797088055
+1030874	9	15000		200005	1795837442	1000	1797088059

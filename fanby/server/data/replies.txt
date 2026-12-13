@@ -1,0 +1,38 @@
+# cmd=3 (PACKET_CREATECHARNAME) -> name check reply
+3={"result":0}
+# cmd=2 (PACKET_CREATECHAR) -> JSON half goes to LoginLogic.onCreateChar:
+# packet[0]=checkResult (0 = failure), packet[1]=userGameInfo
+# userGameInfo = [userData, noticeList, dailyFirst, guildMark, guildRelation]
+# userData = [[tableName, rows], ...] consumed by DbDataChange.setUserData
+# tableName must equal DbTableDesList.<key>.name, i.e. the Tb_* wire name:
+#   DbTableDesList.user_stuff = {name:"Tb_user_stuff", key_index:"userid"}
+# organizeTempData drops any row whose row[key_index] is falsy, so userid is required.
+# PushUtil.init reads row.notify (comma-separated push type ids,
+# empty string = all push categories off, so no reload*Push calls run)
+# user_exercise: ExerciseData.getExerciseInfo dereferences
+#   allTableData["Tb_user_exercise"][userId]; key_index is user_id.
+2=[1,[[["Tb_user_stuff",[{"userid":10001,"notify":""}]],["Tb_user_exercise",[{"user_id":10001,"cur_exercise_id":1,"next_time":0}]]],[],0,[],{guild_relations}]]
+# cmd=5 (GET_WORLD_INFO_CMD) -> view data array; empty keeps every loop skipped
+5=[]
+# cmd=301 (CARD_RECRUIT) is answered by logic::recruit_reply so a 全部招募
+# draw returns five card pairs and a single draw returns one.
+# cmd=202 (MAIL_INBOX) -> array of mails for 系统消息. MailData.organizeInboxMailInfo
+# reads [0]=title [2]=send_time [3]=readed [4]=id [6]=has_attach [7]=mail_type
+# [8]=got_attach [9]=official_position; mail_type 1 = system, which is the list
+# the 邮件 tab renders. has_attach stays 0 so no reward flow is involved.
+202=[["欢迎加入燃烧之地","",1794197000,0,900001,0,0,1,0,0],["领地扩张开启","",1794180000,1,900002,0,0,1,0,0],["每日战报","",1794165000,1,900003,0,0,1,0,0]]
+# cmd=204 (MAIL_INFO) is answered by logic::mail_detail_reply so the detail
+# echoes the requested mail id.
+# cmd=711 (CHAT_HISTORY) -> ChatData.responseChatHistory. It iterates its own
+# ordered list [WORLD(1), UNION(3), REGION(2), UNION_GROUP(5), SERVER(6),
+# REGION_BANDIT(7), CUSTOM_GROUP(10), UNION_NOTICE(8), UNION_GROUP_NOTICE(9)] and
+# reads reply[POSITION] for each, storing it under the channel index. The reply is
+# therefore POSITIONAL, not keyed by channel index: slot 0 = world, 1 = union,
+# 2 = region, 3 = union group, 4 = server, 5 = region bandit, 6 = custom group,
+# 7 = union notice, 8 = union group notice. Each row is [chatId, vo] and
+# combineIdAndVo flattens it to [chatId, ...vo], so vo index = flat index - 1.
+# convertChatDataVo reads flat[2]=subType [3]=userId [4]=userName [5]=content
+# [6]=timestamp [7]=regionId [8]=unionName [9]=unionId [10]=subTypeParam(JSON)
+# [11]=position [12]=channelIdIndeed [13]=serverId [14]=isRanger(1) [15]=groupName.
+711=[[ [900001,[1,0,10001,"本地领主","欢迎来到本地服务器，聊天已接通。",1794203000,0,"",0,"{}",0,0,1,0,""]], [900002,[1,0,10002,"夜行者","世界频道报到",1794202940,0,"",0,"{}",0,0,1,0,""]] ],[],[ [900003,[1,0,10003,"邻居","这是州频道消息",1794202880,57,"",0,"{}",0,3,1,0,""]] ],[],[],[],[],[],[]]
+default={"result":0}

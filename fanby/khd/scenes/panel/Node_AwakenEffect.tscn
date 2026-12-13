@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/anim_awaken_effect/awaken_effect_09.png" id="t1"]
+
+[node name="AwakenEffect" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 0.0
+offset_bottom = 0.0
+[node name="Sprite_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -189.0
+offset_top = -199.0
+offset_right = 189.0
+offset_bottom = 199.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0

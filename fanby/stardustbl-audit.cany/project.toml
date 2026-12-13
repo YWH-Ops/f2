@@ -1,0 +1,4 @@
+name = "stardustbl-audit"
+purpose = "own_or_authorized"
+format_version = 1
+allowed_tools = []

@@ -1,0 +1,234 @@
+[gd_scene load_steps=47 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_36_04.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_36_03.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_36_02.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_36_01.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t16"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="GuildRelationSetting" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 326.0
+offset_right = 558.0
+offset_bottom = 632.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 68
+patch_margin_right = 10
+patch_margin_bottom = 1
+[node name="imgBgHeader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 326.0
+offset_right = 558.0
+offset_bottom = 382.0
+[node name="lblTitle" type="Label" parent="imgBgHeader"]
+layout_mode = 0
+offset_left = 181.3
+offset_top = 10.2
+offset_right = 292.3
+offset_bottom = 46.2
+text = "RELATIONS"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnClose" type="Button" parent="."]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 325.0
+offset_right = 557.0
+offset_bottom = 383.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="imgRelationBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 111.5
+offset_top = 433.0
+offset_right = 534.5
+offset_bottom = 469.0
+modulate = Color(1, 1, 1, 0.6784)
+texture = ExtResource("t7")
+patch_margin_left = 18
+patch_margin_top = 0
+patch_margin_right = 1
+patch_margin_bottom = 36
+[node name="imgRelationFriend" type="NinePatchRect" parent="imgRelationBg"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -0.6
+offset_right = 144.0
+offset_bottom = 35.4
+texture = ExtResource("t8")
+patch_margin_left = 18
+patch_margin_top = 0
+patch_margin_right = 1
+patch_margin_bottom = 20
+[node name="lblRelationFriend" type="Label" parent="imgRelationBg"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 2.4
+offset_right = 103.0
+offset_bottom = 32.4
+text = "FRIENDS"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgRelationNull" type="NinePatchRect" parent="imgRelationBg"]
+layout_mode = 0
+offset_left = 138.0
+offset_top = -0.6
+offset_right = 284.0
+offset_bottom = 35.4
+texture = ExtResource("t9")
+patch_margin_left = 11
+patch_margin_top = 0
+patch_margin_right = 13
+patch_margin_bottom = 36
+[node name="lblRelationNull" type="Label" parent="imgRelationBg"]
+layout_mode = 0
+offset_left = 162.0
+offset_top = 2.4
+offset_right = 264.0
+offset_bottom = 32.4
+text = "NEUTTALITY"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgRelationRival" type="NinePatchRect" parent="imgRelationBg"]
+layout_mode = 0
+offset_left = 278.0
+offset_top = -0.6
+offset_right = 424.0
+offset_bottom = 35.4
+texture = ExtResource("t10")
+patch_margin_left = 10
+patch_margin_top = 0
+patch_margin_right = 1
+patch_margin_bottom = 36
+[node name="lblRelationRival" type="Label" parent="imgRelationBg"]
+layout_mode = 0
+offset_left = 317.5
+offset_top = 2.4
+offset_right = 380.5
+offset_bottom = 32.4
+text = "RIVALS"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="touchRelationFriend" type="Control" parent="imgRelationBg"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -7.6
+offset_right = 142.0
+offset_bottom = 42.4
+[node name="touchRelationNull" type="Control" parent="imgRelationBg"]
+layout_mode = 0
+offset_left = 141.0
+offset_top = -7.6
+offset_right = 281.0
+offset_bottom = 42.4
+[node name="touchRelationRival" type="Control" parent="imgRelationBg"]
+layout_mode = 0
+offset_left = 281.0
+offset_top = -7.6
+offset_right = 421.0
+offset_bottom = 42.4
+[node name="btnOk" type="Button" parent="."]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 555.0
+offset_right = 411.0
+offset_bottom = 613.0
+theme_override_styles/normal = SubResource("SB_11")
+theme_override_styles/pressed = SubResource("SB_13")
+theme_override_styles/disabled = SubResource("SB_15")
+text = "OK"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="panelCd" type="Control" parent="."]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 483.0
+offset_right = 552.0
+offset_bottom = 543.0
+[node name="lblCdTitle" type="Label" parent="panelCd"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 20.5
+offset_right = 239.0
+offset_bottom = 53.5
+text = "SETTING CD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblCd" type="Label" parent="panelCd"]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 20.5
+offset_right = 324.0
+offset_bottom = 53.5
+text = "24:13:23"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

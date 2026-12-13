@@ -1,0 +1,10 @@
+# cmd=3 (PACKET_CREATECHARNAME) -> name check reply
+3={"result":0}
+# cmd=2 (PACKET_CREATECHAR) -> JSON half goes to LoginLogic.onCreateChar:
+# packet[0]=checkResult (0 = failure), packet[1]=userGameInfo
+# userGameInfo = [userData, noticeList, dailyFirst, guildMark, guildRelation]
+# userData = [[tableName, rows], ...] consumed by DbDataChange.setUserData
+2=[1,[[],[],0,[],[]]]
+# cmd=5 (GET_WORLD_INFO_CMD) -> view data array; empty keeps every loop skipped
+5=[]
+default={"result":0}

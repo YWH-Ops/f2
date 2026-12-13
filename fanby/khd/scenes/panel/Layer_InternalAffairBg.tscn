@@ -1,0 +1,137 @@
+[gd_scene load_steps=58 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/misc_2.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_tab_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_tab_selected.png" id="t5"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+
+[node name="InternalAffairBg" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panel_content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="lbl_notOpen" type="Label" parent="."]
+layout_mode = 0
+offset_left = 291.5
+offset_top = 429.5
+offset_right = 348.5
+offset_bottom = 470.5
+text = "label"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelBtm" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1012.0
+offset_right = 640.0
+offset_bottom = 1076.0
+[node name="img_spe_left" type="NinePatchRect" parent="panelBtm"]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 0.0
+offset_right = 638.0
+offset_bottom = 64.0
+texture = ExtResource("t1")
+patch_margin_left = 12
+patch_margin_top = 9
+patch_margin_right = 1
+patch_margin_bottom = 46
+[node name="btn_taxation" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 0.0
+offset_right = 281.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+text = "TAX"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_business" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 273.0
+offset_top = 0.0
+offset_right = 467.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_7")
+theme_override_styles/pressed = SubResource("SB_8")
+theme_override_styles/disabled = SubResource("SB_9")
+text = "TRADE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_strategy" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 459.0
+offset_top = 0.0
+offset_right = 653.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_10")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_12")
+text = "STRATEGY"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

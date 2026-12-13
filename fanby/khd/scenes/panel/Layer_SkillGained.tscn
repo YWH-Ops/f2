@@ -1,0 +1,46 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="SkillGained" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="panel_skill" type="Control" parent="."]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 572.0
+offset_right = 470.0
+offset_bottom = 668.0
+
+[node name="Bg" type="ColorRect" parent="panel_skill"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.5882, 0.7843, 1, 0.4)
+[node name="imgBg" type="TextureRect" parent="panel_skill"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = -67.0
+offset_right = 265.0
+offset_bottom = 163.0
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_success" type="Label" parent="."]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 718.0
+offset_right = 374.0
+offset_bottom = 754.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1136.0

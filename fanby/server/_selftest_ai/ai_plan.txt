@@ -1,0 +1,12 @@
+﻿# AI 测试实例
+enabled=1
+count=5
+regions=1
+strength=mixed
+strong_ratio=20
+normal_ratio=50
+member_ratio=40
+auto_guild=1
+max_ai_per_region=10
+tick_secs=1
+seed=20261117

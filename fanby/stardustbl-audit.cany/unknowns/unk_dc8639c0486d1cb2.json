@@ -1,0 +1,14 @@
+{
+  "id": "unk_dc8639c0486d1cb2",
+  "revision": 1,
+  "question": "LOCAL_BUILD / ENABLE_GM / ENABLE_DEBUG_LOGIN 在运行时是被怎样读取的：编译期常量、配置文件、还是服务端下发",
+  "severity": "high",
+  "domain": "运行机制",
+  "status": "open",
+  "probes": [
+    "反编译相关 .jsc 字节码看分支判断",
+    "在隔离设备上以关网方式观察实际连接的地址（需用户同意运行）"
+  ],
+  "evidence_for": [],
+  "evidence_against": []
+}

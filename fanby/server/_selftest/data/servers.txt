@@ -1,0 +1,5 @@
+# 区服注册表 —— 后台「区服管理」页读写这一个文件
+# id	name	status	host	game_port	http_port	update_port	note
+# status: open=开放（开机自启） maintenance=维护中（需手动启动） closed=关闭（禁止启动）
+# 区服 #1 使用 data/ 作为数据目录（沿用原有夹具与存档），其余使用 data/server_<id>/
+1	LocalServer	open	127.0.0.1	19100	19090	19800	由命令行参数创建

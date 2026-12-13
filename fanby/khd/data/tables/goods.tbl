@@ -1,0 +1,72 @@
+[
+{
+"good_id": 1,
+"name": "purchase_1",
+"rmb": 600,
+"dollar": 99,
+"yuan_bao_count": 60,
+"first_bonus": 60,
+"description": "",
+"img": "img_yufu_one.png"
+},
+{
+"good_id": 2,
+"name": "purchase_2",
+"rmb": 3000,
+"dollar": 499,
+"yuan_bao_count": 315,
+"first_bonus": 285,
+"description": "",
+"img": "img_yufu_two.png"
+},
+{
+"good_id": 3,
+"name": "purchase_3",
+"rmb": 9800,
+"dollar": 1499,
+"yuan_bao_count": 1060,
+"first_bonus": 900,
+"description": "",
+"img": "img_yufu_two.png"
+},
+{
+"good_id": 4,
+"name": "purchase_4",
+"rmb": 19800,
+"dollar": 2999,
+"yuan_bao_count": 2220,
+"first_bonus": 1740,
+"description": "",
+"img": "img_yufu_two.png"
+},
+{
+"good_id": 5,
+"name": "purchase_5",
+"rmb": 32800,
+"dollar": 4999,
+"yuan_bao_count": 3680,
+"first_bonus": 2880,
+"description": "",
+"img": "img_yufu_three.png"
+},
+{
+"good_id": 6,
+"name": "purchase_6",
+"rmb": 64800,
+"dollar": 9999,
+"yuan_bao_count": 8100,
+"first_bonus": 4860,
+"description": "",
+"img": "img_yufu_three.png"
+},
+{
+"good_id": 101,
+"name": "purchase_101",
+"rmb": 3000,
+"dollar": 499,
+"yuan_bao_count": 300,
+"first_bonus": 0,
+"description": "purchase_des_101",
+"img": "img_gongpin.png"
+}
+]

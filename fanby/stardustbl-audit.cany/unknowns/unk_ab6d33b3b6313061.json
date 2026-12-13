@@ -1,0 +1,19 @@
+{
+  "id": "unk_ab6d33b3b6313061",
+  "revision": 2,
+  "question": "resourceclient_encrypt 的 ef fe 封装用什么算法与密钥解密（能否离线还原出界面图与地图块）",
+  "severity": "medium",
+  "domain": "资源封装",
+  "status": "resolved",
+  "probes": [
+    "从 .jsc 里定位加载器（搜 xor / FileUtils / setEncrypt 相关字节码）看是否有密钥常量",
+    "已知明文攻击：PNG 头 89 50 4e 47 0d 0a 1a 0a 与文件尾 IEND 明文可用来推 keystream",
+    "本机无 jadx/无运行环境；运行时抓明文最可靠但需要用户同意并在隔离设备上进行"
+  ],
+  "evidence_for": [
+    "ev_fb2a4c12b778fb1fddc2e353f7941bf77b7d019f75218f37c3b9abde911437e8",
+    "ev_325ead8a398ab5eab3a9ee2407fcdacd891c40c572fb1cebd5e54ec0aaeb6f7e"
+  ],
+  "evidence_against": [],
+  "resolution": "已离线还原：3 字节魔数 + FFmpeg 风格 RC4（纹理/jsc 只加密偏移 3 起 min(len-3,128) 字节，文档全加密且明文再套 zlib），密钥 = 文件名偶数位下标前 10 字节。已知明文校验 194/194 PNG、200/200 JSON 全过，1554 个文件解出，270 张界面合成命中 96.6%。"
+}

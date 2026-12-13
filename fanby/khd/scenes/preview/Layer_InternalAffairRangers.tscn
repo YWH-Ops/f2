@@ -1,0 +1,188 @@
+[gd_scene load_steps=51 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0040.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_red_01.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_red_02.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/bg_summary.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/biaotou_difangguang.png" id="t17"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t13")
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t15")
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t13")
+
+[node name="InternalAffairRangers" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1013.0
+[node name="panel_main" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.3
+offset_top = 0.3
+offset_right = 640.3
+offset_bottom = 1013.3
+[node name="img_guard" type="TextureRect" parent="panel_main"]
+layout_mode = 0
+offset_left = 78.5
+offset_top = 82.0
+offset_right = 560.5
+offset_bottom = 564.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="btn_cancel" type="Button" parent="panel_main"]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 868.0
+offset_right = 414.0
+offset_bottom = 927.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+text = "取消"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.749, 0, 1)
+[node name="btn_open" type="Button" parent="panel_main"]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 868.0
+offset_right = 414.0
+offset_bottom = 927.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_9")
+theme_override_styles/disabled = SubResource("SB_10")
+text = "开启"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.749, 0, 1)
+[node name="img_bg" type="NinePatchRect" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 486.5
+offset_right = 640.0
+offset_bottom = 709.5
+texture = ExtResource("t11")
+patch_margin_left = 50
+patch_margin_top = 17
+patch_margin_right = 110
+patch_margin_bottom = 1
+[node name="btn_rule" type="Button" parent="panel_main"]
+layout_mode = 0
+offset_left = 563.5
+offset_top = 65.0
+offset_right = 626.5
+offset_bottom = 128.0
+scale = Vector2(0.8000, 0.8000)
+theme_override_styles/normal = SubResource("SB_12")
+theme_override_styles/pressed = SubResource("SB_14")
+theme_override_styles/disabled = SubResource("SB_16")
+[node name="panel_prepare" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 486.5
+offset_right = 640.0
+offset_bottom = 709.5
+[node name="img_bgpropare" type="TextureRect" parent="panel_main/panel_prepare"]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 26.5
+offset_right = 501.0
+offset_bottom = 55.5
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="text_prepare" type="Label" parent="panel_main/panel_prepare"]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 26.5
+offset_right = 354.0
+offset_bottom = 55.5
+text = "准备中"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.749, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_time" type="Label" parent="panel_main/panel_prepare"]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 65.5
+offset_right = 436.0
+offset_bottom = 142.5
+text = "02:59:59"
+theme_override_font_sizes/font_size = 58
+theme_override_colors/font_color = Color(0.2588, 0.6745, 0.2588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_desc" type="Label" parent="panel_main/panel_prepare"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 153.9
+offset_right = 460.0
+offset_bottom = 182.9
+text = "结束后开启坚守，持续5小时"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.302, 0.302, 0.302, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_info" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 486.5
+offset_right = 640.0
+offset_bottom = 709.5
+[node name="text_info" type="Label" parent="panel_main/panel_info"]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 81.5
+offset_right = 427.0
+offset_bottom = 141.5
+text = "准备3小时后开启坚守坚守效果持续5小时"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.749, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

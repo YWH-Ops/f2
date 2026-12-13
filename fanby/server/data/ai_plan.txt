@@ -1,0 +1,12 @@
+# AI 玩家（开服落地）：后台「AI 管理」页可改
+enabled=1
+count=10
+regions=10
+strength=mixed
+strong_ratio=20
+normal_ratio=50
+member_ratio=40
+auto_guild=0
+max_ai_per_region=10
+tick_secs=10
+seed=20261117

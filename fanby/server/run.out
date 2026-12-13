@@ -1,0 +1,6 @@
+stardust-mock - local server for Stardust: Burning Lands 0.2.30
+  http login : 0.0.0.0:8090   http update: 8800   game tcp: 9100
+  advertise  : 10.0.2.2:9100   login pb cmd id: 2
+  data dir   : data   fixtures: data/ (per-server override wins)
+  admin ui   : http://127.0.0.1:8091/
+

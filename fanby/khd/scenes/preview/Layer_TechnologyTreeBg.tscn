@@ -1,0 +1,149 @@
+[gd_scene load_steps=41 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/misc_2.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_tab_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_tab_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_20.png" id="t10"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+
+[node name="TechnologyTreeBg" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1078.0
+[node name="panelBtm" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1078.0
+offset_right = 640.0
+offset_bottom = 1142.0
+[node name="Image_16" type="NinePatchRect" parent="panelBtm"]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 0.0
+offset_right = 648.0
+offset_bottom = 64.0
+texture = ExtResource("t1")
+patch_margin_left = 13
+patch_margin_top = 21
+patch_margin_right = 1
+patch_margin_bottom = 22
+[node name="btn_army" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 0.0
+offset_right = 464.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+text = "军队"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.4275, 0.4275, 0.4275, 1)
+[node name="btn_build" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 457.0
+offset_top = 0.0
+offset_right = 651.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_7")
+theme_override_styles/pressed = SubResource("SB_8")
+theme_override_styles/disabled = SubResource("SB_9")
+text = "建筑"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.4275, 0.4275, 0.4275, 1)
+[node name="panel_content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1078.0
+[node name="scroll_content" type="ScrollContainer" parent="panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1078.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="panel_content/scroll_content"]
+layout_mode = 2
+custom_minimum_size = Vector2(640.0, 1078.0)
+[node name="img_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 204.0
+offset_right = 640.0
+offset_bottom = 414.0
+[node name="img_bg" type="NinePatchRect" parent="img_bg"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 0.0
+offset_right = 627.0
+offset_bottom = 210.0
+texture = ExtResource("t10")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="lbl_layer_num" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 20.5
+offset_top = -2.5
+offset_right = 29.5
+offset_bottom = 30.5
+text = "1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_copy" type="Control" parent="img_bg"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 25.0
+offset_right = 627.0
+offset_bottom = 207.0
+[node name="panel_touch" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1078.0

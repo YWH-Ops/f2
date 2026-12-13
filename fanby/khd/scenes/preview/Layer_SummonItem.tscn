@@ -1,0 +1,294 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Login_02.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0065.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_Corner_01.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_notice_2.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_diamond.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_01.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_search.png" id="t12"]
+
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+
+[node name="SummonItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 370.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 370.0
+[node name="panel_popup" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 180.0
+offset_right = 640.0
+offset_bottom = 360.0
+[node name="Image_20" type="NinePatchRect" parent="panel/panel_popup"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 2.0
+offset_right = 630.0
+offset_bottom = 182.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 8
+patch_margin_right = 28
+patch_margin_bottom = 44
+[node name="widgetButtons" type="Control" parent="panel/panel_popup"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 34.0
+offset_right = 640.0
+offset_bottom = 180.0
+[node name="panel_main" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 635.0
+offset_bottom = 212.0
+[node name="imgHeroPos" type="Control" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 454.0
+offset_top = 102.0
+offset_right = 454.0
+offset_bottom = 102.0
+[node name="bg_summon" type="TextureRect" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 627.0
+offset_bottom = 206.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="corner_mark_red" type="NinePatchRect" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -1.0
+offset_right = 84.0
+offset_bottom = 30.0
+texture = ExtResource("t3")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lblNotify" type="Label" parent="panel/panel_main/corner_mark_red"]
+layout_mode = 0
+offset_left = 16.1
+offset_top = 1.6
+offset_right = 64.1
+offset_bottom = 31.6
+text = "未完成"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblName" type="Label" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 76.5
+offset_top = 32.0
+offset_right = 265.5
+offset_bottom = 76.0
+text = "SUPER HEROES"
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDesc" type="Label" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 74.0
+offset_right = 245.0
+offset_bottom = 102.0
+text = "3-5 STAR(S)(LV.20)"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnRule" type="Button" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 566.0
+offset_top = 12.0
+offset_right = 610.0
+offset_bottom = 56.0
+theme_override_styles/normal = SubResource("SB_4")
+theme_override_styles/pressed = SubResource("SB_6")
+theme_override_styles/disabled = SubResource("SB_8")
+[node name="icon_notice" type="TextureRect" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 611.0
+offset_top = -5.0
+offset_right = 629.0
+offset_bottom = 13.0
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelPriceContainer" type="Control" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 134.0
+offset_right = 322.0
+offset_bottom = 158.0
+[node name="panelPrice" type="Control" parent="panel/panel_main/panelPriceContainer"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 1.0
+offset_right = 82.0
+offset_bottom = 25.0
+[node name="icon_currency" type="TextureRect" parent="panel/panel_main/panelPriceContainer/panelPrice"]
+layout_mode = 0
+offset_left = -5.5
+offset_top = -2.0
+offset_right = 29.5
+offset_bottom = 28.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblPrice" type="Label" parent="panel/panel_main/panelPriceContainer/panelPrice"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 0.0
+offset_right = 56.0
+offset_bottom = 28.0
+text = "100"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblHalfPrice" type="Label" parent="panel/panel_main/panelPriceContainer"]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 1.0
+offset_right = 281.0
+offset_bottom = 29.0
+text = "(HALF PRICE FOR 1 TIMES)"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.749, 0.749, 0.749, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblFreeTimes" type="Label" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 120.5
+offset_top = 162.0
+offset_right = 219.5
+offset_bottom = 190.0
+text = "Free times 1"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblUnlock" type="Label" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 112.5
+offset_top = 116.0
+offset_right = 225.5
+offset_bottom = 144.0
+text = "City Hall(Lv.2)"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6, 0.1451, 0.1451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblLeaveNum" type="Label" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 136.5
+offset_top = 164.0
+offset_right = 209.5
+offset_bottom = 192.0
+text = "Time 0/5"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblFreeRemain" type="Label" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 90.5
+offset_top = 164.0
+offset_right = 251.5
+offset_bottom = 192.0
+text = "FREE AFTER 06:11:08"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDailyReset" type="Label" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 164.0
+offset_right = 218.0
+offset_bottom = 192.0
+text = "RESET AT 0"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelSearch" type="Control" parent="panel/panel_main"]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 147.0
+offset_right = 616.0
+offset_bottom = 198.0
+[node name="Image_9" type="NinePatchRect" parent="panel/panel_main/panelSearch"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 176.0
+offset_bottom = 49.0
+texture = ExtResource("t11")
+patch_margin_left = 14
+patch_margin_top = 16
+patch_margin_right = 1
+patch_margin_bottom = 18
+[node name="icon_search_23" type="TextureRect" parent="panel/panel_main/panelSearch"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 49.0
+offset_bottom = 42.0
+texture = ExtResource("t12")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblView" type="Label" parent="panel/panel_main/panelSearch"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 7.5
+offset_right = 157.0
+offset_bottom = 40.5
+text = "HERO PARK"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

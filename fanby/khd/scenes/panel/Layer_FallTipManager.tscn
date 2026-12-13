@@ -1,0 +1,122 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t6"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t2")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="FallTipManager" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 277.0
+offset_right = 626.0
+offset_bottom = 886.0
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 323.0
+offset_right = 345.0
+offset_bottom = 359.0
+text = "FALL"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelDetail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 378.0
+offset_right = 540.0
+offset_bottom = 463.0
+[node name="lblHintTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 111.5
+offset_top = 461.0
+offset_right = 178.5
+offset_bottom = 491.0
+text = "温馨提示:"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 143.5
+offset_top = 550.5
+offset_right = 496.5
+offset_bottom = 637.5
+text = ".沦陷并不影响您的正常游戏,但会有以下损失:\n失去一定资源和领地、暂停公会加成和盟友间的连地功能\n.向上级公会缴一定资源,或让盟友攻占主城既能脱离沦陷"
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.7216, 0.6078, 0.3294, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnRebel" type="Button" parent="."]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 740.0
+offset_right = 532.0
+offset_bottom = 798.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+text = "REBEL NOW"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnClose" type="Button" parent="."]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 740.0
+offset_right = 275.0
+offset_bottom = 798.0
+theme_override_styles/normal = SubResource("SB_7")
+theme_override_styles/pressed = SubResource("SB_8")
+theme_override_styles/disabled = SubResource("SB_9")
+text = "CANCEL"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

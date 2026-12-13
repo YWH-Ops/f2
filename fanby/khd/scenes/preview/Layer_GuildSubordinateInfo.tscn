@@ -1,0 +1,177 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/text_under_line.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_location.png" id="t2"]
+
+[node name="GuildSubordinateInfo" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="bgTitle" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 50.0
+[node name="Image_2" type="Control" parent="bgTitle"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 53.0
+
+[node name="PH" type="ColorRect" parent="bgTitle/Image_2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="bgTitle/Image_2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "Title_01.png | Normal"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="lblTitleLocation" type="Label" parent="bgTitle"]
+layout_mode = 0
+offset_left = 439.5
+offset_top = 10.0
+offset_right = 484.5
+offset_bottom = 38.0
+text = "State"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.5451, 0.5451, 0.5451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTitleState" type="Label" parent="bgTitle"]
+layout_mode = 0
+offset_left = 261.0
+offset_top = 10.0
+offset_right = 309.0
+offset_bottom = 38.0
+text = "Might"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.5451, 0.5451, 0.5451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTitleMember" type="Label" parent="bgTitle"]
+layout_mode = 0
+offset_left = 72.5
+offset_top = 10.0
+offset_right = 141.5
+offset_bottom = 38.0
+text = "MEMBER"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.5451, 0.5451, 0.5451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelSubordinateList" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 49.0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panelCell" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 235.0
+offset_right = 640.0
+offset_bottom = 323.0
+[node name="lblName" type="Label" parent="panelCell"]
+layout_mode = 0
+offset_left = 69.5
+offset_top = 19.5
+offset_right = 142.5
+offset_bottom = 60.5
+text = "BLANK"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 0.4588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="imgNameLine" type="TextureRect" parent="panelCell"]
+layout_mode = 0
+offset_left = 69.5
+offset_top = 55.0
+offset_right = 142.5
+offset_bottom = 57.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelNameTouch" type="Control" parent="panelCell"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 17.0
+offset_right = 176.0
+offset_bottom = 67.0
+[node name="lblState" type="Label" parent="panelCell"]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 20.5
+offset_right = 306.0
+offset_bottom = 59.5
+text = "LAC"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_loc" type="TextureRect" parent="panelCell"]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 32.0
+offset_right = 404.0
+offset_bottom = 54.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgLocationLine" type="TextureRect" parent="panelCell"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 55.0
+offset_right = 520.0
+offset_bottom = 57.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblLocation" type="Label" parent="panelCell"]
+layout_mode = 0
+offset_left = 413.5
+offset_top = 19.5
+offset_right = 524.5
+offset_bottom = 58.5
+text = "(1120,800)"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelLocationTouch" type="Control" parent="panelCell"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = 13.0
+offset_right = 539.0
+offset_bottom = 63.0
+[node name="lbl_no_content" type="Label" parent="."]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 429.5
+offset_right = 454.0
+offset_bottom = 468.5
+text = "NO SUBORDINATED CLAN"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

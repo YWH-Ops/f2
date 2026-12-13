@@ -1,0 +1,115 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t8"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="ArmySwap" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 602.0
+offset_bottom = 984.0
+[node name="img_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 602.0
+offset_bottom = 984.0
+[node name="Image" type="NinePatchRect" parent="img_bg"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 602.0
+offset_bottom = 984.0
+texture = ExtResource("t1")
+patch_margin_left = 26
+patch_margin_top = 70
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lbl_front" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 69.5
+offset_right = 530.0
+offset_bottom = 108.5
+text = "FRONT"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_middle" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 354.0
+offset_top = 69.5
+offset_right = 420.0
+offset_bottom = 108.5
+text = "MIDDLE"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_rear" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 69.5
+offset_right = 288.0
+offset_bottom = 108.5
+text = "REAR"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="icon_tips_1" type="TextureRect" parent="img_bg"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 1000.0
+offset_right = 94.0
+offset_bottom = 1030.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_sign" type="Label" parent="img_bg/icon_tips_1"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = -4.0
+offset_right = 479.0
+offset_bottom = 38.0
+text = "(Exchanging heroes will not losing Soldiers.)"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 543.0
+offset_top = -2.0
+offset_right = 601.0
+offset_bottom = 56.0
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")

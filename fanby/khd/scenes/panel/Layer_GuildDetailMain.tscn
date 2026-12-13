@@ -1,0 +1,129 @@
+[gd_scene load_steps=59 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/misc_2.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_tab_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_tab_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_notice_2.png" id="t7"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 162
+texture_margin_bottom = 42
+
+[node name="GuildDetailMain" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="panelBtm" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1136.0
+offset_right = 640.0
+offset_bottom = 1200.0
+[node name="img_spe_left" type="NinePatchRect" parent="panelBtm"]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 0.0
+offset_right = 638.0
+offset_bottom = 64.0
+texture = ExtResource("t1")
+patch_margin_left = 12
+patch_margin_top = 9
+patch_margin_right = 1
+patch_margin_bottom = 46
+[node name="btn_1" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 0.0
+offset_right = 282.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+text = "Information"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="imgNotice" type="TextureRect" parent="panelBtm/btn_1"]
+layout_mode = 0
+offset_left = 171.0
+offset_top = 0.0
+offset_right = 189.0
+offset_bottom = 18.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="btn_2" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 0.0
+offset_right = 469.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_9")
+theme_override_styles/disabled = SubResource("SB_10")
+text = "Diplomacy"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_3" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 0.0
+offset_right = 656.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_11")
+theme_override_styles/pressed = SubResource("SB_12")
+theme_override_styles/disabled = SubResource("SB_13")
+text = "Reports"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

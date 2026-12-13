@@ -1,0 +1,157 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_country/country_au.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/rank_fst.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_Msg_04.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_HighLight.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t9"]
+
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t7")
+
+[node name="RankingItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 90.0
+[node name="Image_2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 88.0
+offset_right = 623.0
+offset_bottom = 90.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel_content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 0.0
+offset_right = 635.0
+offset_bottom = 90.0
+[node name="img_country" type="TextureRect" parent="panel_content"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 0.0
+offset_right = 210.0
+offset_bottom = 88.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_medal" type="TextureRect" parent="panel_content"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 15.0
+offset_right = 65.0
+offset_bottom = 72.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_rank" type="Label" parent="panel_content"]
+layout_mode = 0
+offset_left = 38.1
+offset_top = 19.5
+offset_right = 48.1
+offset_bottom = 58.5
+text = "1"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_name" type="Label" parent="panel_content"]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 20.0
+offset_right = 274.0
+offset_bottom = 61.0
+text = "spanker's sco..."
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 0.4588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="img_language" type="TextureRect" parent="panel_content"]
+layout_mode = 0
+offset_left = 104.5
+offset_top = 62.3
+offset_right = 126.5
+offset_bottom = 82.3
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_language" type="Label" parent="panel_content"]
+layout_mode = 0
+offset_left = 127.2
+offset_top = 58.0
+offset_right = 206.2
+offset_bottom = 86.0
+text = "Language"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_states" type="Label" parent="panel_content"]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 20.0
+offset_right = 346.0
+offset_bottom = 59.0
+text = "LOF"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_might" type="Label" parent="panel_content"]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 20.0
+offset_right = 476.0
+offset_bottom = 59.0
+text = "10086"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_level" type="Label" parent="panel_content"]
+layout_mode = 0
+offset_left = 546.0
+offset_top = 20.0
+offset_right = 590.0
+offset_bottom = 59.0
+text = "282"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -5.0
+offset_right = 640.0
+offset_bottom = 95.0
+texture = ExtResource("t5")
+patch_margin_left = 50
+patch_margin_top = 50
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="btn_rule" type="Button" parent="."]
+layout_mode = 0
+offset_left = 595.0
+offset_top = -2.0
+offset_right = 639.0
+offset_bottom = 42.0
+theme_override_styles/normal = SubResource("SB_6")
+theme_override_styles/pressed = SubResource("SB_8")
+theme_override_styles/disabled = SubResource("SB_10")

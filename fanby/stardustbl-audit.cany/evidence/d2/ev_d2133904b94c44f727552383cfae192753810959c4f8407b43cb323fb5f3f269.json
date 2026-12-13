@@ -1,0 +1,49 @@
+{
+  "id": "ev_d2133904b94c44f727552383cfae192753810959c4f8407b43cb323fb5f3f269",
+  "subject": {
+    "kind": "apk",
+    "sha256": "69ff6015dec8cc6ff1f980f68338dc6e2450dc8e615dd19b6267383adfe35393",
+    "name": "xcrszd_v0.2.30_danji100.com.apk"
+  },
+  "operation": "core_archive_extract",
+  "params": {
+    "max_bytes": 400000000,
+    "max_files": 4000,
+    "path": "E:/fanmbianyi/xcrszd_v0.2.30_danji100.com.apk"
+  },
+  "result": {
+    "bytes_written": 139971488,
+    "contradictions": [],
+    "files_written": 2228,
+    "output_directory": "C:\\Users\\yangwh\\AppData\\Local\\Temp\\craft-anything-extract-688f636b5933f6a5",
+    "skipped": []
+  },
+  "summary": "Extracted 2228 files (139971488 bytes) from xcrszd_v0.2.30_danji100.com.apk into C:\\Users\\yangwh\\AppData\\Local\\Temp\\craft-anything-extract-688f636b5933f6a5.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "nested_not_extracted",
+      "message": "Archives inside the archive are written as files, not unpacked; run core_archive_extract on them."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 2228,
+    "total": 2228
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "C:\\Users\\yangwh\\AppData\\Local\\Temp\\craft-anything-extract-688f636b5933f6a5",
+      "label": "output folder"
+    }
+  ],
+  "links": []
+}

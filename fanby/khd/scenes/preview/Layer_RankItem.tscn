@@ -1,0 +1,124 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/text_under_line.png" id="t6"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 20
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 20
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t2")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 20
+texture_margin_bottom = 28
+
+[node name="RankItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 630.0
+offset_bottom = 100.0
+[node name="btn_rule" type="Button" parent="."]
+layout_mode = 0
+offset_left = 589.0
+offset_top = -9.0
+offset_right = 639.0
+offset_bottom = 41.0
+scale = Vector2(0.8000, 0.8000)
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+[node name="img_medal" type="Control" parent="."]
+layout_mode = 0
+offset_left = 23.5
+offset_top = 25.2
+offset_right = 69.5
+offset_bottom = 71.2
+
+[node name="PH" type="ColorRect" parent="img_medal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="img_medal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "ImageFile.png | Default"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="lbl_name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 38.2
+offset_right = 202.0
+offset_bottom = 58.2
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.07843, 0.5451, 0.2745, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_text_line" type="NinePatchRect" parent="lbl_name"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 19.4
+offset_right = 100.0
+offset_bottom = 21.4
+texture = ExtResource("t6")
+patch_margin_left = 3
+patch_margin_top = 0
+patch_margin_right = 4
+patch_margin_bottom = 2
+[node name="lbl_states" type="Label" parent="."]
+layout_mode = 0
+offset_left = 234.6
+offset_top = 38.2
+offset_right = 334.6
+offset_bottom = 58.2
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_might" type="Label" parent="."]
+layout_mode = 0
+offset_left = 367.2
+offset_top = 38.2
+offset_right = 467.2
+offset_bottom = 58.2
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_level" type="Label" parent="."]
+layout_mode = 0
+offset_left = 499.7
+offset_top = 38.2
+offset_right = 599.7
+offset_bottom = 58.2
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

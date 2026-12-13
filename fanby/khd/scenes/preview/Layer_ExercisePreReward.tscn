@@ -1,0 +1,118 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_tubiao.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/res_icon_stone.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_053.png" id="t9"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="ExercisePreReward" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 373.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 373.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 67
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="img_top" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 56.0
+[node name="lbl_title" type="Label" parent="img_top"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 10.0
+offset_right = 354.0
+offset_bottom = 46.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="img_top"]
+layout_mode = 0
+offset_left = 538.0
+offset_top = 2.0
+offset_right = 598.0
+offset_bottom = 58.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="panelItem" type="Control" parent="."]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 71.0
+offset_right = 146.0
+offset_bottom = 201.0
+[node name="imgBg" type="NinePatchRect" parent="panelItem"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 18.0
+offset_right = 80.0
+offset_bottom = 95.0
+texture = ExtResource("t7")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="imgItem" type="TextureRect" parent="panelItem"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 21.0
+offset_right = 78.0
+offset_bottom = 93.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgCheck" type="TextureRect" parent="panelItem"]
+layout_mode = 0
+offset_left = 65.5
+offset_top = 78.5
+offset_right = 92.5
+offset_bottom = 97.5
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblNum" type="Label" parent="panelItem"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 97.5
+offset_right = 69.0
+offset_bottom = 130.5
+text = "52000"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

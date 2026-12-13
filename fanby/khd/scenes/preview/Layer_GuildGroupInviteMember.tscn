@@ -1,0 +1,293 @@
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Login_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t14"]
+
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="GuildGroupInviteMember" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 149.0
+offset_right = 620.0
+offset_bottom = 986.0
+texture = ExtResource("t1")
+patch_margin_left = -6
+patch_margin_top = 72
+patch_margin_right = 56
+patch_margin_bottom = 1
+[node name="imgBgHeader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 149.0
+offset_right = 620.0
+offset_bottom = 205.0
+[node name="lblTitle" type="Label" parent="imgBgHeader"]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 15.0
+offset_right = 384.0
+offset_bottom = 51.0
+text = "INVITE MEMBERS"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelTitle" type="Control" parent="."]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 226.0
+offset_right = 570.0
+offset_bottom = 276.0
+[node name="lblTitleMember" type="Label" parent="panelTitle"]
+layout_mode = 0
+offset_left = 26.5
+offset_top = 19.0
+offset_right = 99.5
+offset_bottom = 49.0
+text = "MEMBER"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9216, 0.749, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTitleHonor" type="Label" parent="panelTitle"]
+layout_mode = 0
+offset_left = 186.5
+offset_top = 19.0
+offset_right = 239.5
+offset_bottom = 49.0
+text = "Honor"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9216, 0.749, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTitleMight" type="Label" parent="panelTitle"]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 19.0
+offset_right = 387.0
+offset_bottom = 49.0
+text = "Might"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9216, 0.749, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblLeftBracket" type="Label" parent="panelTitle"]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 19.0
+offset_right = 445.0
+offset_bottom = 49.0
+text = "("
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.5882, 0.5882, 0.5882, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblCurNum" type="Label" parent="panelTitle"]
+layout_mode = 0
+offset_left = 445.0
+offset_top = 19.0
+offset_right = 469.0
+offset_bottom = 49.0
+text = "20"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblMaxNum" type="Label" parent="panelTitle"]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 19.0
+offset_right = 509.0
+offset_bottom = 49.0
+text = "/50)"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.5882, 0.5882, 0.5882, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelMemberList" type="Control" parent="."]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 293.0
+offset_right = 599.0
+offset_bottom = 853.0
+[node name="imgBg" type="NinePatchRect" parent="panelMemberList"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 557.0
+offset_bottom = 558.0
+modulate = Color(1, 1, 1, 0.6)
+texture = ExtResource("t2")
+patch_margin_left = 10
+patch_margin_top = 9
+patch_margin_right = 12
+patch_margin_bottom = 10
+[node name="panelMemberItem" type="Control" parent="panelMemberList"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 73.0
+offset_right = 553.0
+offset_bottom = 143.0
+[node name="Image_2" type="TextureRect" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 67.0
+offset_right = 531.0
+offset_bottom = 69.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblName" type="Label" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 19.5
+offset_right = 132.0
+offset_bottom = 52.5
+text = "JumpEgg"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblHonor" type="Label" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 20.5
+offset_right = 253.0
+offset_bottom = 53.5
+text = "20"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblMight" type="Label" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 366.5
+offset_top = 20.5
+offset_right = 411.5
+offset_bottom = 53.5
+text = "1000"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="chkSelect" type="CheckButton" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 481.0
+offset_top = 20.0
+offset_right = 519.0
+offset_bottom = 50.0
+[node name="panelSelect" type="Control" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 466.0
+offset_top = 3.0
+offset_right = 526.0
+offset_bottom = 63.0
+[node name="imgUp" type="TextureRect" parent="panelMemberList"]
+layout_mode = 0
+offset_left = 255.0
+offset_top = -14.0
+offset_right = 307.0
+offset_bottom = 18.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgDown" type="TextureRect" parent="panelMemberList"]
+layout_mode = 0
+offset_left = 255.0
+offset_top = 542.0
+offset_right = 307.0
+offset_bottom = 574.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblNone" type="Label" parent="panelMemberList"]
+layout_mode = 0
+offset_left = 163.5
+offset_top = 283.5
+offset_right = 394.5
+offset_bottom = 316.5
+text = "NO MEMBER CAN BE ADD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnAdd" type="Button" parent="."]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 898.0
+offset_right = 413.0
+offset_bottom = 956.0
+theme_override_styles/normal = SubResource("SB_5")
+theme_override_styles/pressed = SubResource("SB_7")
+theme_override_styles/disabled = SubResource("SB_9")
+text = "ADD"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnClose" type="Button" parent="."]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 150.0
+offset_right = 620.0
+offset_bottom = 208.0
+theme_override_styles/normal = SubResource("SB_11")
+theme_override_styles/pressed = SubResource("SB_13")
+theme_override_styles/disabled = SubResource("SB_15")

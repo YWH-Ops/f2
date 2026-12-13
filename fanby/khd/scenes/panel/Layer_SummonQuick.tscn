@@ -1,0 +1,248 @@
+[gd_scene load_steps=47 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_JD_01.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t16"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t13")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="SummonQuick" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 553.0
+offset_bottom = 555.0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 553.0
+offset_bottom = 555.0
+texture = ExtResource("t1")
+patch_margin_left = -11
+patch_margin_top = 73
+patch_margin_right = 66
+patch_margin_bottom = 1
+[node name="btn_close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 495.0
+offset_top = 1.0
+offset_right = 553.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="img_title_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 551.0
+offset_bottom = 56.0
+[node name="lbl_title" type="Label" parent="img_title_bg"]
+layout_mode = 0
+offset_left = 200.3
+offset_top = 4.0
+offset_right = 350.3
+offset_bottom = 53.0
+text = "March to Lv.1"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnConfirm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 458.0
+offset_right = 372.0
+offset_bottom = 516.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_10")
+theme_override_styles/disabled = SubResource("SB_12")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="cbCustom" type="CheckButton" parent="."]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 75.0
+offset_right = 76.0
+offset_bottom = 105.0
+[node name="txtCustom" type="Label" parent="."]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 68.0
+offset_right = 314.0
+offset_bottom = 110.0
+text = "CUSTOM SUMMON COUNT"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgSliderBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 189.0
+offset_right = 484.0
+offset_bottom = 203.0
+texture = ExtResource("t14")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="slider" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 189.0
+offset_right = 485.0
+offset_bottom = 203.0
+[node name="txtTimes" type="Label" parent="."]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 121.5
+offset_right = 100.0
+offset_bottom = 160.5
+text = "COUNT"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTimes" type="Label" parent="."]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 121.5
+offset_right = 243.0
+offset_bottom = 160.5
+text = "250000"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7961, 0.651, 0.3765, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtCost" type="Label" parent="."]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 121.5
+offset_right = 308.0
+offset_bottom = 160.5
+text = "COST"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 355.0
+offset_top = 126.0
+offset_right = 396.0
+offset_bottom = 156.0
+texture = ExtResource("t15")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblCost" type="Label" parent="."]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 122.5
+offset_right = 446.0
+offset_bottom = 161.5
+text = "2300"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTotal" type="Label" parent="."]
+layout_mode = 0
+offset_left = 443.0
+offset_top = 122.5
+offset_right = 515.0
+offset_bottom = 161.5
+text = "/123094"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7961, 0.6275, 0.3765, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="cbFourStar" type="CheckButton" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 249.0
+offset_right = 78.0
+offset_bottom = 279.0
+[node name="txtFourStar" type="Label" parent="."]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 243.0
+offset_right = 238.0
+offset_bottom = 285.0
+text = "STOP AT 4 STAR"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgNotify" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 320.0
+offset_right = 76.0
+offset_bottom = 352.0
+texture = ExtResource("t16")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTips" type="Label" parent="."]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 321.0
+offset_right = 496.0
+offset_bottom = 450.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

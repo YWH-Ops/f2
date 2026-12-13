@@ -1,0 +1,24 @@
+# After cmd 5 (GET_WORLD_INFO_CMD) the client waits for a pushed
+# 2008 (NOTIFY_WORLD_VIEW_CMD) carrying the terrain view array.
+# [0]=user quads [1]=area+fog [2]=buildings ... [7]=officials
+# [0]=user quads [1]=area+fog [2]=territory [3]=buildings (FLAT [x,y,facade,...]) ... [7]=officials
+# Building rows are flat: TerrainData.receiveData loops i += 3 over packet[3],
+# reading x=row[i], y=row[i+1], facade=row[i+2] (row[i+2] -> changeIndexWithServer).
+# Real facade values copied from the client's own DB_world_city data.
+5=2008:[[],[282,282,298,298,""],null,[290,290,"63,N,*)N))F)NEF+Y,m'N'P(c'~O)X-E~))ZY(~()X(+~'cd*W"],null,null,null,null,[]]
+# 2007 (NOTIFY_WORLD_VIEW_CHANGE_CMD) -> TerrainData.receivePostMapData
+5=2007:[]
+# After the login->GameScene transition the client's DbDataChange tables are
+# empty again; 90005 (SYS_NOTIFY_DB_UPDATE_90005) -> DbDataChange.changeData
+# consumes [[DataChangeType, Tb_* name, row]] and re-inserts rows by key_index.
+# 2 = DataChangeType.UPDATE (also used to insert a fresh key).
+# Key fields from DbTableDesList: user_exercise=user_id, world_city=wid,
+# user_city=city_wid, build=build_id_u, hero=heroid_u, user_skill=skill_id_u.
+# landTypeDefine.player_city_center = 1, cityState.normal = 0 (CommonData).
+5=90005:[[2,"Tb_world_city",[{"wid":2900290,"city_type":1,"state":0,"building":0,"end_time":0,"build_time":0,"userid":10001,"union_id":0,"name":"LocalPlayer","belong_city":0,"param":0,"durability_cur":1000,"durability_max":1000,"protect_end_time":0,"guard_end_time":0,"region":0,"facade":"63,N,*)N))F)NEF+Y,m'N'P(c'~O)X-E~))ZY(~()X(+~'cd*W"}]],[2,"Tb_user_city",[{"city_wid":2900290,"city_type":1,"state":0,"cityState":0,"building":0,"build_time":0,"level":1,"name":"LocalPlayer","wid":2900290,"userid":10001,"redif_cur":0,"redif_time":0,"redif_add":0,"redif_max":0,"army_queue_cur":0,"army_queue_max":1,"garrison":"","extend_wids":""}]],[2,"Tb_build",[{"build_id_u":1,"build_city_id":2900290,"build_id":31,"level":1,"state":0,"queue":0},{"build_id_u":2,"build_city_id":2900290,"build_id":30,"level":1,"state":0,"queue":0},{"build_id_u":3,"build_city_id":2900290,"build_id":25,"level":1,"state":0,"queue":0},{"build_id_u":4,"build_city_id":2900290,"build_id":10,"level":1,"state":0,"queue":0}]]]
+# The scene transition that wipes the tables happens after cmd 5 is answered,
+# so repeat the rows on commands that only occur once the world is live.
+263=90005:[[2,"Tb_world_city",[{"wid":2900290,"city_type":1,"state":0,"building":0,"end_time":0,"build_time":0,"userid":10001,"union_id":0,"name":"LocalPlayer","belong_city":0,"param":0,"durability_cur":1000,"durability_max":1000,"protect_end_time":0,"guard_end_time":0,"region":0,"facade":"63,N,*)N))F)NEF+Y,m'N'P(c'~O)X-E~))ZY(~()X(+~'cd*W"}]],[2,"Tb_user_city",[{"city_wid":2900290,"city_type":1,"state":0,"cityState":0,"building":0,"build_time":0,"level":1,"name":"LocalPlayer","wid":2900290,"userid":10001,"redif_cur":0,"redif_time":0,"redif_add":0,"redif_max":0,"army_queue_cur":0,"army_queue_max":1,"garrison":"","extend_wids":""}]],[2,"Tb_build",[{"build_id_u":1,"build_city_id":2900290,"build_id":31,"level":1,"state":0,"queue":0},{"build_id_u":2,"build_city_id":2900290,"build_id":30,"level":1,"state":0,"queue":0},{"build_id_u":3,"build_city_id":2900290,"build_id":25,"level":1,"state":0,"queue":0},{"build_id_u":4,"build_city_id":2900290,"build_id":10,"level":1,"state":0,"queue":0}]]]
+90003=90005:[[2,"Tb_world_city",[{"wid":2900290,"city_type":1,"state":0,"building":0,"end_time":0,"build_time":0,"userid":10001,"union_id":0,"name":"LocalPlayer","belong_city":0,"param":0,"durability_cur":1000,"durability_max":1000,"protect_end_time":0,"guard_end_time":0,"region":0,"facade":"63,N,*)N))F)NEF+Y,m'N'P(c'~O)X-E~))ZY(~()X(+~'cd*W"}]],[2,"Tb_user_city",[{"city_wid":2900290,"city_type":1,"state":0,"cityState":0,"building":0,"build_time":0,"level":1,"name":"LocalPlayer","wid":2900290,"userid":10001,"redif_cur":0,"redif_time":0,"redif_add":0,"redif_max":0,"army_queue_cur":0,"army_queue_max":1,"garrison":"","extend_wids":""}]],[2,"Tb_build",[{"build_id_u":1,"build_city_id":2900290,"build_id":31,"level":1,"state":0,"queue":0},{"build_id_u":2,"build_city_id":2900290,"build_id":30,"level":1,"state":0,"queue":0},{"build_id_u":3,"build_city_id":2900290,"build_id":25,"level":1,"state":0,"queue":0},{"build_id_u":4,"build_city_id":2900290,"build_id":10,"level":1,"state":0,"queue":0}]]]
+# City scene renders from TerrainData, so re-send the view while it is open.
+90003=2008:[[],[282,282,298,298,""],null,[290,290,"63,N,*)N))F)NEF+Y,m'N'P(c'~O)X-E~))ZY(~()X(+~'cd*W"],null,null,null,null,[]]

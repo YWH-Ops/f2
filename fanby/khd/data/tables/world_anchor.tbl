@@ -1,0 +1,92 @@
+[
+{
+"region_id": 1,
+"anchor_wid": 6260626,
+"radius": 369,
+"left_down_wid": 5300521,
+"right_up_wid": 7210735,
+"x": 466,
+"y": 130
+},
+{
+"region_id": 2,
+"anchor_wid": 5810492,
+"radius": 374,
+"left_down_wid": 4260386,
+"right_up_wid": 7380629,
+"x": 290,
+"y": 136
+},
+{
+"region_id": 3,
+"anchor_wid": 7570602,
+"radius": 693,
+"left_down_wid": 6810403,
+"right_up_wid": 8330820,
+"x": 249,
+"y": 194
+},
+{
+"region_id": 4,
+"anchor_wid": 5570733,
+"radius": 351,
+"left_down_wid": 4340619,
+"right_up_wid": 7150848,
+"x": 235,
+"y": 122
+},
+{
+"region_id": 5,
+"anchor_wid": 1850356,
+"radius": 361,
+"left_down_wid": 10001,
+"right_up_wid": 5400677,
+"x": 269,
+"y": 142
+},
+{
+"region_id": 6,
+"anchor_wid": 5840263,
+"radius": 495,
+"left_down_wid": 2370001,
+"right_up_wid": 10470455,
+"x": 216,
+"y": 177
+},
+{
+"region_id": 7,
+"anchor_wid": 10320421,
+"radius": 190,
+"left_down_wid": 7320001,
+"right_up_wid": 12510705,
+"x": 340,
+"y": 104
+},
+{
+"region_id": 8,
+"anchor_wid": 10930875,
+"radius": 195,
+"left_down_wid": 7100568,
+"right_up_wid": 12511251,
+"x": 323,
+"y": 128
+},
+{
+"region_id": 9,
+"anchor_wid": 5331052,
+"radius": 220,
+"left_down_wid": 2140782,
+"right_up_wid": 10311251,
+"x": 267,
+"y": 81
+},
+{
+"region_id": 10,
+"anchor_wid": 1560939,
+"radius": 199,
+"left_down_wid": 10557,
+"right_up_wid": 4571251,
+"x": 304,
+"y": 98
+}
+]

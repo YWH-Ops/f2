@@ -1,0 +1,15 @@
+# After cmd 5 (GET_WORLD_INFO_CMD) the client waits for a pushed
+# 2008 (NOTIFY_WORLD_VIEW_CMD) carrying the terrain view array.
+# [0]=user quads [1]=area+fog [2]=buildings ... [7]=officials
+5=2008:[[],[1,1,17,16,""],[],null,null,null,null,[]]
+# 2007 (NOTIFY_WORLD_VIEW_CHANGE_CMD) -> TerrainData.receivePostMapData
+5=2007:[]
+# After the login->GameScene transition the client's DbDataChange tables are
+# empty again; 90005 (SYS_NOTIFY_DB_UPDATE_90005) -> DbDataChange.changeData
+# consumes [[DataChangeType, Tb_* name, row]] and re-inserts rows by key_index.
+# 2 = DataChangeType.UPDATE (ADD with an existing key is coerced to UPDATE).
+5=90005:[[2,"Tb_user_exercise",{"user_id":10001,"cur_exercise_id":1,"next_time":0}]]
+# The scene transition that wipes the tables happens after cmd 5 is answered,
+# so repeat the row on commands that only occur once the world is live.
+263=90005:[[2,"Tb_user_exercise",{"user_id":10001,"cur_exercise_id":1,"next_time":0}]]
+90003=90005:[[2,"Tb_user_exercise",{"user_id":10001,"cur_exercise_id":1,"next_time":0}]]

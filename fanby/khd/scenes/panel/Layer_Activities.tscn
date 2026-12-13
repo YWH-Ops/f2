@@ -1,0 +1,112 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_052.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/black_vertical.png" id="t5"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 7
+texture_margin_top = 11
+texture_margin_right = 8
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t2")
+texture_margin_left = 7
+texture_margin_top = 11
+texture_margin_right = 8
+texture_margin_bottom = 1
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t2")
+texture_margin_left = 7
+texture_margin_top = 11
+texture_margin_right = 8
+texture_margin_bottom = 1
+
+[node name="Activities" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="black" type="Control" parent="."]
+layout_mode = 0
+offset_left = -106.0
+offset_top = -125.0
+offset_right = 746.0
+offset_bottom = 1261.0
+[node name="panel_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1.5
+offset_top = 50.0
+offset_right = 636.5
+offset_bottom = 832.0
+[node name="panel_content" type="Control" parent="panel_bg"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 73.0
+offset_right = 619.0
+offset_bottom = 727.0
+
+[node name="Bg" type="ColorRect" parent="panel_bg/panel_content"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.5882, 0.7843, 1, 0.01176)
+[node name="lbl_title" type="Label" parent="panel_bg"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 24.0
+offset_right = 335.0
+offset_bottom = 70.0
+modulate = Color(1, 1, 1, 0.8078)
+text = "WONDERFUL ACTIVITES"
+theme_override_font_sizes/font_size = 33
+theme_override_colors/font_color = Color(1, 1, 0.4588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnClose" type="Button" parent="panel_bg"]
+layout_mode = 0
+offset_left = 581.0
+offset_top = 32.0
+offset_right = 603.0
+offset_bottom = 54.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_4")
+[node name="btn_close" type="Control" parent="panel_bg"]
+layout_mode = 0
+offset_left = 558.0
+offset_top = 9.0
+offset_right = 626.0
+offset_bottom = 77.0
+[node name="panel_scroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 838.0
+offset_right = 640.0
+offset_bottom = 1098.0
+[node name="panel_cell" type="Control" parent="panel_scroll"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 0.0
+offset_right = 188.0
+offset_bottom = 260.0
+[node name="img_cover_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -102.0
+offset_top = 936.0
+offset_right = 162.0
+offset_bottom = 996.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_cover_2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 478.0
+offset_top = 936.0
+offset_right = 742.0
+offset_bottom = 996.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0

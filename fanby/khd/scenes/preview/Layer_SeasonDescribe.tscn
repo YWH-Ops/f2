@@ -1,0 +1,438 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_009.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Icon.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/res_icon_hero_3.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/res_icon_heropack_4.png" id="t4"]
+
+[node name="SeasonDescribe" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="scroll_panel" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1012.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="scroll_panel"]
+layout_mode = 2
+custom_minimum_size = Vector2(640.0, 1015.0)
+[node name="panel_content" type="Control" parent="scroll_panel/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1015.0
+[node name="first_base_panel" type="Control" parent="scroll_panel/Inner/panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 200.0
+[node name="title_img" type="NinePatchRect" parent="scroll_panel/Inner/panel_content/first_base_panel"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 180.0
+offset_right = 439.0
+offset_bottom = 220.0
+texture = ExtResource("t1")
+patch_margin_left = 20
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 4
+[node name="title_label" type="Label" parent="scroll_panel/Inner/panel_content/first_base_panel"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 180.5
+offset_right = 142.0
+offset_bottom = 221.5
+text = "EXPLAIN"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="secend_base_panel" type="Control" parent="scroll_panel/Inner/panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 200.0
+offset_right = 640.0
+offset_bottom = 400.0
+[node name="title_img" type="NinePatchRect" parent="scroll_panel/Inner/panel_content/secend_base_panel"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 180.0
+offset_right = 439.0
+offset_bottom = 220.0
+texture = ExtResource("t1")
+patch_margin_left = 20
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 4
+[node name="title_label" type="Label" parent="scroll_panel/Inner/panel_content/secend_base_panel"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 180.5
+offset_right = 142.0
+offset_bottom = 221.5
+text = "EXPLAIN"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="reward_panel" type="Control" parent="scroll_panel/Inner/panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 815.0
+offset_right = 200.0
+offset_bottom = 1015.0
+[node name="title_panel" type="Control" parent="scroll_panel/Inner/panel_content/reward_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 144.0
+offset_right = 640.0
+offset_bottom = 200.0
+[node name="title_bg" type="NinePatchRect" parent="scroll_panel/Inner/panel_content/reward_panel/title_panel"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 8.0
+offset_right = 439.0
+offset_bottom = 48.0
+texture = ExtResource("t1")
+patch_margin_left = 20
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 4
+[node name="title_label" type="Label" parent="scroll_panel/Inner/panel_content/reward_panel/title_panel"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 7.5
+offset_right = 142.0
+offset_bottom = 48.5
+text = "EXPLAIN"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="card_base_panel" type="Control" parent="scroll_panel/Inner/panel_content/reward_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 128.0
+offset_right = 200.0
+offset_bottom = 200.0
+[node name="sign_img" type="Control" parent="scroll_panel/Inner/panel_content/reward_panel/card_base_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 72.0
+offset_bottom = 72.0
+[node name="img_bg" type="NinePatchRect" parent="scroll_panel/Inner/panel_content/reward_panel/card_base_panel/sign_img"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 72.0
+offset_bottom = 72.0
+texture = ExtResource("t2")
+patch_margin_left = 13
+patch_margin_top = 13
+patch_margin_right = 52
+patch_margin_bottom = 52
+[node name="card_img" type="TextureRect" parent="scroll_panel/Inner/panel_content/reward_panel/card_base_panel/sign_img"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 72.0
+offset_bottom = 72.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="name_label" type="Label" parent="scroll_panel/Inner/panel_content/reward_panel/card_base_panel"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 22.0
+offset_right = 171.0
+offset_bottom = 50.0
+text = "【sp夏侯渊】"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="sp_panel_5" type="Control" parent="scroll_panel/Inner/panel_content/reward_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+[node name="sp_panel_4" type="Control" parent="scroll_panel/Inner/panel_content/reward_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+[node name="des_label" type="Label" parent="scroll_panel/Inner/panel_content/reward_panel"]
+layout_mode = 0
+offset_left = -50.0
+offset_top = 186.0
+offset_right = 35.0
+offset_bottom = 214.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="packet_1" type="Control" parent="scroll_panel/Inner/panel_content/reward_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 128.0
+offset_right = 200.0
+offset_bottom = 200.0
+[node name="title_label" type="Label" parent="scroll_panel/Inner/panel_content/reward_panel/packet_1"]
+layout_mode = 0
+offset_left = -50.0
+offset_top = 54.0
+offset_right = 35.0
+offset_bottom = 82.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="content_label" type="Label" parent="scroll_panel/Inner/panel_content/reward_panel/packet_1"]
+layout_mode = 0
+offset_left = -50.0
+offset_top = 54.0
+offset_right = 35.0
+offset_bottom = 82.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="sign_img" type="Control" parent="scroll_panel/Inner/panel_content/reward_panel/packet_1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 72.0
+offset_bottom = 72.0
+[node name="img_bg" type="NinePatchRect" parent="scroll_panel/Inner/panel_content/reward_panel/packet_1/sign_img"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 72.0
+offset_bottom = 72.0
+texture = ExtResource("t2")
+patch_margin_left = 13
+patch_margin_top = 13
+patch_margin_right = 52
+patch_margin_bottom = 52
+[node name="card_img" type="TextureRect" parent="scroll_panel/Inner/panel_content/reward_panel/packet_1/sign_img"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 72.0
+offset_bottom = 72.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="capital_panel" type="Control" parent="scroll_panel/Inner/panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 815.0
+offset_right = 200.0
+offset_bottom = 1015.0
+[node name="title_1" type="Label" parent="scroll_panel/Inner/panel_content/capital_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 172.0
+offset_right = 85.0
+offset_bottom = 200.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="title_2" type="Label" parent="scroll_panel/Inner/panel_content/capital_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 172.0
+offset_right = 85.0
+offset_bottom = 200.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="name_label1" type="Label" parent="scroll_panel/Inner/panel_content/capital_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 172.0
+offset_right = 85.0
+offset_bottom = 200.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="name_label2" type="Label" parent="scroll_panel/Inner/panel_content/capital_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 172.0
+offset_right = 85.0
+offset_bottom = 200.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="name_label3" type="Label" parent="scroll_panel/Inner/panel_content/capital_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 172.0
+offset_right = 85.0
+offset_bottom = 200.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="num_label1" type="Label" parent="scroll_panel/Inner/panel_content/capital_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 172.0
+offset_right = 85.0
+offset_bottom = 200.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="num_label2" type="Label" parent="scroll_panel/Inner/panel_content/capital_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 172.0
+offset_right = 85.0
+offset_bottom = 200.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="num_label3" type="Label" parent="scroll_panel/Inner/panel_content/capital_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 172.0
+offset_right = 85.0
+offset_bottom = 200.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="title_panel" type="Control" parent="scroll_panel/Inner/panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 485.0
+offset_right = 640.0
+offset_bottom = 755.0
+[node name="img_bg" type="NinePatchRect" parent="scroll_panel/Inner/panel_content/title_panel"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 5.0
+offset_right = 439.0
+offset_bottom = 45.0
+texture = ExtResource("t1")
+patch_margin_left = 20
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 4
+[node name="title_label" type="Label" parent="scroll_panel/Inner/panel_content/title_panel"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 4.5
+offset_right = 142.0
+offset_bottom = 45.5
+text = "EXPLAIN"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="des_label" type="Label" parent="scroll_panel/Inner/panel_content/title_panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 270.0
+offset_right = 0.0
+offset_bottom = 270.0
+text = ""
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="other_label" type="Label" parent="scroll_panel/Inner/panel_content/title_panel"]
+layout_mode = 0
+offset_left = -42.5
+offset_top = 256.0
+offset_right = 42.5
+offset_bottom = 284.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_1" type="Label" parent="scroll_panel/Inner/panel_content/title_panel"]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 177.0
+offset_right = 420.0
+offset_bottom = 207.0
+text = "29日"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_2" type="Label" parent="scroll_panel/Inner/panel_content/title_panel"]
+layout_mode = 0
+offset_left = -40.0
+offset_top = 265.0
+offset_right = 53.0
+offset_bottom = 295.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="label_3" type="Label" parent="scroll_panel/Inner/panel_content/title_panel"]
+layout_mode = 0
+offset_left = -23.0
+offset_top = 275.0
+offset_right = 70.0
+offset_bottom = 305.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

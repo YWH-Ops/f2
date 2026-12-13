@@ -1,0 +1,2702 @@
+[
+{
+"quality_level_id": 1,
+"exp": 0,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 0,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 2,
+"exp": 6,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 3,
+"exp": 10,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 4,
+"exp": 100,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 116,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 5,
+"exp": 320,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 436,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 6,
+"exp": 800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 7,
+"exp": 1000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 8,
+"exp": 1500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3736,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 9,
+"exp": 3500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 10,
+"exp": 4500,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 11736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 11,
+"exp": 5000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 12,
+"exp": 5600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 22336,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 13,
+"exp": 6800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 29136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 14,
+"exp": 8000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 37136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 15,
+"exp": 9800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 46936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 16,
+"exp": 11000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 57936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 17,
+"exp": 12200,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 70136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 18,
+"exp": 13400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 83536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 19,
+"exp": 15000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 98536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 20,
+"exp": 17300,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 115836,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 21,
+"exp": 19400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 135236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 22,
+"exp": 23000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 158236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 23,
+"exp": 26000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 184236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 24,
+"exp": 30080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 214316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 25,
+"exp": 38400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 252716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 26,
+"exp": 45000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 297716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 27,
+"exp": 60000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 357716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 28,
+"exp": 75000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 432716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 29,
+"exp": 95600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 528316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 30,
+"exp": 109400,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 637716,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 31,
+"exp": 125600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 763316,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 32,
+"exp": 143600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 906916,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 33,
+"exp": 164480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1071396,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 34,
+"exp": 192480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1263876,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 35,
+"exp": 225880,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1489756,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 36,
+"exp": 273080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1762836,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 37,
+"exp": 333680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2096516,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 38,
+"exp": 412480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2508996,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 39,
+"exp": 502480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3011476,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 40,
+"exp": 605080,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 3616556,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 41,
+"exp": 722680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 4339236,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 42,
+"exp": 857080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 5196316,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 43,
+"exp": 1011160,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6207476,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 44,
+"exp": 1192040,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7399516,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 45,
+"exp": 1405120,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 8804636,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 46,
+"exp": 1663800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 10468436,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 47,
+"exp": 1980680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 12449116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 48,
+"exp": 2373760,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 14822876,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 49,
+"exp": 2853240,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 17676116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 50,
+"exp": 3432320,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 21108436,
+"total_point_male": 50,
+"total_point_female": 50
+},
+{
+"quality_level_id": 101,
+"exp": 0,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 0,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 102,
+"exp": 6,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 103,
+"exp": 10,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 104,
+"exp": 100,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 116,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 105,
+"exp": 320,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 436,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 106,
+"exp": 800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 107,
+"exp": 1000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 108,
+"exp": 1500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3736,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 109,
+"exp": 3500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 110,
+"exp": 4500,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 11736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 111,
+"exp": 5000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 112,
+"exp": 5600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 22336,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 113,
+"exp": 6800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 29136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 114,
+"exp": 8000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 37136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 115,
+"exp": 9800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 46936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 116,
+"exp": 11000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 57936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 117,
+"exp": 12200,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 70136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 118,
+"exp": 13400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 83536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 119,
+"exp": 15000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 98536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 120,
+"exp": 17300,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 115836,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 121,
+"exp": 19400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 135236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 122,
+"exp": 23000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 158236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 123,
+"exp": 26000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 184236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 124,
+"exp": 30080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 214316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 125,
+"exp": 38400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 252716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 126,
+"exp": 45000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 297716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 127,
+"exp": 60000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 357716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 128,
+"exp": 75000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 432716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 129,
+"exp": 95600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 528316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 130,
+"exp": 109400,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 637716,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 131,
+"exp": 125600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 763316,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 132,
+"exp": 143600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 906916,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 133,
+"exp": 164480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1071396,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 134,
+"exp": 192480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1263876,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 135,
+"exp": 225880,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1489756,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 136,
+"exp": 273080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1762836,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 137,
+"exp": 333680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2096516,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 138,
+"exp": 412480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2508996,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 139,
+"exp": 502480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3011476,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 140,
+"exp": 605080,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 3616556,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 141,
+"exp": 722680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 4339236,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 142,
+"exp": 857080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 5196316,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 143,
+"exp": 1011160,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6207476,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 144,
+"exp": 1192040,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7399516,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 145,
+"exp": 1405120,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 8804636,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 146,
+"exp": 1663800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 10468436,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 147,
+"exp": 1980680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 12449116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 148,
+"exp": 2373760,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 14822876,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 149,
+"exp": 2853240,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 17676116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 150,
+"exp": 3432320,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 21108436,
+"total_point_male": 50,
+"total_point_female": 50
+},
+{
+"quality_level_id": 201,
+"exp": 0,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 0,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 202,
+"exp": 6,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 203,
+"exp": 10,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 204,
+"exp": 100,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 116,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 205,
+"exp": 320,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 436,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 206,
+"exp": 800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 207,
+"exp": 1000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 208,
+"exp": 1500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3736,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 209,
+"exp": 3500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 210,
+"exp": 4500,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 11736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 211,
+"exp": 5000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 212,
+"exp": 5600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 22336,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 213,
+"exp": 6800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 29136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 214,
+"exp": 8000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 37136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 215,
+"exp": 9800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 46936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 216,
+"exp": 11000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 57936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 217,
+"exp": 12200,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 70136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 218,
+"exp": 13400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 83536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 219,
+"exp": 15000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 98536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 220,
+"exp": 17300,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 115836,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 221,
+"exp": 19400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 135236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 222,
+"exp": 23000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 158236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 223,
+"exp": 26000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 184236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 224,
+"exp": 30080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 214316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 225,
+"exp": 38400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 252716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 226,
+"exp": 45000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 297716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 227,
+"exp": 60000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 357716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 228,
+"exp": 75000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 432716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 229,
+"exp": 95600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 528316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 230,
+"exp": 109400,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 637716,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 231,
+"exp": 125600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 763316,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 232,
+"exp": 143600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 906916,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 233,
+"exp": 164480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1071396,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 234,
+"exp": 192480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1263876,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 235,
+"exp": 225880,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1489756,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 236,
+"exp": 273080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1762836,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 237,
+"exp": 333680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2096516,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 238,
+"exp": 412480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2508996,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 239,
+"exp": 502480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3011476,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 240,
+"exp": 605080,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 3616556,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 241,
+"exp": 722680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 4339236,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 242,
+"exp": 857080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 5196316,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 243,
+"exp": 1011160,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6207476,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 244,
+"exp": 1192040,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7399516,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 245,
+"exp": 1405120,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 8804636,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 246,
+"exp": 1663800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 10468436,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 247,
+"exp": 1980680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 12449116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 248,
+"exp": 2373760,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 14822876,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 249,
+"exp": 2853240,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 17676116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 250,
+"exp": 3432320,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 21108436,
+"total_point_male": 50,
+"total_point_female": 50
+},
+{
+"quality_level_id": 301,
+"exp": 0,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 0,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 302,
+"exp": 6,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 303,
+"exp": 10,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 304,
+"exp": 100,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 116,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 305,
+"exp": 320,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 436,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 306,
+"exp": 800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 307,
+"exp": 1000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 308,
+"exp": 1500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3736,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 309,
+"exp": 3500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 310,
+"exp": 4500,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 11736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 311,
+"exp": 5000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 312,
+"exp": 5600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 22336,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 313,
+"exp": 6800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 29136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 314,
+"exp": 8000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 37136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 315,
+"exp": 9800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 46936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 316,
+"exp": 11000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 57936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 317,
+"exp": 12200,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 70136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 318,
+"exp": 13400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 83536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 319,
+"exp": 15000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 98536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 320,
+"exp": 17300,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 115836,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 321,
+"exp": 19400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 135236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 322,
+"exp": 23000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 158236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 323,
+"exp": 26000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 184236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 324,
+"exp": 30080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 214316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 325,
+"exp": 38400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 252716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 326,
+"exp": 45000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 297716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 327,
+"exp": 60000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 357716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 328,
+"exp": 75000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 432716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 329,
+"exp": 95600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 528316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 330,
+"exp": 109400,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 637716,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 331,
+"exp": 125600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 763316,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 332,
+"exp": 143600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 906916,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 333,
+"exp": 164480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1071396,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 334,
+"exp": 192480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1263876,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 335,
+"exp": 225880,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1489756,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 336,
+"exp": 273080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1762836,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 337,
+"exp": 333680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2096516,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 338,
+"exp": 412480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2508996,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 339,
+"exp": 502480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3011476,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 340,
+"exp": 605080,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 3616556,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 341,
+"exp": 722680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 4339236,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 342,
+"exp": 857080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 5196316,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 343,
+"exp": 1011160,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6207476,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 344,
+"exp": 1192040,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7399516,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 345,
+"exp": 1405120,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 8804636,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 346,
+"exp": 1663800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 10468436,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 347,
+"exp": 1980680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 12449116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 348,
+"exp": 2373760,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 14822876,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 349,
+"exp": 2853240,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 17676116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 350,
+"exp": 3432320,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 21108436,
+"total_point_male": 50,
+"total_point_female": 50
+},
+{
+"quality_level_id": 401,
+"exp": 0,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 0,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 402,
+"exp": 6,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 403,
+"exp": 10,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 404,
+"exp": 100,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 116,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 405,
+"exp": 320,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 436,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 406,
+"exp": 800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 407,
+"exp": 1000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 408,
+"exp": 1500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3736,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 409,
+"exp": 3500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 410,
+"exp": 4500,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 11736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 411,
+"exp": 5000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 412,
+"exp": 5600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 22336,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 413,
+"exp": 6800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 29136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 414,
+"exp": 8000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 37136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 415,
+"exp": 9800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 46936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 416,
+"exp": 11000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 57936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 417,
+"exp": 12200,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 70136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 418,
+"exp": 13400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 83536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 419,
+"exp": 15000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 98536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 420,
+"exp": 17300,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 115836,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 421,
+"exp": 19400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 135236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 422,
+"exp": 23000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 158236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 423,
+"exp": 26000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 184236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 424,
+"exp": 30080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 214316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 425,
+"exp": 38400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 252716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 426,
+"exp": 45000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 297716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 427,
+"exp": 60000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 357716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 428,
+"exp": 75000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 432716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 429,
+"exp": 95600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 528316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 430,
+"exp": 109400,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 637716,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 431,
+"exp": 125600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 763316,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 432,
+"exp": 143600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 906916,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 433,
+"exp": 164480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1071396,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 434,
+"exp": 192480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1263876,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 435,
+"exp": 225880,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1489756,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 436,
+"exp": 273080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1762836,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 437,
+"exp": 333680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2096516,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 438,
+"exp": 412480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2508996,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 439,
+"exp": 502480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3011476,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 440,
+"exp": 605080,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 3616556,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 441,
+"exp": 722680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 4339236,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 442,
+"exp": 857080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 5196316,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 443,
+"exp": 1011160,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6207476,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 444,
+"exp": 1192040,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7399516,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 445,
+"exp": 1405120,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 8804636,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 446,
+"exp": 1663800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 10468436,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 447,
+"exp": 1980680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 12449116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 448,
+"exp": 2373760,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 14822876,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 449,
+"exp": 2853240,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 17676116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 450,
+"exp": 3432320,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 21108436,
+"total_point_male": 50,
+"total_point_female": 50
+},
+{
+"quality_level_id": 501,
+"exp": 0,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 0,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 502,
+"exp": 6,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 503,
+"exp": 10,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 504,
+"exp": 100,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 116,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 505,
+"exp": 320,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 436,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 506,
+"exp": 800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 507,
+"exp": 1000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 508,
+"exp": 1500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3736,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 509,
+"exp": 3500,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7236,
+"total_point_male": 0,
+"total_point_female": 0
+},
+{
+"quality_level_id": 510,
+"exp": 4500,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 11736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 511,
+"exp": 5000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 16736,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 512,
+"exp": 5600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 22336,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 513,
+"exp": 6800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 29136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 514,
+"exp": 8000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 37136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 515,
+"exp": 9800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 46936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 516,
+"exp": 11000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 57936,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 517,
+"exp": 12200,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 70136,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 518,
+"exp": 13400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 83536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 519,
+"exp": 15000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 98536,
+"total_point_male": 10,
+"total_point_female": 10
+},
+{
+"quality_level_id": 520,
+"exp": 17300,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 115836,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 521,
+"exp": 19400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 135236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 522,
+"exp": 23000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 158236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 523,
+"exp": 26000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 184236,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 524,
+"exp": 30080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 214316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 525,
+"exp": 38400,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 252716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 526,
+"exp": 45000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 297716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 527,
+"exp": 60000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 357716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 528,
+"exp": 75000,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 432716,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 529,
+"exp": 95600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 528316,
+"total_point_male": 20,
+"total_point_female": 20
+},
+{
+"quality_level_id": 530,
+"exp": 109400,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 637716,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 531,
+"exp": 125600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 763316,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 532,
+"exp": 143600,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 906916,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 533,
+"exp": 164480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1071396,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 534,
+"exp": 192480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1263876,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 535,
+"exp": 225880,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1489756,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 536,
+"exp": 273080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 1762836,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 537,
+"exp": 333680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2096516,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 538,
+"exp": 412480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 2508996,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 539,
+"exp": 502480,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 3011476,
+"total_point_male": 30,
+"total_point_female": 30
+},
+{
+"quality_level_id": 540,
+"exp": 605080,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 3616556,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 541,
+"exp": 722680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 4339236,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 542,
+"exp": 857080,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 5196316,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 543,
+"exp": 1011160,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 6207476,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 544,
+"exp": 1192040,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 7399516,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 545,
+"exp": 1405120,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 8804636,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 546,
+"exp": 1663800,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 10468436,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 547,
+"exp": 1980680,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 12449116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 548,
+"exp": 2373760,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 14822876,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 549,
+"exp": 2853240,
+"point_male": 0,
+"point_female": 0,
+"total_exp": 17676116,
+"total_point_male": 40,
+"total_point_female": 40
+},
+{
+"quality_level_id": 550,
+"exp": 3432320,
+"point_male": 10,
+"point_female": 15,
+"total_exp": 21108436,
+"total_point_male": 50,
+"total_point_female": 50
+}
+]

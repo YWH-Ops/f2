@@ -1,0 +1,953 @@
+{"time":1795442741,"op":1,"uid":10001,"event":"publish","detail":"10格内建2主1备Lv2要塞；全员每1主力1攻城；20:00攻(150,914)"}
+{"time":1795442741,"op":1,"uid":200008,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795442744,"op":1,"uid":200004,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795442746,"op":1,"uid":200006,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795442747,"op":1,"uid":200003,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795442750,"op":1,"uid":200005,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795442751,"op":1,"uid":10001,"event":"state","detail":"recruiting=>preparing"}
+{"time":1795442751,"op":1,"uid":200009,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795442754,"op":1,"uid":200001,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795442756,"op":1,"uid":200002,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795442760,"op":1,"uid":200010,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795442769,"op":1,"uid":200004,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795442771,"op":1,"uid":200006,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795442772,"op":1,"uid":200001,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795442774,"op":1,"uid":200007,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795442776,"op":1,"uid":200009,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795442778,"op":1,"uid":200003,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795442781,"op":1,"uid":200002,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795442785,"op":1,"uid":200005,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795442793,"op":1,"uid":200008,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795442798,"op":1,"uid":200010,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795442812,"op":1,"uid":200007,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795442849,"op":0,"uid":200007,"event":"fort_build","detail":"wid=1580907 gid=9 level=1 end=1795446449"}
+{"time":1795442849,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795442884,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795442919,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795442954,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795442990,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795443027,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795443063,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795443104,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795443139,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795443179,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795443214,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795443251,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795443286,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795443321,"op":1,"uid":200007,"event":"fort_build","detail":"wid=1580907"}
+{"time":1795443334,"op":1,"uid":10001,"event":"cancel","detail":"mark deleted"}
+{"time":1795444036,"op":2,"uid":10001,"event":"publish","detail":"10格内建2主1备Lv2要塞；全员每1主力1攻城；22:00攻(146,918)"}
+{"time":1795444034,"op":2,"uid":200003,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795444044,"op":2,"uid":10001,"event":"state","detail":"recruiting=>succeeded"}
+{"time":1795445557,"op":2,"uid":10001,"event":"cancel","detail":"mark deleted"}
+{"time":1795493680,"op":3,"uid":10001,"event":"publish","detail":"10格内建2主1备Lv2要塞；全员每1主力1攻城；20:00攻(149,917)"}
+{"time":1795493679,"op":3,"uid":200007,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795493682,"op":3,"uid":200009,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795493686,"op":3,"uid":10001,"event":"state","detail":"recruiting=>succeeded"}
+{"time":1795499451,"op":4,"uid":10001,"event":"publish","detail":"10格内建2主1备Lv2要塞；全员每1主力1攻城；20:00攻(146,921)"}
+{"time":1795499448,"op":4,"uid":200003,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795499451,"op":4,"uid":200009,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795499453,"op":4,"uid":200010,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795499455,"op":4,"uid":200002,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795499457,"op":4,"uid":10001,"event":"state","detail":"recruiting=>preparing"}
+{"time":1795499457,"op":4,"uid":200008,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795499460,"op":4,"uid":200001,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795499462,"op":4,"uid":200007,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795499467,"op":4,"uid":200004,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795499470,"op":4,"uid":200006,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795499474,"op":4,"uid":200009,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795499478,"op":4,"uid":200001,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795499480,"op":4,"uid":200002,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795499482,"op":4,"uid":200003,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795499485,"op":4,"uid":200005,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795499488,"op":4,"uid":200010,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795499492,"op":4,"uid":200004,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795499494,"op":4,"uid":200006,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795499498,"op":4,"uid":200007,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795499509,"op":4,"uid":200008,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795499522,"op":4,"uid":200005,"event":"bind_team","detail":"team=3 role=1"}
+{"time":1795499533,"op":0,"uid":200007,"event":"fort_build","detail":"wid=1560911 gid=9 level=1 end=1795503133"}
+{"time":1795499533,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499571,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499607,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499642,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499680,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499716,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499751,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499788,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499826,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499861,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499896,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499932,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795499971,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500007,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500043,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500078,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500114,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500150,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500185,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500221,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500256,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500295,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500331,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500366,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500401,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500436,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500471,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500507,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500542,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500580,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500619,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500656,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500693,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500731,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500766,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500801,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500836,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500872,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500912,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500947,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795500982,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501018,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501053,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501088,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501123,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501158,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501198,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501236,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501275,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501311,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501349,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501384,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501419,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501461,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501496,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501534,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501569,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501604,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501639,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501678,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501715,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501750,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501785,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501820,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501855,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501891,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501926,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795501966,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502001,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502039,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502076,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502114,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502150,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502185,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502226,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502261,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502297,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502332,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502369,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502404,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502440,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502480,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502515,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502552,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502588,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502623,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502658,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502694,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502730,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502765,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502804,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502842,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502880,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502915,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502950,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795502988,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795503024,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795503064,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795503100,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1560911"}
+{"time":1795503136,"op":0,"uid":200007,"event":"fort_build","detail":"wid=1550912 gid=9 level=1 end=1795506736"}
+{"time":1795503136,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503171,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503206,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503242,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503278,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503316,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503351,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503389,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503428,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503463,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503500,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503537,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503575,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503611,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503652,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503689,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503727,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503763,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503798,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503833,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503868,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503909,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503944,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795503981,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504016,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504052,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504090,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504126,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504167,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504202,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504240,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504277,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504313,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504348,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504383,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504423,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504458,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504496,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504533,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504571,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504606,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504641,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504680,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504715,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504751,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504788,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504823,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504860,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504896,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504938,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795504973,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505008,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505044,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505079,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505114,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505149,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505184,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505221,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505260,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505296,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505331,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505366,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505402,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505439,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505481,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505517,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505555,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505591,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505631,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505666,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505709,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505746,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505783,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505818,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505853,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505890,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505928,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795505969,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506004,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506039,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506075,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506111,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506146,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506182,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506217,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506258,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506293,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506328,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506363,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506398,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506435,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506470,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506505,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506547,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506582,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506618,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506656,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506693,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506729,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1550912"}
+{"time":1795506765,"op":0,"uid":200007,"event":"fort_build","detail":"wid=1540911 gid=9 level=1 end=1795510365"}
+{"time":1795506765,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795506804,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795506840,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795506876,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795506913,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795506948,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795506983,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507018,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507059,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507095,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507130,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507165,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507200,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507238,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507276,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507311,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507350,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507387,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507423,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507460,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507497,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507533,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507572,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507607,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507648,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507685,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507723,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507758,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507793,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507828,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507865,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507905,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507941,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795507979,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508014,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508049,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508087,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508127,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508165,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508202,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508239,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508276,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508314,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508349,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508387,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508422,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508457,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508492,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508527,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508562,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508598,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508633,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508668,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508705,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508746,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508781,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508819,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508856,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508891,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508929,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795508965,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509005,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509046,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509083,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509144,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509179,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509216,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509251,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509287,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509324,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509366,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509403,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509441,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509478,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509516,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509558,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509593,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509629,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509665,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509701,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509737,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509774,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509816,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509851,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509888,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509923,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509959,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795509994,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795510029,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795510091,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795510126,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795510161,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795510199,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795510235,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795510276,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795510312,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795510348,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1540911"}
+{"time":1795510383,"op":0,"uid":200007,"event":"fort_build","detail":"wid=1530912 gid=9 level=1 end=1795513983"}
+{"time":1795510383,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510418,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510453,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510490,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510528,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510567,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510604,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510639,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510674,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510711,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510772,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510807,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510842,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510879,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510914,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510949,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795510985,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511024,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511068,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511103,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511138,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511175,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511210,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511252,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511288,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511323,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511359,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511395,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511431,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511467,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511502,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511539,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511574,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511612,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511647,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511682,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511718,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511754,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511790,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511826,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511862,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511903,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511939,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795511977,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512012,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512050,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512085,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512120,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512158,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512193,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512229,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512264,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512299,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512337,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512373,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512410,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512452,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512487,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512523,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512560,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512598,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512634,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512675,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512712,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512750,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512785,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512820,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512857,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512892,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512930,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795512969,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513008,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513043,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513078,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513115,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513152,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513187,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513222,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513259,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513298,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513333,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513368,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513405,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513443,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513478,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513513,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513552,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513588,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513626,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513663,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513703,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513741,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513783,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513819,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513881,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513916,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795513953,"op":4,"uid":200007,"event":"fort_build","detail":"wid=1530912"}
+{"time":1795514219,"op":1,"uid":10001,"event":"cancel","detail":"mark deleted"}
+{"time":1795517027,"op":4,"uid":10001,"event":"cancel","detail":"mark deleted"}
+{"time":1795520502,"op":5,"uid":10001,"event":"publish","detail":"10格内建2主1备Lv2要塞；全员每1主力1攻城；主力6队单队兵3000；攻城4队单队兵3000攻城6；20:30 攻城：单点坐标(147,917)"}
+{"time":1795520506,"op":5,"uid":10001,"event":"state","detail":"recruiting=>succeeded"}
+{"time":1795524370,"op":2,"uid":10001,"event":"cancel","detail":"mark deleted"}
+{"time":1795534125,"op":6,"uid":10001,"event":"publish","detail":"10格内建2主1备Lv2要塞；全员每1主力1攻城；主力6队单队兵3000；攻城4队单队兵3000攻城6；2026-11-25 10:00:00 攻城：单点坐标(145,922)"}
+{"time":1795534128,"op":6,"uid":10001,"event":"state","detail":"recruiting=>succeeded"}
+{"time":1795534913,"op":7,"uid":10001,"event":"publish","detail":"10格内建2主1备Lv2要塞；全员每1主力1攻城；主力6队单队兵3000；攻城4队单队兵3000攻城6；2026-11-25 10:30:00 攻城：单点坐标(145,922)"}
+{"time":1795534930,"op":7,"uid":10001,"event":"state","detail":"recruiting=>succeeded"}
+{"time":1795535008,"op":5,"uid":10001,"event":"cancel","detail":"mark deleted"}
+{"time":1795535109,"op":8,"uid":10001,"event":"publish","detail":"10格内建1主0备Lv1要塞；全员每1主力1攻城；主力1队单队兵3000；攻城1队单队兵3000攻城6；2026-11-25 20:00:00 攻城：单点坐标(103,874)"}
+{"time":1795535121,"op":8,"uid":10001,"event":"state","detail":"recruiting=>preparing"}
+{"time":1795535131,"op":0,"uid":200009,"event":"fort_build","detail":"wid=1000870 gid=9 level=1 end=1795538731"}
+{"time":1795535131,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535159,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535184,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535208,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535233,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535262,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535287,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535312,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535337,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535368,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535395,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535422,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535447,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535472,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535500,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535530,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535555,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535580,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535604,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535632,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535660,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535692,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535715,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535741,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535765,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535791,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535820,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535843,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535866,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535892,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535921,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535949,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535974,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795535997,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536022,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536053,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536080,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536108,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536134,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536159,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536182,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536215,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536244,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536268,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536291,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536316,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536345,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536370,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536395,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536421,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536447,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536477,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536505,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536528,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536556,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536580,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536608,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536636,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536666,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536689,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536716,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1000870"}
+{"time":1795536758,"op":8,"uid":200001,"event":"op_march","detail":"wid=1210892"}
+{"time":1795536760,"op":8,"uid":200002,"event":"op_march","detail":"wid=1140906"}
+{"time":1795536762,"op":8,"uid":200003,"event":"op_march","detail":"wid=1170934"}
+{"time":1795536766,"op":8,"uid":200004,"event":"op_march","detail":"wid=1400877"}
+{"time":1795536768,"op":8,"uid":200005,"event":"op_march","detail":"wid=1330936"}
+{"time":1795536771,"op":8,"uid":200006,"event":"op_march","detail":"wid=1570877"}
+{"time":1795536772,"op":8,"uid":200007,"event":"op_march","detail":"wid=1520911"}
+{"time":1795536775,"op":8,"uid":200008,"event":"op_march","detail":"wid=1610932"}
+{"time":1795536776,"op":0,"uid":200009,"event":"fort_build","detail":"wid=990870 gid=9 level=1 end=1795540376"}
+{"time":1795536776,"op":8,"uid":200009,"event":"fort_build","detail":"wid=990870"}
+{"time":1795536778,"op":8,"uid":200010,"event":"op_march","detail":"wid=1000886"}
+{"time":1795536801,"op":0,"uid":200009,"event":"fort_build","detail":"wid=1010869 gid=9 level=1 end=1795540401"}
+{"time":1795536801,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1010869"}
+{"time":1795536819,"op":8,"uid":200001,"event":"op_march","detail":"wid=1200891"}
+{"time":1795536824,"op":0,"uid":200009,"event":"fort_build","detail":"wid=1020870 gid=9 level=1 end=1795540424"}
+{"time":1795536824,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1020870"}
+{"time":1795536827,"op":8,"uid":200003,"event":"op_march","detail":"wid=1180933"}
+{"time":1795536835,"op":8,"uid":200002,"event":"op_march","detail":"wid=1130905"}
+{"time":1795536840,"op":8,"uid":200005,"event":"op_march","detail":"wid=1320935"}
+{"time":1795536842,"op":8,"uid":200004,"event":"op_march","detail":"wid=1390878"}
+{"time":1795536845,"op":8,"uid":200007,"event":"op_march","detail":"wid=1510910"}
+{"time":1795536848,"op":8,"uid":200006,"event":"op_march","detail":"wid=1560877"}
+{"time":1795536850,"op":0,"uid":200009,"event":"fort_build","detail":"wid=1020869 gid=9 level=1 end=1795540450"}
+{"time":1795536850,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1020869"}
+{"time":1795536852,"op":8,"uid":200010,"event":"op_march","detail":"wid=990885"}
+{"time":1795536875,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1020871"}
+{"time":1795536883,"op":8,"uid":200008,"event":"op_march","detail":"wid=1600931"}
+{"time":1795536891,"op":8,"uid":200001,"event":"op_march","detail":"wid=1190890"}
+{"time":1795536894,"op":8,"uid":200003,"event":"op_march","detail":"wid=1170932"}
+{"time":1795536903,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1020871"}
+{"time":1795536912,"op":8,"uid":200002,"event":"op_march","detail":"wid=1120904"}
+{"time":1795536914,"op":8,"uid":200005,"event":"op_march","detail":"wid=1330934"}
+{"time":1795536917,"op":8,"uid":200007,"event":"op_march","detail":"wid=1500909"}
+{"time":1795536922,"op":8,"uid":200004,"event":"op_march","detail":"wid=1380878"}
+{"time":1795536928,"op":8,"uid":200006,"event":"op_march","detail":"wid=1550877"}
+{"time":1795536929,"op":8,"uid":200010,"event":"op_march","detail":"wid=1010885"}
+{"time":1795536934,"op":8,"uid":200009,"event":"fort_build","detail":"wid=1020871"}
+{"time":1795538654,"op":8,"uid":200001,"event":"op_march","detail":"wid=1180890"}
+{"time":1795538656,"op":8,"uid":200003,"event":"op_march","detail":"wid=1170934"}
+{"time":1795538660,"op":8,"uid":200004,"event":"op_march","detail":"wid=1360875"}
+{"time":1795538664,"op":8,"uid":200007,"event":"op_march","detail":"wid=1520911"}
+{"time":1795538669,"op":8,"uid":200010,"event":"op_march","detail":"wid=1000886"}
+{"time":1795538674,"op":8,"uid":200002,"event":"op_march","detail":"wid=1140903"}
+{"time":1795538676,"op":8,"uid":200005,"event":"op_march","detail":"wid=1310931"}
+{"time":1795538681,"op":8,"uid":200008,"event":"op_march","detail":"wid=1590933"}
+{"time":1795538691,"op":8,"uid":200006,"event":"op_march","detail":"wid=1570877"}
+{"time":1795538723,"op":8,"uid":200003,"event":"op_march","detail":"wid=1180933"}
+{"time":1795538731,"op":8,"uid":200001,"event":"op_march","detail":"wid=1180889"}
+{"time":1795538735,"op":8,"uid":200004,"event":"op_march","detail":"wid=1350875"}
+{"time":1795538738,"op":8,"uid":200007,"event":"op_march","detail":"wid=1510910"}
+{"time":1795538743,"op":8,"uid":200010,"event":"op_march","detail":"wid=990885"}
+{"time":1795538745,"op":8,"uid":200009,"event":"bind_fort","detail":"wid=1000870 role=1"}
+{"time":1795538751,"op":8,"uid":200002,"event":"op_march","detail":"wid=1130902"}
+{"time":1795538754,"op":8,"uid":200005,"event":"op_march","detail":"wid=1310930"}
+{"time":1795538764,"op":8,"uid":200006,"event":"op_march","detail":"wid=1560877"}
+{"time":1795538790,"op":8,"uid":200008,"event":"op_march","detail":"wid=1580932"}
+{"time":1795538791,"op":8,"uid":200003,"event":"op_march","detail":"wid=1170932"}
+{"time":1795538805,"op":8,"uid":200001,"event":"op_march","detail":"wid=1170888"}
+{"time":1795538808,"op":8,"uid":200007,"event":"op_march","detail":"wid=1500909"}
+{"time":1795538812,"op":8,"uid":200004,"event":"op_march","detail":"wid=1340875"}
+{"time":1795538815,"op":8,"uid":200010,"event":"op_march","detail":"wid=1010885"}
+{"time":1795538830,"op":8,"uid":200002,"event":"op_march","detail":"wid=1120901"}
+{"time":1795538833,"op":8,"uid":200005,"event":"op_march","detail":"wid=1320929"}
+{"time":1795538843,"op":8,"uid":200006,"event":"op_march","detail":"wid=1550877"}
+{"time":1795538853,"op":8,"uid":200003,"event":"op_march","detail":"wid=1160931"}
+{"time":1795538866,"op":8,"uid":200001,"event":"op_march","detail":"wid=1160887"}
+{"time":1795538880,"op":8,"uid":200007,"event":"op_march","detail":"wid=1490908"}
+{"time":1795538892,"op":8,"uid":200004,"event":"op_march","detail":"wid=1330876"}
+{"time":1795538896,"op":8,"uid":200010,"event":"op_march","detail":"wid=1020885"}
+{"time":1795538898,"op":8,"uid":200008,"event":"op_march","detail":"wid=1580931"}
+{"time":1795538905,"op":8,"uid":200005,"event":"op_march","detail":"wid=1310928"}
+{"time":1795538911,"op":8,"uid":200002,"event":"op_march","detail":"wid=1130900"}
+{"time":1795538921,"op":8,"uid":200006,"event":"op_march","detail":"wid=1540878"}
+{"time":1795538925,"op":8,"uid":200003,"event":"op_march","detail":"wid=1160930"}
+{"time":1795538940,"op":8,"uid":200001,"event":"op_march","detail":"wid=1150886"}
+{"time":1795538950,"op":8,"uid":200007,"event":"op_march","detail":"wid=1480907"}
+{"time":1795538966,"op":8,"uid":200010,"event":"op_march","detail":"wid=1030885"}
+{"time":1795538970,"op":8,"uid":200004,"event":"op_march","detail":"wid=1320875"}
+{"time":1795538977,"op":8,"uid":200005,"event":"op_march","detail":"wid=1310927"}
+{"time":1795538989,"op":8,"uid":200002,"event":"op_march","detail":"wid=1130899"}
+{"time":1795538991,"op":8,"uid":200003,"event":"op_march","detail":"wid=1150929"}
+{"time":1795538997,"op":8,"uid":200006,"event":"op_march","detail":"wid=1530879"}
+{"time":1795539000,"op":8,"uid":200001,"event":"op_march","detail":"wid=1140885"}
+{"time":1795539007,"op":8,"uid":200008,"event":"op_march","detail":"wid=1590930"}
+{"time":1795539024,"op":8,"uid":200007,"event":"op_march","detail":"wid=1470906"}
+{"time":1795539041,"op":8,"uid":200010,"event":"op_march","detail":"wid=1040885"}
+{"time":1795539045,"op":8,"uid":200004,"event":"op_march","detail":"wid=1310874"}
+{"time":1795539048,"op":8,"uid":200005,"event":"op_march","detail":"wid=1310926"}
+{"time":1795539059,"op":8,"uid":200003,"event":"op_march","detail":"wid=1140928"}
+{"time":1795539066,"op":8,"uid":200002,"event":"op_march","detail":"wid=1120898"}
+{"time":1795539073,"op":8,"uid":200001,"event":"op_march","detail":"wid=1140884"}
+{"time":1795539075,"op":8,"uid":200006,"event":"op_march","detail":"wid=1520878"}
+{"time":1795539102,"op":8,"uid":200007,"event":"op_march","detail":"wid=1460906"}
+{"time":1795539113,"op":8,"uid":200010,"event":"op_march","detail":"wid=1010886"}
+{"time":1795539117,"op":8,"uid":200008,"event":"op_march","detail":"wid=1580929"}
+{"time":1795539118,"op":8,"uid":200005,"event":"op_march","detail":"wid=1300925"}
+{"time":1795539123,"op":8,"uid":200003,"event":"op_march","detail":"wid=1130927"}
+{"time":1795539127,"op":8,"uid":200004,"event":"op_march","detail":"wid=1300875"}
+{"time":1795539146,"op":8,"uid":200002,"event":"op_march","detail":"wid=1110897"}
+{"time":1795539151,"op":8,"uid":200001,"event":"op_march","detail":"wid=1130885"}
+{"time":1795539158,"op":8,"uid":200006,"event":"op_march","detail":"wid=1510877"}
+{"time":1795539175,"op":8,"uid":200007,"event":"op_march","detail":"wid=1450906"}
+{"time":1795539183,"op":8,"uid":200010,"event":"op_march","detail":"wid=1020886"}
+{"time":1795539191,"op":8,"uid":200003,"event":"op_march","detail":"wid=1120926"}
+{"time":1795539195,"op":8,"uid":200005,"event":"op_march","detail":"wid=1300924"}
+{"time":1795539203,"op":8,"uid":200004,"event":"op_march","detail":"wid=1290874"}
+{"time":1795539222,"op":8,"uid":200002,"event":"op_march","detail":"wid=1100896"}
+{"time":1795539228,"op":8,"uid":200001,"event":"op_march","detail":"wid=1120885"}
+{"time":1795539233,"op":8,"uid":200008,"event":"op_march","detail":"wid=1570928"}
+{"time":1795539236,"op":8,"uid":200006,"event":"op_march","detail":"wid=1500876"}
+{"time":1795539245,"op":8,"uid":200007,"event":"op_march","detail":"wid=1440906"}
+{"time":1795539253,"op":8,"uid":200010,"event":"op_march","detail":"wid=1030886"}
+{"time":1795539256,"op":8,"uid":200003,"event":"op_march","detail":"wid=1130925"}
+{"time":1795539269,"op":8,"uid":200005,"event":"op_march","detail":"wid=1310923"}
+{"time":1795539284,"op":8,"uid":200004,"event":"op_march","detail":"wid=1280873"}
+{"time":1795539294,"op":8,"uid":200008,"event":"op_march","detail":"wid=1560927"}
+{"time":1795539301,"op":8,"uid":200002,"event":"op_march","detail":"wid=1100895"}
+{"time":1795539306,"op":8,"uid":200001,"event":"op_march","detail":"wid=1150883"}
+{"time":1795539315,"op":8,"uid":200006,"event":"op_march","detail":"wid=1490875"}
+{"time":1795539316,"op":8,"uid":200007,"event":"op_march","detail":"wid=1430905"}
+{"time":1795539320,"op":8,"uid":200003,"event":"op_march","detail":"wid=1130924"}
+{"time":1795539333,"op":8,"uid":200010,"event":"op_march","detail":"wid=1050886"}
+{"time":1795539339,"op":8,"uid":200005,"event":"op_march","detail":"wid=1300922"}
+{"time":1795539361,"op":8,"uid":200004,"event":"op_march","detail":"wid=1270873"}
+{"time":1795539390,"op":8,"uid":200001,"event":"op_march","detail":"wid=920869"}
+{"time":1795539392,"op":8,"uid":200002,"event":"op_march","detail":"wid=920873"}
+{"time":1795539395,"op":8,"uid":200003,"event":"op_march","detail":"wid=920884"}
+{"time":1795539401,"op":8,"uid":200005,"event":"op_march","detail":"wid=950885"}
+{"time":1795539404,"op":8,"uid":200006,"event":"op_march","detail":"wid=960885"}
+{"time":1795539405,"op":8,"uid":200007,"event":"op_march","detail":"wid=970885"}
+{"time":1795539413,"op":8,"uid":200008,"event":"op_march","detail":"wid=920875"}
+{"time":1795539415,"op":8,"uid":200010,"event":"op_march","detail":"wid=920885"}
+{"time":1795539423,"op":8,"uid":200004,"event":"op_march","detail":"wid=1140882"}
+{"time":1795539457,"op":8,"uid":200003,"event":"op_march","detail":"wid=920883"}
+{"time":1795539467,"op":8,"uid":200001,"event":"op_march","detail":"wid=920868"}
+{"time":1795539469,"op":8,"uid":200002,"event":"op_march","detail":"wid=910869"}
+{"time":1795539472,"op":8,"uid":200005,"event":"op_march","detail":"wid=910871"}
+{"time":1795539478,"op":8,"uid":200007,"event":"op_march","detail":"wid=910875"}
+{"time":1795539483,"op":8,"uid":200006,"event":"op_march","detail":"wid=910883"}
+{"time":1795539493,"op":8,"uid":200010,"event":"op_march","detail":"wid=910884"}
+{"time":1795539500,"op":8,"uid":200004,"event":"op_march","detail":"wid=910885"}
+{"time":1795539517,"op":8,"uid":200008,"event":"op_march","detail":"wid=920876"}
+{"time":1795539525,"op":8,"uid":200003,"event":"op_march","detail":"wid=920882"}
+{"time":1795539540,"op":8,"uid":200001,"event":"op_march","detail":"wid=920867"}
+{"time":1795539543,"op":8,"uid":200005,"event":"op_march","detail":"wid=1150881"}
+{"time":1795539548,"op":8,"uid":200002,"event":"op_march","detail":"wid=1150882"}
+{"time":1795539550,"op":8,"uid":200007,"event":"op_march","detail":"wid=1150884"}
+{"time":1795539560,"op":8,"uid":200006,"event":"op_march","detail":"wid=1150885"}
+{"time":1795539570,"op":8,"uid":200010,"event":"op_march","detail":"wid=910872"}
+{"time":1795539583,"op":8,"uid":200004,"event":"op_march","detail":"wid=910873"}
+{"time":1795539591,"op":8,"uid":200003,"event":"op_march","detail":"wid=920881"}
+{"time":1795539614,"op":8,"uid":200005,"event":"op_march","detail":"wid=1140880"}
+{"time":1795539616,"op":8,"uid":200001,"event":"op_march","detail":"wid=910866"}
+{"time":1795539625,"op":8,"uid":200007,"event":"op_march","detail":"wid=1150880"}
+{"time":1795539628,"op":8,"uid":200008,"event":"op_march","detail":"wid=920877"}
+{"time":1795539630,"op":8,"uid":200002,"event":"op_march","detail":"wid=910877"}
+{"time":1795539638,"op":8,"uid":200006,"event":"op_march","detail":"wid=910874"}
+{"time":1795539640,"op":8,"uid":200010,"event":"op_march","detail":"wid=910876"}
+{"time":1795539653,"op":8,"uid":200003,"event":"op_march","detail":"wid=920880"}
+{"time":1795539662,"op":8,"uid":200004,"event":"op_march","detail":"wid=910880"}
+{"time":1795539690,"op":8,"uid":200005,"event":"op_march","detail":"wid=1140879"}
+{"time":1795539697,"op":8,"uid":200001,"event":"op_march","detail":"wid=910865"}
+{"time":1795539702,"op":8,"uid":200007,"event":"op_march","detail":"wid=970886"}
+{"time":1795539709,"op":8,"uid":200002,"event":"op_march","detail":"wid=920878"}
+{"time":1795539712,"op":8,"uid":200010,"event":"op_march","detail":"wid=910878"}
+{"time":1795539718,"op":8,"uid":200003,"event":"op_march","detail":"wid=920879"}
+{"time":1795539724,"op":8,"uid":200006,"event":"op_march","detail":"wid=910879"}
+{"time":1795539732,"op":8,"uid":200008,"event":"op_march","detail":"wid=1060886"}
+{"time":1795539746,"op":8,"uid":200004,"event":"op_march","detail":"wid=1120886"}
+{"time":1795539757,"op":8,"uid":200001,"event":"op_march","detail":"wid=920864"}
+{"time":1795539765,"op":8,"uid":200005,"event":"op_march","detail":"wid=1140878"}
+{"time":1795539774,"op":8,"uid":200007,"event":"op_march","detail":"wid=1150878"}
+{"time":1795539782,"op":8,"uid":200003,"event":"op_march","detail":"wid=910864"}
+{"time":1795539788,"op":8,"uid":200002,"event":"op_march","detail":"wid=910867"}
+{"time":1795539792,"op":8,"uid":200010,"event":"op_march","detail":"wid=910881"}
+{"time":1795539804,"op":8,"uid":200006,"event":"op_march","detail":"wid=910882"}
+{"time":1795539823,"op":8,"uid":200004,"event":"op_march","detail":"wid=910886"}
+{"time":1795539834,"op":8,"uid":200001,"event":"op_march","detail":"wid=920863"}
+{"time":1795539836,"op":8,"uid":200005,"event":"op_march","detail":"wid=930863"}
+{"time":1795539844,"op":8,"uid":200008,"event":"op_march","detail":"wid=1070885"}
+{"time":1795539846,"op":8,"uid":200007,"event":"op_march","detail":"wid=1140877"}
+{"time":1795539849,"op":8,"uid":200003,"event":"op_march","detail":"wid=910863"}
+{"time":1795539863,"op":8,"uid":200010,"event":"op_march","detail":"wid=1070886"}
+{"time":1795539866,"op":8,"uid":200002,"event":"op_march","detail":"wid=1150877"}
+{"time":1795539888,"op":8,"uid":200006,"event":"op_march","detail":"wid=920886"}
+{"time":1795539903,"op":8,"uid":200004,"event":"op_march","detail":"wid=930886"}
+{"time":1795539906,"op":8,"uid":200005,"event":"op_march","detail":"wid=940863"}
+{"time":1795539911,"op":8,"uid":200001,"event":"op_march","detail":"wid=920862"}
+{"time":1795539915,"op":8,"uid":200003,"event":"op_march","detail":"wid=930862"}
+{"time":1795539924,"op":8,"uid":200007,"event":"op_march","detail":"wid=1140876"}
+{"time":1795539934,"op":8,"uid":200010,"event":"op_march","detail":"wid=1080885"}
+{"time":1795539952,"op":8,"uid":200002,"event":"op_march","detail":"wid=1150876"}
+{"time":1795539954,"op":8,"uid":200008,"event":"op_march","detail":"wid=1080886"}
+{"time":1795539960,"op":8,"uid":200006,"event":"op_march","detail":"wid=910862"}
+{"time":1795539976,"op":8,"uid":200005,"event":"op_march","detail":"wid=950863"}
+{"time":1795539981,"op":8,"uid":200003,"event":"op_march","detail":"wid=940862"}
+{"time":1795539985,"op":8,"uid":200004,"event":"op_march","detail":"wid=1130886"}
+{"time":1795539989,"op":8,"uid":200001,"event":"op_march","detail":"wid=1140886"}
+{"time":1795539996,"op":8,"uid":200007,"event":"op_march","detail":"wid=1140875"}
+{"time":1795540007,"op":8,"uid":200010,"event":"op_march","detail":"wid=1090886"}
+{"time":1795540030,"op":8,"uid":200002,"event":"op_march","detail":"wid=1150875"}
+{"time":1795540040,"op":8,"uid":200006,"event":"op_march","detail":"wid=1150879"}
+{"time":1795540051,"op":8,"uid":200003,"event":"op_march","detail":"wid=900861"}
+{"time":1795540057,"op":8,"uid":200005,"event":"op_march","detail":"wid=960863"}
+{"time":1795540060,"op":8,"uid":200008,"event":"op_march","detail":"wid=900870"}
+{"time":1795540062,"op":8,"uid":200004,"event":"op_march","detail":"wid=900871"}
+{"time":1795540065,"op":8,"uid":200001,"event":"op_march","detail":"wid=900872"}
+{"time":1795540069,"op":8,"uid":200007,"event":"op_march","detail":"wid=1140874"}
+{"time":1795540077,"op":8,"uid":200010,"event":"op_march","detail":"wid=1150874"}
+{"time":1795540109,"op":8,"uid":200002,"event":"op_march","detail":"wid=900873"}
+{"time":1795540117,"op":8,"uid":200003,"event":"op_march","detail":"wid=900875"}
+{"time":1795540123,"op":8,"uid":200006,"event":"op_march","detail":"wid=900881"}
+{"time":1795540125,"op":8,"uid":200001,"event":"op_march","detail":"wid=900882"}
+{"time":1795540130,"op":8,"uid":200005,"event":"op_march","detail":"wid=970863"}
+{"time":1795540141,"op":8,"uid":200007,"event":"op_march","detail":"wid=1140873"}
+{"time":1795540147,"op":8,"uid":200004,"event":"op_march","detail":"wid=1150873"}
+{"time":1795540157,"op":8,"uid":200010,"event":"op_march","detail":"wid=970862"}
+{"time":1795540168,"op":8,"uid":200008,"event":"op_march","detail":"wid=900884"}
+{"time":1795540185,"op":8,"uid":200003,"event":"op_march","detail":"wid=910861"}
+{"time":1795540189,"op":8,"uid":200002,"event":"op_march","detail":"wid=910887"}
+{"time":1795540200,"op":8,"uid":200006,"event":"op_march","detail":"wid=940887"}
+{"time":1795540202,"op":8,"uid":200001,"event":"op_march","detail":"wid=950887"}
+{"time":1795540204,"op":8,"uid":200005,"event":"op_march","detail":"wid=980863"}
+{"time":1795540212,"op":8,"uid":200007,"event":"op_march","detail":"wid=1140872"}
+{"time":1795540224,"op":8,"uid":200004,"event":"op_march","detail":"wid=1150872"}
+{"time":1795540230,"op":8,"uid":200010,"event":"op_march","detail":"wid=980862"}
+{"time":1795540250,"op":8,"uid":200003,"event":"op_march","detail":"wid=960861"}
+{"time":1795540269,"op":8,"uid":200002,"event":"op_march","detail":"wid=960887"}
+{"time":1795540274,"op":8,"uid":200005,"event":"op_march","detail":"wid=990863"}
+{"time":1795540281,"op":8,"uid":200001,"event":"op_march","detail":"wid=990862"}
+{"time":1795540287,"op":8,"uid":200006,"event":"op_march","detail":"wid=980861"}
+{"time":1795540288,"op":8,"uid":200008,"event":"op_march","detail":"wid=980887"}
+{"time":1795540293,"op":8,"uid":200007,"event":"op_march","detail":"wid=1140871"}
+{"time":1795540301,"op":8,"uid":200010,"event":"op_march","detail":"wid=1150871"}
+{"time":1795540304,"op":8,"uid":200004,"event":"op_march","detail":"wid=990861"}
+{"time":1795540316,"op":8,"uid":200003,"event":"op_march","detail":"wid=990887"}
+{"time":1795540342,"op":8,"uid":200001,"event":"op_march","detail":"wid=1000862"}
+{"time":1795540350,"op":8,"uid":200005,"event":"op_march","detail":"wid=1000887"}
+{"time":1795540353,"op":8,"uid":200002,"event":"op_march","detail":"wid=1030887"}
+{"time":1795540377,"op":8,"uid":200006,"event":"op_march","detail":"wid=1020873"}
+{"time":1795540378,"op":8,"uid":200007,"event":"op_march","detail":"wid=1030873"}
+{"time":1795540384,"op":8,"uid":200010,"event":"op_march","detail":"wid=1030875"}
+{"time":1795540389,"op":8,"uid":200003,"event":"op_march","detail":"wid=1010875"}
+{"time":1795540392,"op":8,"uid":200004,"event":"op_march","detail":"wid=1020872"}
+{"time":1795540401,"op":8,"uid":200008,"event":"op_march","detail":"wid=1030872"}
+{"time":1795540417,"op":8,"uid":200001,"event":"op_march","detail":"wid=1030876"}
+{"time":1795540433,"op":8,"uid":200005,"event":"op_march","detail":"wid=1020876"}
+{"time":1795540439,"op":8,"uid":200002,"event":"op_march","detail":"wid=1000871"}
+{"time":1795540448,"op":8,"uid":200007,"event":"fort_build","detail":"wid=1030873"}
+{"time":1795540452,"op":0,"uid":200006,"event":"fort_build","detail":"wid=1020873 gid=9 level=1 end=1795544052"}
+{"time":1795540452,"op":8,"uid":200006,"event":"fort_build","detail":"wid=1020873"}
+{"time":1795540456,"op":0,"uid":200003,"event":"fort_build","detail":"wid=1010875 gid=9 level=1 end=1795544056"}
+{"time":1795540456,"op":8,"uid":200003,"event":"fort_build","detail":"wid=1010875"}
+{"time":1795540463,"op":0,"uid":200010,"event":"fort_build","detail":"wid=1030875 gid=9 level=1 end=1795544063"}
+{"time":1795540463,"op":8,"uid":200010,"event":"fort_build","detail":"wid=1030875"}
+{"time":1795540469,"op":0,"uid":200004,"event":"fort_build","detail":"wid=1020872 gid=9 level=1 end=1795544069"}
+{"time":1795540469,"op":8,"uid":200004,"event":"fort_build","detail":"wid=1020872"}
+{"time":1795540483,"op":8,"uid":200007,"event":"fort_build","detail":"wid=1030873"}
+{"time":1795540492,"op":0,"uid":200001,"event":"fort_build","detail":"wid=1030876 gid=9 level=1 end=1795544092"}
+{"time":1795540492,"op":8,"uid":200001,"event":"fort_build","detail":"wid=1030876"}
+{"time":1795540507,"op":0,"uid":200005,"event":"fort_build","detail":"wid=1020876 gid=9 level=1 end=1795544107"}
+{"time":1795540507,"op":8,"uid":200005,"event":"fort_build","detail":"wid=1020876"}
+{"time":1795540514,"op":0,"uid":200008,"event":"fort_build","detail":"wid=1030872 gid=9 level=1 end=1795544114"}
+{"time":1795540514,"op":8,"uid":200008,"event":"fort_build","detail":"wid=1030872"}
+{"time":1795540518,"op":8,"uid":200007,"event":"fort_build","detail":"wid=1030873"}
+{"time":1795540521,"op":0,"uid":200002,"event":"fort_build","detail":"wid=1000871 gid=9 level=1 end=1795544121"}
+{"time":1795540521,"op":8,"uid":200002,"event":"fort_build","detail":"wid=1000871"}
+{"time":1795540560,"op":8,"uid":200007,"event":"fort_build","detail":"wid=1030873"}
+{"time":1795540595,"op":8,"uid":200007,"event":"fort_build","detail":"wid=1030873"}
+{"time":1795540634,"op":8,"uid":200007,"event":"fort_build","detail":"wid=1030873"}
+{"time":1795540669,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795540706,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795540742,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795540779,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795540816,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795540856,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795540894,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795540929,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795540964,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541001,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541036,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541075,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541112,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541149,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541186,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541221,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541258,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541301,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541337,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795541373,"op":8,"uid":200007,"event":"fort_build","detail":"wid=960884"}
+{"time":1795778550,"op":8,"uid":10001,"event":"state","detail":"preparing=>failed"}
+{"time":1795781887,"op":5,"uid":10001,"event":"cancel","detail":"mark deleted"}
+{"time":1795782061,"op":5,"uid":10001,"event":"cancel","detail":"mark deleted"}
+{"time":1795783432,"op":5,"uid":10001,"event":"cancel","detail":"mark deleted"}
+{"time":1795783536,"op":9,"uid":10001,"event":"publish","detail":"10格内建1主0备Lv1要塞；全员每1主力0攻城；主力1队单队兵3000；攻城0队单队兵3000攻城6；2026-11-28 20:00:00 攻城：单点坐标(103,874)"}
+{"time":1795783538,"op":9,"uid":10001,"event":"state","detail":"recruiting=>preparing"}
+{"time":1795783544,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783547,"op":9,"uid":200009,"event":"bind_fort","detail":"wid=1000870 role=1"}
+{"time":1795783550,"op":0,"uid":200010,"event":"fort_build","detail":"wid=1080884 gid=9 level=1 end=1795787150"}
+{"time":1795783550,"op":9,"uid":200010,"event":"fort_build","detail":"wid=1080884"}
+{"time":1795783566,"op":9,"uid":200006,"event":"op_march","detail":"wid=1040876"}
+{"time":1795783579,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783617,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783643,"op":0,"uid":200006,"event":"fort_build","detail":"wid=1040876 gid=9 level=1 end=1795787243"}
+{"time":1795783643,"op":9,"uid":200006,"event":"fort_build","detail":"wid=1040876"}
+{"time":1795783654,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783690,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783730,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783767,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783804,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783840,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783875,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783910,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783949,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795783992,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784029,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784065,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784102,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784137,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784172,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784208,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784244,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784279,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784316,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784358,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795784416,"op":9,"uid":200001,"event":"bind_team","detail":"team=2 role=1"}
+{"time":1795784427,"op":0,"uid":200007,"event":"fort_demolish","detail":"wid=1580907"}
+{"time":1795784463,"op":0,"uid":200007,"event":"fort_build","detail":"wid=1080871 gid=9 level=1 end=1795788063"}
+{"time":1795784463,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1080871"}
+{"time":1795785165,"op":0,"uid":200010,"event":"fort_demolish","detail":"wid=1080884"}
+{"time":1795785173,"op":0,"uid":200007,"event":"fort_demolish","detail":"wid=1080871"}
+{"time":1795785200,"op":9,"uid":200010,"event":"op_march","detail":"wid=1000872"}
+{"time":1795785212,"op":9,"uid":200007,"event":"op_march","detail":"wid=1000874"}
+{"time":1795785276,"op":0,"uid":200010,"event":"fort_build","detail":"wid=1000872 gid=9 level=1 end=1795788876"}
+{"time":1795785276,"op":9,"uid":200010,"event":"fort_build","detail":"wid=1000872"}
+{"time":1795785285,"op":0,"uid":200007,"event":"fort_build","detail":"wid=1000874 gid=9 level=1 end=1795788885"}
+{"time":1795785285,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1000874"}
+{"time":1795786561,"op":9,"uid":200001,"event":"op_march","detail":"wid=1030876"}
+{"time":1795786563,"op":9,"uid":200002,"event":"op_march","detail":"wid=1000871"}
+{"time":1795786565,"op":9,"uid":200003,"event":"op_march","detail":"wid=1010875"}
+{"time":1795786569,"op":9,"uid":200004,"event":"op_march","detail":"wid=1020872"}
+{"time":1795786571,"op":9,"uid":200005,"event":"op_march","detail":"wid=1020876"}
+{"time":1795786574,"op":9,"uid":200006,"event":"op_march","detail":"wid=1040876"}
+{"time":1795786641,"op":9,"uid":200001,"event":"bind_fort","detail":"wid=1030876 role=1"}
+{"time":1795786651,"op":0,"uid":200007,"event":"fort_demolish","detail":"wid=1000874"}
+{"time":1795786657,"op":0,"uid":200010,"event":"fort_demolish","detail":"wid=1000872"}
+{"time":1795786663,"op":9,"uid":200002,"event":"bind_fort","detail":"wid=1000871 role=1"}
+{"time":1795786666,"op":9,"uid":200003,"event":"bind_fort","detail":"wid=1010875 role=1"}
+{"time":1795786669,"op":9,"uid":200004,"event":"bind_fort","detail":"wid=1020872 role=1"}
+{"time":1795786683,"op":9,"uid":200005,"event":"bind_fort","detail":"wid=1020876 role=1"}
+{"time":1795786686,"op":9,"uid":200007,"event":"op_march","detail":"wid=1050875"}
+{"time":1795786692,"op":9,"uid":200008,"event":"op_march","detail":"wid=1030872"}
+{"time":1795786693,"op":9,"uid":200010,"event":"op_march","detail":"wid=1050876"}
+{"time":1795786762,"op":9,"uid":200007,"event":"op_march","detail":"wid=1050874"}
+{"time":1795786772,"op":0,"uid":200010,"event":"fort_build","detail":"wid=1050876 gid=9 level=1 end=1795790372"}
+{"time":1795786772,"op":9,"uid":200010,"event":"fort_build","detail":"wid=1050876"}
+{"time":1795786809,"op":0,"uid":200006,"event":"fort_demolish","detail":"wid=1040876"}
+{"time":1795786814,"op":0,"uid":200010,"event":"fort_demolish","detail":"wid=1050876"}
+{"time":1795786842,"op":9,"uid":200006,"event":"op_march","detail":"wid=1040872"}
+{"time":1795786849,"op":9,"uid":200007,"event":"op_march","detail":"wid=1050873"}
+{"time":1795786852,"op":9,"uid":200008,"event":"bind_fort","detail":"wid=1030872 role=1"}
+{"time":1795786853,"op":0,"uid":200010,"event":"fort_build","detail":"wid=1000872 gid=9 level=1 end=1795790453"}
+{"time":1795786853,"op":9,"uid":200010,"event":"fort_build","detail":"wid=1000872"}
+{"time":1795786888,"op":0,"uid":200010,"event":"fort_demolish","detail":"wid=1000872"}
+{"time":1795786918,"op":0,"uid":200006,"event":"fort_build","detail":"wid=1040872 gid=9 level=1 end=1795790518"}
+{"time":1795786918,"op":9,"uid":200006,"event":"fort_build","detail":"wid=1040872"}
+{"time":1795786920,"op":0,"uid":200007,"event":"fort_build","detail":"wid=1050873 gid=9 level=1 end=1795790520"}
+{"time":1795786920,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1050873"}
+{"time":1795786924,"op":9,"uid":200010,"event":"op_march","detail":"wid=1050876"}
+{"time":1795786997,"op":0,"uid":200007,"event":"fort_demolish","detail":"wid=1050873"}
+{"time":1795787001,"op":0,"uid":200009,"event":"fort_demolish","detail":"wid=1020869"}
+{"time":1795787004,"op":9,"uid":200010,"event":"op_march","detail":"wid=1040876"}
+{"time":1795787024,"op":0,"uid":200009,"event":"fort_demolish","detail":"wid=1010869"}
+{"time":1795787053,"op":0,"uid":200009,"event":"fort_demolish","detail":"wid=1020870"}
+{"time":1795787071,"op":9,"uid":200007,"event":"op_march","detail":"wid=1050872"}
+{"time":1795787076,"op":0,"uid":200010,"event":"fort_build","detail":"wid=1040876 gid=9 level=1 end=1795790676"}
+{"time":1795787076,"op":9,"uid":200010,"event":"fort_build","detail":"wid=1040876"}
+{"time":1795787079,"op":0,"uid":200009,"event":"fort_demolish","detail":"wid=1000870"}
+{"time":1795787105,"op":0,"uid":200009,"event":"fort_demolish","detail":"wid=990870"}
+{"time":1795787129,"op":0,"uid":200009,"event":"fort_build","detail":"wid=1010872 gid=9 level=1 end=1795790729"}
+{"time":1795787129,"op":9,"uid":200009,"event":"fort_build","detail":"wid=1010872"}
+{"time":1795787143,"op":0,"uid":200007,"event":"fort_build","detail":"wid=1050872 gid=9 level=1 end=1795790743"}
+{"time":1795787143,"op":9,"uid":200007,"event":"fort_build","detail":"wid=1050872"}
+{"time":1795790527,"op":9,"uid":200006,"event":"bind_fort","detail":"wid=1040872 role=1"}
+{"time":1795790678,"op":9,"uid":200010,"event":"bind_fort","detail":"wid=1040876 role=1"}
+{"time":1795790777,"op":9,"uid":200007,"event":"bind_fort","detail":"wid=1050872 role=1"}
+{"time":1795793877,"op":0,"uid":10001,"event":"group_create","detail":"gid=9 group=1 name=heifeng t=1795793877"}
+{"time":1795833039,"op":0,"uid":200007,"event":"fort_demolish","detail":"wid=1560911 stale"}
+{"time":1795833039,"op":0,"uid":200007,"event":"fort_demolish","detail":"wid=1550912 stale"}
+{"time":1795833039,"op":0,"uid":200007,"event":"fort_demolish","detail":"wid=1540911 stale"}
+{"time":1795833039,"op":0,"uid":200007,"event":"fort_demolish","detail":"wid=1530912 stale"}
+{"time":1795837445,"op":9,"uid":10001,"event":"state","detail":"preparing=>succeeded"}
+{"time":1795837458,"op":0,"uid":200001,"event":"fort_demolish","detail":"wid=1030876 stale"}
+{"time":1795837458,"op":0,"uid":200002,"event":"fort_demolish","detail":"wid=1000871 stale"}
+{"time":1795837458,"op":0,"uid":200003,"event":"fort_demolish","detail":"wid=1010875 stale"}
+{"time":1795837458,"op":0,"uid":200004,"event":"fort_demolish","detail":"wid=1020872 stale"}
+{"time":1795837458,"op":0,"uid":200005,"event":"fort_demolish","detail":"wid=1020876 stale"}
+{"time":1795837458,"op":0,"uid":200006,"event":"fort_demolish","detail":"wid=1040872 stale"}
+{"time":1795837458,"op":0,"uid":200007,"event":"fort_demolish","detail":"wid=1050872 stale"}
+{"time":1795837458,"op":0,"uid":200008,"event":"fort_demolish","detail":"wid=1030872 stale"}
+{"time":1795837458,"op":0,"uid":200009,"event":"fort_demolish","detail":"wid=1010872 stale"}
+{"time":1795837458,"op":0,"uid":200010,"event":"fort_demolish","detail":"wid=1040876 stale"}
+{"time":1795841054,"op":0,"uid":200001,"event":"fort_demolish","detail":"wid=1030876 stale"}
+{"time":1795841054,"op":0,"uid":200002,"event":"fort_demolish","detail":"wid=1000871 stale"}
+{"time":1795841054,"op":0,"uid":200003,"event":"fort_demolish","detail":"wid=1010875 stale"}
+{"time":1795841054,"op":0,"uid":200004,"event":"fort_demolish","detail":"wid=1020872 stale"}
+{"time":1795841054,"op":0,"uid":200005,"event":"fort_demolish","detail":"wid=1020876 stale"}
+{"time":1795841054,"op":0,"uid":200006,"event":"fort_demolish","detail":"wid=1040872 stale"}
+{"time":1795841054,"op":0,"uid":200007,"event":"fort_demolish","detail":"wid=1050872 stale"}
+{"time":1795841054,"op":0,"uid":200008,"event":"fort_demolish","detail":"wid=1030872 stale"}
+{"time":1795841054,"op":0,"uid":200009,"event":"fort_demolish","detail":"wid=1000870 stale"}
+{"time":1795841054,"op":0,"uid":200010,"event":"fort_demolish","detail":"wid=1040876 stale"}
+{"time":1797080876,"op":1,"uid":10001,"event":"cancel","detail":"mark deleted"}
+{"time":1797083227,"op":0,"uid":10001,"event":"group_create","detail":"gid=9 group=2 name=编组2 t=1797083227"}
+{"time":1797085065,"op":0,"uid":10001,"event":"fort_build","detail":"wid=1490915 gid=9 level=1 name=编组01安提普斯 end=1797101265"}

@@ -1,0 +1,401 @@
+[gd_scene load_steps=105 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/k_001_grey.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_10.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_15.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_country/country_au.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_01.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_052.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_053.png" id="t19"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t23"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t25"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t29"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t12")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t12")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t12")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_17"]
+texture = ExtResource("t12")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_18"]
+texture = ExtResource("t12")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_20"]
+texture = ExtResource("t21")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_22"]
+texture = ExtResource("t23")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_24"]
+texture = ExtResource("t25")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_26"]
+texture = ExtResource("t21")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_27"]
+texture = ExtResource("t23")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_28"]
+texture = ExtResource("t25")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="GuildApplicationInfo" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 190.0
+offset_right = 623.0
+offset_bottom = 910.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 63
+patch_margin_right = 6
+patch_margin_bottom = 1
+[node name="imgBgHeader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 192.0
+offset_right = 621.0
+offset_bottom = 249.0
+[node name="lblTitle" type="Label" parent="imgBgHeader"]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 17.0
+offset_right = 392.0
+offset_bottom = 53.0
+text = "APPLICATION LIST"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnClose" type="Button" parent="."]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 192.0
+offset_right = 620.0
+offset_bottom = 250.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="panelOpened" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="Image_2" type="NinePatchRect" parent="panelOpened"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 275.0
+offset_right = 606.0
+offset_bottom = 328.0
+texture = ExtResource("t7")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 19
+patch_margin_bottom = 19
+[node name="lblMemberTitle" type="Label" parent="panelOpened"]
+layout_mode = 0
+offset_left = 131.0
+offset_top = 286.5
+offset_right = 209.0
+offset_bottom = 319.5
+text = "MEMBER"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7922, 0.6235, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblHonorTitle" type="Label" parent="panelOpened"]
+layout_mode = 0
+offset_left = 262.0
+offset_top = 286.5
+offset_right = 320.0
+offset_bottom = 319.5
+text = "Honor"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7922, 0.6235, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblStateTitle" type="Label" parent="panelOpened"]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 286.5
+offset_right = 421.0
+offset_bottom = 319.5
+text = "State"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7922, 0.6235, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelApplicationList" type="Control" parent="panelOpened"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 329.0
+offset_right = 606.0
+offset_bottom = 745.0
+[node name="imgBg" type="TextureRect" parent="panelOpened/panelApplicationList"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 568.0
+offset_bottom = 416.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelApplicationItem" type="Control" parent="panelOpened/panelApplicationList"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 270.0
+offset_right = 568.0
+offset_bottom = 358.0
+[node name="imgBg" type="NinePatchRect" parent="panelOpened/panelApplicationList/panelApplicationItem"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 568.0
+offset_bottom = 88.0
+texture = ExtResource("t9")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 9
+patch_margin_bottom = 9
+[node name="imgCountry" type="TextureRect" parent="panelOpened/panelApplicationList/panelApplicationItem"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 130.0
+offset_bottom = 88.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblName" type="Label" parent="panelOpened/panelApplicationList/panelApplicationItem"]
+layout_mode = 0
+offset_left = 56.5
+offset_top = 25.5
+offset_right = 209.5
+offset_bottom = 58.5
+text = "spanker's sco..."
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblHonor" type="Label" parent="panelOpened/panelApplicationList/panelApplicationItem"]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 25.5
+offset_right = 266.0
+offset_bottom = 58.5
+text = "22"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblState" type="Label" parent="panelOpened/panelApplicationList/panelApplicationItem"]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 26.5
+offset_right = 363.0
+offset_bottom = 59.5
+text = "SB"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnRefuse" type="Button" parent="panelOpened/panelApplicationList/panelApplicationItem"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 19.0
+offset_right = 482.0
+offset_bottom = 69.0
+theme_override_styles/normal = SubResource("SB_11")
+theme_override_styles/pressed = SubResource("SB_13")
+theme_override_styles/disabled = SubResource("SB_14")
+[node name="imgIcon" type="TextureRect" parent="panelOpened/panelApplicationList/panelApplicationItem/btnRefuse"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 42.0
+offset_bottom = 36.0
+texture = ExtResource("t15")
+expand_mode = 1
+stretch_mode = 0
+[node name="btnAccept" type="Button" parent="panelOpened/panelApplicationList/panelApplicationItem"]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 19.0
+offset_right = 553.0
+offset_bottom = 69.0
+theme_override_styles/normal = SubResource("SB_16")
+theme_override_styles/pressed = SubResource("SB_17")
+theme_override_styles/disabled = SubResource("SB_18")
+[node name="imgIcon" type="TextureRect" parent="panelOpened/panelApplicationList/panelApplicationItem/btnAccept"]
+layout_mode = 0
+offset_left = 17.5
+offset_top = 16.5
+offset_right = 44.5
+offset_bottom = 35.5
+texture = ExtResource("t19")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblNoApplication" type="Label" parent="panelOpened"]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 488.0
+offset_right = 393.0
+offset_bottom = 524.0
+text = "暂无势力申请加入"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnCloseApply" type="Button" parent="panelOpened"]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 798.0
+offset_right = 413.0
+offset_bottom = 856.0
+theme_override_styles/normal = SubResource("SB_20")
+theme_override_styles/pressed = SubResource("SB_22")
+theme_override_styles/disabled = SubResource("SB_24")
+text = "CLOSE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="panelClosed" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="lblCloseTitle" type="Label" parent="panelClosed"]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 405.5
+offset_right = 464.0
+offset_bottom = 468.5
+text = "REQUEST CLOSED"
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblCloseDetail" type="Label" parent="panelClosed"]
+layout_mode = 0
+offset_left = 84.5
+offset_top = 471.0
+offset_right = 577.5
+offset_bottom = 557.0
+text = "Do not accept guild joining requests for now"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnOpenApply" type="Button" parent="panelClosed"]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 751.0
+offset_right = 413.0
+offset_bottom = 809.0
+theme_override_styles/normal = SubResource("SB_26")
+theme_override_styles/pressed = SubResource("SB_27")
+theme_override_styles/disabled = SubResource("SB_28")
+text = "OPEN"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="spr_arrow_up" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 310.0
+offset_right = 346.0
+offset_bottom = 342.0
+texture = ExtResource("t29")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_arrow_down" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 728.0
+offset_right = 346.0
+offset_bottom = 760.0
+texture = ExtResource("t29")
+expand_mode = 1
+stretch_mode = 0

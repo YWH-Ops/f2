@@ -1,0 +1,206 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_40.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Exercise.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_maincity.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_force_small.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/naijiu_1.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t6"]
+
+[node name="CityListCell" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 625.0
+offset_bottom = 240.0
+[node name="Image_2" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 2.0
+offset_right = 621.0
+offset_bottom = 84.0
+texture = ExtResource("t1")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 625.0
+offset_bottom = 240.0
+texture = ExtResource("t2")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="panel_city_name" type="Control" parent="."]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 1.0
+offset_right = 229.0
+offset_bottom = 51.0
+[node name="lbl_city_name" type="Label" parent="panel_city_name"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 10.5
+offset_right = 176.0
+offset_bottom = 49.5
+text = "ENDURANCE"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_city_type" type="TextureRect" parent="panel_city_name"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 8.0
+offset_right = 39.0
+offset_bottom = 46.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel_army_detail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 44.0
+offset_right = 489.0
+offset_bottom = 84.0
+[node name="img_soldier" type="TextureRect" parent="panel_army_detail"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 5.0
+offset_right = 42.0
+offset_bottom = 33.0
+scale = Vector2(0.7000, 0.7000)
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_soldier" type="Label" parent="panel_army_detail"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 5.0
+offset_right = 119.0
+offset_bottom = 33.0
+text = "SOLDIERS"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_soldier_num" type="Label" parent="panel_army_detail"]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 5.0
+offset_right = 176.0
+offset_bottom = 33.0
+text = "30000"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_durability" type="TextureRect" parent="panel_army_detail"]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 10.5
+offset_right = 230.0
+offset_bottom = 27.5
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_durability" type="Label" parent="panel_army_detail"]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 5.0
+offset_right = 318.0
+offset_bottom = 33.0
+text = "Endurance"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_durability_num" type="Label" parent="panel_army_detail"]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 5.0
+offset_right = 364.0
+offset_bottom = 33.0
+text = "2800"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_durability_num_0" type="Label" parent="panel_army_detail"]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 19.0
+offset_right = 364.0
+offset_bottom = 19.0
+text = ""
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_sj" type="Control" parent="."]
+layout_mode = 0
+offset_left = 539.0
+offset_top = 1.0
+offset_right = 611.0
+offset_bottom = 73.0
+[node name="panel_hero" type="Control" parent="panel_sj"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 72.0
+offset_bottom = 72.0
+
+[node name="Bg" type="ColorRect" parent="panel_sj/panel_hero"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.5882, 0.7843, 1, 0.4)
+[node name="label_sj" type="Label" parent="panel_sj"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 44.0
+offset_right = 60.0
+offset_bottom = 72.0
+text = "Guard"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_army_info" type="Label" parent="."]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 154.5
+offset_right = 374.0
+offset_bottom = 187.5
+text = "AA BB CC DD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_army" type="Control" parent="."]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 88.0
+offset_right = 619.0
+offset_bottom = 235.0
+[node name="Image_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 575.0
+offset_top = 104.0
+offset_right = 627.0
+offset_bottom = 136.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0

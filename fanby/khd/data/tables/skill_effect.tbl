@@ -1,0 +1,1194 @@
+[
+{
+"effect_id": 99,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_99",
+"tips": "Tips_SkillEffect_99",
+"value_type": 1
+},
+{
+"effect_id": 101,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_101",
+"tips": "Tips_SkillEffect_101",
+"value_type": 2
+},
+{
+"effect_id": 102,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_102",
+"tips": "Tips_SkillEffect_102",
+"value_type": 2
+},
+{
+"effect_id": 103,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_103",
+"tips": "Tips_SkillEffect_103",
+"value_type": 2
+},
+{
+"effect_id": 104,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_104",
+"tips": "Tips_SkillEffect_104",
+"value_type": 2
+},
+{
+"effect_id": 105,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_105",
+"tips": "Tips_SkillEffect_105",
+"value_type": 2
+},
+{
+"effect_id": 106,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_106",
+"tips": "Tips_SkillEffect_106",
+"value_type": 0
+},
+{
+"effect_id": 107,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_107",
+"tips": "Tips_SkillEffect_107",
+"value_type": 0
+},
+{
+"effect_id": 121,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_121",
+"tips": "Tips_SkillEffect_121",
+"value_type": 1
+},
+{
+"effect_id": 122,
+"buff_type": 0,
+"replace_type": 1,
+"name": "SkillEffect_122",
+"tips": "Tips_SkillEffect_122",
+"value_type": 1
+},
+{
+"effect_id": 123,
+"buff_type": 1,
+"replace_type": 1,
+"name": "SkillEffect_123",
+"tips": "Tips_SkillEffect_123",
+"value_type": 1
+},
+{
+"effect_id": 131,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_131",
+"tips": "Tips_SkillEffect_131",
+"value_type": 1
+},
+{
+"effect_id": 132,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_132",
+"tips": "Tips_SkillEffect_132",
+"value_type": 0
+},
+{
+"effect_id": 133,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_133",
+"tips": "Tips_SkillEffect_133",
+"value_type": 0
+},
+{
+"effect_id": 141,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_141",
+"tips": "Tips_SkillEffect_141",
+"value_type": 1
+},
+{
+"effect_id": 201,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_201",
+"tips": "Tips_SkillEffect_201",
+"value_type": 2
+},
+{
+"effect_id": 202,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_202",
+"tips": "Tips_SkillEffect_202",
+"value_type": 2
+},
+{
+"effect_id": 203,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_203",
+"tips": "Tips_SkillEffect_203",
+"value_type": 2
+},
+{
+"effect_id": 204,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_204",
+"tips": "Tips_SkillEffect_204",
+"value_type": 2
+},
+{
+"effect_id": 205,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_205",
+"tips": "Tips_SkillEffect_205",
+"value_type": 2
+},
+{
+"effect_id": 206,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_206",
+"tips": "Tips_SkillEffect_206",
+"value_type": 0
+},
+{
+"effect_id": 207,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_207",
+"tips": "Tips_SkillEffect_207",
+"value_type": 0
+},
+{
+"effect_id": 225,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_225",
+"tips": "Tips_SkillEffect_225",
+"value_type": 1
+},
+{
+"effect_id": 235,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_235",
+"tips": "Tips_SkillEffect_235",
+"value_type": 1
+},
+{
+"effect_id": 251,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_251",
+"tips": "Tips_SkillEffect_251",
+"value_type": 1
+},
+{
+"effect_id": 252,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_252",
+"tips": "Tips_SkillEffect_252",
+"value_type": 1
+},
+{
+"effect_id": 261,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_261",
+"tips": "Tips_SkillEffect_261",
+"value_type": 1
+},
+{
+"effect_id": 262,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_262",
+"tips": "Tips_SkillEffect_262",
+"value_type": 1
+},
+{
+"effect_id": 271,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_271",
+"tips": "Tips_SkillEffect_271",
+"value_type": 1
+},
+{
+"effect_id": 281,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_281",
+"tips": "Tips_SkillEffect_281",
+"value_type": 1
+},
+{
+"effect_id": 301,
+"buff_type": 1,
+"replace_type": 1,
+"name": "SkillEffect_301",
+"tips": "Tips_SkillEffect_301",
+"value_type": 1
+},
+{
+"effect_id": 302,
+"buff_type": 1,
+"replace_type": 1,
+"name": "SkillEffect_302",
+"tips": "Tips_SkillEffect_302",
+"value_type": 1
+},
+{
+"effect_id": 303,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_303",
+"tips": "Tips_SkillEffect_303",
+"value_type": 1
+},
+{
+"effect_id": 304,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_304",
+"tips": "Tips_SkillEffect_304",
+"value_type": 1
+},
+{
+"effect_id": 305,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_305",
+"tips": "Tips_SkillEffect_305",
+"value_type": 1
+},
+{
+"effect_id": 306,
+"buff_type": 1,
+"replace_type": 0,
+"name": "SkillEffect_306",
+"tips": "Tips_SkillEffect_306",
+"value_type": 1
+},
+{
+"effect_id": 321,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_321",
+"tips": "Tips_SkillEffect_321",
+"value_type": 1
+},
+{
+"effect_id": 322,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_322",
+"tips": "Tips_SkillEffect_322",
+"value_type": 1
+},
+{
+"effect_id": 323,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_323",
+"tips": "Tips_SkillEffect_323",
+"value_type": 1
+},
+{
+"effect_id": 324,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_324",
+"tips": "Tips_SkillEffect_324",
+"value_type": 1
+},
+{
+"effect_id": 325,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_325",
+"tips": "Tips_SkillEffect_325",
+"value_type": 1
+},
+{
+"effect_id": 331,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_331",
+"tips": "Tips_SkillEffect_331",
+"value_type": 1
+},
+{
+"effect_id": 332,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_332",
+"tips": "Tips_SkillEffect_332",
+"value_type": 1
+},
+{
+"effect_id": 333,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_333",
+"tips": "Tips_SkillEffect_333",
+"value_type": 1
+},
+{
+"effect_id": 334,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_334",
+"tips": "Tips_SkillEffect_334",
+"value_type": 1
+},
+{
+"effect_id": 335,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_335",
+"tips": "Tips_SkillEffect_335",
+"value_type": 1
+},
+{
+"effect_id": 341,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_341",
+"tips": "Tips_SkillEffect_341",
+"value_type": 1
+},
+{
+"effect_id": 342,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_342",
+"tips": "Tips_SkillEffect_342",
+"value_type": 1
+},
+{
+"effect_id": 343,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_343",
+"tips": "Tips_SkillEffect_343",
+"value_type": 1
+},
+{
+"effect_id": 344,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_344",
+"tips": "Tips_SkillEffect_344",
+"value_type": 1
+},
+{
+"effect_id": 345,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_345",
+"tips": "Tips_SkillEffect_345",
+"value_type": 1
+},
+{
+"effect_id": 351,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_351",
+"tips": "Tips_SkillEffect_351",
+"value_type": 1
+},
+{
+"effect_id": 352,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_352",
+"tips": "Tips_SkillEffect_352",
+"value_type": 1
+},
+{
+"effect_id": 353,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_353",
+"tips": "Tips_SkillEffect_353",
+"value_type": 1
+},
+{
+"effect_id": 354,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_354",
+"tips": "Tips_SkillEffect_354",
+"value_type": 1
+},
+{
+"effect_id": 355,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_355",
+"tips": "Tips_SkillEffect_355",
+"value_type": 1
+},
+{
+"effect_id": 401,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_401",
+"tips": "Tips_SkillEffect_401",
+"value_type": 1
+},
+{
+"effect_id": 402,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_402",
+"tips": "Tips_SkillEffect_402",
+"value_type": 1
+},
+{
+"effect_id": 411,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_411",
+"tips": "Tips_SkillEffect_411",
+"value_type": 1
+},
+{
+"effect_id": 412,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_412",
+"tips": "Tips_SkillEffect_412",
+"value_type": 1
+},
+{
+"effect_id": 413,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_413",
+"tips": "Tips_SkillEffect_413",
+"value_type": 1
+},
+{
+"effect_id": 414,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_414",
+"tips": "Tips_SkillEffect_414",
+"value_type": 1
+},
+{
+"effect_id": 421,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_421",
+"tips": "Tips_SkillEffect_421",
+"value_type": 1
+},
+{
+"effect_id": 422,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_422",
+"tips": "Tips_SkillEffect_422",
+"value_type": 1
+},
+{
+"effect_id": 423,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_423",
+"tips": "Tips_SkillEffect_423",
+"value_type": 1
+},
+{
+"effect_id": 424,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_424",
+"tips": "Tips_SkillEffect_424",
+"value_type": 1
+},
+{
+"effect_id": 501,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_501",
+"tips": "Tips_SkillEffect_501",
+"value_type": 1
+},
+{
+"effect_id": 502,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_502",
+"tips": "Tips_SkillEffect_502",
+"value_type": 1
+},
+{
+"effect_id": 503,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_503",
+"tips": "Tips_SkillEffect_503",
+"value_type": 1
+},
+{
+"effect_id": 504,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_504",
+"tips": "Tips_SkillEffect_504",
+"value_type": 1
+},
+{
+"effect_id": 505,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_505",
+"tips": "Tips_SkillEffect_505",
+"value_type": 1
+},
+{
+"effect_id": 511,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_511",
+"tips": "Tips_SkillEffect_511",
+"value_type": 1
+},
+{
+"effect_id": 512,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_512",
+"tips": "Tips_SkillEffect_512",
+"value_type": 1
+},
+{
+"effect_id": 513,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_513",
+"tips": "Tips_SkillEffect_513",
+"value_type": 1
+},
+{
+"effect_id": 514,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_514",
+"tips": "Tips_SkillEffect_514",
+"value_type": 1
+},
+{
+"effect_id": 515,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_515",
+"tips": "Tips_SkillEffect_515",
+"value_type": 1
+},
+{
+"effect_id": 521,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_521",
+"tips": "Tips_SkillEffect_521",
+"value_type": 1
+},
+{
+"effect_id": 522,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_522",
+"tips": "Tips_SkillEffect_522",
+"value_type": 1
+},
+{
+"effect_id": 523,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_523",
+"tips": "Tips_SkillEffect_523",
+"value_type": 1
+},
+{
+"effect_id": 524,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_524",
+"tips": "Tips_SkillEffect_524",
+"value_type": 1
+},
+{
+"effect_id": 525,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_525",
+"tips": "Tips_SkillEffect_525",
+"value_type": 1
+},
+{
+"effect_id": 526,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_526",
+"tips": "Tips_SkillEffect_526",
+"value_type": 1
+},
+{
+"effect_id": 527,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_527",
+"tips": "Tips_SkillEffect_527",
+"value_type": 1
+},
+{
+"effect_id": 528,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_528",
+"tips": "Tips_SkillEffect_528",
+"value_type": 1
+},
+{
+"effect_id": 531,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_531",
+"tips": "Tips_SkillEffect_531",
+"value_type": 1
+},
+{
+"effect_id": 532,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_532",
+"tips": "Tips_SkillEffect_532",
+"value_type": 1
+},
+{
+"effect_id": 533,
+"buff_type": 0,
+"replace_type": 2,
+"name": "SkillEffect_533",
+"tips": "Tips_SkillEffect_533",
+"value_type": 1
+},
+{
+"effect_id": 534,
+"buff_type": 1,
+"replace_type": 2,
+"name": "SkillEffect_534",
+"tips": "Tips_SkillEffect_534",
+"value_type": 1
+},
+{
+"effect_id": 541,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_541",
+"tips": "Tips_SkillEffect_541",
+"value_type": 1
+},
+{
+"effect_id": 542,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_542",
+"tips": "Tips_SkillEffect_542",
+"value_type": 1
+},
+{
+"effect_id": 543,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_543",
+"tips": "Tips_SkillEffect_543",
+"value_type": 1
+},
+{
+"effect_id": 544,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_544",
+"tips": "Tips_SkillEffect_544",
+"value_type": 1
+},
+{
+"effect_id": 545,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_545",
+"tips": "Tips_SkillEffect_545",
+"value_type": 1
+},
+{
+"effect_id": 551,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_551",
+"tips": "Tips_SkillEffect_551",
+"value_type": 1
+},
+{
+"effect_id": 552,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_552",
+"tips": "Tips_SkillEffect_552",
+"value_type": 1
+},
+{
+"effect_id": 561,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_561",
+"tips": "Tips_SkillEffect_561",
+"value_type": 1
+},
+{
+"effect_id": 571,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_571",
+"tips": "Tips_SkillEffect_571",
+"value_type": 1
+},
+{
+"effect_id": 581,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_581",
+"tips": "Tips_SkillEffect_581",
+"value_type": 0
+},
+{
+"effect_id": 582,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_582",
+"tips": "Tips_SkillEffect_582",
+"value_type": 0
+},
+{
+"effect_id": 591,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_591",
+"tips": "Tips_SkillEffect_591",
+"value_type": 1
+},
+{
+"effect_id": 592,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_592",
+"tips": "Tips_SkillEffect_592",
+"value_type": 1
+},
+{
+"effect_id": 593,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_593",
+"tips": "Tips_SkillEffect_593",
+"value_type": 1
+},
+{
+"effect_id": 594,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_594",
+"tips": "Tips_SkillEffect_594",
+"value_type": 1
+},
+{
+"effect_id": 601,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_601",
+"tips": "Tips_SkillEffect_601",
+"value_type": 1
+},
+{
+"effect_id": 602,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_602",
+"tips": "Tips_SkillEffect_602",
+"value_type": 1
+},
+{
+"effect_id": 603,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_603",
+"tips": "Tips_SkillEffect_603",
+"value_type": 1
+},
+{
+"effect_id": 604,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_604",
+"tips": "Tips_SkillEffect_604",
+"value_type": 1
+},
+{
+"effect_id": 605,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_605",
+"tips": "Tips_SkillEffect_605",
+"value_type": 1
+},
+{
+"effect_id": 607,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_607",
+"tips": "Tips_SkillEffect_607",
+"value_type": 1
+},
+{
+"effect_id": 611,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_611",
+"tips": "Tips_SkillEffect_611",
+"value_type": 1
+},
+{
+"effect_id": 612,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_612",
+"tips": "Tips_SkillEffect_612",
+"value_type": 1
+},
+{
+"effect_id": 613,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_613",
+"tips": "Tips_SkillEffect_613",
+"value_type": 1
+},
+{
+"effect_id": 631,
+"buff_type": 0,
+"replace_type": 0,
+"name": "SkillEffect_631",
+"tips": "Tips_SkillEffect_631",
+"value_type": 1
+},
+{
+"effect_id": 701,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_701",
+"tips": "Tips_SkillEffect_701",
+"value_type": 1
+},
+{
+"effect_id": 702,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_702",
+"tips": "Tips_SkillEffect_702",
+"value_type": 1
+},
+{
+"effect_id": 703,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_703",
+"tips": "Tips_SkillEffect_703",
+"value_type": 1
+},
+{
+"effect_id": 711,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_711",
+"tips": "Tips_SkillEffect_711",
+"value_type": 1
+},
+{
+"effect_id": 712,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_712",
+"tips": "Tips_SkillEffect_712",
+"value_type": 1
+},
+{
+"effect_id": 713,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_713",
+"tips": "Tips_SkillEffect_713",
+"value_type": 1
+},
+{
+"effect_id": 714,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_714",
+"tips": "Tips_SkillEffect_714",
+"value_type": 1
+},
+{
+"effect_id": 715,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_715",
+"tips": "Tips_SkillEffect_715",
+"value_type": 1
+},
+{
+"effect_id": 743,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_743",
+"tips": "Tips_SkillEffect_743",
+"value_type": 1
+},
+{
+"effect_id": 744,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_744",
+"tips": "Tips_SkillEffect_744",
+"value_type": 1
+},
+{
+"effect_id": 752,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_752",
+"tips": "Tips_SkillEffect_752",
+"value_type": 1
+},
+{
+"effect_id": 761,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_761",
+"tips": "Tips_SkillEffect_761",
+"value_type": 1
+},
+{
+"effect_id": 771,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_771",
+"tips": "Tips_SkillEffect_771",
+"value_type": 1
+},
+{
+"effect_id": 781,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_781",
+"tips": "Tips_SkillEffect_781",
+"value_type": 0
+},
+{
+"effect_id": 782,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_782",
+"tips": "Tips_SkillEffect_782",
+"value_type": 0
+},
+{
+"effect_id": 791,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_791",
+"tips": "Tips_SkillEffect_791",
+"value_type": 1
+},
+{
+"effect_id": 792,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_792",
+"tips": "Tips_SkillEffect_792",
+"value_type": 1
+},
+{
+"effect_id": 793,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_793",
+"tips": "Tips_SkillEffect_793",
+"value_type": 1
+},
+{
+"effect_id": 794,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_794",
+"tips": "Tips_SkillEffect_794",
+"value_type": 1
+},
+{
+"effect_id": 801,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_801",
+"tips": "Tips_SkillEffect_801",
+"value_type": 1
+},
+{
+"effect_id": 802,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_802",
+"tips": "Tips_SkillEffect_802",
+"value_type": 1
+},
+{
+"effect_id": 803,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_803",
+"tips": "Tips_SkillEffect_803",
+"value_type": 1
+},
+{
+"effect_id": 811,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_811",
+"tips": "Tips_SkillEffect_811",
+"value_type": 1
+},
+{
+"effect_id": 812,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_812",
+"tips": "Tips_SkillEffect_812",
+"value_type": 1
+},
+{
+"effect_id": 813,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_813",
+"tips": "Tips_SkillEffect_813",
+"value_type": 1
+},
+{
+"effect_id": 814,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_814",
+"tips": "Tips_SkillEffect_814",
+"value_type": 1
+},
+{
+"effect_id": 815,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_815",
+"tips": "Tips_SkillEffect_815",
+"value_type": 1
+},
+{
+"effect_id": 843,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_843",
+"tips": "Tips_SkillEffect_843",
+"value_type": 1
+},
+{
+"effect_id": 844,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_844",
+"tips": "Tips_SkillEffect_844",
+"value_type": 1
+},
+{
+"effect_id": 852,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_852",
+"tips": "Tips_SkillEffect_852",
+"value_type": 1
+},
+{
+"effect_id": 861,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_861",
+"tips": "Tips_SkillEffect_861",
+"value_type": 1
+},
+{
+"effect_id": 871,
+"buff_type": 0,
+"replace_type": 3,
+"name": "SkillEffect_871",
+"tips": "Tips_SkillEffect_871",
+"value_type": 1
+},
+{
+"effect_id": 901,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_901",
+"tips": "Tips_SkillEffect_901",
+"value_type": 1
+},
+{
+"effect_id": 902,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_902",
+"tips": "Tips_SkillEffect_902",
+"value_type": 1
+},
+{
+"effect_id": 903,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_903",
+"tips": "Tips_SkillEffect_903",
+"value_type": 1
+},
+{
+"effect_id": 952,
+"buff_type": 1,
+"replace_type": 3,
+"name": "SkillEffect_952",
+"tips": "Tips_SkillEffect_952",
+"value_type": 1
+}
+]

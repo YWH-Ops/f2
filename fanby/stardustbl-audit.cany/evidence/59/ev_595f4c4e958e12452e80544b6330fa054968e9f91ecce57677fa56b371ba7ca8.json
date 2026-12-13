@@ -1,0 +1,105 @@
+{
+  "id": "ev_595f4c4e958e12452e80544b6330fa054968e9f91ecce57677fa56b371ba7ca8",
+  "subject": {
+    "kind": "apk",
+    "sha256": "69ff6015dec8cc6ff1f980f68338dc6e2450dc8e615dd19b6267383adfe35393",
+    "name": "xcrszd_v0.2.30_danji100.com.apk"
+  },
+  "operation": "core_archive_show",
+  "params": {
+    "if_tampered": true,
+    "limit": 3,
+    "max_depth": 2,
+    "max_entries": 200000,
+    "max_total_bytes": 4294967296,
+    "offset": 0,
+    "path": "E:/fanmbianyi/xcrszd_v0.2.30_danji100.com.apk"
+  },
+  "result": {
+    "by_kind": {
+      "android-binary-xml": 227,
+      "binary": 1286,
+      "dex": 1,
+      "elf": 6,
+      "javascript": 59,
+      "json": 270,
+      "png": 358,
+      "text": 17,
+      "xml": 4
+    },
+    "containers": [
+      {
+        "declared": 2228,
+        "entries": 2228,
+        "kind": "apk",
+        "path": "",
+        "truncated": false,
+        "zip64": false
+      }
+    ],
+    "content_id": "inv_e3240f13265c0cedb30a3516b843e119b3f31104677afe15bc80d4417a1a71cc",
+    "contradictions": [],
+    "entries": [
+      {
+        "depth": 0,
+        "kind": "android-binary-xml",
+        "path": "AndroidManifest.xml",
+        "role": "android-manifest",
+        "sha256": "cf7c67894b9e9685b674d684701cb5b97ad35274ac2b44fdb3f7754b2c9d8018",
+        "size": 20388
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "META-INF/CERT.RSA",
+        "role": "signature",
+        "sha256": "52885e495ed6db5771cc2939787678cde56c3a4e2dbf6637799f070e2ae4eb8e",
+        "size": 1155
+      },
+      {
+        "depth": 0,
+        "kind": "text",
+        "path": "META-INF/CERT.SF",
+        "role": "signature",
+        "sha256": "c0405d4a103b456e19946e3d1eadd590a8e9e766beb8545551ab30ca58a16cd8",
+        "size": 298542
+      }
+    ],
+    "entries_total": 2228,
+    "files": 2228,
+    "hashed_bytes": 139971488,
+    "path": "E:/fanmbianyi/xcrszd_v0.2.30_danji100.com.apk",
+    "root": "xcrszd_v0.2.30_danji100.com.apk",
+    "root_kind": "apk",
+    "truncated": false,
+    "unopened_nested": 0
+  },
+  "summary": "xcrszd_v0.2.30_danji100.com.apk (apk) holds 2228 files in 2228 entries; 0 nested container(s).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "no_disk_images",
+      "message": "Disk images (DMG), installers (PKG/MSI) and compressed tarballs are listed as single files, not opened."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 3,
+    "total": 2228,
+    "next_offset": 3
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "E:/fanmbianyi/xcrszd_v0.2.30_danji100.com.apk"
+    }
+  ],
+  "links": []
+}

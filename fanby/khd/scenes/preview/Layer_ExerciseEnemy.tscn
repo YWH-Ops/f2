@@ -1,0 +1,179 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_03.png" id="t12"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="ExerciseEnemy" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 525.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 525.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 69
+patch_margin_right = 12
+patch_margin_bottom = 1
+[node name="img_top" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 600.0
+offset_bottom = 54.0
+[node name="lbl_title" type="Label" parent="img_top"]
+layout_mode = 0
+offset_left = 246.6
+offset_top = 12.4
+offset_right = 354.6
+offset_bottom = 48.4
+text = "Text Label"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="img_top"]
+layout_mode = 0
+offset_left = 539.0
+offset_top = 0.0
+offset_right = 599.0
+offset_bottom = 56.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="txtPos1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 91.5
+offset_top = 72.5
+offset_right = 140.5
+offset_bottom = 105.5
+text = "REAR"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtPos2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 75.5
+offset_right = 334.0
+offset_bottom = 108.5
+text = "MIDDLE"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtPos3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 460.5
+offset_top = 73.5
+offset_right = 521.5
+offset_bottom = 106.5
+text = "FRONT"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelHero1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 110.0
+offset_right = 202.0
+offset_bottom = 350.0
+[node name="panelHero2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 110.0
+offset_right = 389.0
+offset_bottom = 350.0
+[node name="panelHero3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 402.0
+offset_top = 110.0
+offset_right = 574.0
+offset_bottom = 350.0
+[node name="txtTotalHp" type="Label" parent="."]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 371.5
+offset_right = 330.0
+offset_bottom = 404.5
+text = "ENEMY FORCES"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTotalHp" type="Label" parent="."]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 371.5
+offset_right = 412.0
+offset_bottom = 404.5
+text = "25000"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnNext" type="Button" parent="."]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 423.0
+offset_right = 396.0
+offset_bottom = 481.0
+theme_override_styles/normal = SubResource("SB_7")
+theme_override_styles/pressed = SubResource("SB_9")
+theme_override_styles/disabled = SubResource("SB_11")
+text = "NEXT"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

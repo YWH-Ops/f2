@@ -1,0 +1,328 @@
+[gd_scene load_steps=48 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0001.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Corner.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H46_ICON_02.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_07.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t17"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t17")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="GuildCreateInputName" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="imgBg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -62.0
+offset_top = -2.1
+offset_right = 732.0
+offset_bottom = 1063.9
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelContent" type="Control" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -4.0
+offset_right = 630.0
+offset_bottom = 1008.0
+[node name="lblStateTitle" type="Label" parent="panelContent"]
+layout_mode = 0
+offset_left = 141.5
+offset_top = 29.5
+offset_right = 478.5
+offset_bottom = 62.5
+text = "STATE WHERE YOUR GUILD LOCATES"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgStateBg" type="Control" parent="panelContent"]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 54.0
+offset_right = 481.0
+offset_bottom = 135.0
+[node name="lblState" type="Label" parent="panelContent/imgStateBg"]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 5.0
+offset_right = 253.0
+offset_bottom = 55.0
+text = "GOLDEN BAY"
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnTip" type="Button" parent="panelContent"]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 22.0
+offset_right = 606.0
+offset_bottom = 66.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="Image_1" type="Control" parent="panelContent"]
+layout_mode = 0
+offset_left = 134.5
+offset_top = 123.5
+offset_right = 485.5
+offset_bottom = 448.5
+
+[node name="PH" type="ColorRect" parent="panelContent/Image_1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="panelContent/Image_1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "Guild_Logo_2.png | Normal"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="Image_2" type="NinePatchRect" parent="panelContent"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 431.0
+offset_right = 582.0
+offset_bottom = 551.0
+texture = ExtResource("t7")
+patch_margin_left = 36
+patch_margin_top = 39
+patch_margin_right = 40
+patch_margin_bottom = 42
+[node name="imgInputGuildName" type="NinePatchRect" parent="panelContent"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 452.0
+offset_right = 562.0
+offset_bottom = 530.0
+texture = ExtResource("t8")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="panelInput" type="Control" parent="panelContent"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 458.0
+offset_right = 552.0
+offset_bottom = 524.0
+[node name="lblLeftTimeTitle" type="Label" parent="panelContent"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 473.5
+offset_right = 414.0
+offset_bottom = 512.5
+text = "YOU CAN CREATE A GUILD IN"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblLeftTime" type="Label" parent="panelContent"]
+layout_mode = 0
+offset_left = 427.0
+offset_top = 472.5
+offset_right = 519.0
+offset_bottom = 511.5
+text = "24:13:23"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelTip" type="Control" parent="panelContent"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 325.0
+offset_right = 633.0
+offset_bottom = 435.0
+[node name="imgTip" type="TextureRect" parent="panelContent/panelTip"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 39.0
+offset_right = 52.0
+offset_bottom = 71.0
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTip" type="Label" parent="panelContent/panelTip"]
+layout_mode = 0
+offset_left = 65.5
+offset_top = 17.0
+offset_right = 596.5
+offset_bottom = 97.0
+text = "Guild name must be no more than 16 characters. During..."
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.4902, 0.7333, 0.5451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblRequirementsTitle" type="Label" parent="panelContent"]
+layout_mode = 0
+offset_left = 226.5
+offset_top = 577.4
+offset_right = 393.5
+offset_bottom = 616.4
+text = "REQUIREMENTS"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblMainCityTitle" type="Label" parent="panelContent"]
+layout_mode = 0
+offset_left = 253.5
+offset_top = 638.4
+offset_right = 366.5
+offset_bottom = 677.4
+text = "CITY HALL"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgMainCityLevelBg" type="NinePatchRect" parent="panelContent"]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 685.0
+offset_right = 397.0
+offset_bottom = 725.0
+modulate = Color(1, 1, 1, 0.302)
+texture = ExtResource("t10")
+patch_margin_left = 13
+patch_margin_top = 13
+patch_margin_right = 2
+patch_margin_bottom = 14
+[node name="lblMainCityLevel" type="Label" parent="panelContent"]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 684.4
+offset_right = 334.0
+offset_bottom = 723.4
+text = "LV.3"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblCostCoinsTitle" type="Label" parent="panelContent"]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 739.5
+offset_right = 374.0
+offset_bottom = 778.5
+text = "COST COINS"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgCostCoinsBg" type="NinePatchRect" parent="panelContent"]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 782.0
+offset_right = 398.0
+offset_bottom = 828.0
+modulate = Color(1, 1, 1, 0.302)
+texture = ExtResource("t11")
+patch_margin_left = 11
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 20
+[node name="imgGoldIcon" type="TextureRect" parent="panelContent"]
+layout_mode = 0
+offset_left = 251.5
+offset_top = 789.0
+offset_right = 292.5
+offset_bottom = 819.0
+texture = ExtResource("t12")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblGoldCost" type="Label" parent="panelContent"]
+layout_mode = 0
+offset_left = 297.0
+offset_top = 788.5
+offset_right = 355.0
+offset_bottom = 827.5
+text = "5000"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnCreate" type="Button" parent="panelContent"]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 852.0
+offset_right = 432.0
+offset_bottom = 920.0
+theme_override_styles/normal = SubResource("SB_13")
+theme_override_styles/pressed = SubResource("SB_15")
+theme_override_styles/disabled = SubResource("SB_16")
+[node name="lblCreate" type="Label" parent="panelContent/btnCreate"]
+layout_mode = 0
+offset_left = 83.5
+offset_top = 16.0
+offset_right = 160.5
+offset_bottom = 52.0
+text = "CREATE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

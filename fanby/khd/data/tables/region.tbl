@@ -1,0 +1,92 @@
+[
+{
+"region_id": 1,
+"name": "zhouming_01",
+"show_name": "zhoujiancheng_01",
+"description": "ZhouDes_01",
+"born": 0,
+"priority": 3,
+"adjacent_region": "4,5,9,"
+},
+{
+"region_id": 2,
+"name": "zhouming_02",
+"show_name": "zhoujiancheng_02",
+"description": "ZhouDes_02",
+"born": 0,
+"priority": 2,
+"adjacent_region": "4,10,8,"
+},
+{
+"region_id": 3,
+"name": "zhouming_03",
+"show_name": "zhoujiancheng_03",
+"description": "ZhouDes_03",
+"born": 0,
+"priority": 2,
+"adjacent_region": "3,9,7,"
+},
+{
+"region_id": 4,
+"name": "zhouming_04",
+"show_name": "zhoujiancheng_04",
+"description": "ZhouDes_04",
+"born": 0,
+"priority": 2,
+"adjacent_region": "3,3,6,"
+},
+{
+"region_id": 5,
+"name": "zhouming_05",
+"show_name": "zhoujiancheng_05",
+"description": "ZhouDes_05",
+"born": 1,
+"priority": 1,
+"adjacent_region": "2,7,5,"
+},
+{
+"region_id": 6,
+"name": "zhouming_06",
+"show_name": "zhoujiancheng_06",
+"description": "ZhouDes_06",
+"born": 1,
+"priority": 1,
+"adjacent_region": "2,10,6,"
+},
+{
+"region_id": 7,
+"name": "zhouming_07",
+"show_name": "zhoujiancheng_07",
+"description": "ZhouDes_07",
+"born": 1,
+"priority": 1,
+"adjacent_region": "1,10,9,"
+},
+{
+"region_id": 8,
+"name": "zhouming_08",
+"show_name": "zhoujiancheng_08",
+"description": "ZhouDes_08",
+"born": 1,
+"priority": 1,
+"adjacent_region": "1,8,7,"
+},
+{
+"region_id": 9,
+"name": "zhouming_09",
+"show_name": "zhoujiancheng_09",
+"description": "ZhouDes_09",
+"born": 1,
+"priority": 1,
+"adjacent_region": "1,6,5,"
+},
+{
+"region_id": 10,
+"name": "zhouming_10",
+"show_name": "zhoujiancheng_10",
+"description": "ZhouDes_10",
+"born": 1,
+"priority": 1,
+"adjacent_region": "4,3,2,"
+}
+]

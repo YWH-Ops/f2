@@ -1,0 +1,13 @@
+{
+  "id": "unk_c559908931c0be68",
+  "revision": 1,
+  "question": "CN=lijiejun,OU=pinotnoir 这把签名私钥是否仍只由开发方掌握",
+  "severity": "high",
+  "domain": "信任边界",
+  "status": "open",
+  "probes": [
+    "静态无法证实；只能看开发方是否公开换过签名证书、或有无泄露事件"
+  ],
+  "evidence_for": [],
+  "evidence_against": []
+}

@@ -1,0 +1,33 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="SkillDescContent" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 534.0
+offset_bottom = 200.0
+[node name="lbl_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 11.5
+offset_right = 150.0
+offset_bottom = 44.5
+scale = Vector2(1.0000, 0.9231)
+text = "CURRENT LEVEL"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_ratio" type="Label" parent="."]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 11.5
+offset_right = 302.0
+offset_bottom = 44.5
+scale = Vector2(1.0000, 0.9231)
+text = "Chance 31.3%"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

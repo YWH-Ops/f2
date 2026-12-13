@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/anim_add_point_success/add_point_success_01.png" id="t1"]
+
+[node name="AddPointSuccessAnim" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 0.0
+offset_bottom = 0.0
+[node name="Sprite_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -123.0
+offset_top = -258.0
+offset_right = 133.0
+offset_bottom = 92.0
+scale = Vector2(2.0600, 2.0600)
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0

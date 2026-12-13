@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/anim_bonus/bonus_01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/anim_bonus/bonus.png" id="t2"]
+
+[node name="BonusAnim" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 0.0
+offset_bottom = 0.0
+[node name="Sprite_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -112.5
+offset_top = -66.0
+offset_right = 112.5
+offset_bottom = 66.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="Sprite_2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -57.5
+offset_top = -16.0
+offset_right = 57.5
+offset_bottom = 16.0
+modulate = Color(1, 1, 1, 0.8)
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0

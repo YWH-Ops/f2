@@ -1,0 +1,159 @@
+[gd_scene load_steps=44 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t12"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="SummonQuickResult" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 550.0
+offset_bottom = 555.0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 550.0
+offset_bottom = 555.0
+texture = ExtResource("t1")
+patch_margin_left = -11
+patch_margin_top = 71
+patch_margin_right = 66
+patch_margin_bottom = 1
+[node name="img_title_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 548.0
+offset_bottom = 53.0
+[node name="lbl_title" type="Label" parent="img_title_bg"]
+layout_mode = 0
+offset_left = 205.1
+offset_top = 3.0
+offset_right = 343.1
+offset_bottom = 49.0
+text = "March to Lv.1"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 0.0
+offset_right = 550.0
+offset_bottom = 58.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="panel_detail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 63.0
+offset_right = 508.0
+offset_bottom = 451.0
+[node name="panelTemplate" type="Control" parent="panel_detail"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 358.0
+offset_right = 466.0
+offset_bottom = 388.0
+[node name="lblTitle" type="Label" parent="panel_detail/panelTemplate"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -0.5
+offset_right = 94.0
+offset_bottom = 34.5
+text = "SUMMONED"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgIcon" type="TextureRect" parent="panel_detail/panelTemplate"]
+layout_mode = 0
+offset_left = 159.0
+offset_top = -1.0
+offset_right = 200.0
+offset_bottom = 29.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblContent" type="Label" parent="panel_detail/panelTemplate"]
+layout_mode = 0
+offset_left = 201.0
+offset_top = -2.5
+offset_right = 232.0
+offset_bottom = 36.5
+text = "100"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTips" type="Label" parent="panel_detail/panelTemplate"]
+layout_mode = 0
+offset_left = 239.0
+offset_top = -0.5
+offset_right = 293.0
+offset_bottom = 34.5
+text = "(AABB)"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnConfirm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 469.0
+offset_right = 371.0
+offset_bottom = 527.0
+theme_override_styles/normal = SubResource("SB_9")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_13")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)

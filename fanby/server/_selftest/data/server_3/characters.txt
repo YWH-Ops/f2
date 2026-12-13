@@ -1,0 +1,5 @@
+# account	user_id	name	region	x	y	guide	level	lands	deploys	heroes	banned
+# 角色持久化数据（制表符分隔）。删掉某行即可让该账号重走创建势力流程。
+# guide: 0=未开始；1-14=NewbiePhases 检查点；15=PHASE_FINISH
+# lands=wid:protect_end;...  deploys=槽位:heroUid;...  heroes=uid:heroId:level:advance:type;...
+# banned: 1=封禁（仅记录，客户端封禁拦截尚未实现）

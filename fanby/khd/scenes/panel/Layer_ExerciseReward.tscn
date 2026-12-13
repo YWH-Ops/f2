@@ -1,0 +1,193 @@
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_tubiao.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/res_icon_stone.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_053.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t15"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t13")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t15")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="ExerciseReward" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 542.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 542.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 62
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="img_top" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 55.0
+[node name="lbl_title" type="Label" parent="img_top"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 9.7
+offset_right = 354.0
+offset_bottom = 45.7
+text = "Text Label"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="img_top"]
+layout_mode = 0
+offset_left = 542.0
+offset_top = 1.0
+offset_right = 600.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="panelItem" type="Control" parent="."]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 104.0
+offset_right = 143.0
+offset_bottom = 234.0
+[node name="imgBg" type="NinePatchRect" parent="panelItem"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 18.0
+offset_right = 80.0
+offset_bottom = 95.0
+texture = ExtResource("t7")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="imgItem" type="TextureRect" parent="panelItem"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 21.0
+offset_right = 78.0
+offset_bottom = 93.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgCheck" type="TextureRect" parent="panelItem"]
+layout_mode = 0
+offset_left = 65.5
+offset_top = 78.5
+offset_right = 92.5
+offset_bottom = 97.5
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblNum" type="Label" parent="panelItem"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 97.5
+offset_right = 69.0
+offset_bottom = 130.5
+text = "52000"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelTimes" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 375.0
+offset_right = 600.0
+offset_bottom = 442.0
+[node name="txtTimes" type="Label" parent="panelTimes"]
+layout_mode = 0
+offset_left = 207.0
+offset_top = -296.5
+offset_right = 349.0
+offset_bottom = -263.5
+text = "ENEMY FORCES"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblReward" type="Label" parent="panelTimes"]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 17.5
+offset_right = 369.0
+offset_bottom = 58.5
+text = "REWARD X3"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTimes" type="Label" parent="panelTimes"]
+layout_mode = 0
+offset_left = 370.0
+offset_top = -296.5
+offset_right = 386.0
+offset_bottom = -263.5
+text = "11"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnNext" type="Button" parent="."]
+layout_mode = 0
+offset_left = 206.0
+offset_top = 442.0
+offset_right = 392.0
+offset_bottom = 500.0
+theme_override_styles/normal = SubResource("SB_10")
+theme_override_styles/pressed = SubResource("SB_12")
+theme_override_styles/disabled = SubResource("SB_14")
+text = "Next"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

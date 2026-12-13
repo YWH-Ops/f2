@@ -1,0 +1,1098 @@
+[
+{
+"title_id": 10003001,
+"title": "Herotitel_10003001",
+"heroid_1": 100030,
+"heroid_2": 100023,
+"heroid_3": 100016,
+"skill_id": 293171
+},
+{
+"title_id": 10003601,
+"title": "Herotitel_10003601",
+"heroid_1": 100036,
+"heroid_2": 100029,
+"heroid_3": 100028,
+"skill_id": 293170
+},
+{
+"title_id": 10004001,
+"title": "Herotitel_10004001",
+"heroid_1": 100040,
+"heroid_2": 100039,
+"heroid_3": 100007,
+"skill_id": 293008
+},
+{
+"title_id": 10004101,
+"title": "Herotitel_10004101",
+"heroid_1": 100041,
+"heroid_2": 100040,
+"heroid_3": 100007,
+"skill_id": 293006
+},
+{
+"title_id": 10004102,
+"title": "Herotitel_10004102",
+"heroid_1": 100041,
+"heroid_2": 100040,
+"heroid_3": 100039,
+"skill_id": 293007
+},
+{
+"title_id": 10004103,
+"title": "Herotitel_10004103",
+"heroid_1": 100041,
+"heroid_2": 100039,
+"heroid_3": 100007,
+"skill_id": 293009
+},
+{
+"title_id": 10004401,
+"title": "Herotitel_10004401",
+"heroid_1": 100044,
+"heroid_2": 100043,
+"heroid_3": 100042,
+"skill_id": 293011
+},
+{
+"title_id": 10005504,
+"title": "Herotitel_10005504",
+"heroid_1": 100055,
+"heroid_2": 100050,
+"heroid_3": 100003,
+"skill_id": 293214
+},
+{
+"title_id": 10006201,
+"title": "Herotitel_10006201",
+"heroid_1": 100062,
+"heroid_2": 100019,
+"heroid_3": 100013,
+"skill_id": 293097
+},
+{
+"title_id": 10006501,
+"title": "Herotitel_10006501",
+"heroid_1": 100065,
+"heroid_2": 100022,
+"heroid_3": 100021,
+"skill_id": 293246
+},
+{
+"title_id": 10006502,
+"title": "Herotitel_10006502",
+"heroid_1": 100065,
+"heroid_2": 100022,
+"heroid_3": 100016,
+"skill_id": 293062
+},
+{
+"title_id": 10006901,
+"title": "Herotitel_10006901",
+"heroid_1": 100069,
+"heroid_2": 100067,
+"heroid_3": 100017,
+"skill_id": 293043
+},
+{
+"title_id": 10007001,
+"title": "Herotitel_10007001",
+"heroid_1": 100070,
+"heroid_2": 100063,
+"heroid_3": 100037,
+"skill_id": 293234
+},
+{
+"title_id": 10007501,
+"title": "Herotitel_10007501",
+"heroid_1": 100075,
+"heroid_2": 100070,
+"heroid_3": 100063,
+"skill_id": 293227
+},
+{
+"title_id": 10007502,
+"title": "Herotitel_10007502",
+"heroid_1": 100075,
+"heroid_2": 100063,
+"heroid_3": 100037,
+"skill_id": 293228
+},
+{
+"title_id": 10007503,
+"title": "Herotitel_10007503",
+"heroid_1": 100075,
+"heroid_2": 100070,
+"heroid_3": 100037,
+"skill_id": 293231
+},
+{
+"title_id": 10007701,
+"title": "Herotitel_10007701",
+"heroid_1": 100077,
+"heroid_2": 100075,
+"heroid_3": 100063,
+"skill_id": 293226
+},
+{
+"title_id": 10007702,
+"title": "Herotitel_10007702",
+"heroid_1": 100077,
+"heroid_2": 100075,
+"heroid_3": 100070,
+"skill_id": 293229
+},
+{
+"title_id": 10007703,
+"title": "Herotitel_10007703",
+"heroid_1": 100077,
+"heroid_2": 100075,
+"heroid_3": 100037,
+"skill_id": 293230
+},
+{
+"title_id": 10007704,
+"title": "Herotitel_10007704",
+"heroid_1": 100077,
+"heroid_2": 100070,
+"heroid_3": 100063,
+"skill_id": 293232
+},
+{
+"title_id": 10007705,
+"title": "Herotitel_10007705",
+"heroid_1": 100077,
+"heroid_2": 100063,
+"heroid_3": 100037,
+"skill_id": 293233
+},
+{
+"title_id": 10007706,
+"title": "Herotitel_10007706",
+"heroid_1": 100077,
+"heroid_2": 100070,
+"heroid_3": 100037,
+"skill_id": 293235
+},
+{
+"title_id": 10008701,
+"title": "Herotitel_10008701",
+"heroid_1": 100087,
+"heroid_2": 100086,
+"heroid_3": 100034,
+"skill_id": 293087
+},
+{
+"title_id": 10008902,
+"title": "Herotitel_10008902",
+"heroid_1": 100089,
+"heroid_2": 100033,
+"heroid_3": 100030,
+"skill_id": 293061
+},
+{
+"title_id": 10009101,
+"title": "Herotitel_10009101",
+"heroid_1": 100091,
+"heroid_2": 100075,
+"heroid_3": 100063,
+"skill_id": 293216
+},
+{
+"title_id": 10009102,
+"title": "Herotitel_10009102",
+"heroid_1": 100091,
+"heroid_2": 100077,
+"heroid_3": 100075,
+"skill_id": 293217
+},
+{
+"title_id": 10009103,
+"title": "Herotitel_10009103",
+"heroid_1": 100091,
+"heroid_2": 100075,
+"heroid_3": 100070,
+"skill_id": 293218
+},
+{
+"title_id": 10009104,
+"title": "Herotitel_10009104",
+"heroid_1": 100091,
+"heroid_2": 100075,
+"heroid_3": 100037,
+"skill_id": 293219
+},
+{
+"title_id": 10009105,
+"title": "Herotitel_10009105",
+"heroid_1": 100091,
+"heroid_2": 100077,
+"heroid_3": 100063,
+"skill_id": 293220
+},
+{
+"title_id": 10009106,
+"title": "Herotitel_10009106",
+"heroid_1": 100091,
+"heroid_2": 100070,
+"heroid_3": 100063,
+"skill_id": 293221
+},
+{
+"title_id": 10009107,
+"title": "Herotitel_10009107",
+"heroid_1": 100091,
+"heroid_2": 100063,
+"heroid_3": 100037,
+"skill_id": 293222
+},
+{
+"title_id": 10009108,
+"title": "Herotitel_10009108",
+"heroid_1": 100091,
+"heroid_2": 100077,
+"heroid_3": 100070,
+"skill_id": 293223
+},
+{
+"title_id": 10009109,
+"title": "Herotitel_10009109",
+"heroid_1": 100091,
+"heroid_2": 100077,
+"heroid_3": 100037,
+"skill_id": 293224
+},
+{
+"title_id": 10009110,
+"title": "Herotitel_10009110",
+"heroid_1": 100091,
+"heroid_2": 100070,
+"heroid_3": 100037,
+"skill_id": 293225
+},
+{
+"title_id": 10009201,
+"title": "Herotitel_10009201",
+"heroid_1": 100092,
+"heroid_2": 100035,
+"heroid_3": 100031,
+"skill_id": 293085
+},
+{
+"title_id": 10009401,
+"title": "Herotitel_10009401",
+"heroid_1": 100094,
+"heroid_2": 100089,
+"heroid_3": 100031,
+"skill_id": 293069
+},
+{
+"title_id": 10009501,
+"title": "Herotitel_10009501",
+"heroid_1": 100095,
+"heroid_2": 100089,
+"heroid_3": 100031,
+"skill_id": 293068
+},
+{
+"title_id": 10009502,
+"title": "Herotitel_10009502",
+"heroid_1": 100095,
+"heroid_2": 100094,
+"heroid_3": 100031,
+"skill_id": 293070
+},
+{
+"title_id": 10009503,
+"title": "Herotitel_10009503",
+"heroid_1": 100095,
+"heroid_2": 100094,
+"heroid_3": 100089,
+"skill_id": 293071
+},
+{
+"title_id": 10009801,
+"title": "Herotitel_10009801",
+"heroid_1": 100098,
+"heroid_2": 100040,
+"heroid_3": 100039,
+"skill_id": 293005
+},
+{
+"title_id": 10010101,
+"title": "Herotitel_10010101",
+"heroid_1": 100101,
+"heroid_2": 100038,
+"heroid_3": 100001,
+"skill_id": 293002
+},
+{
+"title_id": 10010501,
+"title": "Herotitel_10010501",
+"heroid_1": 100105,
+"heroid_2": 100104,
+"heroid_3": 100102,
+"skill_id": 293004
+},
+{
+"title_id": 10010502,
+"title": "Herotitel_10010502",
+"heroid_1": 100105,
+"heroid_2": 100042,
+"heroid_3": 100009,
+"skill_id": 293236
+},
+{
+"title_id": 10010909,
+"title": "Herotitel_10010909",
+"heroid_1": 100109,
+"heroid_2": 100050,
+"heroid_3": 100003,
+"skill_id": 293207
+},
+{
+"title_id": 10010910,
+"title": "Herotitel_10010910",
+"heroid_1": 100109,
+"heroid_2": 100055,
+"heroid_3": 100050,
+"skill_id": 293208
+},
+{
+"title_id": 10010913,
+"title": "Herotitel_10010913",
+"heroid_1": 100109,
+"heroid_2": 100055,
+"heroid_3": 100003,
+"skill_id": 293211
+},
+{
+"title_id": 10011101,
+"title": "Herotitel_10011101",
+"heroid_1": 100111,
+"heroid_2": 100054,
+"heroid_3": 100052,
+"skill_id": 293104
+},
+{
+"title_id": 10011510,
+"title": "Herotitel_10011510",
+"heroid_1": 100115,
+"heroid_2": 100109,
+"heroid_3": 100050,
+"skill_id": 293196
+},
+{
+"title_id": 10011512,
+"title": "Herotitel_10011512",
+"heroid_1": 100115,
+"heroid_2": 100109,
+"heroid_3": 100003,
+"skill_id": 293198
+},
+{
+"title_id": 10011513,
+"title": "Herotitel_10011513",
+"heroid_1": 100115,
+"heroid_2": 100109,
+"heroid_3": 100055,
+"skill_id": 293199
+},
+{
+"title_id": 10011515,
+"title": "Herotitel_10011515",
+"heroid_1": 100115,
+"heroid_2": 100050,
+"heroid_3": 100003,
+"skill_id": 293201
+},
+{
+"title_id": 10011516,
+"title": "Herotitel_10011516",
+"heroid_1": 100115,
+"heroid_2": 100055,
+"heroid_3": 100050,
+"skill_id": 293202
+},
+{
+"title_id": 10011519,
+"title": "Herotitel_10011519",
+"heroid_1": 100115,
+"heroid_2": 100055,
+"heroid_3": 100003,
+"skill_id": 293205
+},
+{
+"title_id": 10011901,
+"title": "Herotitel_10011901",
+"heroid_1": 100119,
+"heroid_2": 100059,
+"heroid_3": 100058,
+"skill_id": 293105
+},
+{
+"title_id": 10012301,
+"title": "Herotitel_10012301",
+"heroid_1": 100123,
+"heroid_2": 100119,
+"heroid_3": 100059,
+"skill_id": 293106
+},
+{
+"title_id": 10012302,
+"title": "Herotitel_10012302",
+"heroid_1": 100123,
+"heroid_2": 100119,
+"heroid_3": 100058,
+"skill_id": 293107
+},
+{
+"title_id": 10012303,
+"title": "Herotitel_10012303",
+"heroid_1": 100123,
+"heroid_2": 100059,
+"heroid_3": 100058,
+"skill_id": 293108
+},
+{
+"title_id": 10012701,
+"title": "Herotitel_10012701",
+"heroid_1": 100127,
+"heroid_2": 100013,
+"heroid_3": 100011,
+"skill_id": 293237
+},
+{
+"title_id": 10014005,
+"title": "Herotitel_10014005",
+"heroid_1": 100140,
+"heroid_2": 100022,
+"heroid_3": 100021,
+"skill_id": 293241
+},
+{
+"title_id": 10014006,
+"title": "Herotitel_10014006",
+"heroid_1": 100140,
+"heroid_2": 100065,
+"heroid_3": 100022,
+"skill_id": 293242
+},
+{
+"title_id": 10014007,
+"title": "Herotitel_10014007",
+"heroid_1": 100140,
+"heroid_2": 100065,
+"heroid_3": 100021,
+"skill_id": 293243
+},
+{
+"title_id": 10044201,
+"title": "Herotitel_10044201",
+"heroid_1": 100442,
+"heroid_2": 100140,
+"heroid_3": 100022,
+"skill_id": 293044
+},
+{
+"title_id": 10044202,
+"title": "Herotitel_10044202",
+"heroid_1": 100442,
+"heroid_2": 100140,
+"heroid_3": 100021,
+"skill_id": 293045
+},
+{
+"title_id": 10044203,
+"title": "Herotitel_10044203",
+"heroid_1": 100442,
+"heroid_2": 100140,
+"heroid_3": 100065,
+"skill_id": 293046
+},
+{
+"title_id": 10013901,
+"title": "Herotitel_10013901",
+"heroid_1": 100139,
+"heroid_2": 100062,
+"heroid_3": 100013,
+"skill_id": 293098
+},
+{
+"title_id": 10013902,
+"title": "Herotitel_10013902",
+"heroid_1": 100139,
+"heroid_2": 100019,
+"heroid_3": 100013,
+"skill_id": 293099
+},
+{
+"title_id": 10013903,
+"title": "Herotitel_10013903",
+"heroid_1": 100139,
+"heroid_2": 100062,
+"heroid_3": 100019,
+"skill_id": 293102
+},
+{
+"title_id": 10014301,
+"title": "Herotitel_10014301",
+"heroid_1": 100143,
+"heroid_2": 100083,
+"heroid_3": 100027,
+"skill_id": 293034
+},
+{
+"title_id": 10014401,
+"title": "Herotitel_10014401",
+"heroid_1": 100144,
+"heroid_2": 100083,
+"heroid_3": 100027,
+"skill_id": 293027
+},
+{
+"title_id": 10014402,
+"title": "Herotitel_10014402",
+"heroid_1": 100144,
+"heroid_2": 100143,
+"heroid_3": 100027,
+"skill_id": 293028
+},
+{
+"title_id": 10014403,
+"title": "Herotitel_10014403",
+"heroid_1": 100144,
+"heroid_2": 100143,
+"heroid_3": 100083,
+"skill_id": 293031
+},
+{
+"title_id": 10014501,
+"title": "Herotitel_10014501",
+"heroid_1": 100145,
+"heroid_2": 100085,
+"heroid_3": 100079,
+"skill_id": 293017
+},
+{
+"title_id": 10014701,
+"title": "Herotitel_10014701",
+"heroid_1": 100147,
+"heroid_2": 100145,
+"heroid_3": 100079,
+"skill_id": 293016
+},
+{
+"title_id": 10014702,
+"title": "Herotitel_10014702",
+"heroid_1": 100147,
+"heroid_2": 100085,
+"heroid_3": 100079,
+"skill_id": 293019
+},
+{
+"title_id": 10014703,
+"title": "Herotitel_10014703",
+"heroid_1": 100147,
+"heroid_2": 100145,
+"heroid_3": 100085,
+"skill_id": 293023
+},
+{
+"title_id": 10014901,
+"title": "Herotitel_10014901",
+"heroid_1": 100149,
+"heroid_2": 100078,
+"heroid_3": 100024,
+"skill_id": 293014
+},
+{
+"title_id": 10015001,
+"title": "Herotitel_10015001",
+"heroid_1": 100150,
+"heroid_2": 100149,
+"heroid_3": 100078,
+"skill_id": 293012
+},
+{
+"title_id": 10015002,
+"title": "Herotitel_10015002",
+"heroid_1": 100150,
+"heroid_2": 100149,
+"heroid_3": 100024,
+"skill_id": 293013
+},
+{
+"title_id": 10015003,
+"title": "Herotitel_10015003",
+"heroid_1": 100150,
+"heroid_2": 100078,
+"heroid_3": 100024,
+"skill_id": 293015
+},
+{
+"title_id": 10015802,
+"title": "Herotitel_10015802",
+"heroid_1": 100158,
+"heroid_2": 100034,
+"heroid_3": 100031,
+"skill_id": 293066
+},
+{
+"title_id": 10015901,
+"title": "Herotitel_10015901",
+"heroid_1": 100159,
+"heroid_2": 100158,
+"heroid_3": 100156,
+"skill_id": 293077
+},
+{
+"title_id": 10016201,
+"title": "Herotitel_10016201",
+"heroid_1": 100162,
+"heroid_2": 100158,
+"heroid_3": 100156,
+"skill_id": 293072
+},
+{
+"title_id": 10016202,
+"title": "Herotitel_10016202",
+"heroid_1": 100162,
+"heroid_2": 100159,
+"heroid_3": 100156,
+"skill_id": 293074
+},
+{
+"title_id": 10016203,
+"title": "Herotitel_10016203",
+"heroid_1": 100162,
+"heroid_2": 100159,
+"heroid_3": 100158,
+"skill_id": 293075
+},
+{
+"title_id": 10016301,
+"title": "Herotitel_10016301",
+"heroid_1": 100163,
+"heroid_2": 100092,
+"heroid_3": 100031,
+"skill_id": 293080
+},
+{
+"title_id": 10016302,
+"title": "Herotitel_10016302",
+"heroid_1": 100163,
+"heroid_2": 100035,
+"heroid_3": 100031,
+"skill_id": 293081
+},
+{
+"title_id": 10016303,
+"title": "Herotitel_10016303",
+"heroid_1": 100163,
+"heroid_2": 100092,
+"heroid_3": 100035,
+"skill_id": 293083
+},
+{
+"title_id": 10016304,
+"title": "Herotitel_10016304",
+"heroid_1": 100163,
+"heroid_2": 100161,
+"heroid_3": 100092,
+"skill_id": 293088
+},
+{
+"title_id": 10018301,
+"title": "Herotitel_10018301",
+"heroid_1": 100183,
+"heroid_2": 100182,
+"heroid_3": 100181,
+"skill_id": 293095
+},
+{
+"title_id": 10018801,
+"title": "Herotitel_10018801",
+"heroid_1": 100188,
+"heroid_2": 100186,
+"heroid_3": 100185,
+"skill_id": 293165
+},
+{
+"title_id": 10020801,
+"title": "Herotitel_10020801",
+"heroid_1": 100208,
+"heroid_2": 100148,
+"heroid_3": 100025,
+"skill_id": 293037
+},
+{
+"title_id": 10021001,
+"title": "Herotitel_10021001",
+"heroid_1": 100210,
+"heroid_2": 100208,
+"heroid_3": 100148,
+"skill_id": 293036
+},
+{
+"title_id": 10021002,
+"title": "Herotitel_10021002",
+"heroid_1": 100210,
+"heroid_2": 100208,
+"heroid_3": 100025,
+"skill_id": 293038
+},
+{
+"title_id": 10021003,
+"title": "Herotitel_10021003",
+"heroid_1": 100210,
+"heroid_2": 100148,
+"heroid_3": 100025,
+"skill_id": 293039
+},
+{
+"title_id": 10027001,
+"title": "Herotitel_10027001",
+"heroid_1": 100270,
+"heroid_2": 100183,
+"heroid_3": 100182,
+"skill_id": 293092
+},
+{
+"title_id": 10027002,
+"title": "Herotitel_10027002",
+"heroid_1": 100270,
+"heroid_2": 100182,
+"heroid_3": 100181,
+"skill_id": 293093
+},
+{
+"title_id": 10027003,
+"title": "Herotitel_10027003",
+"heroid_1": 100270,
+"heroid_2": 100183,
+"heroid_3": 100181,
+"skill_id": 293094
+},
+{
+"title_id": 10028501,
+"title": "Herotitel_10028501",
+"heroid_1": 100285,
+"heroid_2": 100107,
+"heroid_3": 100104,
+"skill_id": 293168
+},
+{
+"title_id": 10033710,
+"title": "Herotitel_10033710",
+"heroid_1": 100337,
+"heroid_2": 100115,
+"heroid_3": 100109,
+"skill_id": 293324
+},
+{
+"title_id": 10033711,
+"title": "Herotitel_10033711",
+"heroid_1": 100337,
+"heroid_2": 100115,
+"heroid_3": 100050,
+"skill_id": 293325
+},
+{
+"title_id": 10033712,
+"title": "Herotitel_10033712",
+"heroid_1": 100337,
+"heroid_2": 100115,
+"heroid_3": 100003,
+"skill_id": 293326
+},
+{
+"title_id": 10033713,
+"title": "Herotitel_10033713",
+"heroid_1": 100337,
+"heroid_2": 100115,
+"heroid_3": 100055,
+"skill_id": 293327
+},
+{
+"title_id": 10033714,
+"title": "Herotitel_10033714",
+"heroid_1": 100337,
+"heroid_2": 100109,
+"heroid_3": 100050,
+"skill_id": 293328
+},
+{
+"title_id": 10033715,
+"title": "Herotitel_10033715",
+"heroid_1": 100337,
+"heroid_2": 100109,
+"heroid_3": 100003,
+"skill_id": 293329
+},
+{
+"title_id": 10033716,
+"title": "Herotitel_10033716",
+"heroid_1": 100337,
+"heroid_2": 100109,
+"heroid_3": 100055,
+"skill_id": 293330
+},
+{
+"title_id": 10033717,
+"title": "Herotitel_10033717",
+"heroid_1": 100337,
+"heroid_2": 100050,
+"heroid_3": 100003,
+"skill_id": 293331
+},
+{
+"title_id": 10033718,
+"title": "Herotitel_10033718",
+"heroid_1": 100337,
+"heroid_2": 100055,
+"heroid_3": 100050,
+"skill_id": 293332
+},
+{
+"title_id": 10033719,
+"title": "Herotitel_10033719",
+"heroid_1": 100337,
+"heroid_2": 100055,
+"heroid_3": 100003,
+"skill_id": 293333
+},
+{
+"title_id": 10039601,
+"title": "Herotitel_10039601",
+"heroid_1": 100396,
+"heroid_2": 100067,
+"heroid_3": 100017,
+"skill_id": 293040
+},
+{
+"title_id": 10039602,
+"title": "Herotitel_10039602",
+"heroid_1": 100396,
+"heroid_2": 100069,
+"heroid_3": 100067,
+"skill_id": 293041
+},
+{
+"title_id": 10039603,
+"title": "Herotitel_10039603",
+"heroid_1": 100396,
+"heroid_2": 100069,
+"heroid_3": 100017,
+"skill_id": 293042
+},
+{
+"title_id": 10039604,
+"title": "Herotitel_10039604",
+"heroid_1": 100396,
+"heroid_2": 100163,
+"heroid_3": 100149,
+"skill_id": 293169
+},
+{
+"title_id": 10041401,
+"title": "Herotitel_10041401",
+"heroid_1": 100414,
+"heroid_2": 100101,
+"heroid_3": 100001,
+"skill_id": 293001
+},
+{
+"title_id": 10041402,
+"title": "Herotitel_10041402",
+"heroid_1": 100414,
+"heroid_2": 100101,
+"heroid_3": 100037,
+"skill_id": 293003
+},
+{
+"title_id": 10042101,
+"title": "Herotitel_10042101",
+"heroid_1": 100421,
+"heroid_2": 100144,
+"heroid_3": 100027,
+"skill_id": 293026
+},
+{
+"title_id": 10042102,
+"title": "Herotitel_10042102",
+"heroid_1": 100421,
+"heroid_2": 100144,
+"heroid_3": 100083,
+"skill_id": 293029
+},
+{
+"title_id": 10042103,
+"title": "Herotitel_10042103",
+"heroid_1": 100421,
+"heroid_2": 100144,
+"heroid_3": 100143,
+"skill_id": 293030
+},
+{
+"title_id": 10042104,
+"title": "Herotitel_10042104",
+"heroid_1": 100421,
+"heroid_2": 100083,
+"heroid_3": 100027,
+"skill_id": 293032
+},
+{
+"title_id": 10042105,
+"title": "Herotitel_10042105",
+"heroid_1": 100421,
+"heroid_2": 100143,
+"heroid_3": 100027,
+"skill_id": 293033
+},
+{
+"title_id": 10042106,
+"title": "Herotitel_10042106",
+"heroid_1": 100421,
+"heroid_2": 100143,
+"heroid_3": 100083,
+"skill_id": 293035
+},
+{
+"title_id": 10043001,
+"title": "Herotitel_10043001",
+"heroid_1": 100430,
+"heroid_2": 100051,
+"heroid_3": 100008,
+"skill_id": 293096
+},
+{
+"title_id": 10043501,
+"title": "Herotitel_10043501",
+"heroid_1": 100435,
+"heroid_2": 100147,
+"heroid_3": 100079,
+"skill_id": 293020
+},
+{
+"title_id": 10043502,
+"title": "Herotitel_10043502",
+"heroid_1": 100435,
+"heroid_2": 100085,
+"heroid_3": 100079,
+"skill_id": 293022
+},
+{
+"title_id": 10043503,
+"title": "Herotitel_10043503",
+"heroid_1": 100435,
+"heroid_2": 100147,
+"heroid_3": 100085,
+"skill_id": 293025
+},
+{
+"title_id": 10043902,
+"title": "Herotitel_10043902",
+"heroid_1": 100439,
+"heroid_2": 100034,
+"heroid_3": 100031,
+"skill_id": 293067
+},
+{
+"title_id": 10043903,
+"title": "Herotitel_10043903",
+"heroid_1": 100439,
+"heroid_2": 100162,
+"heroid_3": 100156,
+"skill_id": 293073
+},
+{
+"title_id": 10043904,
+"title": "Herotitel_10043904",
+"heroid_1": 100439,
+"heroid_2": 100162,
+"heroid_3": 100159,
+"skill_id": 293076
+},
+{
+"title_id": 10043905,
+"title": "Herotitel_10043905",
+"heroid_1": 100439,
+"heroid_2": 100159,
+"heroid_3": 100156,
+"skill_id": 293078
+},
+{
+"title_id": 10044205,
+"title": "Herotitel_10044205",
+"heroid_1": 100442,
+"heroid_2": 100022,
+"heroid_3": 100021,
+"skill_id": 293048
+},
+{
+"title_id": 10044206,
+"title": "Herotitel_10044206",
+"heroid_1": 100442,
+"heroid_2": 100065,
+"heroid_3": 100022,
+"skill_id": 293049
+},
+{
+"title_id": 10044207,
+"title": "Herotitel_10044207",
+"heroid_1": 100442,
+"heroid_2": 100065,
+"heroid_3": 100021,
+"skill_id": 293050
+},
+{
+"title_id": 10044210,
+"title": "Herotitel_10044210",
+"heroid_1": 100442,
+"heroid_2": 100158,
+"heroid_3": 100134,
+"skill_id": 293286
+},
+{
+"title_id": 10044211,
+"title": "Herotitel_10044211",
+"heroid_1": 100442,
+"heroid_2": 100439,
+"heroid_3": 100134,
+"skill_id": 293287
+},
+{
+"title_id": 10049401,
+"title": "Herotitel_10049401",
+"heroid_1": 100494,
+"heroid_2": 100489,
+"heroid_3": 100488,
+"skill_id": 293360
+},
+{
+"title_id": 10052001,
+"title": "Herotitel_10052001",
+"heroid_1": 100520,
+"heroid_2": 100489,
+"heroid_3": 100488,
+"skill_id": 293359
+},
+{
+"title_id": 10052002,
+"title": "Herotitel_10052002",
+"heroid_1": 100520,
+"heroid_2": 100494,
+"heroid_3": 100488,
+"skill_id": 293361
+},
+{
+"title_id": 10052003,
+"title": "Herotitel_10052003",
+"heroid_1": 100520,
+"heroid_2": 100494,
+"heroid_3": 100489,
+"skill_id": 293362
+}
+]

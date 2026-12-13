@@ -1,0 +1,213 @@
+[gd_scene load_steps=61 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_03.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/screen_out.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_notice.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/mail.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/report.png" id="t15"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 12
+texture_margin_top = 11
+texture_margin_right = 4
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 12
+texture_margin_top = 11
+texture_margin_right = 4
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t2")
+texture_margin_left = 12
+texture_margin_top = 11
+texture_margin_right = 4
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t2")
+texture_margin_left = 11
+texture_margin_top = 21
+texture_margin_right = 6
+texture_margin_bottom = 8
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t4")
+texture_margin_left = 11
+texture_margin_top = 21
+texture_margin_right = 6
+texture_margin_bottom = 8
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t2")
+texture_margin_left = 11
+texture_margin_top = 21
+texture_margin_right = 6
+texture_margin_bottom = 8
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t2")
+texture_margin_left = 12
+texture_margin_top = 21
+texture_margin_right = 4
+texture_margin_bottom = 8
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t4")
+texture_margin_left = 12
+texture_margin_top = 21
+texture_margin_right = 4
+texture_margin_bottom = 8
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t2")
+texture_margin_left = 12
+texture_margin_top = 21
+texture_margin_right = 4
+texture_margin_bottom = 8
+
+[node name="RemindLeftBar" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 210.0
+offset_bottom = 197.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -3.0
+offset_right = 210.0
+offset_bottom = 197.0
+[node name="panel_touch_3" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 141.0
+offset_right = 99.0
+offset_bottom = 209.0
+[node name="btn_3" type="Button" parent="panel/panel_touch_3"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 72.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+[node name="icon_3" type="TextureRect" parent="panel/panel_touch_3/btn_3"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 12.0
+offset_right = 47.0
+offset_bottom = 42.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="bg_img_3" type="TextureRect" parent="panel/panel_touch_3/btn_3"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = -7.0
+offset_right = 73.0
+offset_bottom = 25.0
+scale = Vector2(0.8000, 0.8000)
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="num_txt_3" type="Label" parent="panel/panel_touch_3/btn_3"]
+layout_mode = 0
+offset_left = 52.5
+offset_top = -2.0
+offset_right = 59.5
+offset_bottom = 20.0
+text = "1"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_touch_2" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 73.0
+offset_right = 99.0
+offset_bottom = 141.0
+[node name="btn_2" type="Button" parent="panel/panel_touch_2"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 72.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_9")
+theme_override_styles/disabled = SubResource("SB_10")
+[node name="icon_2" type="TextureRect" parent="panel/panel_touch_2/btn_2"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 50.0
+offset_bottom = 40.0
+texture = ExtResource("t11")
+expand_mode = 1
+stretch_mode = 0
+[node name="bg_img_2" type="TextureRect" parent="panel/panel_touch_2/btn_2"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = -7.0
+offset_right = 73.0
+offset_bottom = 25.0
+scale = Vector2(0.8000, 0.8000)
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="num_txt_2" type="Label" parent="panel/panel_touch_2/btn_2"]
+layout_mode = 0
+offset_left = 46.5
+offset_top = -2.0
+offset_right = 65.5
+offset_bottom = 20.0
+text = "99"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_touch_1" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 5.0
+offset_right = 99.0
+offset_bottom = 73.0
+[node name="btn_1" type="Button" parent="panel/panel_touch_1"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 72.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("SB_12")
+theme_override_styles/pressed = SubResource("SB_13")
+theme_override_styles/disabled = SubResource("SB_14")
+[node name="bg_img_1" type="TextureRect" parent="panel/panel_touch_1/btn_1"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = -7.0
+offset_right = 73.0
+offset_bottom = 25.0
+scale = Vector2(0.8000, 0.8000)
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_1" type="TextureRect" parent="panel/panel_touch_1/btn_1"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 10.0
+offset_right = 51.0
+offset_bottom = 44.0
+texture = ExtResource("t15")
+expand_mode = 1
+stretch_mode = 0
+[node name="num_txt_1" type="Label" parent="panel/panel_touch_1/btn_1"]
+layout_mode = 0
+offset_left = 42.5
+offset_top = -1.0
+offset_right = 69.5
+offset_bottom = 21.0
+text = "390"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

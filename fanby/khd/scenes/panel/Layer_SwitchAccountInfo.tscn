@@ -1,0 +1,558 @@
+[gd_scene load_steps=248 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_frame.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_facebook.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_buttonbg_orange.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_buttonbg_orange_select.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_gongyonganniu_04.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_gongyonganniu_04_select.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_gongyonganniu_02.png" id="t19"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_gongyonganniu_02_select.png" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_gamecenter.png" id="t23"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_googleplay.png" id="t33"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_vk.png" id="t43"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_17"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_18"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_20"]
+texture = ExtResource("t21")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_22"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_24"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_25"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_26"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_27"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_28"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_29"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_30"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_31"]
+texture = ExtResource("t21")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_32"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_34"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_35"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_36"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_37"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_38"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_39"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_40"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_41"]
+texture = ExtResource("t21")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_42"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_44"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_45"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_46"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_47"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_48"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_49"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_50"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_51"]
+texture = ExtResource("t21")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_52"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="SwitchAccountInfo" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 210.0
+offset_right = 550.0
+offset_bottom = 750.0
+texture = ExtResource("t1")
+patch_margin_left = 15
+patch_margin_top = 71
+patch_margin_right = 6
+patch_margin_bottom = 1
+[node name="lblDesc" type="Label" parent="."]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 313.5
+offset_right = 508.0
+offset_bottom = 374.5
+text = "Binding with Facebook or Game center can protect your game ..."
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.7255, 0.5059, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBgHeader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 211.0
+offset_right = 620.0
+offset_bottom = 263.0
+[node name="lblTitle" type="Label" parent="imgBgHeader"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 14.0
+offset_right = 345.0
+offset_bottom = 50.0
+text = "ACCOUNT"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnClose" type="Button" parent="."]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 210.7
+offset_right = 548.0
+offset_bottom = 268.7
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="panelFacebook" type="Control" parent="."]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 460.0
+offset_right = 535.0
+offset_bottom = 550.0
+[node name="Image_6" type="TextureRect" parent="panelFacebook"]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 16.0
+offset_right = 133.0
+offset_bottom = 70.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTitle" type="Label" parent="panelFacebook"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 25.5
+offset_right = 143.0
+offset_bottom = 64.5
+text = "FACEBOOK"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnBind" type="Button" parent="panelFacebook"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_10")
+theme_override_styles/disabled = SubResource("SB_12")
+text = "BIND"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnUnbind" type="Button" parent="panelFacebook"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_13")
+theme_override_styles/pressed = SubResource("SB_15")
+theme_override_styles/disabled = SubResource("SB_17")
+text = "UNBIND"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnSwitch" type="Button" parent="panelFacebook"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_18")
+theme_override_styles/pressed = SubResource("SB_20")
+theme_override_styles/disabled = SubResource("SB_22")
+text = "SWITCH"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="panelGameCenter" type="Control" parent="."]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 561.0
+offset_right = 535.0
+offset_bottom = 651.0
+[node name="Image_7" type="TextureRect" parent="panelGameCenter"]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 16.0
+offset_right = 133.0
+offset_bottom = 70.0
+texture = ExtResource("t23")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTitle" type="Label" parent="panelGameCenter"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 25.5
+offset_right = 181.0
+offset_bottom = 64.5
+text = "GAME CENTER"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnBind" type="Button" parent="panelGameCenter"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_24")
+theme_override_styles/pressed = SubResource("SB_25")
+theme_override_styles/disabled = SubResource("SB_26")
+text = "BIND"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnUnbind" type="Button" parent="panelGameCenter"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_27")
+theme_override_styles/pressed = SubResource("SB_28")
+theme_override_styles/disabled = SubResource("SB_29")
+text = "UNBIND"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnSwitch" type="Button" parent="panelGameCenter"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_30")
+theme_override_styles/pressed = SubResource("SB_31")
+theme_override_styles/disabled = SubResource("SB_32")
+text = "SWITCH"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="panelGooglePlay" type="Control" parent="."]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 561.0
+offset_right = 535.0
+offset_bottom = 651.0
+[node name="imgGooglePlay" type="TextureRect" parent="panelGooglePlay"]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 16.0
+offset_right = 133.0
+offset_bottom = 70.0
+texture = ExtResource("t33")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTitle" type="Label" parent="panelGooglePlay"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 25.5
+offset_right = 181.0
+offset_bottom = 64.5
+text = "GAME CENTER"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnBind" type="Button" parent="panelGooglePlay"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_34")
+theme_override_styles/pressed = SubResource("SB_35")
+theme_override_styles/disabled = SubResource("SB_36")
+text = "BIND"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnUnbind" type="Button" parent="panelGooglePlay"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_37")
+theme_override_styles/pressed = SubResource("SB_38")
+theme_override_styles/disabled = SubResource("SB_39")
+text = "UNBIND"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnSwitch" type="Button" parent="panelGooglePlay"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_40")
+theme_override_styles/pressed = SubResource("SB_41")
+theme_override_styles/disabled = SubResource("SB_42")
+text = "SWITCH"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="panelVk" type="Control" parent="."]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 647.0
+offset_right = 535.0
+offset_bottom = 737.0
+[node name="imgVk" type="TextureRect" parent="panelVk"]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 16.0
+offset_right = 133.0
+offset_bottom = 70.0
+texture = ExtResource("t43")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTitle" type="Label" parent="panelVk"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 25.5
+offset_right = 61.0
+offset_bottom = 64.5
+text = "VK"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnBind" type="Button" parent="panelVk"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_44")
+theme_override_styles/pressed = SubResource("SB_45")
+theme_override_styles/disabled = SubResource("SB_46")
+text = "BIND"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnUnbind" type="Button" parent="panelVk"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_47")
+theme_override_styles/pressed = SubResource("SB_48")
+theme_override_styles/disabled = SubResource("SB_49")
+text = "UNBIND"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnSwitch" type="Button" parent="panelVk"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 16.0
+offset_right = 353.0
+offset_bottom = 74.0
+theme_override_styles/normal = SubResource("SB_50")
+theme_override_styles/pressed = SubResource("SB_51")
+theme_override_styles/disabled = SubResource("SB_52")
+text = "SWITCH"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

@@ -1,0 +1,480 @@
+[gd_scene load_steps=72 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02_select.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02_gray.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_diamond.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_BlackMarket_01.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_BlackMarket_02.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_Corner_01.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_01.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_wood.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_food.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_iron.png" id="t19"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_stone.png" id="t20"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_honor.png" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_03.png" id="t23"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/yuanbao_chongzhi.png" id="t26"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t13")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t13")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t13")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_22"]
+texture = ExtResource("t23")
+texture_margin_left = 13
+texture_margin_top = 11
+texture_margin_right = 2
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_24"]
+texture = ExtResource("t23")
+texture_margin_left = 13
+texture_margin_top = 11
+texture_margin_right = 2
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_25"]
+texture = ExtResource("t23")
+texture_margin_left = 13
+texture_margin_top = 11
+texture_margin_right = 2
+texture_margin_bottom = 28
+
+[node name="InternalAffairBlackMarket" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1013.0
+[node name="panel_content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 72.0
+offset_right = 635.0
+offset_bottom = 660.0
+[node name="panel_cell" type="Control" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 75.0
+offset_right = 635.0
+offset_bottom = 271.0
+[node name="btn_instant" type="Button" parent="."]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 795.0
+offset_right = 442.0
+offset_bottom = 863.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+[node name="Image_2" type="NinePatchRect" parent="btn_instant"]
+layout_mode = 0
+offset_left = 63.0
+offset_top = -50.0
+offset_right = 181.0
+offset_bottom = -10.0
+texture = ExtResource("t7")
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="img" type="TextureRect" parent="btn_instant"]
+layout_mode = 0
+offset_left = 88.7
+offset_top = -42.5
+offset_right = 115.7
+offset_bottom = -17.5
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_cost" type="Label" parent="btn_instant"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = -44.0
+offset_right = 154.0
+offset_bottom = -16.0
+text = "20"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_title" type="Label" parent="btn_instant"]
+layout_mode = 0
+offset_left = 72.5
+offset_top = 15.5
+offset_right = 171.5
+offset_bottom = 54.5
+text = "REFRESH"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_item" type="Control" parent="."]
+layout_mode = 0
+offset_left = 5.4
+offset_top = 76.0
+offset_right = 320.4
+offset_bottom = 272.0
+[node name="Image_23" type="NinePatchRect" parent="panel_item"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 4.0
+offset_right = 314.0
+offset_bottom = 192.0
+texture = ExtResource("t9")
+patch_margin_left = 20
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_light" type="NinePatchRect" parent="panel_item"]
+layout_mode = 0
+offset_left = 13.6
+offset_top = 3.2
+offset_right = 314.6
+offset_bottom = 193.2
+texture = ExtResource("t10")
+patch_margin_left = 20
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_mark" type="NinePatchRect" parent="panel_item"]
+layout_mode = 0
+offset_left = 25.5
+offset_top = 98.3
+offset_right = 114.5
+offset_bottom = 129.3
+texture = ExtResource("t11")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lblNotify" type="Label" parent="panel_item/img_mark"]
+layout_mode = 0
+offset_left = 25.5
+offset_top = 3.0
+offset_right = 58.5
+offset_bottom = 31.0
+text = "HOT"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTitle" type="Label" parent="panel_item"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 21.5
+offset_right = 280.0
+offset_bottom = 54.5
+text = "HERO CARD PACK"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="scrollView" type="ScrollContainer" parent="panel_item"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 53.0
+offset_right = 287.0
+offset_bottom = 109.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="panel_item/scrollView"]
+layout_mode = 2
+custom_minimum_size = Vector2(170.0, 56.0)
+[node name="lbl_tips" type="Label" parent="panel_item"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 53.0
+offset_right = 288.0
+offset_bottom = 109.0
+text = "Star-3 Human\nGeneral Hero Pack"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_purchase" type="Button" parent="panel_item"]
+layout_mode = 0
+offset_left = 61.8
+offset_top = 120.3
+offset_right = 264.8
+offset_bottom = 170.3
+theme_override_styles/normal = SubResource("SB_12")
+theme_override_styles/pressed = SubResource("SB_14")
+theme_override_styles/disabled = SubResource("SB_15")
+[node name="img" type="TextureRect" parent="panel_item/btn_purchase"]
+layout_mode = 0
+offset_left = 42.9
+offset_top = 10.1
+offset_right = 83.9
+offset_bottom = 40.1
+texture = ExtResource("t16")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_cost" type="Label" parent="panel_item/btn_purchase"]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 6.5
+offset_right = 154.0
+offset_bottom = 45.5
+text = "1500"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_bought" type="Label" parent="panel_item"]
+layout_mode = 0
+offset_left = 97.3
+offset_top = 122.6
+offset_right = 229.3
+offset_bottom = 166.6
+text = "PURCHASE"
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_resource" type="Control" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 660.0
+offset_right = 617.0
+offset_bottom = 704.0
+[node name="img_bg" type="NinePatchRect" parent="panel_resource"]
+layout_mode = 0
+offset_left = 3.4
+offset_top = 2.6
+offset_right = 595.4
+offset_bottom = 42.6
+modulate = Color(1, 1, 1, 0.3059)
+texture = ExtResource("t7")
+patch_margin_left = 14
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="spr_wood" type="TextureRect" parent="panel_resource"]
+layout_mode = 0
+offset_left = 24.8
+offset_top = 11.0
+offset_right = 50.8
+offset_bottom = 41.0
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_food" type="TextureRect" parent="panel_resource"]
+layout_mode = 0
+offset_left = 368.5
+offset_top = 11.7
+offset_right = 392.5
+offset_bottom = 39.7
+texture = ExtResource("t18")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_iron" type="TextureRect" parent="panel_resource"]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 13.0
+offset_right = 279.0
+offset_bottom = 38.0
+texture = ExtResource("t19")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_stone" type="TextureRect" parent="panel_resource"]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 10.3
+offset_right = 162.0
+offset_bottom = 36.3
+texture = ExtResource("t20")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_honor" type="TextureRect" parent="panel_resource"]
+layout_mode = 0
+offset_left = 484.5
+offset_top = 9.8
+offset_right = 508.5
+offset_bottom = 38.8
+texture = ExtResource("t21")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_value_1" type="Label" parent="panel_resource"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 10.0
+offset_right = 104.0
+offset_bottom = 38.0
+text = "52000"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_value_2" type="Label" parent="panel_resource"]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 10.0
+offset_right = 209.0
+offset_bottom = 38.0
+text = "11150"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_value_3" type="Label" parent="panel_resource"]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 10.0
+offset_right = 324.0
+offset_bottom = 38.0
+text = "11150"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_value_4" type="Label" parent="panel_resource"]
+layout_mode = 0
+offset_left = 402.0
+offset_top = 10.0
+offset_right = 442.0
+offset_bottom = 38.0
+text = "11150"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_value_5" type="Label" parent="panel_resource"]
+layout_mode = 0
+offset_left = 514.0
+offset_top = 10.0
+offset_right = 554.0
+offset_bottom = 38.0
+text = "11150"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="nodePos" type="Control" parent="."]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 893.0
+offset_right = 320.0
+offset_bottom = 893.0
+[node name="panel_currency_status" type="Control" parent="."]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 18.0
+offset_right = 632.0
+offset_bottom = 69.0
+[node name="img_bg_0" type="NinePatchRect" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 113.0
+offset_top = 7.2
+offset_right = 359.0
+offset_bottom = 48.0
+texture = ExtResource("t7")
+patch_margin_left = 14
+patch_margin_top = 19
+patch_margin_right = 1
+patch_margin_bottom = 2
+[node name="icon_diamond" type="TextureRect" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 248.5
+offset_top = 13.0
+offset_right = 283.5
+offset_bottom = 43.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_money" type="TextureRect" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 121.5
+offset_top = 12.0
+offset_right = 162.5
+offset_bottom = 42.0
+texture = ExtResource("t16")
+expand_mode = 1
+stretch_mode = 0
+[node name="btn_plus" type="Button" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 357.0
+offset_top = 3.0
+offset_right = 411.0
+offset_bottom = 53.0
+theme_override_styles/normal = SubResource("SB_22")
+theme_override_styles/pressed = SubResource("SB_24")
+theme_override_styles/disabled = SubResource("SB_25")
+[node name="Image_4" type="TextureRect" parent="panel_currency_status/btn_plus"]
+layout_mode = 0
+offset_left = 9.8
+offset_top = 7.3
+offset_right = 45.8
+offset_bottom = 43.3
+texture = ExtResource("t26")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_money" type="Label" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 15.0
+offset_right = 209.0
+offset_bottom = 43.0
+text = "2000"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_diamond" type="Label" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 283.0
+offset_top = 16.0
+offset_right = 345.0
+offset_bottom = 44.0
+text = "200000"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

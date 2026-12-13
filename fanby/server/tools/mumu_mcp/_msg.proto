@@ -1,0 +1,424 @@
+syntax = "proto2";
+
+package Msg;
+
+message GuildOverviewInfo {
+	optional bool 		guildExist = 1;
+	optional string 	leaderName = 2;
+	optional bool 		isTraineeUser = 3;
+	optional uint32 	npcCityCount = 4;
+	optional int32 		guildId = 5;
+	optional string 	guildName = 6;
+	optional uint32 	leaderId = 7;
+	optional uint32 	viceLeaderId = 8;
+	optional bool 		applyState = 9;
+	optional string 	guildNotice = 10;
+	optional uint32 	guildLevel = 11;
+	optional uint32 	guildExp = 12;
+	optional uint32 	totalMember = 13;
+	optional uint32 	region = 14;
+	optional uint32 	power = 15;
+	optional uint32 	demiseEndTime = 16;
+	optional uint32 	demiseTargetUid = 17;
+	optional uint32 	woodNpcAdd = 18;
+	optional uint32 	ironNpcAdd = 19;
+	optional uint32 	stoneNpcAdd = 20;
+	optional uint32 	foodNpcAdd = 21;
+	optional string		language = 22;
+	optional string		leaderCountry = 23;
+}
+
+message GuildMemberInfo {
+	optional uint32 	userId = 1;
+	optional string 	userName = 2;
+	optional uint32 	donate = 3;
+	optional uint32 	position = 4;
+	optional bool 		isDemise = 5;
+	optional bool 		isAffiliated = 6;
+	optional uint32 	wid = 7;
+	optional uint32 	donateWeekly = 8;
+	optional uint32 	valMight = 9;
+	optional uint32 	officialWid = 10;
+	optional uint32 	valHonor = 11;
+	optional uint32 	userGuildGroupId = 12;
+	optional string 	userGuildGroupName = 13;
+	optional string		country = 14;
+}
+
+message GuildMemberList {
+	repeated GuildMemberInfo guildMemberInfos = 1;
+}
+
+message GuildApplicationInfo {
+	optional uint32 userGuid = 1;
+	optional uint32 applicationTime = 2;
+	optional string userName = 3;
+	optional uint32 valPower = 4;
+	optional uint32 regionId = 5; 
+	optional bool   isNew = 6;
+	optional string country = 7;
+}
+
+message GuildApplicationList {
+	repeated GuildApplicationInfo guildApplicationList = 1;
+}
+
+message GuildNearbyPlayerInfo {
+	optional uint32 userGuid = 1;
+	optional string userName = 2;
+	optional uint32 valPower = 3;
+	optional uint32 regionId = 4;
+	optional uint32 distance = 5;
+	optional bool alreadyInvite = 6;
+	optional string country = 7;
+}
+
+message GuildNearbyPlayerList {
+	repeated GuildNearbyPlayerInfo guildNearbyPlayerInfos = 1;
+}
+
+message GuildNearbyGuildInfo {
+	optional int32 guildId = 1;
+	optional string guildName = 2;
+	optional uint32 guildLevel = 3;
+	optional uint32 guildMemberCount = 4;
+	optional uint32 guildRegionId = 5;
+	optional uint32 distance = 6;
+	optional bool applyed = 7;
+	optional string language = 8;
+}
+
+message GuildNearbyGuildList {
+	repeated GuildNearbyGuildInfo guildNearbyGuildInfos = 1;
+}
+
+message GuildNpcCityInfo {
+	optional string cityName = 1;
+	optional int32 cityType = 2;
+	optional int32 cityRegion = 3;
+	optional int32 cityWid = 4;
+}
+
+message GuildNpcCityList {
+	repeated GuildNpcCityInfo guildNpcCityInfos = 1;
+}
+
+message BattleReportInfo {
+	optional uint32 ambush = 1;
+	optional string attackAdvance = 2;
+	optional string attackArmyGroup = 3;
+	optional uint32 attackBaseHeroId = 4;
+	optional uint32 attackBaseLevel = 5;
+	optional string attackHeroType = 6;
+	optional int32 attackHp = 7;
+	optional string attackName = 8;
+	optional string attackGuildName = 9;
+	optional int32 attackGuildId = 10;
+	optional int32 attackerBandit = 11;
+	optional int32 battleId = 12;
+	optional string defendAdvance = 13;
+	optional string defendArmyGroup = 14;
+	optional uint32 defendBaseHeroId = 15;
+	optional uint32 defendBaseLevel = 16;
+	optional string defendHeroType = 17;
+	optional int32 defendHp = 18;
+	optional string defendName = 19;
+	optional string defendGuildName = 20;
+	optional int32 defendGuildId = 21;
+	optional int32 defenderBandit = 22;
+	optional int32 npc = 23;
+	optional int32 pressAttack = 24;
+	optional int32 result = 25;
+	optional uint32 time = 26;
+	optional int32 wid = 27;
+	optional string widName = 28;
+	optional int32 bandit = 29;
+}
+
+message BattleReportProfileList {
+	repeated BattleReportInfo battleReportInfos = 1;
+}
+
+message BattleReportDetailInfo {
+	optional int32 battleId = 1;
+	optional string report = 2;
+}
+
+// Attr
+message AttrArmy {
+	optional uint32 alertDeceaseRate = 1;
+	optional int32 armyGroupId = 2;
+	optional int32 armyGroupState = 3;
+	optional int32 armyId = 4;
+	optional int32 baseHeroUid = 5;
+	optional int32 middleHeroUid = 6;
+	optional int32 frontHeroUid = 7;
+	optional int32 beginTime = 8;
+	optional int32 centerWid = 9;
+	optional int32 endTime = 10;
+	optional int32 finalWid = 11;
+	optional int32 joinId = 12;
+	optional int32 redifCount = 13;
+	optional int32 redifRes = 14;
+	optional int32 resideTime = 15;
+	optional int32 resideWid = 16;
+	optional int32 armySpeed = 17;
+	optional int32 armyState = 18;
+	optional int32 targetType = 19;
+	optional int32 targetWid = 20;
+	optional int32 userid = 21;
+	optional int32 trainingCompleted = 22;
+	optional int32 trainingCount = 23;
+}
+
+message AttrArmyList {
+	repeated AttrArmy attrArmys = 1;
+}
+
+message AttrHero {
+	optional int32 heroUid = 1;
+	optional int32 heroId = 2;
+	optional int32 advanceNum = 3;
+	optional int32 armyId = 4;
+	optional int32 attackAdd = 5;
+	optional int32 awakeState = 6;
+	optional uint32 cleanPointTime = 7;
+	optional int32 defenceAdd = 8;
+	optional int32 destroyAdd = 9;
+	optional int32 energy = 10;
+	optional int32 energyAdd = 11;
+	optional int32 energyTime = 12;
+	optional int32 exp = 13;
+	optional int32 heroType = 14;
+	optional string heroTypeAvailable = 15;
+	optional int32 heroTypeEffect = 16;
+	optional int32 heroHp = 17;
+	optional int32 hpAdding = 18;
+	optional int32 hpEndTime = 19;
+	optional int32 hurtEndTime = 20;
+	optional int32 intelAdd = 21;
+	optional int32 level = 22;
+	optional int32 lockState = 23;
+	optional int32 pointLeft = 24;
+	optional int32 recruitPlace = 25;
+	optional int32 secondSkillEffect = 26;
+	optional string skill = 27;
+	optional int32 speedAdd = 28;
+	optional int32 state = 29;
+	optional int32 userId = 30;
+	optional int32 woundedSoldier = 31;
+}
+
+message AttrHeroList {
+	repeated AttrHero attrHeroes = 1;
+}
+
+message BlackListMember {
+	optional int32 userId = 1;
+	optional string userName = 2;
+}
+
+message BlackListMemberList {
+	repeated BlackListMember blackListMembers = 1;
+}
+
+message AttrUser {
+	optional int32 affiliatedGuildId = 1;
+	optional string affiliatedGuildName = 2;
+	optional int32 branchCityCount = 3;
+	optional int32 mainCityLevel = 4;
+	optional int32 cityWid = 5;
+	optional int32 fortCount = 6;
+	optional uint32 moveCityTime = 7;
+	optional int32 rebelCur = 8;
+	optional int32 rebelTotal = 9;
+	optional int32 diamondCur = 10;
+	optional int32 newbieGuide = 11;
+	optional int32 landCount = 12;
+	optional int32 power = 13;
+	optional int32 renownAdd = 14;
+	optional int32 renownCur = 15;
+	optional int32 renownMax = 16;
+	optional int32 renownTime = 17;
+	optional int32 guildId = 18;
+	optional string guildName = 19;
+	optional BlackListMemberList blackListMemberList = 20; 
+	optional int32 trampTime = 21;
+	optional int32 lastWorldChatTime = 22;
+	optional uint32 freeWorldChat = 23;
+	optional uint32 chargeMoney = 24;
+	optional uint32 moonCardTime = 25;
+	optional uint32 moonCardEndTime = 26;
+	optional int32 regTime = 27;
+	optional string country = 28;
+	optional uint32 buildQueueMax = 29;
+	optional uint32 nextJoinTime = 30;
+	optional string introduction = 31;
+	optional string helpId = 32;
+	optional int32 userId = 33;
+	optional string name = 34;
+	optional uint32 bandit = 35;
+	optional uint32 firstCard = 36;
+	optional string language = 37;
+	optional int32 renameCount = 38;
+	optional string chatChannelReaded = 39;
+	optional int32 countryChangeCount = 40;
+}
+
+message AttrUserList {
+	repeated AttrUser attrUsers = 1;
+}
+
+message AttrUserRes {
+	optional int32 expAdd = 1;
+	optional int32 foodAdd = 2;
+	optional int32 foodBuildAdd = 3;
+	optional int32 foodCost = 4;
+	optional int32 foodCur = 5;
+	optional int32 foodFieldAdd = 6;
+	optional int32 foodMax = 7;
+	optional int32 foodNpcAdd = 8;
+	optional int32 foodTime = 9;
+	optional int32 foodGuildAdd = 10;
+	optional int32 ironAdd = 11;
+	optional int32 ironBuildAdd = 12;
+	optional int32 ironCost = 13;
+	optional int32 ironCur = 14;
+	optional int32 ironFieldAdd = 15;
+	optional int32 ironMax = 16;
+	optional int32 ironNpcAdd = 17;
+	optional int32 ironTime = 18;
+	optional int32 ironGuildAdd = 19;
+	optional int32 loginMoney = 20;
+	optional int32 loginMoneyBuildAdd = 21;
+	optional int32 loginMoneyFieldAdd = 22;
+	optional int32 loginMoneyNpcAdd = 23;
+	optional int32 userId = 24;
+	optional int32 moneyCur = 25;
+	optional int32 skillValueCur = 26;
+	optional int32 stoneAdd = 27;
+	optional int32 stoneBuildAdd = 28;
+	optional int32 stoneCost = 29;
+	optional int32 stoneCur = 30;
+	optional int32 stoneFieldAdd = 31;
+	optional int32 stoneMax = 32;
+	optional int32 stoneNpcAdd = 33;
+	optional int32 stoneTime = 34;
+	optional int32 stoneGuildAdd = 35;
+	optional int32 woodAdd = 36;
+	optional int32 woodBuildAdd = 37;
+	optional int32 woodCost = 38;
+	optional int32 woodCur = 39;
+	optional int32 woodFieldAdd = 40;
+	optional int32 woodMax = 41;
+	optional int32 woodNpcAdd = 42;
+	optional int32 woodTime = 43;
+	optional int32 woodGuildAdd = 44;
+	optional int32 wuXun = 45;
+	optional int32 wuXunZeroTime = 46;
+}
+
+message AttrUserResList {
+	repeated AttrUserRes attrUserReses = 1;
+}
+
+message AttrUserSkill {
+	optional string learedHero = 1;
+	optional int32 learedNum = 2;
+	optional int32 skillIdU = 3;
+	optional int32 researchProgress = 4;
+	optional int32 researchNum = 5;
+	optional int32 skillId = 6;
+	optional int32 skillType = 7;
+	optional int32 userId = 8;
+}
+
+message AttrUserSkillList {
+	repeated AttrUserSkill attrUserSkills = 1;
+}
+
+message ContactsMember {
+	optional int32 userId = 1;
+	optional string userName = 2;
+}
+
+message ContactsMemberList {
+	repeated ContactsMember contactsMembers = 1;
+}
+
+message AffiliatedInfo {
+	optional string guildName = 1;
+	optional string userName = 2;
+	optional uint32 affiliatedTime = 3;
+}
+
+message ChatGroupInfo {
+	optional int32 channelId = 1;
+	optional string channelName = 2;
+	optional uint32 createTime = 3;
+	optional string userName = 4;
+	optional int32 userId = 5;
+	optional int32 groupType = 6;
+	optional int32 subType = 7;
+	optional int32 memberCount = 8;
+	optional int32 targetUserId = 9;
+}
+
+message ChatGroupInfoList {
+	repeated ChatGroupInfo chatGroupInfos = 1;
+}
+
+message AttrUserStuff {
+	optional int32 userId = 1;
+	optional uint32 resetHeroTime = 2;
+	optional ContactsMemberList contacts = 3;
+	optional string progressRewardState = 4;
+	optional bool protectedPopup = 5;
+	optional string notifySet = 6;
+	optional uint32 lastWorldChatTime = 7;
+	optional uint32 lastRegionChatTime = 8;
+	optional string goodsBought = 9;
+	optional AffiliatedInfo affiliatedInfo = 10;
+	optional ChatGroupInfoList chatGroupInfos = 11;
+}
+
+message AttrUserStuffList {
+	repeated AttrUserStuff attrUserStuffs = 1;
+}
+
+message PlayerAttr {
+	optional AttrArmyList attrArmyList = 1;
+	optional AttrHeroList attrHeroList = 2;
+	optional AttrUserList attrUserList = 3;
+	optional AttrUserResList attrUserResList = 4;
+	optional AttrUserSkillList attrUserSkillList = 5;
+	optional AttrUserStuffList attrUserStuffList = 6;
+}
+
+message Login {
+	optional uint32 userGuid = 1;
+	optional uint32 serverTime = 2;
+	optional PlayerAttr playerAttr = 3;
+	optional bool 	regionState = 4;
+}
+
+message Create {
+	optional bool result = 1;
+	optional PlayerAttr playerAttr = 2;
+}
+
+message AttrUpdate {
+	required string attrName = 1;
+	optional uint32 attrUpdateType = 2;
+	optional uint32 attrId = 3; // used by remove
+	optional AttrArmy attrArmy = 4;
+	optional AttrHero attrHero = 5;
+	optional AttrUser attrUser = 6;
+	optional AttrUserRes attrUserRes = 7;
+	optional AttrUserSkill attrUserSkill = 8;
+	optional AttrUserStuff attrUserStuff = 9;
+}
+
+message AttrUpdateList {
+	repeated AttrUpdate attrUpdates = 1;
+}

@@ -1,0 +1,86 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_20.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t6"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="ChatBlackList" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 783.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 604.0
+offset_bottom = 783.0
+texture = ExtResource("t1")
+patch_margin_left = 23
+patch_margin_top = 71
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="imgTitle" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 3.0
+offset_right = 600.0
+offset_bottom = 55.0
+[node name="lblTitle" type="Label" parent="imgTitle"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 8.0
+offset_right = 354.0
+offset_bottom = 44.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBg2" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 86.0
+offset_right = 584.0
+offset_bottom = 752.0
+texture = ExtResource("t2")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="btn_close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 519.0
+offset_top = 1.0
+offset_right = 577.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")
+[node name="panel_scroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 85.0
+offset_right = 584.0
+offset_bottom = 751.0

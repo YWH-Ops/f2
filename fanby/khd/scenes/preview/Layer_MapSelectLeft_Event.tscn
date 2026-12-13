@@ -1,0 +1,234 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_046.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_land_select/Defender_Icon_1.png" id="t3"]
+
+[node name="MapSelectLeft_Event" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 400.0
+offset_bottom = 358.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 372.0
+offset_bottom = 358.0
+[node name="Image_2" type="NinePatchRect" parent="panel"]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -17.0
+offset_right = 405.0
+offset_bottom = 351.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="panel_title" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 400.0
+offset_bottom = 31.0
+[node name="lbl_title" type="Label" parent="panel/panel_title"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = -0.5
+offset_right = 171.0
+offset_bottom = 32.5
+text = "SPECIAL EVENTS"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9176, 0.7843, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_event" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 39.0
+offset_right = 384.0
+offset_bottom = 165.0
+
+[node name="PH" type="ColorRect" parent="panel/img_event"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="panel/img_event"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "field_event_detail_card.jpg | Normal"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="panel_time" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 174.0
+offset_right = 400.0
+offset_bottom = 204.0
+[node name="lbl_time_title" type="Label" parent="panel/panel_time"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 0.5
+offset_right = 125.0
+offset_bottom = 33.5
+text = "LEAVE TIME"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9176, 0.7843, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_time" type="Label" parent="panel/panel_time"]
+layout_mode = 0
+offset_left = 284.0
+offset_top = -1.5
+offset_right = 368.0
+offset_bottom = 31.5
+text = "00:00:00"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_count" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 174.0
+offset_right = 400.0
+offset_bottom = 204.0
+[node name="lbl_count_title" type="Label" parent="panel/panel_count"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = -1.5
+offset_right = 120.0
+offset_bottom = 31.5
+text = "Left count"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9176, 0.7843, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_count" type="Label" parent="panel/panel_count"]
+layout_mode = 0
+offset_left = 347.0
+offset_top = -1.5
+offset_right = 368.0
+offset_bottom = 31.5
+text = "x1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_reward" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 205.0
+offset_right = 400.0
+offset_bottom = 235.0
+[node name="lbl_reward_title" type="Label" parent="panel/panel_reward"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = -1.5
+offset_right = 87.0
+offset_bottom = 31.5
+text = "Reward"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9176, 0.7843, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_reward" type="Label" parent="panel/panel_reward"]
+layout_mode = 0
+offset_left = 302.0
+offset_top = -1.5
+offset_right = 368.0
+offset_bottom = 31.5
+text = "money"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_desc" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 20.5
+offset_top = 238.0
+offset_right = 373.5
+offset_bottom = 328.0
+
+[node name="Bg" type="ColorRect" parent="panel/panel_desc"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.5882, 0.7843, 1, 0.003922)
+[node name="lbl_desc" type="Label" parent="panel/panel_desc"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -4.0
+offset_right = 354.0
+offset_bottom = 86.0
+text = "Text LabelText LabelText LabelText LabelText LabelText Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_defender" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 299.0
+offset_right = 400.0
+offset_bottom = 329.0
+[node name="spr_icon" type="TextureRect" parent="panel/panel_defender"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = -2.0
+offset_right = 52.0
+offset_bottom = 32.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_defender_title" type="Label" parent="panel/panel_defender"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = -1.5
+offset_right = 147.0
+offset_bottom = 31.5
+text = "Defender"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9176, 0.7843, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_skeleton" type="TextureRect" parent="panel/panel_defender"]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 4.0
+offset_right = 294.0
+offset_bottom = 26.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_defender" type="Label" parent="panel/panel_defender"]
+layout_mode = 0
+offset_left = 295.0
+offset_top = -1.5
+offset_right = 368.0
+offset_bottom = 31.5
+text = "Lv.6 x2"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

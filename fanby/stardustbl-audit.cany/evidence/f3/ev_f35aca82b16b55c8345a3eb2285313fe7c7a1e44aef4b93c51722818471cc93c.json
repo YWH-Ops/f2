@@ -1,0 +1,55 @@
+{
+  "id": "ev_f35aca82b16b55c8345a3eb2285313fe7c7a1e44aef4b93c51722818471cc93c",
+  "subject": {
+    "kind": "raw-binary",
+    "sha256": "bd513403608f318d82ce3bd015a082865b46b2ddb30953526566abda238069d0",
+    "name": "314v70598926791745I59617gcvX6jJCCo639968cJ83.jsc"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 60,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "DEBUG_LOGIN"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x31d",
+        "references": [],
+        "section": "code",
+        "text": "ENABLE_DEBUG_LOGIN"
+      },
+      {
+        "address": "0x94e",
+        "references": [],
+        "section": "code",
+        "text": "ENABLE_DEBUG_LOGIN"
+      }
+    ],
+    "total": 2
+  },
+  "summary": "2 strings match \"DEBUG_LOGIN\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 2,
+    "total": 2
+  },
+  "locations": [],
+  "links": []
+}

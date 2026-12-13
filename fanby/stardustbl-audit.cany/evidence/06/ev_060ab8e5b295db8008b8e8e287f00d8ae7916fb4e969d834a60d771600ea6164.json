@@ -1,0 +1,61 @@
+{
+  "id": "ev_060ab8e5b295db8008b8e8e287f00d8ae7916fb4e969d834a60d771600ea6164",
+  "subject": {
+    "kind": "raw-binary",
+    "sha256": "bd513403608f318d82ce3bd015a082865b46b2ddb30953526566abda238069d0",
+    "name": "314v70598926791745I59617gcvX6jJCCo639968cJ83.jsc"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 60,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "pinotnoirgames.com"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x416",
+        "references": [],
+        "section": "code",
+        "text": "http://update.pinotnoirgames.com:8800/webserver/index.php"
+      },
+      {
+        "address": "0x466",
+        "references": [],
+        "section": "code",
+        "text": "http://login.pinotnoirgames.com:8090/paymentServer"
+      },
+      {
+        "address": "0x4ae",
+        "references": [],
+        "section": "code",
+        "text": "http://payment.pinotnoirgames.com:8090/paymentServer!"
+      }
+    ],
+    "total": 3
+  },
+  "summary": "3 strings match \"pinotnoirgames.com\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [],
+  "links": []
+}

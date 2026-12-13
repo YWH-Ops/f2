@@ -1,0 +1,92 @@
+{
+  "id": "ev_2cec2aefdf3a8929996843e7f2ad2df6d884ffd7c54d20ab72d137b0d4334792",
+  "subject": {
+    "kind": "raw-binary",
+    "sha256": "21648c9fc269560fdca939559e5206eab813a936cbdd4faf099b891773d8908b",
+    "name": "2xB1o6LQN64ls8O951667B75636707Z50781446x9060.jsc"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 8,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "MiniMap"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x502",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapSubMap.jsC"
+      },
+      {
+        "address": "0x525",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapSubState.jsK"
+      },
+      {
+        "address": "0x54a",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapCityNameList.jsM"
+      },
+      {
+        "address": "0x573",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapForceNameList.jsM"
+      },
+      {
+        "address": "0x59d",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapGuildMarkList.js;"
+      },
+      {
+        "address": "0x5c7",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapData.js"
+      },
+      {
+        "address": "0x5e8",
+        "references": [],
+        "section": "code",
+        "text": "MiniMap"
+      },
+      {
+        "address": "0xaf2",
+        "references": [],
+        "section": "code",
+        "text": "MiniMap<.ctor"
+      }
+    ],
+    "total": 58
+  },
+  "summary": "58 strings match \"MiniMap\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 8,
+    "total": 58,
+    "next_offset": 8
+  },
+  "locations": [],
+  "links": []
+}

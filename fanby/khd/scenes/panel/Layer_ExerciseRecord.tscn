@@ -1,0 +1,351 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_009.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Login_01.png" id="t9"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="ExerciseRecord" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 1014.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 0.0
+offset_right = 602.0
+offset_bottom = 1014.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 62
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="img_top" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 56.0
+[node name="lbl_title" type="Label" parent="img_top"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 9.8
+offset_right = 354.0
+offset_bottom = 45.8
+text = "Text Label"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="img_top"]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 0.0
+offset_right = 602.0
+offset_bottom = 58.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="panelHeroes" type="Control" parent="."]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 401.0
+offset_right = 576.0
+offset_bottom = 552.0
+[node name="Image_11" type="NinePatchRect" parent="panelHeroes"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 147.0
+offset_right = 547.0
+offset_bottom = 149.0
+texture = ExtResource("t7")
+patch_margin_left = 1
+patch_margin_top = 0
+patch_margin_right = 1
+patch_margin_bottom = 2
+[node name="panelHero1" type="Control" parent="panelHeroes"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 12.0
+offset_right = 150.0
+offset_bottom = 132.0
+[node name="panelHero2" type="Control" parent="panelHeroes"]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 12.0
+offset_right = 339.0
+offset_bottom = 132.0
+[node name="panelHero3" type="Control" parent="panelHeroes"]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 12.0
+offset_right = 528.0
+offset_bottom = 132.0
+[node name="imgBg3" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 848.0
+offset_right = 453.0
+offset_bottom = 888.0
+texture = ExtResource("t8")
+patch_margin_left = 17
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="txtPos3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 464.5
+offset_top = 69.5
+offset_right = 517.5
+offset_bottom = 102.5
+text = "Front"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtPos2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 68.5
+offset_right = 332.0
+offset_bottom = 101.5
+text = "Middle"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtPos1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 91.5
+offset_top = 69.5
+offset_right = 140.5
+offset_bottom = 102.5
+text = "REAR"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelScroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 107.0
+offset_right = 578.0
+offset_bottom = 777.0
+[node name="Image_10" type="NinePatchRect" parent="panelScroll"]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -7.0
+offset_right = 560.0
+offset_bottom = 674.0
+texture = ExtResource("t9")
+patch_margin_left = 16
+patch_margin_top = 10
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="txtTotalCount" type="Label" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 797.5
+offset_right = 194.0
+offset_bottom = 830.5
+text = "training turns"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtWinCount" type="Label" parent="."]
+layout_mode = 0
+offset_left = 349.0
+offset_top = 797.5
+offset_right = 446.0
+offset_bottom = 830.5
+text = "VICTORIES"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtRecord" type="Label" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 850.5
+offset_right = 149.0
+offset_bottom = 891.5
+text = "RECORD"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.5451, 0.5451, 0.5451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtDiff5" type="Label" parent="."]
+layout_mode = 0
+offset_left = 235.0
+offset_top = 953.5
+offset_right = 285.0
+offset_bottom = 986.5
+text = "EASY"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtDiff4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 957.5
+offset_right = 132.0
+offset_bottom = 990.5
+text = "NORMAL"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtDiff3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 436.0
+offset_top = 910.5
+offset_right = 487.0
+offset_bottom = 943.5
+text = "HARD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtDiff2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 235.0
+offset_top = 910.5
+offset_right = 342.0
+offset_bottom = 943.5
+text = "NIGHTMARE"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtDiff1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 910.5
+offset_right = 147.0
+offset_bottom = 943.5
+text = "INFERNAL"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTotalCount" type="Label" parent="."]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 796.5
+offset_right = 279.0
+offset_bottom = 829.5
+scale = Vector2(1.0000, 0.9409)
+text = "25000"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblWinCount" type="Label" parent="."]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 796.5
+offset_right = 530.0
+offset_bottom = 829.5
+text = "25000"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDiff1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 910.5
+offset_right = 187.0
+offset_bottom = 943.5
+text = "54"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDiff2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 361.0
+offset_top = 910.5
+offset_right = 387.0
+offset_bottom = 943.5
+text = "32"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDiff3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 516.0
+offset_top = 910.5
+offset_right = 542.0
+offset_bottom = 943.5
+text = "23"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDiff4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 953.1
+offset_right = 170.0
+offset_bottom = 986.1
+text = "1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDiff5" type="Label" parent="."]
+layout_mode = 0
+offset_left = 361.0
+offset_top = 953.5
+offset_right = 375.0
+offset_bottom = 986.5
+text = "3"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

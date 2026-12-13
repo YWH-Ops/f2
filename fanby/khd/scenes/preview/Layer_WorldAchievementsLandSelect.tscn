@@ -1,0 +1,83 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_00.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/Radio_01.png" id="t6"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 4
+texture_margin_bottom = 4
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t3")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 4
+texture_margin_bottom = 4
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t3")
+texture_margin_left = 3
+texture_margin_top = 3
+texture_margin_right = 4
+texture_margin_bottom = 4
+
+[node name="WorldAchievementsLandSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 262.0
+offset_bottom = 594.0
+[node name="img_sort_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -3.0
+offset_right = 266.0
+offset_bottom = 598.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Panel_Scroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 7.0
+offset_right = 258.0
+offset_bottom = 587.0
+[node name="Panel_Item" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 519.0
+offset_right = 261.0
+offset_bottom = 577.0
+[node name="btn_0" type="Button" parent="Panel_Item"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 0.0
+offset_right = 260.5
+offset_bottom = 58.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_5")
+[node name="radio" type="TextureRect" parent="Panel_Item/btn_0"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 13.0
+offset_right = 59.0
+offset_bottom = 45.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="text" type="Label" parent="Panel_Item/btn_0"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 14.0
+offset_right = 163.0
+offset_bottom = 44.0
+text = "HERO CARD"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

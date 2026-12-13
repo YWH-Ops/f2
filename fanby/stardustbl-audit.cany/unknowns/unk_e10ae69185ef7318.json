@@ -1,0 +1,14 @@
+{
+  "id": "unk_e10ae69185ef7318",
+  "revision": 1,
+  "question": "有没有官方渠道的同版本 v0.2.30 包可以做逐条目比对",
+  "severity": "medium",
+  "domain": "对照样本",
+  "status": "open",
+  "probes": [
+    "取官方包后用 core-archives-compare 逐条目比对摘要与条目集合",
+    "比对两边 classes.dex 与常量 .jsc 的 sha256"
+  ],
+  "evidence_for": [],
+  "evidence_against": []
+}

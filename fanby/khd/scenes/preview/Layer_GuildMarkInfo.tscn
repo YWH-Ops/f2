@@ -1,0 +1,246 @@
+[gd_scene load_steps=62 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_location.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_01.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_01_select.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t12"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="GuildMarkInfo" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 393.0
+offset_right = 575.0
+offset_bottom = 743.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 70
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="imgBgHeader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 393.0
+offset_right = 575.0
+offset_bottom = 448.0
+[node name="lblTitle" type="Label" parent="imgBgHeader"]
+layout_mode = 0
+offset_left = 190.5
+offset_top = 9.3
+offset_right = 318.5
+offset_bottom = 45.3
+text = "GUILD MARK"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblAnnouncer" type="Label" parent="."]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 471.0
+offset_right = 203.0
+offset_bottom = 501.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblAnnouncerName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 471.0
+offset_right = 343.0
+offset_bottom = 501.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblAnnouncerPosition" type="Label" parent="."]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 470.0
+offset_right = 477.0
+offset_bottom = 500.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblMarkCoord" type="Label" parent="."]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 526.0
+offset_right = 203.0
+offset_bottom = 556.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblMarkName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 526.0
+offset_right = 343.0
+offset_bottom = 556.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgPosIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 530.0
+offset_right = 383.0
+offset_bottom = 552.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblCoord" type="Label" parent="."]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 526.0
+offset_right = 483.0
+offset_bottom = 556.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblMarkDesc" type="Label" parent="."]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 581.0
+offset_right = 203.0
+offset_bottom = 611.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblContent" type="Label" parent="."]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 581.0
+offset_right = 520.0
+offset_bottom = 671.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnDelete" type="Button" parent="."]
+layout_mode = 0
+offset_left = 329.0
+offset_top = 672.0
+offset_right = 515.0
+offset_bottom = 730.0
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")
+text = "DELETE MARK"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnEdit" type="Button" parent="."]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 672.0
+offset_right = 315.0
+offset_bottom = 730.0
+theme_override_styles/normal = SubResource("SB_9")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_13")
+text = "EDIT MARK"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnConfirm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 229.0
+offset_top = 672.0
+offset_right = 415.0
+offset_bottom = 730.0
+theme_override_styles/normal = SubResource("SB_14")
+theme_override_styles/pressed = SubResource("SB_15")
+theme_override_styles/disabled = SubResource("SB_16")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)

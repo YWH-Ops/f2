@@ -1,0 +1,479 @@
+[gd_scene load_steps=74 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_BlackMarket_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/choose2.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_diamond.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02_select.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02_gray.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_07.png" id="t22"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_07_select.png" id="t24"]
+
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t6")
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t13")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t15")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t17")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_18"]
+texture = ExtResource("t13")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_19"]
+texture = ExtResource("t15")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_20"]
+texture = ExtResource("t17")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_21"]
+texture = ExtResource("t22")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_23"]
+texture = ExtResource("t24")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_25"]
+texture = ExtResource("t17")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="InternalAffairTaxation" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="Image_8" type="Control" parent="."]
+layout_mode = 0
+offset_left = -106.0
+offset_top = 0.0
+offset_right = 746.0
+offset_bottom = 328.0
+
+[node name="PH" type="ColorRect" parent="Image_8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="Image_8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "BG_NZ_04.jpg | Normal"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="Image_22" type="TextureRect" parent="Image_8"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 326.0
+offset_right = 852.0
+offset_bottom = 328.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 50.2
+offset_top = 387.0
+offset_right = 207.2
+offset_bottom = 609.0
+[node name="Image_4" type="NinePatchRect" parent="panel1"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -7.0
+offset_right = 164.0
+offset_bottom = 228.0
+texture = ExtResource("t2")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 8
+patch_margin_bottom = 1
+[node name="lbl_1" type="Label" parent="panel1"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 11.5
+offset_right = 135.0
+offset_bottom = 50.5
+text = "FIRST TAX"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_timing_1" type="Label" parent="panel1"]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 52.5
+offset_right = 123.0
+offset_bottom = 91.5
+text = "08:23:12"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.2, 0.1843, 0.1725, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_1" type="TextureRect" parent="panel1"]
+layout_mode = 0
+offset_left = 16.5
+offset_top = 136.0
+offset_right = 57.5
+offset_bottom = 166.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_money_1" type="Label" parent="panel1"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 131.5
+offset_right = 129.0
+offset_bottom = 170.5
+text = "96450"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_not_1" type="Label" parent="panel1"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 169.5
+offset_right = 146.0
+offset_bottom = 210.5
+text = "UNCOLLECT"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.2, 0.1843, 0.1725, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_yet_1" type="TextureRect" parent="panel1"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 171.0
+offset_right = 99.0
+offset_bottom = 201.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 241.5
+offset_top = 387.0
+offset_right = 398.5
+offset_bottom = 609.0
+[node name="Image_4" type="NinePatchRect" parent="panel2"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -7.0
+offset_right = 164.0
+offset_bottom = 228.0
+texture = ExtResource("t2")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 8
+patch_margin_bottom = 1
+[node name="lbl_2" type="Label" parent="panel2"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 11.5
+offset_right = 135.0
+offset_bottom = 50.5
+text = "FIRST TAX"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_timing_2" type="Label" parent="panel2"]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 52.5
+offset_right = 123.0
+offset_bottom = 91.5
+text = "08:23:12"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.2, 0.1843, 0.1725, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_2" type="TextureRect" parent="panel2"]
+layout_mode = 0
+offset_left = 16.5
+offset_top = 136.0
+offset_right = 57.5
+offset_bottom = 166.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_money_2" type="Label" parent="panel2"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 131.5
+offset_right = 129.0
+offset_bottom = 170.5
+text = "96450"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_not_2" type="Label" parent="panel2"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 169.5
+offset_right = 146.0
+offset_bottom = 210.5
+text = "UNCOLLECT"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.2, 0.1843, 0.1725, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_yet_2" type="TextureRect" parent="panel2"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 171.0
+offset_right = 99.0
+offset_bottom = 201.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 432.8
+offset_top = 387.0
+offset_right = 589.8
+offset_bottom = 609.0
+[node name="Image_4" type="NinePatchRect" parent="panel3"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -7.0
+offset_right = 164.0
+offset_bottom = 228.0
+texture = ExtResource("t2")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 8
+patch_margin_bottom = 1
+[node name="lbl_3" type="Label" parent="panel3"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 11.5
+offset_right = 135.0
+offset_bottom = 50.5
+text = "FIRST TAX"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_timing_3" type="Label" parent="panel3"]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 52.5
+offset_right = 123.0
+offset_bottom = 91.5
+text = "08:23:12"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.2, 0.1843, 0.1725, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_3" type="TextureRect" parent="panel3"]
+layout_mode = 0
+offset_left = 16.5
+offset_top = 136.0
+offset_right = 57.5
+offset_bottom = 166.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_money_3" type="Label" parent="panel3"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 131.5
+offset_right = 129.0
+offset_bottom = 170.5
+text = "96450"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_not_3" type="Label" parent="panel3"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 169.5
+offset_right = 146.0
+offset_bottom = 210.5
+text = "UNCOLLECT"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.2, 0.1843, 0.1725, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_yet_3" type="TextureRect" parent="panel3"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 171.0
+offset_right = 99.0
+offset_bottom = 201.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_taxation" type="Control" parent="."]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 24.0
+offset_right = 458.0
+offset_bottom = 300.0
+
+[node name="PH" type="ColorRect" parent="spr_taxation"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="spr_taxation"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "BG_NZ_09.png | Normal"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="btn_rule" type="Button" parent="."]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 24.0
+offset_right = 614.0
+offset_bottom = 68.0
+theme_override_styles/normal = SubResource("SB_5")
+theme_override_styles/pressed = SubResource("SB_7")
+theme_override_styles/disabled = SubResource("SB_9")
+[node name="panelCost" type="Control" parent="."]
+layout_mode = 0
+offset_left = 261.0
+offset_top = 704.0
+offset_right = 379.0
+offset_bottom = 744.0
+[node name="Image_13" type="NinePatchRect" parent="panelCost"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 117.0
+offset_bottom = 40.0
+texture = ExtResource("t10")
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="img" type="TextureRect" parent="panelCost"]
+layout_mode = 0
+offset_left = 16.9
+offset_top = 6.6
+offset_right = 54.9
+offset_bottom = 39.6
+texture = ExtResource("t11")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_cost" type="Label" parent="panelCost"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 8.0
+offset_right = 92.0
+offset_bottom = 36.0
+text = "20"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_taxation" type="Button" parent="."]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 751.0
+offset_right = 442.0
+offset_bottom = 819.0
+theme_override_styles/normal = SubResource("SB_12")
+theme_override_styles/pressed = SubResource("SB_14")
+theme_override_styles/disabled = SubResource("SB_16")
+text = "Taxation"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="btn_clearCD" type="Button" parent="."]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 751.2
+offset_right = 442.0
+offset_bottom = 819.2
+theme_override_styles/normal = SubResource("SB_18")
+theme_override_styles/pressed = SubResource("SB_19")
+theme_override_styles/disabled = SubResource("SB_20")
+text = "INSTANT"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="btn_instant" type="Button" parent="."]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 751.0
+offset_right = 442.0
+offset_bottom = 819.0
+theme_override_styles/normal = SubResource("SB_21")
+theme_override_styles/pressed = SubResource("SB_23")
+theme_override_styles/disabled = SubResource("SB_25")
+text = "CLEAN CD"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="nodeTime" type="Control" parent="."]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 852.0
+offset_right = 320.0
+offset_bottom = 852.0

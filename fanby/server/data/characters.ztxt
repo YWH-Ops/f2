@@ -1,0 +1,5 @@
+# account	user_id	name	region	x	y	guide	level
+# 角色持久化数据（制表符分隔）。删除账号行即可重新走创建势力流程。
+# guide: 0=未开始新手指导；服务器存真实阶段，阶段>=9 后记 15
+# level: 城市等级，决定 门面 阶梯（data/city_facades.txt）
+10001	10001	LocalPlayer	10	148	917	15	1

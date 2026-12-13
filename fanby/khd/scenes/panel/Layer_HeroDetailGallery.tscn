@@ -1,0 +1,317 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_card_frame/card_frame_tiny_pruple.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/xinde_xingxing.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_soldier_bubing.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/text_under_line.png" id="t10"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="HeroDetailGallery" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 606.0
+offset_bottom = 842.0
+[node name="Image_2" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 606.0
+offset_bottom = 842.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 66
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="btn_close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 2.0
+offset_right = 604.0
+offset_bottom = 58.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="lbl_BT" type="Label" parent="."]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 12.0
+offset_right = 452.0
+offset_bottom = 48.0
+text = "MYSTERY OF SLOW DOWN"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_card" type="Control" parent="."]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 82.0
+offset_right = 363.0
+offset_bottom = 532.0
+clip_contents = true
+[node name="spr_frame" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 82.0
+offset_right = 363.0
+offset_bottom = 532.0
+texture = ExtResource("t7")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 8
+patch_margin_bottom = 8
+[node name="lbl_name_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 82.5
+offset_right = 449.0
+offset_bottom = 111.5
+text = "HEROES"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 110.5
+offset_right = 577.0
+offset_bottom = 143.5
+text = "BLADE OF CORROSION"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_rarity_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 160.5
+offset_right = 442.0
+offset_bottom = 193.5
+text = "RARITY"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_star_0" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 374.5
+offset_top = 193.0
+offset_right = 405.5
+offset_bottom = 221.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_star_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 404.5
+offset_top = 193.0
+offset_right = 435.5
+offset_bottom = 221.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_star_2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 434.5
+offset_top = 193.0
+offset_right = 465.5
+offset_bottom = 221.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_star_3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 464.5
+offset_top = 193.0
+offset_right = 495.5
+offset_bottom = 221.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_star_4" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 494.5
+offset_top = 193.0
+offset_right = 525.5
+offset_bottom = 221.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_arms_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 240.5
+offset_right = 427.0
+offset_bottom = 273.5
+text = "ARMS"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_arm" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 275.0
+offset_right = 404.0
+offset_bottom = 309.0
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_skill_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 547.5
+offset_right = 143.0
+offset_bottom = 580.5
+text = "SKILL TYPE"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_skill" type="Label" parent="."]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 579.5
+offset_right = 280.0
+offset_bottom = 612.5
+text = "MYSTERY OF SLOW DOWN"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_skill_underline" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 606.0
+offset_right = 122.0
+offset_bottom = 608.0
+texture = ExtResource("t10")
+patch_margin_left = 2
+patch_margin_top = 1
+patch_margin_right = 6
+patch_margin_bottom = 1
+[node name="lbl_cost" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 347.0
+offset_right = 403.0
+offset_bottom = 377.0
+text = "2.5"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_cost_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 319.5
+offset_right = 423.0
+offset_bottom = 352.5
+text = "COST"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_range_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 397.5
+offset_right = 506.0
+offset_bottom = 430.5
+text = "Attack Range"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_range" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 427.0
+offset_right = 387.0
+offset_bottom = 457.0
+text = "2"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_race_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 474.5
+offset_right = 421.0
+offset_bottom = 507.5
+text = "Race"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_race" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 512.0
+offset_right = 436.0
+offset_bottom = 542.0
+text = "Human"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_bio_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 634.5
+offset_right = 183.0
+offset_bottom = 667.5
+text = "Hero Biography"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="scroll_view_bio" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 32.8
+offset_top = 666.0
+offset_right = 574.8
+offset_bottom = 790.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="scroll_view_bio"]
+layout_mode = 2
+custom_minimum_size = Vector2(570.0, 200.0)

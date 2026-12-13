@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://gosismrymt76"
+
+[deps]
+
+files=["res://scenes/panel/_convert_report.kind.translation", "res://scenes/panel/_convert_report.detail.translation"]
+
+source_file="res://scenes/panel/_convert_report.csv"
+dest_files=["res://scenes/panel/_convert_report.kind.translation", "res://scenes/panel/_convert_report.detail.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

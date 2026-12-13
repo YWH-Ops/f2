@@ -1,0 +1,372 @@
+[gd_scene load_steps=61 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/ICON_Corner_01.png" id="t9"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="SummonButtons" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 146.0
+[node name="group1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 0.0
+offset_right = 223.0
+offset_bottom = 146.0
+[node name="panelPrice" type="Control" parent="group1"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 25.0
+offset_right = 185.0
+offset_bottom = 65.0
+[node name="Image_21" type="NinePatchRect" parent="group1/panelPrice"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 117.7
+offset_bottom = 40.0
+texture = ExtResource("t1")
+patch_margin_left = 13
+patch_margin_top = 20
+patch_margin_right = 2
+patch_margin_bottom = 1
+[node name="panelPrice" type="Control" parent="group1/panelPrice"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 9.0
+offset_right = 105.0
+offset_bottom = 33.0
+[node name="icon_currency" type="TextureRect" parent="group1/panelPrice/panelPrice"]
+layout_mode = 0
+offset_left = -14.5
+offset_top = -3.0
+offset_right = 26.5
+offset_bottom = 27.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblPrice" type="Label" parent="group1/panelPrice/panelPrice"]
+layout_mode = 0
+offset_left = 33.9
+offset_top = -0.4
+offset_right = 71.9
+offset_bottom = 27.6
+text = "1000"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn" type="Button" parent="group1"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 76.0
+offset_right = 185.0
+offset_bottom = 134.0
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")
+text = "STRENGTHEN"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="imgCorner" type="NinePatchRect" parent="group1/btn"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = -10.0
+offset_right = 209.0
+offset_bottom = 20.0
+texture = ExtResource("t9")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lblSales" type="Label" parent="group1/btn/imgCorner"]
+layout_mode = 0
+offset_left = 4.5
+offset_top = 2.0
+offset_right = 43.5
+offset_bottom = 30.0
+text = "50%"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="group2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 228.0
+offset_top = 0.0
+offset_right = 414.0
+offset_bottom = 146.0
+[node name="panelPrice" type="Control" parent="group2"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 25.0
+offset_right = 185.0
+offset_bottom = 65.0
+[node name="Image_21" type="NinePatchRect" parent="group2/panelPrice"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 117.7
+offset_bottom = 40.0
+texture = ExtResource("t1")
+patch_margin_left = 13
+patch_margin_top = 20
+patch_margin_right = 2
+patch_margin_bottom = 1
+[node name="panelPrice" type="Control" parent="group2/panelPrice"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 9.0
+offset_right = 105.0
+offset_bottom = 33.0
+[node name="icon_currency" type="TextureRect" parent="group2/panelPrice/panelPrice"]
+layout_mode = 0
+offset_left = -15.5
+offset_top = -3.0
+offset_right = 25.5
+offset_bottom = 27.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblPrice" type="Label" parent="group2/panelPrice/panelPrice"]
+layout_mode = 0
+offset_left = 32.9
+offset_top = -0.4
+offset_right = 70.9
+offset_bottom = 27.6
+text = "1000"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn" type="Button" parent="group2"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 76.0
+offset_right = 185.0
+offset_bottom = 134.0
+theme_override_styles/normal = SubResource("SB_10")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_12")
+text = "STRENGTHEN"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="imgCorner" type="NinePatchRect" parent="group2/btn"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = -10.0
+offset_right = 209.0
+offset_bottom = 20.0
+texture = ExtResource("t9")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lblSales" type="Label" parent="group2/btn/imgCorner"]
+layout_mode = 0
+offset_left = 4.5
+offset_top = 2.0
+offset_right = 43.5
+offset_bottom = 30.0
+text = "50%"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="group3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 0.0
+offset_right = 606.0
+offset_bottom = 146.0
+[node name="panelPrice" type="Control" parent="group3"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 25.0
+offset_right = 185.0
+offset_bottom = 65.0
+[node name="Image_21" type="NinePatchRect" parent="group3/panelPrice"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 117.7
+offset_bottom = 40.0
+texture = ExtResource("t1")
+patch_margin_left = 13
+patch_margin_top = 20
+patch_margin_right = 2
+patch_margin_bottom = 1
+[node name="panelPrice" type="Control" parent="group3/panelPrice"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 9.0
+offset_right = 105.0
+offset_bottom = 33.0
+[node name="icon_currency" type="TextureRect" parent="group3/panelPrice/panelPrice"]
+layout_mode = 0
+offset_left = -17.5
+offset_top = -3.0
+offset_right = 23.5
+offset_bottom = 27.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblPrice" type="Label" parent="group3/panelPrice/panelPrice"]
+layout_mode = 0
+offset_left = 30.9
+offset_top = -0.4
+offset_right = 68.9
+offset_bottom = 27.6
+text = "1000"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn" type="Button" parent="group3"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 76.0
+offset_right = 185.0
+offset_bottom = 134.0
+theme_override_styles/normal = SubResource("SB_13")
+theme_override_styles/pressed = SubResource("SB_14")
+theme_override_styles/disabled = SubResource("SB_15")
+text = "STRENGTHEN"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="imgCorner" type="NinePatchRect" parent="group3/btn"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = -10.0
+offset_right = 209.0
+offset_bottom = 20.0
+texture = ExtResource("t9")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lblSales" type="Label" parent="group3/btn/imgCorner"]
+layout_mode = 0
+offset_left = 4.5
+offset_top = 2.0
+offset_right = 43.5
+offset_bottom = 30.0
+text = "50%"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="pos_3_1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 146.0
+offset_right = 38.0
+offset_bottom = 146.0
+[node name="pos_3_2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 146.0
+offset_right = 230.0
+offset_bottom = 146.0
+[node name="pos_3_3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 423.0
+offset_top = 146.0
+offset_right = 423.0
+offset_bottom = 146.0
+[node name="pos_2_1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 146.0
+offset_right = 105.0
+offset_bottom = 146.0
+[node name="pos_2_2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 356.0
+offset_top = 146.0
+offset_right = 356.0
+offset_bottom = 146.0
+[node name="pos_1_1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 146.0
+offset_right = 230.0
+offset_bottom = 146.0
+[node name="lblSpecialNotice" type="Label" parent="."]
+layout_mode = 0
+offset_left = 118.0
+offset_top = -8.0
+offset_right = 522.0
+offset_bottom = 20.0
+text = "Recruit 2 more times to earn 4Star(s)abouve Hero"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

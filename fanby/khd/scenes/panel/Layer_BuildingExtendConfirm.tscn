@@ -1,0 +1,263 @@
+[gd_scene load_steps=48 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_grey_big.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_top_new.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_top_white.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_wood.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_iron.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_food.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_red_01.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_red_02.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t17"]
+
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t13")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t13")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+
+[node name="BuildingExtendConfirm" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 309.0
+offset_right = 577.0
+offset_bottom = 619.0
+texture = ExtResource("t1")
+patch_margin_left = 50
+patch_margin_top = 50
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_top" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 284.0
+offset_right = 508.0
+offset_bottom = 352.0
+texture = ExtResource("t2")
+patch_margin_left = 65
+patch_margin_top = 22
+patch_margin_right = 10
+patch_margin_bottom = 24
+[node name="lbl_title_head" type="Label" parent="."]
+layout_mode = 0
+offset_left = 271.0
+offset_top = 301.0
+offset_right = 370.0
+offset_bottom = 333.0
+text = "扩建确认"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8549, 0.698, 0.3059, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_bg_title" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 370.0
+offset_right = 552.0
+offset_bottom = 410.0
+texture = ExtResource("t3")
+patch_margin_left = 45
+patch_margin_top = 13
+patch_margin_right = 10
+patch_margin_bottom = 14
+[node name="lbl_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 377.0
+offset_right = 362.0
+offset_bottom = 403.0
+text = "消耗资源"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8549, 0.698, 0.3059, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_wood" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 424.0
+offset_right = 138.0
+offset_bottom = 456.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_iron" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 424.0
+offset_right = 255.0
+offset_bottom = 456.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_food" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 424.0
+offset_right = 372.0
+offset_bottom = 456.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_money" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 461.0
+offset_top = 428.0
+offset_right = 485.0
+offset_bottom = 452.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="btn_cancel" type="Button" parent="."]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 506.0
+offset_right = 295.0
+offset_bottom = 564.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_10")
+theme_override_styles/disabled = SubResource("SB_12")
+text = "取消"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.7451, 0.549, 0.2235, 1)
+[node name="btn_confirm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 506.0
+offset_right = 514.0
+offset_bottom = 564.0
+theme_override_styles/normal = SubResource("SB_14")
+theme_override_styles/pressed = SubResource("SB_15")
+theme_override_styles/disabled = SubResource("SB_16")
+text = "确认"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.7451, 0.549, 0.2235, 1)
+[node name="lbl_wood" type="Label" parent="."]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 427.0
+offset_right = 191.0
+offset_bottom = 453.0
+text = "1024"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_iron" type="Label" parent="."]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 427.0
+offset_right = 308.0
+offset_bottom = 453.0
+text = "1024"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_food" type="Label" parent="."]
+layout_mode = 0
+offset_left = 375.0
+offset_top = 427.0
+offset_right = 425.0
+offset_bottom = 453.0
+text = "1024"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_money" type="Label" parent="."]
+layout_mode = 0
+offset_left = 491.0
+offset_top = 427.0
+offset_right = 541.0
+offset_bottom = 453.0
+text = "1024"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tips_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 633.0
+offset_right = 124.0
+offset_bottom = 665.0
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="tips_2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 676.0
+offset_right = 124.0
+offset_bottom = 708.0
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_tips_1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 637.0
+offset_right = 182.0
+offset_bottom = 661.0
+text = "本城"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4471, 0.6667, 0.5098, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_tips_2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 679.0
+offset_right = 182.0
+offset_bottom = 703.0
+text = "失去"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4471, 0.6667, 0.5098, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

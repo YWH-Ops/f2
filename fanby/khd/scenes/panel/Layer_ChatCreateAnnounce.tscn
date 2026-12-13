@@ -1,0 +1,119 @@
+[gd_scene load_steps=44 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Login_01.png" id="t13"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="ChatCreateAnnounce" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 581.0
+offset_bottom = 423.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 581.0
+offset_bottom = 423.0
+texture = ExtResource("t1")
+patch_margin_left = 21
+patch_margin_top = 72
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="imgTitle" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 587.0
+offset_bottom = 55.0
+[node name="lblTitle" type="Label" parent="imgTitle"]
+layout_mode = 0
+offset_left = 242.5
+offset_top = 10.5
+offset_right = 344.5
+offset_bottom = 43.5
+text = "Text Label"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 1.0
+offset_right = 581.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="btnConfirm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 345.0
+offset_right = 386.0
+offset_bottom = 403.0
+theme_override_styles/normal = SubResource("SB_7")
+theme_override_styles/pressed = SubResource("SB_9")
+theme_override_styles/disabled = SubResource("SB_11")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="imgInputBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 82.0
+offset_right = 568.0
+offset_bottom = 332.0
+texture = ExtResource("t13")
+patch_margin_left = 16
+patch_margin_top = 14
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="panelInput" type="Control" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 87.0
+offset_right = 557.0
+offset_bottom = 325.0

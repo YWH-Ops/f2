@@ -1,0 +1,63 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_progress_bg.png" id="t1"]
+
+[node name="LoadingBar" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 873.0
+offset_right = 620.0
+offset_bottom = 939.0
+texture = ExtResource("t1")
+patch_margin_left = 33
+patch_margin_top = 17
+patch_margin_right = 34
+patch_margin_bottom = 32
+[node name="progressBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 897.0
+offset_right = 597.0
+offset_bottom = 915.0
+value = 100.0
+[node name="lbl_des" type="Label" parent="."]
+layout_mode = 0
+offset_left = 271.7
+offset_top = 889.5
+offset_right = 373.7
+offset_bottom = 922.5
+text = "Text Label"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_des2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 976.0
+offset_right = 608.0
+offset_bottom = 1096.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_tips" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 924.0
+offset_right = 608.0
+offset_bottom = 974.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.6471, 0, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

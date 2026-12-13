@@ -1,0 +1,274 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_red_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_red_02.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t6"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t2")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 12
+texture_margin_bottom = 20
+
+[node name="CreateRobot" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="panelMask" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1136.0
+
+[node name="Bg" type="ColorRect" parent="panelMask"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.5882, 0.7843, 1, 0.4)
+[node name="btnCreate" type="Button" parent="panelMask"]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 945.0
+offset_right = 380.0
+offset_bottom = 997.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+text = "Generate"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.6471, 0, 1)
+[node name="Text_2" type="Label" parent="panelMask"]
+layout_mode = 0
+offset_left = 187.0
+offset_top = 206.0
+offset_right = 270.0
+offset_bottom = 232.0
+text = "执行次数"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tfTimes" type="LineEdit" parent="panelMask"]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 205.0
+offset_right = 439.0
+offset_bottom = 225.0
+text = "1"
+placeholder_text = "Text Field"
+theme_override_font_sizes/font_size = 20
+[node name="Text_2_0" type="Label" parent="panelMask"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 367.0
+offset_right = 273.0
+offset_bottom = 393.0
+text = "AccName"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tfAccName" type="LineEdit" parent="panelMask"]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 366.0
+offset_right = 443.0
+offset_bottom = 386.0
+text = "robot_"
+placeholder_text = "Text Field"
+theme_override_font_sizes/font_size = 20
+[node name="Text_2_0_0" type="Label" parent="panelMask"]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 410.0
+offset_right = 273.0
+offset_bottom = 436.0
+text = "势力下限"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tfPowerDown" type="LineEdit" parent="panelMask"]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 409.0
+offset_right = 443.0
+offset_bottom = 429.0
+text = "1"
+placeholder_text = "Text Field"
+theme_override_font_sizes/font_size = 20
+[node name="Text_2_0_0_0" type="Label" parent="panelMask"]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 448.0
+offset_right = 273.0
+offset_bottom = 474.0
+text = "势力上限"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tfPowerUp" type="LineEdit" parent="panelMask"]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 447.0
+offset_right = 443.0
+offset_bottom = 467.0
+text = "15000"
+placeholder_text = "Text Field"
+theme_override_font_sizes/font_size = 20
+[node name="Text_2_0_0_0_0" type="Label" parent="panelMask"]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 484.0
+offset_right = 273.0
+offset_bottom = 510.0
+text = "所在州"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tfRegion" type="LineEdit" parent="panelMask"]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 483.0
+offset_right = 443.0
+offset_bottom = 503.0
+text = "0"
+placeholder_text = "Text Field"
+theme_override_font_sizes/font_size = 20
+[node name="Text_2_0_0_0_0_0" type="Label" parent="panelMask"]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 527.0
+offset_right = 273.0
+offset_bottom = 553.0
+text = "创建同盟"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tfCreateUnion" type="LineEdit" parent="panelMask"]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 526.0
+offset_right = 443.0
+offset_bottom = 546.0
+text = "1"
+placeholder_text = "Text Field"
+theme_override_font_sizes/font_size = 20
+[node name="Text_2_0_0_0_0_0_0" type="Label" parent="panelMask"]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 585.0
+offset_right = 273.0
+offset_bottom = 611.0
+text = "同盟经验下限"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tfUnionExpDown" type="LineEdit" parent="panelMask"]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 584.0
+offset_right = 443.0
+offset_bottom = 604.0
+text = "1"
+placeholder_text = "Text Field"
+theme_override_font_sizes/font_size = 20
+[node name="Text_2_0_0_0_0_0_1" type="Label" parent="panelMask"]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 637.0
+offset_right = 273.0
+offset_bottom = 663.0
+text = "同盟经验上限"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tfUnionExpUp" type="LineEdit" parent="panelMask"]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 637.0
+offset_right = 443.0
+offset_bottom = 657.0
+text = "20000000"
+placeholder_text = "Text Field"
+theme_override_font_sizes/font_size = 20
+[node name="btnQuit" type="Button" parent="panelMask"]
+layout_mode = 0
+offset_left = 14.3
+offset_top = 1073.0
+offset_right = 134.3
+offset_bottom = 1125.0
+theme_override_styles/normal = SubResource("SB_7")
+theme_override_styles/pressed = SubResource("SB_8")
+theme_override_styles/disabled = SubResource("SB_9")
+text = "退出"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.6471, 0, 1)
+[node name="Text_2_1" type="Label" parent="panelMask"]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 325.0
+offset_right = 290.0
+offset_bottom = 351.0
+text = "机器人数量"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tfRobotNum" type="LineEdit" parent="panelMask"]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 325.0
+offset_right = 440.0
+offset_bottom = 345.0
+text = "1"
+placeholder_text = "Text Field"
+theme_override_font_sizes/font_size = 20

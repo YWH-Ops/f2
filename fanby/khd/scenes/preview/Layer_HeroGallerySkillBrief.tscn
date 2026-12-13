@@ -1,0 +1,291 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H68_01.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_skill_blue.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_level_bg.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_soldier_bubing.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t11"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="HeroGallerySkillBrief" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 580.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 580.0
+[node name="Image_8" type="NinePatchRect" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 580.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 65
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="img_top" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -4.0
+offset_right = 600.0
+offset_bottom = 58.0
+[node name="lbl_title" type="Label" parent="panel/img_top"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 13.1
+offset_right = 354.0
+offset_bottom = 49.1
+text = "Text Label"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="panel/img_top"]
+layout_mode = 0
+offset_left = 541.0
+offset_top = 5.8
+offset_right = 599.0
+offset_bottom = 63.8
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="panel_brief" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 65.0
+offset_right = 578.0
+offset_bottom = 225.0
+[node name="Image_149" type="NinePatchRect" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 41.5
+offset_top = 47.0
+offset_right = 112.5
+offset_bottom = 115.0
+texture = ExtResource("t7")
+patch_margin_left = 22
+patch_margin_top = 22
+patch_margin_right = 24
+patch_margin_bottom = 24
+[node name="spr_skill" type="TextureRect" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 54.5
+offset_right = 106.0
+offset_bottom = 105.5
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_level_bg" type="TextureRect" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 83.5
+offset_top = 100.0
+offset_right = 116.5
+offset_bottom = 130.0
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_level" type="Label" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 101.0
+offset_right = 109.0
+offset_bottom = 129.0
+text = "10"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_type_title" type="Label" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 8.5
+offset_right = 186.0
+offset_bottom = 41.5
+text = "Type"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_type" type="Label" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 8.5
+offset_right = 282.0
+offset_bottom = 41.5
+text = "Active"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_range_title" type="Label" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 48.5
+offset_right = 200.0
+offset_bottom = 81.5
+text = "Range"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_range" type="Label" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 48.5
+offset_right = 234.0
+offset_bottom = 81.5
+text = "5"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_target_title" type="Label" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 88.5
+offset_right = 203.0
+offset_bottom = 121.5
+text = "Target"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_target" type="Label" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 92.0
+offset_right = 530.0
+offset_bottom = 172.0
+text = "Text Label Text Label Text Label Text Label Text Label Text Label Te"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_rate_title" type="Label" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 48.5
+offset_right = 395.0
+offset_bottom = 81.5
+text = "Rate"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_rate" type="Label" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 48.5
+offset_right = 476.0
+offset_bottom = 81.5
+text = "50%"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_arms_title" type="Label" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 7.5
+offset_right = 401.0
+offset_bottom = 40.5
+text = "Arms"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_arm_0" type="TextureRect" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 431.0
+offset_top = 10.0
+offset_right = 461.0
+offset_bottom = 44.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_arm_1" type="TextureRect" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 469.0
+offset_top = 10.0
+offset_right = 499.0
+offset_bottom = 44.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_arm_2" type="TextureRect" parent="panel/panel_brief"]
+layout_mode = 0
+offset_left = 507.0
+offset_top = 10.0
+offset_right = 537.0
+offset_bottom = 44.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="scroll_view" type="ScrollContainer" parent="panel"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 265.0
+offset_right = 545.0
+offset_bottom = 545.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="panel/scroll_view"]
+layout_mode = 2
+custom_minimum_size = Vector2(520.0, 333.0)
+[node name="spr_arrow_up" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 274.0
+offset_top = 246.0
+offset_right = 326.0
+offset_bottom = 278.0
+texture = ExtResource("t11")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_arrow_down" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 274.0
+offset_top = 527.0
+offset_right = 326.0
+offset_bottom = 559.0
+texture = ExtResource("t11")
+expand_mode = 1
+stretch_mode = 0

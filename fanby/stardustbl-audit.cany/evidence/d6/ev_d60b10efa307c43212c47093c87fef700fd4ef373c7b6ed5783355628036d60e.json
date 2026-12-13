@@ -1,0 +1,55 @@
+{
+  "id": "ev_d60b10efa307c43212c47093c87fef700fd4ef373c7b6ed5783355628036d60e",
+  "subject": {
+    "kind": "raw-binary",
+    "sha256": "bd513403608f318d82ce3bd015a082865b46b2ddb30953526566abda238069d0",
+    "name": "314v70598926791745I59617gcvX6jJCCo639968cJ83.jsc"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 12,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "47.92.86.109"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x371",
+        "references": [],
+        "section": "code",
+        "text": "http://47.92.86.109:8080/paymentServer)"
+      },
+      {
+        "address": "0x3b3",
+        "references": [],
+        "section": "code",
+        "text": "http://47.92.86.109:8800/webserver/index.php+"
+      }
+    ],
+    "total": 2
+  },
+  "summary": "2 strings match \"47.92.86.109\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 2,
+    "total": 2
+  },
+  "locations": [],
+  "links": []
+}

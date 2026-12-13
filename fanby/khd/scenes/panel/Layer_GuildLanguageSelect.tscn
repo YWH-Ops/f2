@@ -1,0 +1,199 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_01.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_04.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/arrow_yellow_down.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/scrollbar_vertical.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/Radio_01.png" id="t14"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 12
+texture_margin_top = 11
+texture_margin_right = 4
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 12
+texture_margin_top = 11
+texture_margin_right = 4
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t2")
+texture_margin_left = 12
+texture_margin_top = 11
+texture_margin_right = 4
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t10")
+
+[node name="GuildLanguageSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 385.0
+offset_right = 545.0
+offset_bottom = 751.0
+[node name="lbl_title" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 171.0
+offset_top = 9.0
+offset_right = 279.0
+offset_bottom = 45.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_language" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 86.0
+offset_right = 344.0
+offset_bottom = 136.0
+[node name="lbl_language" type="Label" parent="panel/panel_language"]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 8.5
+offset_right = 203.0
+offset_bottom = 41.5
+text = "Text Label"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_list" type="Button" parent="panel"]
+layout_mode = 0
+offset_left = 345.0
+offset_top = 86.0
+offset_right = 409.0
+offset_bottom = 136.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+[node name="img_arrow" type="TextureRect" parent="panel/btn_list"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 15.0
+offset_right = 43.0
+offset_bottom = 35.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_desc" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 146.0
+offset_right = 405.0
+offset_bottom = 246.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_confirm" type="Button" parent="panel"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 282.0
+offset_right = 318.0
+offset_bottom = 340.0
+theme_override_styles/normal = SubResource("SB_7")
+theme_override_styles/pressed = SubResource("SB_9")
+theme_override_styles/disabled = SubResource("SB_11")
+text = "Confirm"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8824, 0.9216, 0.9608, 1)
+[node name="panel_list" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 135.0
+offset_right = 413.0
+offset_bottom = 379.0
+[node name="listview" type="ScrollContainer" parent="panel/panel_list"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 198.0
+offset_bottom = 237.0
+clip_contents = true
+layout_mode = 0
+
+[node name="Inner" type="VBoxContainer" parent="panel/panel_list/listview"]
+layout_mode = 2
+custom_minimum_size = Vector2(190.0, 0)
+[node name="panel_bar" type="Control" parent="panel/panel_list"]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 22.0
+offset_right = 196.0
+offset_bottom = 222.0
+[node name="img_bar" type="NinePatchRect" parent="panel/panel_list/panel_bar"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 0.0
+offset_right = 6.0
+offset_bottom = 89.0
+texture = ExtResource("t12")
+patch_margin_left = 3
+patch_margin_top = 12
+patch_margin_right = 4
+patch_margin_bottom = 8
+[node name="spr_arrow_up" type="TextureRect" parent="panel/panel_list"]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 0.0
+offset_right = 129.0
+offset_bottom = 32.0
+texture = ExtResource("t13")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_arrow_down" type="TextureRect" parent="panel/panel_list"]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 212.0
+offset_right = 129.0
+offset_bottom = 244.0
+texture = ExtResource("t13")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel_code" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = -377.0
+offset_top = 288.0
+offset_right = -187.0
+offset_bottom = 348.0
+[node name="img_radio" type="TextureRect" parent="panel/panel_code"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 14.0
+offset_right = 61.0
+offset_bottom = 46.0
+texture = ExtResource("t14")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_code" type="Label" parent="panel/panel_code"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 16.0
+offset_right = 155.0
+offset_bottom = 44.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

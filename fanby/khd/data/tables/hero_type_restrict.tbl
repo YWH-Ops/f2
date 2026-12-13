@@ -1,0 +1,446 @@
+[
+{
+"restrict_id": 103,
+"skill_id": 290002
+},
+{
+"restrict_id": 113,
+"skill_id": 290003
+},
+{
+"restrict_id": 122,
+"skill_id": 290001
+},
+{
+"restrict_id": 123,
+"skill_id": 290004
+},
+{
+"restrict_id": 143,
+"skill_id": 290005
+},
+{
+"restrict_id": 153,
+"skill_id": 290006
+},
+{
+"restrict_id": 183,
+"skill_id": 290090
+},
+{
+"restrict_id": 201,
+"skill_id": 290034
+},
+{
+"restrict_id": 211,
+"skill_id": 290035
+},
+{
+"restrict_id": 221,
+"skill_id": 290036
+},
+{
+"restrict_id": 231,
+"skill_id": 290037
+},
+{
+"restrict_id": 241,
+"skill_id": 290038
+},
+{
+"restrict_id": 302,
+"skill_id": 290064
+},
+{
+"restrict_id": 312,
+"skill_id": 290065
+},
+{
+"restrict_id": 332,
+"skill_id": 290067
+},
+{
+"restrict_id": 342,
+"skill_id": 290068
+},
+{
+"restrict_id": 352,
+"skill_id": 290066
+},
+{
+"restrict_id": 382,
+"skill_id": 290101
+},
+{
+"restrict_id": 1103,
+"skill_id": 290008
+},
+{
+"restrict_id": 1113,
+"skill_id": 290009
+},
+{
+"restrict_id": 1122,
+"skill_id": 290007
+},
+{
+"restrict_id": 1123,
+"skill_id": 290010
+},
+{
+"restrict_id": 1133,
+"skill_id": 290011
+},
+{
+"restrict_id": 1143,
+"skill_id": 290012
+},
+{
+"restrict_id": 1153,
+"skill_id": 290013
+},
+{
+"restrict_id": 1183,
+"skill_id": 290091
+},
+{
+"restrict_id": 1201,
+"skill_id": 290039
+},
+{
+"restrict_id": 1211,
+"skill_id": 290040
+},
+{
+"restrict_id": 1221,
+"skill_id": 290041
+},
+{
+"restrict_id": 1231,
+"skill_id": 290042
+},
+{
+"restrict_id": 1241,
+"skill_id": 290043
+},
+{
+"restrict_id": 1302,
+"skill_id": 290069
+},
+{
+"restrict_id": 1312,
+"skill_id": 290070
+},
+{
+"restrict_id": 1332,
+"skill_id": 290072
+},
+{
+"restrict_id": 1342,
+"skill_id": 290073
+},
+{
+"restrict_id": 1352,
+"skill_id": 290071
+},
+{
+"restrict_id": 1382,
+"skill_id": 290102
+},
+{
+"restrict_id": 2103,
+"skill_id": 290015
+},
+{
+"restrict_id": 2113,
+"skill_id": 290016
+},
+{
+"restrict_id": 2122,
+"skill_id": 290014
+},
+{
+"restrict_id": 2123,
+"skill_id": 290017
+},
+{
+"restrict_id": 2143,
+"skill_id": 290018
+},
+{
+"restrict_id": 2153,
+"skill_id": 290019
+},
+{
+"restrict_id": 2183,
+"skill_id": 290092
+},
+{
+"restrict_id": 2203,
+"skill_id": 290044
+},
+{
+"restrict_id": 2213,
+"skill_id": 290045
+},
+{
+"restrict_id": 2223,
+"skill_id": 290046
+},
+{
+"restrict_id": 2243,
+"skill_id": 290047
+},
+{
+"restrict_id": 2253,
+"skill_id": 290048
+},
+{
+"restrict_id": 2283,
+"skill_id": 290095
+},
+{
+"restrict_id": 2302,
+"skill_id": 290074
+},
+{
+"restrict_id": 2312,
+"skill_id": 290075
+},
+{
+"restrict_id": 2332,
+"skill_id": 290077
+},
+{
+"restrict_id": 2342,
+"skill_id": 290078
+},
+{
+"restrict_id": 2352,
+"skill_id": 290076
+},
+{
+"restrict_id": 2382,
+"skill_id": 290103
+},
+{
+"restrict_id": 3103,
+"skill_id": 290021
+},
+{
+"restrict_id": 3113,
+"skill_id": 290022
+},
+{
+"restrict_id": 3122,
+"skill_id": 290020
+},
+{
+"restrict_id": 3123,
+"skill_id": 290023
+},
+{
+"restrict_id": 3133,
+"skill_id": 290024
+},
+{
+"restrict_id": 3143,
+"skill_id": 290025
+},
+{
+"restrict_id": 3153,
+"skill_id": 290026
+},
+{
+"restrict_id": 3183,
+"skill_id": 290093
+},
+{
+"restrict_id": 3201,
+"skill_id": 290054
+},
+{
+"restrict_id": 3211,
+"skill_id": 290055
+},
+{
+"restrict_id": 3221,
+"skill_id": 290056
+},
+{
+"restrict_id": 3231,
+"skill_id": 290057
+},
+{
+"restrict_id": 3241,
+"skill_id": 290058
+},
+{
+"restrict_id": 3302,
+"skill_id": 290079
+},
+{
+"restrict_id": 3312,
+"skill_id": 290080
+},
+{
+"restrict_id": 3322,
+"skill_id": 290081
+},
+{
+"restrict_id": 3332,
+"skill_id": 290083
+},
+{
+"restrict_id": 3342,
+"skill_id": 290084
+},
+{
+"restrict_id": 3352,
+"skill_id": 290082
+},
+{
+"restrict_id": 3382,
+"skill_id": 290104
+},
+{
+"restrict_id": 4103,
+"skill_id": 290028
+},
+{
+"restrict_id": 4113,
+"skill_id": 290029
+},
+{
+"restrict_id": 4122,
+"skill_id": 290027
+},
+{
+"restrict_id": 4123,
+"skill_id": 290030
+},
+{
+"restrict_id": 4133,
+"skill_id": 290031
+},
+{
+"restrict_id": 4143,
+"skill_id": 290032
+},
+{
+"restrict_id": 4153,
+"skill_id": 290033
+},
+{
+"restrict_id": 4183,
+"skill_id": 290094
+},
+{
+"restrict_id": 4201,
+"skill_id": 290059
+},
+{
+"restrict_id": 4211,
+"skill_id": 290060
+},
+{
+"restrict_id": 4221,
+"skill_id": 290061
+},
+{
+"restrict_id": 4231,
+"skill_id": 290062
+},
+{
+"restrict_id": 4241,
+"skill_id": 290063
+},
+{
+"restrict_id": 4302,
+"skill_id": 290085
+},
+{
+"restrict_id": 4312,
+"skill_id": 290086
+},
+{
+"restrict_id": 4332,
+"skill_id": 290088
+},
+{
+"restrict_id": 4342,
+"skill_id": 290089
+},
+{
+"restrict_id": 4352,
+"skill_id": 290087
+},
+{
+"restrict_id": 4382,
+"skill_id": 290105
+},
+{
+"restrict_id": 5201,
+"skill_id": 290049
+},
+{
+"restrict_id": 5211,
+"skill_id": 290050
+},
+{
+"restrict_id": 5221,
+"skill_id": 290051
+},
+{
+"restrict_id": 5231,
+"skill_id": 290052
+},
+{
+"restrict_id": 5241,
+"skill_id": 290053
+},
+{
+"restrict_id": 8201,
+"skill_id": 290096
+},
+{
+"restrict_id": 8211,
+"skill_id": 290097
+},
+{
+"restrict_id": 8221,
+"skill_id": 290098
+},
+{
+"restrict_id": 8231,
+"skill_id": 290099
+},
+{
+"restrict_id": 8241,
+"skill_id": 290100
+},
+{
+"restrict_id": 8302,
+"skill_id": 290106
+},
+{
+"restrict_id": 8312,
+"skill_id": 290107
+},
+{
+"restrict_id": 8332,
+"skill_id": 290109
+},
+{
+"restrict_id": 8342,
+"skill_id": 290110
+},
+{
+"restrict_id": 8352,
+"skill_id": 290108
+},
+{
+"restrict_id": 8382,
+"skill_id": 290111
+}
+]

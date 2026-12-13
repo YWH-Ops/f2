@@ -1,0 +1,100 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_mini_map/map_sign.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/ditu_tubiao_2.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/ditu_tubiao_1.png" id="t5"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 20
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 20
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 20
+texture_margin_bottom = 28
+
+[node name="SmallMiniMap" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 240.0
+offset_bottom = 120.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 240.0
+offset_bottom = 120.0
+clip_contents = true
+[node name="spr_map" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = -456.0
+offset_top = 99.0
+offset_right = 98.0
+offset_bottom = 645.0
+scale = Vector2(2.0000, 2.0000)
+
+[node name="PH" type="ColorRect" parent="panel/spr_map"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="panel/spr_map"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "map_all.jpg | Normal"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="panel_area" type="Control" parent="panel/spr_map"]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 73.0
+offset_right = 477.0
+offset_bottom = 473.0
+[node name="lbl_coord" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 0.0
+offset_right = 83.0
+offset_bottom = 28.0
+text = "(999,999)"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_sign" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 22.0
+offset_right = 133.0
+offset_bottom = 60.0
+scale = Vector2(0.5000, 0.5000)
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="btn_open" type="Button" parent="."]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 0.0
+offset_right = 240.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")

@@ -1,0 +1,308 @@
+[gd_scene load_steps=48 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_010.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_009.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_02.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_add.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_01.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_01_select.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t17"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t13")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t15")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t17")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="HeroDetailAdvance" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="Img_BJ" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 640.0
+offset_bottom = 385.0
+texture = ExtResource("t1")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 2
+patch_margin_bottom = 1
+[node name="img_top" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 22.0
+offset_right = 439.0
+offset_bottom = 62.0
+texture = ExtResource("t2")
+patch_margin_left = 19
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 4
+[node name="lbl_title" type="Label" parent="img_top"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 0.3
+offset_right = 136.0
+offset_bottom = 41.3
+text = "ADVANCE"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_help" type="Button" parent="."]
+layout_mode = 0
+offset_left = 571.0
+offset_top = 20.0
+offset_right = 615.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")
+[node name="panel_desc" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 73.0
+offset_right = 640.0
+offset_bottom = 453.0
+[node name="lbl_effect" type="Label" parent="panel_desc"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 0.5
+offset_right = 228.0
+offset_bottom = 33.5
+text = "ADVANCED EFFECTS"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_effect_desc" type="Label" parent="panel_desc"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 30.0
+offset_right = 588.0
+offset_bottom = 67.0
+text = "Get 10"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_consume" type="Label" parent="panel_desc"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 63.5
+offset_right = 220.0
+offset_bottom = 96.5
+scale = Vector2(1.0000, 1.0752)
+text = "Advance consume"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_consume_desc" type="Label" parent="panel_desc"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 93.0
+offset_right = 588.0
+offset_bottom = 130.0
+text = "Advanced"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_limit" type="Label" parent="panel_desc"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 126.5
+offset_right = 179.0
+offset_bottom = 159.5
+text = "Advance limit"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_limit_desc" type="Label" parent="panel_desc"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 156.0
+offset_right = 588.0
+offset_bottom = 193.0
+text = "The upper"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_tips" type="TextureRect" parent="panel_desc"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 229.0
+offset_right = 75.0
+offset_bottom = 259.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_tips" type="Label" parent="panel_desc"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 230.0
+offset_right = 603.0
+offset_bottom = 300.0
+text = "(Hero)"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_mat" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 372.0
+offset_right = 640.0
+offset_bottom = 737.0
+[node name="Image_22" type="NinePatchRect" parent="panel_mat"]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 53.0
+offset_right = 325.0
+offset_bottom = 331.0
+texture = ExtResource("t9")
+patch_margin_left = 26
+patch_margin_top = 26
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="img_mat_bg" type="NinePatchRect" parent="panel_mat"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 62.0
+offset_right = 315.0
+offset_bottom = 322.0
+texture = ExtResource("t10")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="spr_plus" type="TextureRect" parent="panel_mat"]
+layout_mode = 0
+offset_left = 146.6
+offset_top = 147.0
+offset_right = 208.6
+offset_bottom = 209.0
+texture = ExtResource("t11")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_mat_num_cur" type="Label" parent="panel_mat"]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 332.0
+offset_right = 178.0
+offset_bottom = 362.0
+text = "0"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_mat_num_max" type="Label" parent="panel_mat"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 332.0
+offset_right = 194.0
+offset_bottom = 362.0
+text = "/1"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_title_bg" type="Control" parent="panel_mat"]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 58.0
+offset_right = 566.0
+offset_bottom = 99.0
+[node name="lbl_condition" type="Label" parent="panel_mat/spr_title_bg"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 196.0
+offset_bottom = 37.0
+text = "DETACHABLE SKILLS"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.5294, 0.1451, 0.1451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_condition_desc" type="Label" parent="panel_mat"]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 195.0
+offset_right = 563.0
+offset_bottom = 269.0
+text = "Consume the same hero card"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_advance" type="Button" parent="panel_mat"]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 269.0
+offset_right = 559.0
+offset_bottom = 327.0
+theme_override_styles/normal = SubResource("SB_12")
+theme_override_styles/pressed = SubResource("SB_14")
+theme_override_styles/disabled = SubResource("SB_16")
+text = "ADVANCE"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="panel_bottom" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 755.0
+offset_right = 640.0
+offset_bottom = 1012.0

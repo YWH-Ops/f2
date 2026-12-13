@@ -1,0 +1,311 @@
+[gd_scene load_steps=117 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_10.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Login_01.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t14"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_17"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_18"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_19"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_20"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_21"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_22"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_23"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_24"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_25"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_26"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="ChatGroupSetting" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 860.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.1
+offset_right = 604.0
+offset_bottom = 860.0
+texture = ExtResource("t1")
+patch_margin_left = 17
+patch_margin_top = 70
+patch_margin_right = 6
+patch_margin_bottom = 1
+[node name="imgTitle" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 55.0
+[node name="lblTitle" type="Label" parent="imgTitle"]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 9.5
+offset_right = 354.0
+offset_bottom = 45.5
+text = "Text Label"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBg2" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 337.0
+offset_right = 584.0
+offset_bottom = 731.0
+texture = ExtResource("t2")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="btn_close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 546.0
+offset_top = 1.0
+offset_right = 604.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")
+[node name="panel_scroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 337.0
+offset_right = 584.0
+offset_bottom = 731.0
+[node name="txtName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 273.5
+offset_top = 79.5
+offset_right = 326.5
+offset_bottom = 112.5
+text = "NAME"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="txtMembers" type="Label" parent="."]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 279.5
+offset_right = 355.0
+offset_bottom = 312.5
+text = "NUMBER OF MEMBER"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblNum" type="Label" parent="."]
+layout_mode = 0
+offset_left = 356.5
+offset_top = 278.5
+offset_right = 429.5
+offset_bottom = 311.5
+text = "(20/50)"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBg4" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 130.0
+offset_right = 492.0
+offset_bottom = 176.0
+texture = ExtResource("t8")
+patch_margin_left = 15
+patch_margin_top = 9
+patch_margin_right = 2
+patch_margin_bottom = 10
+[node name="panelInput" type="Control" parent="."]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 136.0
+offset_right = 485.0
+offset_bottom = 170.0
+[node name="panelSetting" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 732.0
+offset_right = 600.0
+offset_bottom = 860.0
+[node name="btnDismiss" type="Button" parent="panelSetting"]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 27.0
+offset_right = 263.0
+offset_bottom = 85.0
+theme_override_styles/normal = SubResource("SB_9")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_13")
+text = "DISMISS"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnAddMember" type="Button" parent="panelSetting"]
+layout_mode = 0
+offset_left = 309.0
+offset_top = 27.0
+offset_right = 495.0
+offset_bottom = 85.0
+theme_override_styles/normal = SubResource("SB_15")
+theme_override_styles/pressed = SubResource("SB_16")
+theme_override_styles/disabled = SubResource("SB_17")
+text = "ADD"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="panelCreate" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 732.0
+offset_right = 600.0
+offset_bottom = 860.0
+[node name="btnAdd" type="Button" parent="panelCreate"]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 27.0
+offset_right = 263.0
+offset_bottom = 85.0
+theme_override_styles/normal = SubResource("SB_18")
+theme_override_styles/pressed = SubResource("SB_19")
+theme_override_styles/disabled = SubResource("SB_20")
+text = "ADD MEMBER"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnCreate" type="Button" parent="panelCreate"]
+layout_mode = 0
+offset_left = 309.0
+offset_top = 27.0
+offset_right = 495.0
+offset_bottom = 85.0
+theme_override_styles/normal = SubResource("SB_21")
+theme_override_styles/pressed = SubResource("SB_22")
+theme_override_styles/disabled = SubResource("SB_23")
+text = "CREATE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="panelRename" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 184.0
+offset_right = 600.0
+offset_bottom = 264.0
+[node name="btnRename" type="Button" parent="panelRename"]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 11.0
+offset_right = 393.0
+offset_bottom = 69.0
+theme_override_styles/normal = SubResource("SB_24")
+theme_override_styles/pressed = SubResource("SB_25")
+theme_override_styles/disabled = SubResource("SB_26")
+text = "RENAME"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

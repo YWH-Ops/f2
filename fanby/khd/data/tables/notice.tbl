@@ -1,0 +1,26 @@
+[
+{
+"notice_id": 14,
+"notice_type": 1,
+"notice_subtype": 1,
+"notice_title": "notice_title01",
+"notice_text": "notice_text01",
+"begin_time": "0",
+"end_time": "1382400",
+"time_type": 0,
+"priority": 1,
+"interval": 0
+},
+{
+"notice_id": 24,
+"notice_type": 2,
+"notice_subtype": 1,
+"notice_title": "notice_title02",
+"notice_text": "notice_text02",
+"begin_time": "0",
+"end_time": "1382400",
+"time_type": 0,
+"priority": 1,
+"interval": 1
+}
+]

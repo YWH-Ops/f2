@@ -1,0 +1,272 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0099.png" id="t1"]
+
+[node name="UpdateTips" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 609.0
+offset_bottom = 825.0
+[node name="img1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -0.5
+offset_right = 609.5
+offset_bottom = 824.5
+expand_mode = 1
+stretch_mode = 0
+[node name="panel1" type="Control" parent="img1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -1.0
+offset_right = 609.0
+offset_bottom = 824.0
+[node name="Image_3" type="TextureRect" parent="img1/panel1"]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 187.0
+offset_right = 519.0
+offset_bottom = 319.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblDes1_1" type="Label" parent="img1/panel1"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 509.5
+offset_right = 556.0
+offset_bottom = 596.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes1_2" type="Label" parent="img1/panel1"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 662.5
+offset_right = 568.0
+offset_bottom = 749.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel2" type="Control" parent="img1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 609.0
+offset_bottom = 825.0
+[node name="lblDes2_1" type="Label" parent="img1/panel2"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 17.5
+offset_right = 567.0
+offset_bottom = 104.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes2_2" type="Label" parent="img1/panel2"]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 662.5
+offset_right = 521.0
+offset_bottom = 749.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel3" type="Control" parent="img1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 609.0
+offset_bottom = 825.0
+[node name="lblDes3_1" type="Label" parent="img1/panel3"]
+layout_mode = 0
+offset_left = 48.5
+offset_top = 27.5
+offset_right = 560.5
+offset_bottom = 114.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes3_2" type="Label" parent="img1/panel3"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 679.5
+offset_right = 542.0
+offset_bottom = 766.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel4" type="Control" parent="img1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 609.0
+offset_bottom = 825.0
+[node name="lblDes4_1" type="Label" parent="img1/panel4"]
+layout_mode = 0
+offset_left = 48.5
+offset_top = 20.5
+offset_right = 560.5
+offset_bottom = 107.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes4_5" type="Label" parent="img1/panel4"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 664.5
+offset_right = 542.0
+offset_bottom = 751.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes4_2" type="Label" parent="img1/panel4"]
+layout_mode = 0
+offset_left = 68.9
+offset_top = 260.5
+offset_right = 193.9
+offset_bottom = 307.5
+text = "REAR"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes4_3" type="Label" parent="img1/panel4"]
+layout_mode = 0
+offset_left = 237.1
+offset_top = 212.5
+offset_right = 361.1
+offset_bottom = 259.5
+text = "CENTER"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes4_4" type="Label" parent="img1/panel4"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 261.5
+offset_right = 520.0
+offset_bottom = 308.5
+text = "FRONT"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel5" type="Control" parent="img1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 609.0
+offset_bottom = 825.0
+[node name="lblDes5_1" type="Label" parent="img1/panel5"]
+layout_mode = 0
+offset_left = 48.5
+offset_top = 20.5
+offset_right = 560.5
+offset_bottom = 107.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes5_2" type="Label" parent="img1/panel5"]
+layout_mode = 0
+offset_left = 84.5
+offset_top = 677.5
+offset_right = 524.5
+offset_bottom = 764.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel6" type="Control" parent="img1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 609.0
+offset_bottom = 825.0
+[node name="lblDes6_1" type="Label" parent="img1/panel6"]
+layout_mode = 0
+offset_left = 48.5
+offset_top = 20.5
+offset_right = 560.5
+offset_bottom = 107.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes6_2" type="Label" parent="img1/panel6"]
+layout_mode = 0
+offset_left = 84.5
+offset_top = 662.5
+offset_right = 524.5
+offset_bottom = 749.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel7" type="Control" parent="img1"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 609.0
+offset_bottom = 825.0
+[node name="lblDes7_1" type="Label" parent="img1/panel7"]
+layout_mode = 0
+offset_left = 48.5
+offset_top = 21.5
+offset_right = 560.5
+offset_bottom = 108.5
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblDes7_2" type="Label" parent="img1/panel7"]
+layout_mode = 0
+offset_left = 84.5
+offset_top = 663.0
+offset_right = 524.5
+offset_bottom = 749.0
+text = "WELCOME TO [STARDUST]"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

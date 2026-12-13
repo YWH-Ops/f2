@@ -1,0 +1,215 @@
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_wood.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_iron.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_stone.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_food.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t15"]
+
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="BuildingExpandConfirm" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 309.0
+offset_right = 577.0
+offset_bottom = 709.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 62
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="lbl_title_head" type="Label" parent="."]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 319.0
+offset_right = 411.0
+offset_bottom = 355.0
+text = "CONFIRM EXPAND"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 245.5
+offset_top = 381.5
+offset_right = 396.5
+offset_bottom = 414.5
+text = "RESOURCE COST"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_wood" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 425.0
+offset_right = 132.0
+offset_bottom = 455.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_iron" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 427.5
+offset_right = 249.0
+offset_bottom = 452.5
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_stone" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 427.0
+offset_right = 368.0
+offset_bottom = 453.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_food" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 461.0
+offset_top = 427.0
+offset_right = 485.0
+offset_bottom = 455.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="btn_cancel" type="Button" parent="."]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 596.0
+offset_right = 304.0
+offset_bottom = 654.0
+theme_override_styles/normal = SubResource("SB_6")
+theme_override_styles/pressed = SubResource("SB_8")
+theme_override_styles/disabled = SubResource("SB_10")
+text = "CANCEL"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_confirm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 596.0
+offset_right = 523.0
+offset_bottom = 654.0
+theme_override_styles/normal = SubResource("SB_12")
+theme_override_styles/pressed = SubResource("SB_13")
+theme_override_styles/disabled = SubResource("SB_14")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="lbl_1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 427.0
+offset_right = 179.0
+offset_bottom = 455.0
+text = "1024"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 427.0
+offset_right = 296.0
+offset_bottom = 455.0
+text = "1024"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 375.0
+offset_top = 427.0
+offset_right = 413.0
+offset_bottom = 455.0
+text = "1024"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 491.0
+offset_top = 427.0
+offset_right = 529.0
+offset_bottom = 455.0
+text = "1024"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="tips_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 469.0
+offset_right = 125.0
+offset_bottom = 501.0
+texture = ExtResource("t15")
+expand_mode = 1
+stretch_mode = 0
+[node name="tips_2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 516.0
+offset_right = 125.0
+offset_bottom = 548.0
+texture = ExtResource("t15")
+expand_mode = 1
+stretch_mode = 0

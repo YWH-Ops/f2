@@ -1,0 +1,170 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_location.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t12"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="MapJumpConfirm" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 520.0
+offset_bottom = 317.0
+[node name="Panel_Main" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 520.0
+offset_bottom = 317.0
+[node name="imgBg" type="NinePatchRect" parent="Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 520.0
+offset_bottom = 317.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 66
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="btnConfirm" type="Button" parent="Panel_Main"]
+layout_mode = 0
+offset_left = 268.5
+offset_top = 230.5
+offset_right = 454.5
+offset_bottom = 288.5
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+text = "CONFIRM"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnCancel" type="Button" parent="Panel_Main"]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 231.0
+offset_right = 257.0
+offset_bottom = 289.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_9")
+theme_override_styles/disabled = SubResource("SB_10")
+text = "CANCEL"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="iconLocal" type="TextureRect" parent="Panel_Main"]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 89.0
+offset_right = 296.0
+offset_bottom = 111.0
+texture = ExtResource("t11")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblNotify" type="Label" parent="Panel_Main"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 66.0
+offset_right = 252.0
+offset_bottom = 132.0
+text = "Tile Name"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblCoord" type="Label" parent="Panel_Main"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 86.0
+offset_right = 438.0
+offset_bottom = 112.0
+text = "(1998, 1999)"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelDesInfo" type="Control" parent="Panel_Main"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 104.0
+offset_right = 500.0
+offset_bottom = 218.0
+[node name="Image_1" type="TextureRect" parent="Panel_Main/panelDesInfo"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 56.0
+offset_right = 64.0
+offset_bottom = 88.0
+texture = ExtResource("t12")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblContent" type="Label" parent="Panel_Main/panelDesInfo"]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 39.0
+offset_right = 466.0
+offset_bottom = 103.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelTitle" type="Control" parent="Panel_Main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 520.0
+offset_bottom = 60.0
+[node name="lblTitle" type="Label" parent="Panel_Main/panelTitle"]
+layout_mode = 0
+offset_left = 218.5
+offset_top = 10.0
+offset_right = 301.5
+offset_bottom = 46.0
+text = "Confirm"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

@@ -1,0 +1,79 @@
+{
+  "id": "ev_20355e6b0880fd7fef5492396d8fb5334aef4ca0e12f68a6747b0c0549bc6954",
+  "subject": {
+    "kind": "raw-binary",
+    "sha256": "21648c9fc269560fdca939559e5206eab813a936cbdd4faf099b891773d8908b",
+    "name": "2xB1o6LQN64ls8O951667B75636707Z50781446x9060.jsc"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 200,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "src/ui/"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x502",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapSubMap.jsC"
+      },
+      {
+        "address": "0x525",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapSubState.jsK"
+      },
+      {
+        "address": "0x54a",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapCityNameList.jsM"
+      },
+      {
+        "address": "0x573",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapForceNameList.jsM"
+      },
+      {
+        "address": "0x59d",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapGuildMarkList.js;"
+      },
+      {
+        "address": "0x5c7",
+        "references": [],
+        "section": "code",
+        "text": "src/ui/MiniMap/MiniMapData.js"
+      }
+    ],
+    "total": 6
+  },
+  "summary": "6 strings match \"src/ui/\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 6,
+    "total": 6
+  },
+  "locations": [],
+  "links": []
+}

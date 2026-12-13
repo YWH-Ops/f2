@@ -1,0 +1,7 @@
+# AI 盟管作战任务配置
+# enabled=0 完全关闭；dry_run=1 只记日志不建标记/任务。
+# guilds 留空 = 所有“AI 当会长”的公会；填逗号分隔的公会 id 可做测试盟白名单。
+enabled=1
+dry_run=1
+guilds=
+max_active=2

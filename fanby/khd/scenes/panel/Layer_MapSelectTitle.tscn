@@ -1,0 +1,127 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/frame_cloudlike.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_location.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_JD_01.png" id="t3"]
+
+[node name="MapSelectTitle" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 160.0
+offset_bottom = 112.0
+[node name="panel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 160.0
+offset_bottom = 112.0
+[node name="Frame_Bg" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = -99.0
+offset_top = -26.0
+offset_right = 259.0
+offset_bottom = 138.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="Icon_img" type="TextureRect" parent="panel"]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 73.0
+offset_right = 121.0
+offset_bottom = 95.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Coordinate_lbl" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 70.0
+offset_right = 222.0
+offset_bottom = 98.0
+text = "(8888,8888)"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Region_lbl" type="Label" parent="panel"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 70.0
+offset_right = 95.0
+offset_bottom = 98.0
+text = "Someplace"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="bar_img" type="NinePatchRect" parent="panel"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 47.0
+offset_right = 172.0
+offset_bottom = 65.0
+texture = ExtResource("t3")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="Endurance_lbar" type="ProgressBar" parent="panel/bar_img"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 184.0
+offset_bottom = 18.0
+value = 100.0
+[node name="Number" type="Label" parent="panel/bar_img"]
+layout_mode = 0
+offset_left = 69.5
+offset_top = -6.0
+offset_right = 114.5
+offset_bottom = 24.0
+text = "100%"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="TitleContainer" type="Control" parent="panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 14.0
+offset_right = 160.0
+offset_bottom = 34.0
+
+[node name="Bg" type="ColorRect" parent="panel/TitleContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.5882, 0.7843, 1, 0.03529)
+[node name="Name_lbl" type="Label" parent="panel/TitleContainer"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 59.0
+offset_bottom = 30.0
+text = "Arthur"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Level_lbl" type="Label" parent="panel/TitleContainer"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 0.0
+offset_right = 98.0
+offset_bottom = 30.0
+text = "Lv.5"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9176, 0.7843, 0.4196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_guide/guide_circle.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_guide/guide_finger.png" id="t2"]
+
+[node name="ShareGuideFingerAnim" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 0.0
+offset_bottom = 0.0
+[node name="img_circle" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -85.0
+offset_top = -85.0
+offset_right = 85.0
+offset_bottom = 85.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_finger_right" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 96.0
+offset_bottom = 117.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_finger_left" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 90.0
+offset_bottom = 84.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0

@@ -1,0 +1,180 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_P_03.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_backgrounds/bg_avatar_unhero.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_card_frame/heroavatar_black_1.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_force_small.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_decorates/zimenban.png" id="t5"]
+
+[node name="ArmyOverview" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 120.0
+offset_bottom = 147.0
+[node name="panel_unown_hero" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 147.0
+[node name="panel_bottom" type="NinePatchRect" parent="panel_unown_hero"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 121.0
+offset_right = 118.0
+offset_bottom = 141.0
+texture = ExtResource("t1")
+patch_margin_left = 8
+patch_margin_top = 6
+patch_margin_right = 4
+patch_margin_bottom = 8
+[node name="lbl_index" type="Label" parent="panel_unown_hero/panel_bottom"]
+layout_mode = 0
+offset_left = 51.5
+offset_top = -1.0
+offset_right = 58.5
+offset_bottom = 21.0
+text = "1"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_frame" type="NinePatchRect" parent="panel_unown_hero"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -2.0
+offset_right = 121.0
+offset_bottom = 120.0
+texture = ExtResource("t2")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lbl_unopen" type="Label" parent="panel_unown_hero"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 110.0
+offset_bottom = 109.0
+text = "Lv.3"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_own_hero" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 147.0
+[node name="Node_Avatar" type="Control" parent="panel_own_hero"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 59.0
+offset_right = 60.0
+offset_bottom = 59.0
+[node name="img_unknown_hero" type="TextureRect" parent="panel_own_hero"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 110.0
+offset_bottom = 109.0
+expand_mode = 1
+stretch_mode = 0
+[node name="img_frame" type="TextureRect" parent="panel_own_hero/img_unknown_hero"]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 105.0
+offset_bottom = 105.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_name" type="Label" parent="panel_own_hero/img_unknown_hero"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 82.0
+offset_right = 100.0
+offset_bottom = 102.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Frame_Botton" type="NinePatchRect" parent="panel_own_hero"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 121.0
+offset_right = 118.0
+offset_bottom = 141.0
+texture = ExtResource("t1")
+patch_margin_left = 8
+patch_margin_top = 6
+patch_margin_right = 4
+patch_margin_bottom = 8
+[node name="Text_Index" type="Label" parent="panel_own_hero/Frame_Botton"]
+layout_mode = 0
+offset_left = 9.5
+offset_top = 0.0
+offset_right = 16.5
+offset_bottom = 22.0
+text = "1"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_10" type="TextureRect" parent="panel_own_hero/Frame_Botton"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -5.0
+offset_right = 50.0
+offset_bottom = 27.0
+scale = Vector2(0.5000, 0.5000)
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="Text_Number" type="Label" parent="panel_own_hero/Frame_Botton"]
+layout_mode = 0
+offset_left = 56.5
+offset_top = 0.0
+offset_right = 99.5
+offset_bottom = 22.0
+text = "30000"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Frame_Title" type="Control" parent="panel_own_hero"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 45.0
+offset_right = 117.0
+offset_bottom = 72.0
+[node name="Image_8" type="NinePatchRect" parent="panel_own_hero/Frame_Title"]
+layout_mode = 0
+offset_left = 10.5
+offset_top = 6.0
+offset_right = 111.5
+offset_bottom = 28.0
+texture = ExtResource("t5")
+patch_margin_left = 43
+patch_margin_top = 7
+patch_margin_right = 10
+patch_margin_bottom = 8
+[node name="Text_State" type="Label" parent="panel_own_hero/Frame_Title"]
+layout_mode = 0
+offset_left = 21.5
+offset_top = 4.5
+offset_right = 98.5
+offset_bottom = 29.5
+text = "Exhausted"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

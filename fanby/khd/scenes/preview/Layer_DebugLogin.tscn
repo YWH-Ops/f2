@@ -1,0 +1,197 @@
+[gd_scene load_steps=69 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0099.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_login/login_frame_name_enter.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0104.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_07.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_07_select.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_04_select.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_04.png" id="t17"]
+
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 312
+texture_margin_bottom = 62
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 312
+texture_margin_bottom = 62
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 312
+texture_margin_bottom = 62
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t14")
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t17")
+[sub_resource type="StyleBoxTexture" id="SB_18"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_19"]
+texture = ExtResource("t11")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_20"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="DebugLogin" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBulletBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 631.0
+offset_bottom = 59.0
+texture = ExtResource("t1")
+patch_margin_left = 13
+patch_margin_top = 16
+patch_margin_right = 2
+patch_margin_bottom = 18
+[node name="spr_logo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 100.0
+offset_right = 536.0
+offset_bottom = 232.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Image_1_0" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 140.5
+offset_top = 551.0
+offset_right = 499.5
+offset_bottom = 621.0
+texture = ExtResource("t3")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 18
+patch_margin_bottom = 18
+[node name="Image_1" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 140.5
+offset_top = 686.0
+offset_right = 499.5
+offset_bottom = 756.0
+texture = ExtResource("t3")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 18
+patch_margin_bottom = 18
+[node name="lbl_account" type="Label" parent="."]
+layout_mode = 0
+offset_left = 259.5
+offset_top = 515.5
+offset_right = 380.5
+offset_bottom = 556.5
+text = "Username"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_password" type="Label" parent="."]
+layout_mode = 0
+offset_left = 261.0
+offset_top = 650.5
+offset_right = 379.0
+offset_bottom = 691.5
+text = "Password"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_login" type="Button" parent="."]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 884.0
+offset_right = 491.0
+offset_bottom = 968.0
+theme_override_styles/normal = SubResource("SB_4")
+theme_override_styles/pressed = SubResource("SB_6")
+theme_override_styles/disabled = SubResource("SB_7")
+text = "ENTER"
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="inputAccname" type="Control" parent="."]
+layout_mode = 0
+offset_left = 155.5
+offset_top = 561.0
+offset_right = 484.5
+offset_bottom = 609.0
+[node name="btn_robot" type="Button" parent="."]
+layout_mode = 0
+offset_left = 444.0
+offset_top = 998.0
+offset_right = 630.0
+offset_bottom = 1056.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_10")
+theme_override_styles/disabled = SubResource("SB_12")
+text = "Robot"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_skip" type="Button" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 1068.0
+offset_right = 196.0
+offset_bottom = 1126.0
+theme_override_styles/normal = SubResource("SB_13")
+theme_override_styles/pressed = SubResource("SB_15")
+theme_override_styles/disabled = SubResource("SB_16")
+text = "Skip newbie"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_release" type="Button" parent="."]
+layout_mode = 0
+offset_left = 444.0
+offset_top = 1068.0
+offset_right = 630.0
+offset_bottom = 1126.0
+theme_override_styles/normal = SubResource("SB_18")
+theme_override_styles/pressed = SubResource("SB_19")
+theme_override_styles/disabled = SubResource("SB_20")
+text = "Release Login"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)

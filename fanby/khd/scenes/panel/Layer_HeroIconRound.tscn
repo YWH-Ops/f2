@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_card_frame/round_heroavatar.png" id="t1"]
+
+[node name="HeroIconRound" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 72.0
+offset_bottom = 72.0
+[node name="panelRoot" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 72.0
+offset_bottom = 72.0
+clip_contents = true
+[node name="imgMask" type="TextureRect" parent="panelRoot"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 68.0
+offset_bottom = 68.0
+expand_mode = 1
+stretch_mode = 0
+[node name="imgBg" type="TextureRect" parent="panelRoot"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 72.0
+offset_bottom = 72.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0

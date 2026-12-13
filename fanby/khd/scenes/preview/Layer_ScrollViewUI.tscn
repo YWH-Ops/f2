@@ -1,0 +1,45 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t1"]
+
+[node name="ScrollViewUI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="sv_content" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 936.0
+offset_right = 200.0
+offset_bottom = 1136.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="sv_content"]
+layout_mode = 2
+custom_minimum_size = Vector2(200.0, 200.0)
+[node name="content_panel" type="Control" parent="sv_content/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+[node name="up_img" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 936.5
+offset_right = 129.0
+offset_bottom = 961.5
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="down_img" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 1110.5
+offset_right = 129.0
+offset_bottom = 1135.5
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0

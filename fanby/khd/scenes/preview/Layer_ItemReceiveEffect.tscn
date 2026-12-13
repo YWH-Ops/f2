@@ -1,0 +1,74 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0093.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0056.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/big_jiqiaozhi_tubiao.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/bg_summary.png" id="t4"]
+
+[node name="ItemReceiveEffect" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 486.0
+offset_bottom = 280.0
+[node name="imgBg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 113.0
+offset_top = -18.0
+offset_right = 369.0
+offset_bottom = 238.0
+texture = ExtResource("t1")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgCommon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -53.5
+offset_right = 459.0
+offset_bottom = 295.5
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgType" type="TextureRect" parent="imgCommon"]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 88.0
+offset_right = 259.0
+offset_bottom = 174.0
+texture = ExtResource("t3")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblName" type="Label" parent="imgCommon"]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 216.5
+offset_right = 267.0
+offset_bottom = 249.5
+text = "Text Label"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgSpecial" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 219.5
+offset_right = 399.0
+offset_bottom = 268.5
+texture = ExtResource("t4")
+patch_margin_left = 17
+patch_margin_top = 15
+patch_margin_right = 176
+patch_margin_bottom = 4
+[node name="lblName" type="Label" parent="imgSpecial"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 7.5
+offset_right = 207.0
+offset_bottom = 40.5
+text = "Text Label"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

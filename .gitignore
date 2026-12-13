@@ -1,0 +1,39 @@
+# 构建产物与缓存
+**/target/
+**/target*/
+**/.godot/
+**/node_modules/
+**/__pycache__/
+**/.venv/
+**/venv/
+
+# 逆向工作区与生成资源（体量大，不入库）
+fanby/_peek/
+fanby/godot_export/
+fanby/khd/assets/
+fanby/khd/docs/shots/
+fanby/verify_1127/
+fanby/verify_1128/
+.loomy-attachments/
+
+# 二进制与发布物
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.so
+*.dll
+*.exe
+*.zip
+
+# 日志
+**/*.log
+
+# 运行时大文件与截图（其余 data 夹具保留）
+fanby/server/data/battles.txt
+fanby/server/data/*.png
+fanby/server/tools/**/*.png
+
+# 备份
+**/*.bak
+**/*.bak_*

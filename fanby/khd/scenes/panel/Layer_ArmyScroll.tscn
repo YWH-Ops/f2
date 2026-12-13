@@ -1,0 +1,297 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_010.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/progress_yellow.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/huatiao.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/arrow_yellow_down.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/Radio_01.png" id="t10"]
+
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 16
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 16
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t5")
+texture_margin_left = 16
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 16
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t5")
+texture_margin_left = 16
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 16
+
+[node name="ArmyScroll" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 292.0
+[node name="img_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 36.0
+offset_right = 640.0
+offset_bottom = 292.0
+[node name="Image_2" type="NinePatchRect" parent="img_bg"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 256.0
+texture = ExtResource("t1")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="Image_3" type="TextureRect" parent="img_bg/Image_2"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -2.0
+offset_right = 640.0
+offset_bottom = 0.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_nohero" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 289.0
+offset_top = 122.0
+offset_right = 351.0
+offset_bottom = 158.0
+text = "AA BB"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.6, 0.1451, 0.1451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_progress" type="Control" parent="img_bg"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 250.0
+offset_right = 640.0
+offset_bottom = 256.0
+[node name="img_bar" type="NinePatchRect" parent="img_bg/img_progress"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 12.0
+offset_bottom = 6.0
+texture = ExtResource("t3")
+patch_margin_left = 3
+patch_margin_top = 1
+patch_margin_right = 24
+patch_margin_bottom = 8
+[node name="scrollview_card" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 43.0
+offset_right = 640.0
+offset_bottom = 283.0
+horizontal_scroll_mode = 2
+
+[node name="Inner" type="Control" parent="scrollview_card"]
+layout_mode = 2
+custom_minimum_size = Vector2(640.0, 240.0)
+[node name="panelCardScroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 43.0
+offset_right = 640.0
+offset_bottom = 283.0
+[node name="btn_hide" type="Button" parent="."]
+layout_mode = 0
+offset_left = 255.0
+offset_top = -2.0
+offset_right = 385.0
+offset_bottom = 36.0
+theme_override_styles/normal = SubResource("SB_4")
+theme_override_styles/pressed = SubResource("SB_6")
+theme_override_styles/disabled = SubResource("SB_7")
+[node name="img_arrow" type="TextureRect" parent="btn_hide"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 14.0
+offset_right = 77.0
+offset_bottom = 34.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_btn_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 427.0
+offset_top = -76.0
+offset_right = 628.0
+offset_bottom = 282.0
+texture = ExtResource("t9")
+patch_margin_left = 13
+patch_margin_top = 13
+patch_margin_right = 6
+patch_margin_bottom = 10
+[node name="radio_1" type="Control" parent="img_btn_bg"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 7.0
+offset_right = 194.0
+offset_bottom = 57.0
+[node name="icon" type="TextureRect" parent="img_btn_bg/radio_1"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 10.0
+offset_right = 59.0
+offset_bottom = 42.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lable" type="Label" parent="img_btn_bg/radio_1"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 12.0
+offset_right = 166.0
+offset_bottom = 42.0
+text = "HERO CARD"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="radio_2" type="Control" parent="img_btn_bg"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 63.0
+offset_right = 194.0
+offset_bottom = 113.0
+[node name="icon" type="TextureRect" parent="img_btn_bg/radio_2"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 10.0
+offset_right = 59.0
+offset_bottom = 42.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lable" type="Label" parent="img_btn_bg/radio_2"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 12.0
+offset_right = 166.0
+offset_bottom = 42.0
+text = "HERO CARD"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="radio_3" type="Control" parent="img_btn_bg"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 119.0
+offset_right = 194.0
+offset_bottom = 169.0
+[node name="icon" type="TextureRect" parent="img_btn_bg/radio_3"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 10.0
+offset_right = 59.0
+offset_bottom = 42.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lable" type="Label" parent="img_btn_bg/radio_3"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 12.0
+offset_right = 166.0
+offset_bottom = 42.0
+text = "HERO CARD"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="radio_4" type="Control" parent="img_btn_bg"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 175.0
+offset_right = 194.0
+offset_bottom = 225.0
+[node name="icon" type="TextureRect" parent="img_btn_bg/radio_4"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 10.0
+offset_right = 59.0
+offset_bottom = 42.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lable" type="Label" parent="img_btn_bg/radio_4"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 12.0
+offset_right = 166.0
+offset_bottom = 42.0
+text = "HERO CARD"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="radio_5" type="Control" parent="img_btn_bg"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 231.0
+offset_right = 194.0
+offset_bottom = 281.0
+[node name="icon" type="TextureRect" parent="img_btn_bg/radio_5"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 10.0
+offset_right = 59.0
+offset_bottom = 42.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lable" type="Label" parent="img_btn_bg/radio_5"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 12.0
+offset_right = 166.0
+offset_bottom = 42.0
+text = "HERO CARD"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="radio_6" type="Control" parent="img_btn_bg"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 286.0
+offset_right = 194.0
+offset_bottom = 336.0
+[node name="icon" type="TextureRect" parent="img_btn_bg/radio_6"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 10.0
+offset_right = 59.0
+offset_bottom = 42.0
+texture = ExtResource("t10")
+expand_mode = 1
+stretch_mode = 0
+[node name="lable" type="Label" parent="img_btn_bg/radio_6"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 12.0
+offset_right = 166.0
+offset_bottom = 42.0
+text = "HERO CARD"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

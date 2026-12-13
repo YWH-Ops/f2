@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/kuang_gray2.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_mini_map/city_big.png" id="t2"]
+
+[node name="MiniMapCityName" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 260.0
+offset_bottom = 68.0
+[node name="spr_name_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 260.0
+offset_bottom = 68.0
+texture = ExtResource("t1")
+patch_margin_left = 30
+patch_margin_top = 22
+patch_margin_right = 1
+patch_margin_bottom = 24
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 260.0
+offset_bottom = 68.0
+texture = ExtResource("t1")
+patch_margin_left = 30
+patch_margin_top = 19
+patch_margin_right = 1
+patch_margin_bottom = 30
+[node name="lbl_name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 17.5
+offset_right = 181.0
+offset_bottom = 50.5
+text = "Text Label"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_type" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 25.0
+offset_right = 43.0
+offset_bottom = 43.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0

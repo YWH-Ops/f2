@@ -1,0 +1,471 @@
+[gd_scene load_steps=119 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_country/country_au_small.png" id="t26"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/text_under_line.png" id="t27"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Input.png" id="t28"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_17"]
+texture = ExtResource("t18")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_19"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_20"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_21"]
+texture = ExtResource("t18")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_22"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_23"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_24"]
+texture = ExtResource("t18")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_25"]
+texture = ExtResource("t9")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="PlayerInfo" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="img_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 257.0
+offset_right = 600.0
+offset_bottom = 910.0
+[node name="Image_2" type="NinePatchRect" parent="img_bg"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -45.0
+offset_right = 560.0
+offset_bottom = 655.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 62
+patch_margin_right = 10
+patch_margin_bottom = 1
+[node name="lbl_title" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 190.5
+offset_top = -32.0
+offset_right = 359.5
+offset_bottom = 4.0
+text = "FORCES DETAILS"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="img_bg"]
+layout_mode = 0
+offset_left = 500.0
+offset_top = -45.0
+offset_right = 558.0
+offset_bottom = 13.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="btn_blacklist" type="Button" parent="img_bg"]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 223.0
+offset_right = 532.0
+offset_bottom = 281.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_10")
+theme_override_styles/disabled = SubResource("SB_11")
+text = "ADD BLACKLIST"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="btn_del_blacklist" type="Button" parent="img_bg"]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 224.0
+offset_right = 532.0
+offset_bottom = 282.0
+theme_override_styles/normal = SubResource("SB_12")
+theme_override_styles/pressed = SubResource("SB_13")
+theme_override_styles/disabled = SubResource("SB_14")
+text = "REMOVE BLACKLIST"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="btn_friend" type="Button" parent="img_bg"]
+layout_mode = 0
+offset_left = 68.7
+offset_top = 560.0
+offset_right = 254.7
+offset_bottom = 618.0
+theme_override_styles/normal = SubResource("SB_15")
+theme_override_styles/pressed = SubResource("SB_17")
+theme_override_styles/disabled = SubResource("SB_19")
+text = "ADD CONTACT"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="btn_del_friend" type="Button" parent="img_bg"]
+layout_mode = 0
+offset_left = 68.7
+offset_top = 560.0
+offset_right = 254.7
+offset_bottom = 618.0
+theme_override_styles/normal = SubResource("SB_20")
+theme_override_styles/pressed = SubResource("SB_21")
+theme_override_styles/disabled = SubResource("SB_22")
+text = "DELETE CONTACT"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="btn_sendemil" type="Button" parent="img_bg"]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 560.0
+offset_right = 482.0
+offset_bottom = 618.0
+theme_override_styles/normal = SubResource("SB_23")
+theme_override_styles/pressed = SubResource("SB_24")
+theme_override_styles/disabled = SubResource("SB_25")
+text = "SEND MESSAGE"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+[node name="lbl_name" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 27.5
+offset_right = 156.0
+offset_bottom = 60.5
+text = "JUMPEGG"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_country" type="TextureRect" parent="img_bg"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 27.0
+offset_right = 54.0
+offset_bottom = 61.0
+texture = ExtResource("t26")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_power_title" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 187.0
+offset_top = 27.5
+offset_right = 255.0
+offset_bottom = 60.5
+text = "POWER"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_power" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 27.5
+offset_right = 329.0
+offset_bottom = 60.5
+text = "100860"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_ranking_title" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 27.5
+offset_right = 491.0
+offset_bottom = 60.5
+text = "LAST SEASON"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_rank" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 27.5
+offset_right = 519.0
+offset_bottom = 60.5
+text = "--"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_society_title" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 83.5
+offset_right = 76.0
+offset_bottom = 116.5
+text = "GUILD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 0.6471, 0.3765, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_guild" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 83.5
+offset_right = 246.0
+offset_bottom = 116.5
+text = "ShadowCity"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.3804, 0.8863, 0.9333, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_text_line" type="NinePatchRect" parent="img_bg/lbl_guild"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 30.0
+offset_right = 116.0
+offset_bottom = 32.0
+texture = ExtResource("t27")
+patch_margin_left = 3
+patch_margin_top = 0
+patch_margin_right = 4
+patch_margin_bottom = 2
+[node name="lbl_affiliated_title" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 178.5
+offset_right = 114.0
+offset_bottom = 211.5
+text = "AFFILIATE"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 0.6471, 0.3765, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_affiliated" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 178.5
+offset_right = 246.0
+offset_bottom = 211.5
+text = "ShadowCity"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.3804, 0.8863, 0.9333, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_text_line" type="NinePatchRect" parent="img_bg/lbl_affiliated"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 30.0
+offset_right = 116.0
+offset_bottom = 32.0
+texture = ExtResource("t27")
+patch_margin_left = 3
+patch_margin_top = 0
+patch_margin_right = 4
+patch_margin_bottom = 2
+[node name="lbl_position_title" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 131.5
+offset_right = 107.0
+offset_bottom = 164.5
+text = "POSITION"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 0.6471, 0.3765, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_position" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 131.5
+offset_right = 246.0
+offset_bottom = 164.5
+text = "ShadowCity"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.3804, 0.8863, 0.9333, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_group_title" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 83.5
+offset_right = 362.0
+offset_bottom = 116.5
+text = "GROUP"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 0.6471, 0.3765, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_group" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 83.5
+offset_right = 526.0
+offset_bottom = 116.5
+text = "ShadowCity"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.3804, 0.8863, 0.9333, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_intorduce_title" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 236.5
+offset_right = 207.0
+offset_bottom = 269.5
+text = "SELF INTRODUCTION"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 0.6471, 0.3765, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_introduce_bg" type="NinePatchRect" parent="img_bg"]
+layout_mode = 0
+offset_left = 11.4
+offset_top = 288.5
+offset_right = 541.4
+offset_bottom = 551.5
+texture = ExtResource("t28")
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 10
+patch_margin_bottom = 10
+[node name="lbl_introduce" type="Label" parent="img_bg/img_introduce_bg"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 20.0
+offset_right = 514.0
+offset_bottom = 247.0
+text = "On Friendship"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_noIntroduce" type="Label" parent="img_bg/img_introduce_bg"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 117.5
+offset_right = 300.0
+offset_bottom = 150.5
+text = "Text Label"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_society_title_1" type="Label" parent="img_bg"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 180.5
+offset_right = 114.0
+offset_bottom = 213.5
+text = "SUPERIOR"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 0.6471, 0.3765, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

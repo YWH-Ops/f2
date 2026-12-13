@@ -1,0 +1,145 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_20.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t8"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="GuildJoinTip" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 67.5
+offset_top = 289.0
+offset_right = 572.5
+offset_bottom = 623.0
+scale = Vector2(1.0000, 1.2366)
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 64
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="imgBgHeader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 268.0
+offset_right = 572.0
+offset_bottom = 335.0
+[node name="lblTitle" type="Label" parent="imgBgHeader"]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 1.0
+offset_right = 288.0
+offset_bottom = 37.0
+text = "加入公会"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBgContent" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 347.0
+offset_right = 544.0
+offset_bottom = 567.0
+texture = ExtResource("t2")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="btnConfirm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 585.0
+offset_right = 412.0
+offset_bottom = 643.0
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")
+text = "OK"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="lblTip1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 368.0
+offset_right = 349.0
+offset_bottom = 396.0
+text = "享受公会等级带来的经验值和产量加成"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTip2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 403.0
+offset_right = 293.0
+offset_bottom = 431.0
+text = "借助公会成员的土地进行出征"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTip3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 438.0
+offset_right = 265.0
+offset_bottom = 466.0
+text = "攻占城池以获得高级收益"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTip4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 473.0
+offset_right = 265.0
+offset_bottom = 501.0
+text = "拥有独立的公会聊天频道"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTip5" type="Label" parent="."]
+layout_mode = 0
+offset_left = 255.0
+offset_top = 518.0
+offset_right = 383.0
+offset_bottom = 546.0
+text = "快加入公会一统天下"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

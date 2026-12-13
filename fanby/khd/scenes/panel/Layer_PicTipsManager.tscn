@@ -1,0 +1,15 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="PicTipsManager" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="imgbg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 15.5
+offset_top = 155.5
+offset_right = 624.5
+offset_bottom = 980.5
+expand_mode = 1
+stretch_mode = 0

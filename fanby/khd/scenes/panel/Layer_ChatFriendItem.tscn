@@ -1,0 +1,104 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_40.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_xiaola_gaoliang.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_close_1.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_close_2.png" id="t6"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 9
+texture_margin_top = 11
+texture_margin_right = 11
+texture_margin_bottom = 7
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 9
+texture_margin_top = 11
+texture_margin_right = 11
+texture_margin_bottom = 7
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t4")
+texture_margin_left = 9
+texture_margin_top = 11
+texture_margin_right = 11
+texture_margin_bottom = 7
+
+[node name="ChatFriendItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 568.0
+offset_bottom = 90.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 568.0
+offset_bottom = 90.0
+texture = ExtResource("t1")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="imgHighlight" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 568.0
+offset_bottom = 90.0
+texture = ExtResource("t2")
+patch_margin_left = 34
+patch_margin_top = 30
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="lblName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 206.5
+offset_top = 30.5
+offset_right = 359.5
+offset_bottom = 63.5
+text = "spanker's sco..."
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblNum" type="Label" parent="."]
+layout_mode = 0
+offset_left = 475.0
+offset_top = 31.0
+offset_right = 525.0
+offset_bottom = 61.0
+text = "10/50"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="check_box" type="CheckButton" parent="."]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 28.0
+offset_right = 534.0
+offset_bottom = 58.0
+[node name="btnDelete" type="Button" parent="."]
+layout_mode = 0
+offset_left = 494.5
+offset_top = 29.5
+offset_right = 523.5
+offset_bottom = 58.5
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")
+[node name="lblPos" type="Label" parent="."]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 30.5
+offset_right = 104.0
+offset_bottom = 63.5
+text = "OFFICIAL"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

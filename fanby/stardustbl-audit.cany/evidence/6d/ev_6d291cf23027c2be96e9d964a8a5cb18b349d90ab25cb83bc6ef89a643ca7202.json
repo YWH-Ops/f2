@@ -1,0 +1,91 @@
+{
+  "id": "ev_6d291cf23027c2be96e9d964a8a5cb18b349d90ab25cb83bc6ef89a643ca7202",
+  "subject": {
+    "kind": "raw-binary",
+    "sha256": "bd513403608f318d82ce3bd015a082865b46b2ddb30953526566abda238069d0",
+    "name": "314v70598926791745I59617gcvX6jJCCo639968cJ83.jsc"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 60,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "HTTP_URL"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x39b",
+        "references": [],
+        "section": "code",
+        "text": "LOGIN_HTTP_URL_LOCALY"
+      },
+      {
+        "address": "0x3fc",
+        "references": [],
+        "section": "code",
+        "text": "PAYMENT_HTTP_URL_LOCALs"
+      },
+      {
+        "address": "0x49c",
+        "references": [],
+        "section": "code",
+        "text": "LOGIN_HTTP_URLi"
+      },
+      {
+        "address": "0x4e6",
+        "references": [],
+        "section": "code",
+        "text": "PAYMENT_HTTP_URL"
+      },
+      {
+        "address": "0xf26",
+        "references": [],
+        "section": "code",
+        "text": "LOGIN_HTTP_URL_LOCAL"
+      },
+      {
+        "address": "0xf3e",
+        "references": [],
+        "section": "code",
+        "text": "LOGIN_HTTP_URL"
+      },
+      {
+        "address": "0x1741",
+        "references": [],
+        "section": "code",
+        "text": "PAYMENT_HTTP_URL_LOCAL!"
+      },
+      {
+        "address": "0x175b",
+        "references": [],
+        "section": "code",
+        "text": "PAYMENT_HTTP_URL"
+      }
+    ],
+    "total": 8
+  },
+  "summary": "8 strings match \"HTTP_URL\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 8,
+    "total": 8
+  },
+  "locations": [],
+  "links": []
+}

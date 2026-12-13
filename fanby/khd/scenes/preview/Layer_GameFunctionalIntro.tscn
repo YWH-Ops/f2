@@ -1,0 +1,116 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t8"]
+
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t8")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="GameFunctionalIntro" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1136.0
+[node name="panel_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 358.0
+offset_right = 570.0
+offset_bottom = 743.0
+clip_contents = true
+[node name="img_bg" type="NinePatchRect" parent="panel_bg"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 5.0
+offset_right = 501.0
+offset_bottom = 385.0
+texture = ExtResource("t1")
+patch_margin_left = 22
+patch_margin_top = 72
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="label_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 292.5
+offset_top = 376.0
+offset_right = 347.5
+offset_bottom = 412.0
+text = "TITLE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_detail" type="Control" parent="."]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 438.0
+offset_right = 510.0
+offset_bottom = 658.0
+[node name="spr_arrow_up" type="TextureRect" parent="panel_detail"]
+layout_mode = 0
+offset_left = 164.0
+offset_top = -9.0
+offset_right = 216.0
+offset_bottom = 23.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="ScrollView" type="ScrollContainer" parent="panel_detail"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 380.0
+offset_bottom = 215.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="panel_detail/ScrollView"]
+layout_mode = 2
+custom_minimum_size = Vector2(420.0, 220.0)
+[node name="panel_content" type="Control" parent="panel_detail/ScrollView/Inner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 380.0
+offset_bottom = 210.0
+[node name="spr_arrow_down" type="TextureRect" parent="panel_detail"]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 197.0
+offset_right = 216.0
+offset_bottom = 229.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="btn_ok" type="Button" parent="."]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 674.0
+offset_right = 413.0
+offset_bottom = 732.0
+theme_override_styles/normal = SubResource("SB_3")
+theme_override_styles/pressed = SubResource("SB_5")
+theme_override_styles/disabled = SubResource("SB_7")
+text = "OK"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

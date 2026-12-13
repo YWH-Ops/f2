@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://5a064banot8l"
+
+[deps]
+
+files=["res://scenes/preview/_missing_textures.type.translation", "res://scenes/preview/_missing_textures.sizes.translation", "res://scenes/preview/_missing_textures.prefab.translation", "res://scenes/preview/_missing_textures.prefabs.translation", "res://scenes/preview/_missing_textures.candidates.translation"]
+
+source_file="res://scenes/preview/_missing_textures.csv"
+dest_files=["res://scenes/preview/_missing_textures.type.translation", "res://scenes/preview/_missing_textures.sizes.translation", "res://scenes/preview/_missing_textures.prefab.translation", "res://scenes/preview/_missing_textures.prefabs.translation", "res://scenes/preview/_missing_textures.candidates.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

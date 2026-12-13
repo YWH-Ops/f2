@@ -1,0 +1,385 @@
+[gd_scene load_steps=48 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_009.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_20.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_diamond.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t17"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t13")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t15")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t17")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="DecreeManager" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 547.0
+offset_bottom = 700.0
+[node name="panel_main" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 547.0
+offset_bottom = 700.0
+[node name="img_bg" type="NinePatchRect" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 547.0
+offset_bottom = 700.0
+texture = ExtResource("t1")
+patch_margin_left = 13
+patch_margin_top = 66
+patch_margin_right = 12
+patch_margin_bottom = 9
+[node name="panel_top" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 2.0
+offset_right = 547.5
+offset_bottom = 56.0
+[node name="text_title_1" type="Label" parent="panel_main/panel_top"]
+layout_mode = 0
+offset_left = 232.5
+offset_top = 10.0
+offset_right = 311.5
+offset_bottom = 46.0
+text = "DECREE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_close" type="Button" parent="panel_main/panel_top"]
+layout_mode = 0
+offset_left = 486.0
+offset_top = -1.0
+offset_right = 546.0
+offset_bottom = 55.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="panel_content" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 70.0
+offset_right = 547.0
+offset_bottom = 670.0
+[node name="panel_describle" type="Control" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 547.0
+offset_bottom = 220.0
+[node name="panel_title" type="Control" parent="panel_main/panel_content/panel_describle"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 0.0
+offset_right = 542.0
+offset_bottom = 56.0
+[node name="img_bg" type="NinePatchRect" parent="panel_main/panel_content/panel_describle/panel_title"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 8.0
+offset_right = 407.0
+offset_bottom = 48.0
+texture = ExtResource("t7")
+patch_margin_left = 20
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 4
+[node name="text_title_2" type="Label" parent="panel_main/panel_content/panel_describle/panel_title"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 11.5
+offset_right = 102.0
+offset_bottom = 44.5
+text = "USAGE"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_tonden" type="Label" parent="panel_main/panel_content/panel_describle"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 68.0
+offset_right = 500.0
+offset_bottom = 128.0
+text = "[屯田]消耗3个沙漏可以让部队进行一次屯田，快速获取资源"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_train" type="Label" parent="panel_main/panel_content/panel_describle"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 142.0
+offset_right = 500.0
+offset_bottom = 202.0
+text = "[练兵]消耗3个沙漏可以让部队进行一次练兵，获取经验"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_getway" type="Control" parent="panel_main/panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 220.0
+offset_right = 547.0
+offset_bottom = 600.0
+[node name="panel_title" type="Control" parent="panel_main/panel_content/panel_getway"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 0.0
+offset_right = 542.0
+offset_bottom = 56.0
+clip_contents = true
+[node name="img_bg" type="NinePatchRect" parent="panel_main/panel_content/panel_getway/panel_title"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 8.0
+offset_right = 407.0
+offset_bottom = 48.0
+texture = ExtResource("t7")
+patch_margin_left = 21
+patch_margin_top = 11
+patch_margin_right = 1
+patch_margin_bottom = 18
+[node name="text_title_3" type="Label" parent="panel_main/panel_content/panel_getway/panel_title"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 11.5
+offset_right = 113.0
+offset_bottom = 44.5
+text = "SOURCE"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_describle" type="Label" parent="panel_main/panel_content/panel_getway"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 71.0
+offset_right = 486.0
+offset_bottom = 151.0
+text = "每小时恢复一个沙漏，沙漏达到上限后不再恢复\n每拥有一个分城，沙漏数上限提高5"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_tips" type="Control" parent="panel_main/panel_content/panel_getway"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 166.0
+offset_right = 481.0
+offset_bottom = 254.0
+[node name="img_bg" type="NinePatchRect" parent="panel_main/panel_content/panel_getway/panel_tips"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 415.0
+offset_bottom = 88.0
+texture = ExtResource("t8")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="panel_recover" type="Control" parent="panel_main/panel_content/panel_getway/panel_tips"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 11.0
+offset_right = 415.0
+offset_bottom = 46.0
+[node name="img_tips" type="TextureRect" parent="panel_main/panel_content/panel_getway/panel_tips/panel_recover"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 3.0
+offset_right = 110.0
+offset_bottom = 35.0
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="text_time" type="Label" parent="panel_main/panel_content/panel_getway/panel_tips/panel_recover"]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 36.0
+text = "00:31:44"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6471, 0.1647, 0.1647, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_recover" type="Label" parent="panel_main/panel_content/panel_getway/panel_tips/panel_recover"]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 8.0
+offset_right = 355.0
+offset_bottom = 36.0
+text = "后恢复1沙漏"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.3961, 0.5804, 0.4392, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_num" type="Control" parent="panel_main/panel_content/panel_getway/panel_tips"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 51.0
+offset_right = 415.0
+offset_bottom = 75.0
+[node name="text_num" type="Label" parent="panel_main/panel_content/panel_getway/panel_tips/panel_num"]
+layout_mode = 0
+offset_left = 266.5
+offset_top = -1.5
+offset_right = 277.5
+offset_bottom = 23.5
+text = "3"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_residue" type="Label" parent="panel_main/panel_content/panel_getway/panel_tips/panel_num"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = -1.5
+offset_right = 248.0
+offset_bottom = 23.5
+text = "今日剩余次数"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.3961, 0.5804, 0.4392, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_limit" type="Control" parent="panel_main/panel_content/panel_getway/panel_tips"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 16.0
+offset_right = 415.0
+offset_bottom = 46.0
+[node name="text_limitnum_1" type="Label" parent="panel_main/panel_content/panel_getway/panel_tips/panel_limit"]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 1.0
+offset_right = 265.0
+offset_bottom = 29.0
+text = "沙漏数已超过上限"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.3961, 0.5804, 0.4392, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_limit2" type="Control" parent="panel_main/panel_content/panel_getway/panel_tips"]
+layout_mode = 0
+offset_left = 10.5
+offset_top = 49.0
+offset_right = 425.5
+offset_bottom = 79.0
+[node name="text_limitnum_2" type="Label" parent="panel_main/panel_content/panel_getway/panel_tips/panel_limit2"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 1.0
+offset_right = 280.0
+offset_bottom = 29.0
+text = "今天补充政令次数达到上限"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.3961, 0.5804, 0.4392, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_diamond" type="Control" parent="panel_main/panel_content/panel_getway"]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 276.0
+offset_right = 351.0
+offset_bottom = 316.0
+[node name="Image_1" type="NinePatchRect" parent="panel_main/panel_content/panel_getway/panel_diamond"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = -2.0
+offset_right = 126.0
+offset_bottom = 38.0
+texture = ExtResource("t10")
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="img_diamond" type="TextureRect" parent="panel_main/panel_content/panel_getway/panel_diamond"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 0.5
+offset_right = 72.0
+offset_bottom = 33.5
+texture = ExtResource("t11")
+expand_mode = 1
+stretch_mode = 0
+[node name="text_num" type="Label" parent="panel_main/panel_content/panel_getway/panel_diamond"]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 5.0
+offset_right = 101.0
+offset_bottom = 33.0
+text = "20"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_add" type="Button" parent="panel_main/panel_content/panel_getway"]
+layout_mode = 0
+offset_left = 180.5
+offset_top = 322.0
+offset_right = 366.5
+offset_bottom = 380.0
+theme_override_styles/normal = SubResource("SB_12")
+theme_override_styles/pressed = SubResource("SB_14")
+theme_override_styles/disabled = SubResource("SB_16")
+text = "DECREE +3"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

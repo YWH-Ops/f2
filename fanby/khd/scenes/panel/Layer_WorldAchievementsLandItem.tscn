@@ -1,0 +1,151 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_world_progress.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/loose/png/pn_0110.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_JD_01.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_JD_02.png" id="t4"]
+
+[node name="WorldAchievementsLandItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 626.0
+offset_bottom = 150.0
+[node name="Panel_Item" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 626.0
+offset_bottom = 150.0
+[node name="imgBg" type="NinePatchRect" parent="Panel_Item"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 626.0
+offset_bottom = 150.0
+texture = ExtResource("t1")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 24
+patch_margin_bottom = 8
+[node name="Image_2" type="TextureRect" parent="Panel_Item/imgBg"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 622.0
+offset_bottom = 44.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="Item_Top" type="Control" parent="Panel_Item"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 3.0
+offset_right = 626.0
+offset_bottom = 53.0
+[node name="text_Title" type="Label" parent="Panel_Item/Item_Top"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 5.0
+offset_right = 441.0
+offset_bottom = 41.0
+text = "SEPARATIONS OF HEROES"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Item_Middle" type="Control" parent="Panel_Item"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 47.0
+offset_right = 626.0
+offset_bottom = 146.0
+[node name="Text_Target" type="Label" parent="Panel_Item/Item_Middle"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 17.0
+offset_right = 382.0
+offset_bottom = 77.0
+text = "THE CLEARING OF RUBBISH AND DRAINS IS STILL"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Loading" type="Control" parent="Panel_Item/Item_Middle"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 37.0
+offset_right = 600.0
+offset_bottom = 51.0
+[node name="img_progress_bg" type="NinePatchRect" parent="Panel_Item/Item_Middle/Loading"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 182.0
+offset_bottom = 14.0
+texture = ExtResource("t3")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="imgLoadingBar" type="NinePatchRect" parent="Panel_Item/Item_Middle/Loading"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 182.0
+offset_bottom = 14.0
+texture = ExtResource("t4")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Text_Progress" type="Label" parent="Panel_Item/Item_Middle/Loading"]
+layout_mode = 0
+offset_left = 77.5
+offset_top = -7.0
+offset_right = 122.5
+offset_bottom = 23.0
+text = "100%"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="text_name" type="Label" parent="Panel_Item/Item_Middle"]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 30.0
+offset_right = 424.0
+offset_bottom = 58.0
+text = "NO GUILD ACHIEVED"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_state" type="Label" parent="Panel_Item/Item_Middle"]
+layout_mode = 0
+offset_left = 494.0
+offset_top = 60.5
+offset_right = 602.0
+offset_bottom = 93.5
+text = "COMPLETED"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_process" type="Label" parent="Panel_Item/Item_Middle"]
+layout_mode = 0
+offset_left = 466.0
+offset_top = 7.5
+offset_right = 604.0
+offset_bottom = 32.5
+text = "AN ALLIANCE 100%"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

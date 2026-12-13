@@ -1,0 +1,49 @@
+{
+  "id": "ev_9303c35d80d050f05adc9aca5c5b3ba28053f0c7d9ece89693ac1a914b4e22b7",
+  "subject": {
+    "kind": "raw-binary",
+    "sha256": "d153cd7aeac69fe32f82c50b1558f1a7e377602f15dd7805847ea147d0c3f0d2",
+    "name": "64U247309W244702j765228234i3966493Y2J1m594z3.jsc"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 12,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "127.0.0.1"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x16d1",
+        "references": [],
+        "section": "code",
+        "text": "127.0.0.1)"
+      }
+    ],
+    "total": 1
+  },
+  "summary": "1 strings match \"127.0.0.1\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.4.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [],
+  "links": []
+}

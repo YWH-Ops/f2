@@ -1,0 +1,356 @@
+{
+  "revision": 42,
+  "brief": {
+    "question": "这个 danji100 渠道的 APK 是不是原版、装上有没有风险？",
+    "purpose": "安全审查",
+    "targets": [
+      "E:/fanby/xcrszd_v0.2.30_danji100.com.apk"
+    ],
+    "constraints": [
+      "不运行目标，全程静态只读",
+      "Deep 模式仅单次授权，未改常驻设置",
+      "本机无 jadx/apktool，DEX 未反编译到 Java",
+      "台账已从 E:/fanmbianyi 复制到 E:/fanby，目标 APK 现位于 E:/fanby"
+    ],
+    "done_when": "判断是否二次打包 + 权限组件风险 + 能否安装"
+  },
+  "plan": [
+    {
+      "title": "恢复台账与目标",
+      "status": "done",
+      "why": "已从 revision 10 接上"
+    },
+    {
+      "title": "包内清单：CRC、追加字节、嵌套归档",
+      "status": "done",
+      "why": "2228 条目 CRC 全通过、0 追加字节、0 嵌套容器"
+    },
+    {
+      "title": "v1 签名摘要链逐条核对",
+      "status": "done",
+      "why": "2213 条目摘要一致 + SF→MF 绑定 + RSA 验签成功"
+    },
+    {
+      "title": "DEX 类名定位内购与破解相关类",
+      "status": "done",
+      "why": "7932 类全为官方命名，无注入"
+    },
+    {
+      "title": "可疑类的方法与字节码细看",
+      "status": "blocked",
+      "why": "类名层面无候选，且本机无 jadx/apktool；DEX 层已排除"
+    },
+    {
+      "title": "脚本层 .jsc 定位单机化开关",
+      "status": "done",
+      "why": "常量表成对本地/线上地址 + LOCAL_BUILD/ENABLE_GM/ENABLE_DEBUG_LOGIN"
+    },
+    {
+      "title": "结论入台账并更新报告",
+      "status": "done",
+      "why": "fnd_5..fnd_13 与未知项已写入"
+    },
+    {
+      "title": "定位资源封装的加载/解密代码",
+      "status": "done",
+      "why": "libcocos2djs.so 里 rc4TextureBuffer 0x90601c / rc4DocumentBuffer 0x905c80 / av_rc4_init 0x90a7ac / encFilePath 0x906560 / encShortFilePath 0x906b80 / getGameEncFilePath 0x908130"
+    },
+    {
+      "title": "提取封装算法与密钥",
+      "status": "done",
+      "why": "3 字节魔数 + RC4（纹理/jsc 只加密前 128 字节，文档全加密再套 zlib），密钥=文件名偶数位下标 10 字节；194/194 PNG、200/200 JSON 已知明文校验通过（fnd_14、fnd_15）"
+    },
+    {
+      "title": "离线还原并展示 UI/地图图",
+      "status": "done",
+      "why": "1554 个封装文件解出，270 张 CocosStudio 界面合成、图片引用命中 2146/2221=96.6%，画廊 E:/fanmbianyi/ui_preview/index.html（fnd_16）"
+    },
+    {
+      "title": "逻辑名↔随机名映射",
+      "status": "blocked",
+      "why": "目录名与文件名的算法结构已还原，但被哈希的输入字符串拼写在 10 万余候选里 0 命中；603 张单图仍挂不上逻辑名（fnd_17、unk_0860d8eab62bcd0b）"
+    },
+    {
+      "title": "复核 0x80 类封装的加密覆盖范围",
+      "status": "done",
+      "why": "getEncodeBuffer 0x9062c8 反汇编确认 0x80 → rc4TextureBuffer，后者 cmp #0x80、movhs 取 min(len,128)；新证据 ev_2c367bad"
+    },
+    {
+      "title": "按规则重解并逐张解码复核",
+      "status": "done",
+      "why": "1543 个封装文件重解：194 PNG + 458 JPG 用图片库逐张完整解码（0 坏图），270 JSON + 50 plist 可解析，571 jsc 头部正确"
+    },
+    {
+      "title": "更新目标路径与交接",
+      "status": "done",
+      "why": "brief 目标改为 E:/fanby 的 APK；E:/fanmbianyi 的旧副本保留不动"
+    },
+    {
+      "title": "还原 TCP 线协议与登录/JSON 载荷布局（本轮）",
+      "status": "done",
+      "why": "10 字节头 + 13 字节循环异或（fnd_20）；包类 450/403/3/505 与 CLAskLogin/LCRetCharLogin/CG·GCJsonCmd 布局来自本地静态反汇编，模拟客户端按此编码往返成功"
+    },
+    {
+      "title": "用 Rust 写零依赖模拟服务器并自测（本轮）",
+      "status": "done",
+      "why": "E:/fanby/server：HTTP 登录/更新 + TCP 游戏服；fake_client 往返、HTTP 服务器列表、pb 登录包字段全部核对通过"
+    },
+    {
+      "title": "真机/模拟器验证首包",
+      "status": "todo",
+      "why": "本机无 emulator/system-images/AVD、无 adb 设备；装模拟器或连 Android 7–13 的 32 位设备需用户同意"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "hyp_1",
+      "claim": "danji100 这个包是原版直接转发，包内没有任何被替换的条目",
+      "prediction": "若成立：全部条目 CRC 正常、无嵌套可疑归档、无新增类名",
+      "status": "supported",
+      "supporting": [
+        "ev_595f4c4e958e12452e80544b6330fa054968e9f91ecce57677fa56b371ba7ca8",
+        "ev_d2133904b94c44f727552383cfae192753810959c4f8407b43cb323fb5f3f269",
+        "ev_dc0cf57f5cfe5d980098816b14ee4166323b7ba8dcc010435c390764d39d38dc"
+      ],
+      "contradicting": [],
+      "notes": [
+        "2213 个非 META-INF 条目的 SHA1 摘要与 MANIFEST.MF 逐条一致（0 处不符），SF 的 SHA1-Digest-Manifest = SHA1(MANIFEST.MF)，CERT.RSA 用证书公钥对 CERT.SF 验签成功（SHA-1/RSA-2048）。571 个 .jsc 全部在签名清单内。中央目录后 0 追加字节、无嵌套容器被解开、无新增条目。所以包内没有任何条目在签名后被替换。"
+      ]
+    },
+    {
+      "id": "hyp_2",
+      "claim": "破解改动落在 Java/DEX 层的支付与授权校验上",
+      "prediction": "若成立：classes.dex 里会出现非官方 SDK 命名的类，或 Google Play 计费调用被替换成恒成功返回",
+      "status": "refuted",
+      "supporting": [],
+      "contradicting": [
+        "ev_b2e8dc93d6a0e5f9319f60095f67041b49f30bf7091eecde79a532a3a5fe6ac7",
+        "ev_84d4391725d75b0f80ad4934286178f4acede8420f399fa862ef4aab702a013d"
+      ],
+      "notes": [
+        "classes.dex 7932 个类全部落在已知引擎与 SDK 命名空间（cocos2dx、google、tencent、facebook、appsflyer、billingclient 等），未见任何非官方命名或注入的包；支付相关类只有官方 BillingManager/BillingConstants 与 Google Play 计费接口，没有替换成恒成功桩。"
+      ]
+    },
+    {
+      "id": "hyp_3",
+      "claim": "破解改动落在脚本资源层（.jsc 与 json），DEX 未动",
+      "prediction": "若成立：DEX 类名全是官方引擎与 SDK 命名，改动只体现在 assets 内容上",
+      "status": "supported",
+      "supporting": [
+        "ev_0fcf8ccfa9dde66580d1a22c16ea1b8049ae2f6471bdeffb2b61bc9419ca8141",
+        "ev_d60b10efa307c43212c47093c87fef700fd4ef373c7b6ed5783355628036d60e",
+        "ev_0d11c2c702df46857eea777f49ef7121054bb624a7be8efb39746c1d7b549b8a",
+        "ev_4db7549c9943586aae47591b37b9de8cd00352e4b45f512e6fd1830b87199b45",
+        "ev_6d291cf23027c2be96e9d964a8a5cb18b349d90ab25cb83bc6ef89a643ca7202",
+        "ev_060ab8e5b295db8008b8e8e287f00d8ae7916fb4e969d834a60d771600ea6164",
+        "ev_f35aca82b16b55c8345a3eb2285313fe7c7a1e44aef4b93c51722818471cc93c",
+        "ev_d2133904b94c44f727552383cfae192753810959c4f8407b43cb323fb5f3f269"
+      ],
+      "contradicting": [],
+      "notes": [
+        "单机能力确实落在脚本层：常量脚本里成对存在 LOGIN_HTTP_URL / LOGIN_HTTP_URL_LOCAL、PAYMENT_HTTP_URL / PAYMENT_HTTP_URL_LOCAL，本地端点是 http://47.92.86.109:8800/webserver/index.php 与 :8080/paymentServer，另有 LOCAL_BUILD、ENABLE_DEBUG_LOGIN、ENABLE_GM、CHECH_UPDATE。但要紧的限定：这些 .jsc 的摘要在 v1 清单里逐条匹配，所以它们是签名之前就已在构建产物里，不是发布站打包时改的。"
+      ]
+    },
+    {
+      "id": "hyp_4",
+      "claim": "danji100 这个包要么是开发方自己的内部/离线构建被直接外传，要么是掌握原签名私钥的人在签名前构建的改版；发布站只做了转发与改名",
+      "prediction": "若成立：包内不应出现发布站自己的标识、联系方式或额外条目，且所有条目摘要都归属于 CN=lijiejun,OU=pinotnoir 这次签名；若被人用别的私钥重签，证书主体应变成那个人或站点",
+      "status": "testing",
+      "supporting": [],
+      "contradicting": [],
+      "notes": [
+        "解包后的 270 布局与 571 .jsc 里没有发布站标识、也没有被替换的资源；但缺官方同版本包做逐条目对照，结论仍停在 testing。"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fnd_1",
+      "statement": "v1 签名校验通过。签名证书 CN=lijiejun, OU=pinotnoir，自签 RSA，序列号 62532c35，有效期从 2018-02-27 起，与发行站 danji100.com 无关。",
+      "evidence_ids": [
+        "ev_dc0cf57f5cfe5d980098816b14ee4166323b7ba8dcc010435c390764d39d38dc"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_2",
+      "statement": "单个 classes.dex 8181780 字节，7932 个类、58969 个方法、59446 条字符串；原生库只有 armeabi-v7a 六个：libBugly、libcocos2djs（24.9MB）、libfmodevent、libfmodex、libtpnsSecurity、libxguardian，是 Cocos2d-JS 加腾讯 XGPush/Bugly 加 FMOD 的标配组合。",
+      "evidence_ids": [
+        "ev_dc0cf57f5cfe5d980098816b14ee4166323b7ba8dcc010435c390764d39d38dc"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_3",
+      "statement": "36 条权限里重复项来自多个 SDK 合并，去重后含 INTERNET、READ_PHONE_STATE、RECEIVE_BOOT_COMPLETED、WRITE_SETTINGS、READ_LOGS、MOUNT_UNMOUNT_FILESYSTEMS、BILLING、C2DM；29 个组件中 15 个 exported，其中开机自启接收器 Cocos2dxAlarmReceiver 和腾讯推送 XGPushReceiver/XGRemoteService 都对外可见。未见短信、通讯录、后台定位采集这类恶意组合。",
+      "evidence_ids": [
+        "ev_dc0cf57f5cfe5d980098816b14ee4166323b7ba8dcc010435c390764d39d38dc"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_4",
+      "statement": "这个包没有被二次打包改动过：改任意 zip 条目都会破坏 v1 摘要，而重签需要开发商私钥；同时 zip 中央目录之后零字节追加、明文 JS 里没有任何 danji100 或可疑外链。若有人掌握原签名私钥则该结论不成立。",
+      "evidence_ids": [
+        "ev_dc0cf57f5cfe5d980098816b14ee4166323b7ba8dcc010435c390764d39d38dc"
+      ],
+      "confidence": "inferred"
+    },
+    {
+      "id": "fnd_5",
+      "statement": "整条 v1 签名摘要链自洽：2213 个非 META-INF 条目的 SHA1 摘要与 MANIFEST.MF 全部一致（0 处不符），CERT.SF 的 SHA1-Digest-Manifest 等于 MANIFEST.MF 的 SHA1（uYR+Sz6gjKx04zxRn6oIgD84kFE=），CERT.RSA 用证书公钥对 CERT.SF 验签成功。签名证书自签、CN=lijiejun,OU=pinotnoir、RSA-2048、序列 62532c35、有效期 2018-02-27 至 2043-02-21、指纹 77a6c1d4。",
+      "evidence_ids": [
+        "ev_dc0cf57f5cfe5d980098816b14ee4166323b7ba8dcc010435c390764d39d38dc",
+        "ev_595f4c4e958e12452e80544b6330fa054968e9f91ecce57677fa56b371ba7ca8",
+        "ev_d2133904b94c44f727552383cfae192753810959c4f8407b43cb323fb5f3f269"
+      ],
+      "confidence": "derived"
+    },
+    {
+      "id": "fnd_6",
+      "statement": "全部 571 个 .jsc 脚本都在签名清单覆盖范围内，且摘要与包内字节一致；含本地服务器地址的那个 .jsc（sha256 bd513403608f318d…）也在其中。因此这些脚本的内容就是签名那一刻的内容，任何人签名后要改它都必须破坏 v1 摘要。",
+      "evidence_ids": [
+        "ev_d2133904b94c44f727552383cfae192753810959c4f8407b43cb323fb5f3f269",
+        "ev_0fcf8ccfa9dde66580d1a22c16ea1b8049ae2f6471bdeffb2b61bc9419ca8141",
+        "ev_595f4c4e958e12452e80544b6330fa054968e9f91ecce57677fa56b371ba7ca8"
+      ],
+      "confidence": "derived"
+    },
+    {
+      "id": "fnd_7",
+      "statement": "游戏常量脚本里成对写着线上与本地两套地址：LOGIN_HTTP_URL / LOGIN_HTTP_URL_LOCAL、PAYMENT_HTTP_URL / PAYMENT_HTTP_URL_LOCAL，本地指向 http://47.92.86.109:8800/webserver/index.php 与 http://47.92.86.109:8080/paymentServer，线上指向 update./login./payment.pinotnoirgames.com 同一套端口，旁边还写着 LOCAL_BUILD、ENABLE_DEBUG_LOGIN、ENABLE_GM、CHECH_UPDATE、UPDATE_DIR。",
+      "evidence_ids": [
+        "ev_6d291cf23027c2be96e9d964a8a5cb18b349d90ab25cb83bc6ef89a643ca7202",
+        "ev_060ab8e5b295db8008b8e8e287f00d8ae7916fb4e969d834a60d771600ea6164",
+        "ev_d60b10efa307c43212c47093c87fef700fd4ef373c7b6ed5783355628036d60e",
+        "ev_0fcf8ccfa9dde66580d1a22c16ea1b8049ae2f6471bdeffb2b61bc9419ca8141",
+        "ev_f35aca82b16b55c8345a3eb2285313fe7c7a1e44aef4b93c51722818471cc93c",
+        "ev_0d11c2c702df46857eea777f49ef7121054bb624a7be8efb39746c1d7b549b8a",
+        "ev_4db7549c9943586aae47591b37b9de8cd00352e4b45f512e6fd1830b87199b45"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_8",
+      "statement": "整个包里只有这一个 .jsc 出现 47.92.86.109，也只有它出现 pinotnoirgames.com；另有两处脚本带 localLogin/getReleaseLogin、127.0.0.1、m_serverIp、LoginData.setServerIp。这说明登录与支付服务器地址集中在一张常量表里，且代码里有把服务器 IP 在运行时改写的入口（改写机制属推断，未经运行验证）。",
+      "evidence_ids": [
+        "ev_9303c35d80d050f05adc9aca5c5b3ba28053f0c7d9ece89693ac1a914b4e22b7",
+        "ev_d60b10efa307c43212c47093c87fef700fd4ef373c7b6ed5783355628036d60e",
+        "ev_d2133904b94c44f727552383cfae192753810959c4f8407b43cb323fb5f3f269"
+      ],
+      "confidence": "inferred"
+    },
+    {
+      "id": "fnd_9",
+      "statement": "包只有 v1 签名：整文件里找不到 APK Sig Block 42 或 V2/V3 签名块；zip 中央目录之后 0 字节追加，2228 个条目 CRC 全通过（工具核对 139,971,488 字节），且 2228 个条目的 DOS 时间戳全部是同一个零值（1980-00-00），所以时间戳无法用来区分哪个条目被动过。",
+      "evidence_ids": [
+        "ev_595f4c4e958e12452e80544b6330fa054968e9f91ecce57677fa56b371ba7ca8",
+        "ev_d2133904b94c44f727552383cfae192753810959c4f8407b43cb323fb5f3f269",
+        "ev_dc0cf57f5cfe5d980098816b14ee4166323b7ba8dcc010435c390764d39d38dc"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_10",
+      "statement": "DEX 层没有破解改动：7932 个类全在已知命名空间（com.google.android 2919、com.tencent.* 558、org.cocos2dx.lib 162、com.android.billingclient 44 等），支付侧只有官方 BillingConstants 与 BillingManager 内部类，没有替换掉的校验桩或注入包。",
+      "evidence_ids": [
+        "ev_b2e8dc93d6a0e5f9319f60095f67041b49f30bf7091eecde79a532a3a5fe6ac7",
+        "ev_84d4391725d75b0f80ad4934286178f4acede8420f399fa862ef4aab702a013d"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_11",
+      "statement": "游戏有完整的 UI 与大地图界面体系，证据在 .jsc 字节码保留的原始源路径里：src/ui/ 下 25 个子模块共 508 个 .js 路径（Guild 40、Hero 21、City 16、Activity 16、InternalAffair 12、Skill 12、MainInterface 11、WorldAchievements 11、login 11、MiniMap 10、Summon 10、Map 8、TechnologyTree 7、Task 6、Army 6、Purchase 4、Ranking 3…），场景层有 src/scene/GameScene.js、src/build/MainCityScene.js、src/scene/SceneBeforeLogin.js，地图对象有 src/mapObject/{CityName,FieldEvent,FieldEventData,BuildCityAnimation}.js 与 DB_world_city/DB_world_anchor/DB_world_build/DB_client_mini_map_region/DB_client_mini_map_name 等地图数据表。",
+      "evidence_ids": [
+        "ev_2cec2aefdf3a8929996843e7f2ad2df6d884ffd7c54d20ab72d137b0d4334792",
+        "ev_bd8a8ae5136bc1fd493b3f64a96d8d58d8689228202186a1056535b5458e60f4",
+        "ev_20355e6b0880fd7fef5492396d8fb5334aef4ca0e12f68a6747b0c0549bc6954"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_12",
+      "statement": "地图用 Cocos2d-x 的 TMW/TMX 瓦片地图（TMXTiledMap、initTMXTiledMap、parser.initTMXTiledMap），小地图是一套独立 UI：MiniMapSubMap / MiniMapSubState / MiniMapData / MiniMapCityNameList / MiniMapForceNameList / MiniMapGuildMarkList，另有 MapSelect_Top/Down/Left、MapJumpConfirm。",
+      "evidence_ids": [
+        "ev_2cec2aefdf3a8929996843e7f2ad2df6d884ffd7c54d20ab72d137b0d4334792",
+        "ev_bd8a8ae5136bc1fd493b3f64a96d8d58d8689228202186a1056535b5458e60f4"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_13",
+      "statement": "resourceclient_encrypt 里的 652 张 .png/.jpg、50 个图集 .plist、270 个 .json 全部裹着自定义封装（头三字节 ef fe 80 或 ef fe ff）。0x80 类（图片、jsc）只有偏移 3 起的 128 字节是密文，其余字节本来就是明文（样本 0w5123u9…png 长 54405，明文 IEND 在 54397）；0xFF 类（文档）才把 len-3 字节全部加密、明文再套 zlib。包里 358 张明文图片全是 SDK 自带素材（ic_launcher、abc_*、com_facebook_*），没有一张游戏图。.jsc 是字节码（仅前 128 字节被加密），音效库 .fsb 也是明文（ui.fsb 476 KB、ui2.fsb 里有 ui_cardflash_1 / ui_classtrans / ui_signflash 这样的真名）。",
+      "evidence_ids": [
+        "ev_d2133904b94c44f727552383cfae192753810959c4f8407b43cb323fb5f3f269",
+        "ev_595f4c4e958e12452e80544b6330fa054968e9f91ecce57677fa56b371ba7ca8"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_14",
+      "statement": "资源封装算法与密钥已还原：每个封装文件头 3 字节是魔数（ef fe 80 = 图片/jsc，ef fe ff = 文档），其后用 FFmpeg 风格 RC4（av_rc4_init/av_rc4_crypt，KSA 后 i=1、j=S[1]）解密；纹理与 .jsc 只加密偏移 3 起 min(len-3,128) 字节，文档加密全部 len-3 字节且明文外面再套一层 zlib。RC4 密钥取文件自身文件名偶数位下标（0,2,…,18）共 10 字节 —— rc4TextureBuffer 传 keylen=0x50，av_rc4_init 按 blocks=keylen>>3 正好等于 10。",
+      "evidence_ids": [
+        "ev_fb2a4c12b778fb1fddc2e353f7941bf77b7d019f75218f37c3b9abde911437e8",
+        "ev_325ead8a398ab5eab3a9ee2407fcdacd891c40c572fb1cebd5e54ec0aaeb6f7e"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_15",
+      "statement": "这条规则经已知明文校验成立：194/194 个 PNG 的头 89 50 4e 47 与尾部明文 IEND 全部吻合，200/200 个 JSON 首字节为 '{'。据此批量解出 1554 个封装文件 = 194 PNG + 458 JPG + 50 TexturePacker plist + 270 CocosStudio 布局 json + 571 .jsc，明文在 E:/fanmbianyi/decoded。",
+      "evidence_ids": [
+        "ev_fb2a4c12b778fb1fddc2e353f7941bf77b7d019f75218f37c3b9abde911437e8",
+        "ev_325ead8a398ab5eab3a9ee2407fcdacd891c40c572fb1cebd5e54ec0aaeb6f7e"
+      ],
+      "confidence": "derived"
+    },
+    {
+      "id": "fnd_16",
+      "statement": "界面图已能离线看到：按 CocoStudio 几何（子节点位置相对父节点左下角、Y 轴向上、anchor 与 scale 换算）把图集切图和文字合成回画布，渲染 270 张布局，图片引用命中 2146/2221 = 96.6%（缺的 75 处主要是 Default/* 与部分 Texture/BG_* 单图）。画廊在 E:/fanmbianyi/ui_preview/index.html，分界面布局 270 / 图集大图 49（有逻辑名）/ 单图 603（随机名）三档。",
+      "evidence_ids": [
+        "ev_b5dfa67f1b9972cf53163d817095a524f60736aba7fae56210a578a450e4fc80",
+        "ev_325ead8a398ab5eab3a9ee2407fcdacd891c40c572fb1cebd5e54ec0aaeb6f7e"
+      ],
+      "confidence": "derived"
+    },
+    {
+      "id": "fnd_17",
+      "statement": "逻辑名到随机名的映射只还原了结构、没还原输入：目录 12 位十六进制名 = encShortFilePath 从 md5hex(base64(X)) 按 [0:3]+[10:12]+[15]+[20]+[23:28] 取字符；文件名 44 位 = digitize(RC4(把 base64 串同时当数据和密钥))，字母原样保留、其余字节变成 chr(0x30+字节%10)。但 X 的拼法没试出来：从解包脚本里取出 3 万余条含斜杠的路径 token，展开 10 万余种拼写（全路径/目录段/带不带尾斜杠/大小写/逐段先 encFilePath 再拼接/先 encShortFilePath 再套一层），没有一个摘要前 3 位命中 95 个真实目录名，所以 603 张单图暂时挂不上逻辑名。",
+      "evidence_ids": [
+        "ev_b5dfa67f1b9972cf53163d817095a524f60736aba7fae56210a578a450e4fc80"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_18",
+      "statement": "getEncodeBuffer(0x9062c8) 按封装头第三字节分派：0x80 调 rc4TextureBuffer(0x90601c)，后者 cmp #0x80 后用 movhs 取 min(len,128) 作为解密长度，第 128 字节之后保持明文；0xFF 调 rc4DocumentBuffer(0x905c80)，对 len-3 字节全长解密后再解 zlib；其他类型走 decBuffer（7 字节 XOR + zlib）。",
+      "evidence_ids": [
+        "ev_2c367bad9ad4f72b911553ee8bf43f5a92929a2651eec7eeabe88000885c13a8",
+        "ev_325ead8a398ab5eab3a9ee2407fcdacd891c40c572fb1cebd5e54ec0aaeb6f7e"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_19",
+      "statement": "按分派规则重解全部 1543 个封装文件并逐张验证（本地脚本复核，非台账工具）：194 张 PNG + 458 张 JPG 全部用图片库完整解码、0 坏图；270 个 JSON 全部可解析，50 个 plist 可解析；571 个 .jsc 头部均为 2cc073b9，可读字符串从每文件 1 条增至 200 条以上。此前若把 0x80 类按全长 RC4 解，会 XOR 坏第 128 字节之后的图片数据，仅校验文件头发现不了；该错误已修正，产物在 E:/fanby/_peek/decrypted。",
+      "evidence_ids": [
+        "ev_2c367bad9ad4f72b911553ee8bf43f5a92929a2651eec7eeabe88000885c13a8",
+        "ev_fb2a4c12b778fb1fddc2e353f7941bf77b7d019f75218f37c3b9abde911437e8",
+        "ev_325ead8a398ab5eab3a9ee2407fcdacd891c40c572fb1cebd5e54ec0aaeb6f7e"
+      ],
+      "confidence": "derived"
+    },
+    {
+      "id": "fnd_20",
+      "statement": "游戏 TCP 线格式已由 .so 反汇编确认：每包 = 10 字节头 + 正文，头部为 u16 小端包 ID、u32 保留(0)、u24 正文长度、u8 标志；整包（含头）用 13 字节密钥 \"Pinot20161213\" 循环异或，ProcessInputStream 先对头部按同一表前 9 字节 \"Pinot20161\" 异或后读长度，再收满正文解包。因此客/服两个方向都能离线编解码，无需运行目标。",
+      "evidence_ids": [
+        "ev_e7b5ce68d956a6c0a91a14c53306db4b71dcaea7a6aeaa566c915a302e174b97",
+        "ev_da2fbf8493d9381be2e04b91ed1d94717576764869e2a0ff900bd94e932a8e3d"
+      ],
+      "confidence": "observed"
+    }
+  ],
+  "handoff": "状态（2026-11-08 晚）：台账在 E:/fanby/stardustbl-audit.cany（revision 41）。brief 仍是安全审查，但当前这条线已扩到“自己写后端把客户端跑起来”。目标 APK = E:/fanby/xcrszd_v0.2.30_danji100.com.apk（sha256 69ff6015…）。\n\n本轮完成两件事：\n1) 静态还原 TCP 线协议（libcocos2djs.so：SendPacket 0x9002a4、ProcessInputStream 0x90092c；已记为 fnd_20，证据 ev_e7b5ce68 / ev_da2fbf84）：每包 10 字节头 = u16 小端包 ID + u32 保留(0) + u24 正文长度 + u8 标志，整包循环异或 13 字节密钥 \"Pinot20161213\"；头部用同表前 9 字节 \"Pinot20161\"。包类 450=CLAskLogin、403=LCRetCharLogin、3=GCJsonCmd、505=CGJsonCmd；登录体 = u8 长度 + 登录串；回包 = i32 result + i32 sid + char[50] + i32 cmdIndex + u64 userGuid；JSON 体 = i32 cmdId + u32 len + json（服务端回包尾部再加 u32 pbLen + pb）。protobuf Login 的字段布局见 server/src/pb.rs，与包内 Msg.proto 一致。HTTP 登录 r=LoginInfoList 与更新 r=Updatelist 的响应结构也已实现。除 fnd_20 外，这些细节来自本地静态反汇编与模拟器侧常量读取，未逐条入台账证据；自写模拟客户端按此编码已往返成功，可作为交叉验证。\n2) Rust 零依赖模拟服务器已建好并自测通过：E:/fanby/server（cargo build --release 成功，target/release/stardust-mock.exe 258,560 字节，run-server.bat 双击即跑）。已验证：450 登录 → 收到 403（70 字节）+ 主动推送 GCJsonCmd(450, pb 52 字节)；发 CGJsonCmd(1234) → 回同一 cmdId 的 {\"result\":0}；HTTP 返回服务器列表 JSON，strLoginServerList = 1,LocalServer,127.0.0.1,9100,0,1,0,1；pb 解出 userGuid=10001、attrUser(level/cityWid/diamond 1000/CN/name LocalPlayer/lang zh)。\n\n下一步（需要用户点头）：本机没有 emulator/system-images/AVD，adb 也无设备；要在真机或模拟器上看首包，得先装一个能跑 armeabi-v7a 的模拟器（雷电/MuMu 这类带 ARM 转译的）或接一台 Android 7–13 的 32 位真机。选路径：①调试登录模式（LoginData.getServerIp 返回 127.0.0.1）→ adb reverse tcp:9100 tcp:9100；②发布模式 → hosts/网络层把 login.pinotnoirgames.com 指向本机，或让客户端走服务器列表里的 10.0.2.2。跑起来后看日志里客户端真实的首个 cmdId，用它替换 --login-cmd 默认 450。\n\n坑：1) targetSdk 14，Android 14+ 会拒装；2) 只有 armeabi-v7a，纯 x86_64 的 SDK 镜像跑不了（要 ARM 转译或真机）；3) run-server.bat 只能 ASCII，别加中文；4) 别对 0x80 类资源做全长 RC4（只解前 128 字节）；5) 10.0.2.2 只适用于 NAT 型模拟器，雷电/MuMu 若走桥接就填主机局域网 IP；6) 全程静态只读，运行客户端/装模拟器必须先征得用户同意。",
+  "updated": "2026-11-08T13:45:51Z"
+}

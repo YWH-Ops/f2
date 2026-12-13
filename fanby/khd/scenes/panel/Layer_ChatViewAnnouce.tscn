@@ -1,0 +1,153 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/text_under_line.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Annouce_Bg_1.png" id="t9"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="ChatViewAnnouce" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 840.0
+[node name="imgBg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 600.0
+offset_bottom = 841.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 70
+patch_margin_right = 10
+patch_margin_bottom = 1
+[node name="imgTitle" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 7.0
+offset_right = 600.0
+offset_bottom = 60.0
+[node name="lblTitle" type="Label" parent="imgTitle"]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 10.0
+offset_right = 381.0
+offset_bottom = 46.0
+text = "OFFICIAL NEWS"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_scroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 81.0
+offset_right = 596.0
+offset_bottom = 820.0
+[node name="btn_close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 542.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 58.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+[node name="panelItem" type="Control" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 450.0
+offset_right = 596.0
+offset_bottom = 622.0
+[node name="lblTitle" type="Label" parent="panelItem"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 0.5
+offset_right = 115.0
+offset_bottom = 33.5
+text = "DEADPOOL"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8588, 0.7176, 0.451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblName" type="Label" parent="panelItem"]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 0.5
+offset_right = 244.0
+offset_bottom = 33.5
+text = "Vice leader"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 0.4588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgUnderline" type="NinePatchRect" parent="panelItem/lblName"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 33.0
+offset_right = 110.0
+offset_bottom = 35.0
+texture = ExtResource("t8")
+patch_margin_left = 3
+patch_margin_top = 0
+patch_margin_right = 4
+patch_margin_bottom = 2
+[node name="imgBg" type="NinePatchRect" parent="panelItem"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 45.0
+offset_right = 578.0
+offset_bottom = 145.0
+texture = ExtResource("t9")
+patch_margin_left = 25
+patch_margin_top = 25
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="panelContent" type="Control" parent="panelItem"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 57.0
+offset_right = 560.0
+offset_bottom = 132.0
+[node name="lblTime" type="Label" parent="panelItem"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = -1.5
+offset_right = 564.0
+offset_bottom = 31.5
+text = "2018-1-02 19:30:30"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_bottom" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 840.0
+offset_right = 600.0
+offset_bottom = 912.0

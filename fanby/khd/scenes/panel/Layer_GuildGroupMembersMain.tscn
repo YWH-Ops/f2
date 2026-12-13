@@ -1,0 +1,678 @@
+[gd_scene load_steps=179 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_05.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_02.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_01.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_menu.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_HighLight.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/text_under_line.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_location.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H44_dianji_01.png" id="t19"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_manage.png" id="t22"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t23"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/Radio_01.png" id="t24"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t26"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t28"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Second_03.png" id="t40"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/arrow_yellow_down.png" id="t43"]
+
+[sub_resource type="StyleBoxTexture" id="SB_1"]
+texture = ExtResource("t2")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_3"]
+texture = ExtResource("t4")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_7"]
+texture = ExtResource("t2")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t4")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t2")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t4")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_18"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_20"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_21"]
+texture = ExtResource("t19")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_25"]
+texture = ExtResource("t26")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_27"]
+texture = ExtResource("t28")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_29"]
+texture = ExtResource("t26")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 14
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_30"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_31"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_32"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_33"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_34"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_35"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_36"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_37"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_38"]
+texture = ExtResource("t6")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_39"]
+texture = ExtResource("t40")
+texture_margin_left = 5
+texture_margin_top = 11
+texture_margin_right = 6
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_41"]
+texture = ExtResource("t40")
+texture_margin_left = 5
+texture_margin_top = 11
+texture_margin_right = 6
+texture_margin_bottom = 22
+[sub_resource type="StyleBoxTexture" id="SB_42"]
+texture = ExtResource("t40")
+texture_margin_left = 5
+texture_margin_top = 11
+texture_margin_right = 6
+texture_margin_bottom = 22
+
+[node name="GuildGroupMembersMain" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panelBtm" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1012.0
+offset_right = 640.0
+offset_bottom = 1076.0
+[node name="btnEditGroup" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 190.5
+offset_top = 7.0
+offset_right = 357.5
+offset_bottom = 57.0
+theme_override_styles/normal = SubResource("SB_1")
+theme_override_styles/pressed = SubResource("SB_3")
+theme_override_styles/disabled = SubResource("SB_5")
+text = "EDITING"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnMyInfo" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 369.5
+offset_top = 7.0
+offset_right = 536.5
+offset_bottom = 57.0
+theme_override_styles/normal = SubResource("SB_7")
+theme_override_styles/pressed = SubResource("SB_8")
+theme_override_styles/disabled = SubResource("SB_9")
+text = "MY INFO"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btnSort" type="Button" parent="panelBtm"]
+layout_mode = 0
+offset_left = 548.0
+offset_top = 7.0
+offset_right = 626.0
+offset_bottom = 57.0
+theme_override_styles/normal = SubResource("SB_10")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_12")
+[node name="iconSort" type="TextureRect" parent="panelBtm/btnSort"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.5
+offset_right = 62.0
+offset_bottom = 43.5
+texture = ExtResource("t13")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelMemberList" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 46.0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panelMemberItem" type="Control" parent="panelMemberList"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 454.0
+offset_right = 640.0
+offset_bottom = 544.0
+[node name="Image_13" type="NinePatchRect" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 88.0
+offset_right = 640.0
+offset_bottom = 90.0
+texture = ExtResource("t14")
+patch_margin_left = 1
+patch_margin_top = 0
+patch_margin_right = 1
+patch_margin_bottom = 2
+[node name="imgSelf" type="NinePatchRect" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -6.0
+offset_right = 646.0
+offset_bottom = 94.0
+texture = ExtResource("t15")
+patch_margin_left = 26
+patch_margin_top = 26
+patch_margin_right = 48
+patch_margin_bottom = 48
+[node name="lblName" type="Label" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 23.5
+offset_right = 153.0
+offset_bottom = 66.5
+text = "TChristian"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 0.4588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="imgNameLine" type="TextureRect" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 58.0
+offset_right = 150.0
+offset_bottom = 60.0
+texture = ExtResource("t16")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblGuildPosition" type="Label" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 59.0
+offset_right = 174.0
+offset_bottom = 89.0
+text = "(GROUP MANAGER)"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.8353, 0.4314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblMight" type="Label" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 345.0
+offset_top = 28.5
+offset_right = 397.0
+offset_bottom = 67.5
+text = "1024"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblRegion" type="Label" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 485.0
+offset_top = 50.0
+offset_right = 515.0
+offset_bottom = 76.0
+text = "LOC"
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Node_1" type="Control" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 506.0
+offset_top = 34.0
+offset_right = 506.0
+offset_bottom = 34.0
+[node name="lblPos" type="Label" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 452.5
+offset_top = 15.5
+offset_right = 563.5
+offset_bottom = 54.5
+text = "(1120,800)"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgPos" type="TextureRect" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 26.0
+offset_right = 444.0
+offset_bottom = 48.0
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgPosLine" type="TextureRect" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 455.5
+offset_top = 48.0
+offset_right = 566.5
+offset_bottom = 50.0
+texture = ExtResource("t16")
+expand_mode = 1
+stretch_mode = 0
+[node name="btnManage" type="Button" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 574.0
+offset_top = 21.0
+offset_right = 634.0
+offset_bottom = 65.0
+theme_override_styles/normal = SubResource("SB_18")
+theme_override_styles/pressed = SubResource("SB_20")
+theme_override_styles/disabled = SubResource("SB_21")
+[node name="imgIcon" type="TextureRect" parent="panelMemberList/panelMemberItem/btnManage"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 5.0
+offset_right = 49.0
+offset_bottom = 43.0
+texture = ExtResource("t22")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblContribution" type="Label" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 27.5
+offset_right = 281.0
+offset_bottom = 66.5
+text = "25000"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panelNameClick" type="Control" parent="panelMemberList/panelMemberItem"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 179.0
+offset_bottom = 86.0
+[node name="imgSortFuncs" type="Control" parent="."]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 759.0
+offset_right = 633.0
+offset_bottom = 1007.0
+[node name="Image_8" type="NinePatchRect" parent="imgSortFuncs"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = 208.0
+offset_bottom = 256.0
+texture = ExtResource("t23")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="btnSort1" type="Control" parent="imgSortFuncs"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 11.0
+offset_right = 196.0
+offset_bottom = 63.0
+[node name="radio" type="TextureRect" parent="imgSortFuncs/btnSort1"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 10.0
+offset_right = 53.0
+offset_bottom = 42.0
+texture = ExtResource("t24")
+expand_mode = 1
+stretch_mode = 0
+[node name="btnSort1" type="Label" parent="imgSortFuncs/btnSort1"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 11.0
+offset_right = 136.0
+offset_bottom = 41.0
+text = "DEFAULT"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnSort2" type="Control" parent="imgSortFuncs"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 67.0
+offset_right = 196.0
+offset_bottom = 119.0
+[node name="radio" type="TextureRect" parent="imgSortFuncs/btnSort2"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 10.0
+offset_right = 53.0
+offset_bottom = 42.0
+texture = ExtResource("t24")
+expand_mode = 1
+stretch_mode = 0
+[node name="btnSort2" type="Label" parent="imgSortFuncs/btnSort2"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 11.0
+offset_right = 136.0
+offset_bottom = 41.0
+text = "DEFAULT"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnSort3" type="Control" parent="imgSortFuncs"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 123.0
+offset_right = 196.0
+offset_bottom = 175.0
+[node name="radio" type="TextureRect" parent="imgSortFuncs/btnSort3"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 10.0
+offset_right = 53.0
+offset_bottom = 42.0
+texture = ExtResource("t24")
+expand_mode = 1
+stretch_mode = 0
+[node name="btnSort3" type="Label" parent="imgSortFuncs/btnSort3"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 11.0
+offset_right = 136.0
+offset_bottom = 41.0
+text = "DEFAULT"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnSort4" type="Control" parent="imgSortFuncs"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 179.0
+offset_right = 196.0
+offset_bottom = 231.0
+[node name="radio" type="TextureRect" parent="imgSortFuncs/btnSort4"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 10.0
+offset_right = 53.0
+offset_bottom = 42.0
+texture = ExtResource("t24")
+expand_mode = 1
+stretch_mode = 0
+[node name="btnSort4" type="Label" parent="imgSortFuncs/btnSort4"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 11.0
+offset_right = 136.0
+offset_bottom = 41.0
+text = "DEFAULT"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="bgTitle" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 49.0
+[node name="Image_6" type="TextureRect" parent="bgTitle"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -0.5
+offset_right = 640.0
+offset_bottom = 52.5
+expand_mode = 1
+stretch_mode = 0
+[node name="lblTitleMember" type="Label" parent="bgTitle"]
+layout_mode = 0
+offset_left = 55.5
+offset_top = 10.0
+offset_right = 124.5
+offset_bottom = 38.0
+text = "MEMBER"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.5451, 0.5451, 0.5451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTitleContribution" type="Label" parent="bgTitle"]
+layout_mode = 0
+offset_left = 204.5
+offset_top = 9.0
+offset_right = 305.5
+offset_bottom = 37.0
+text = "Contribution"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.5451, 0.5451, 0.5451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTitleMight" type="Label" parent="bgTitle"]
+layout_mode = 0
+offset_left = 349.0
+offset_top = 10.0
+offset_right = 397.0
+offset_bottom = 38.0
+text = "Might"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.5451, 0.5451, 0.5451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTitleState" type="Label" parent="bgTitle"]
+layout_mode = 0
+offset_left = 475.5
+offset_top = 10.0
+offset_right = 520.5
+offset_bottom = 38.0
+text = "State"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.5451, 0.5451, 0.5451, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btnTips" type="Button" parent="bgTitle"]
+layout_mode = 0
+offset_left = 584.0
+offset_top = 1.0
+offset_right = 628.0
+offset_bottom = 45.0
+theme_override_styles/normal = SubResource("SB_25")
+theme_override_styles/pressed = SubResource("SB_27")
+theme_override_styles/disabled = SubResource("SB_29")
+[node name="imgContributionTypes" type="Control" parent="bgTitle"]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 46.0
+offset_right = 341.0
+offset_bottom = 221.0
+[node name="Image_7" type="NinePatchRect" parent="bgTitle/imgContributionTypes"]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -4.0
+offset_right = 204.0
+offset_bottom = 178.0
+texture = ExtResource("t23")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="btnContribution3" type="Button" parent="bgTitle/imgContributionTypes"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 117.0
+offset_right = 180.0
+offset_bottom = 167.0
+theme_override_styles/normal = SubResource("SB_30")
+theme_override_styles/pressed = SubResource("SB_31")
+theme_override_styles/disabled = SubResource("SB_32")
+text = "Honor"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+[node name="btnContribution2" type="Button" parent="bgTitle/imgContributionTypes"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 62.0
+offset_right = 180.0
+offset_bottom = 112.0
+theme_override_styles/normal = SubResource("SB_33")
+theme_override_styles/pressed = SubResource("SB_34")
+theme_override_styles/disabled = SubResource("SB_35")
+text = "Week"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+[node name="btnContribution1" type="Button" parent="bgTitle/imgContributionTypes"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 58.0
+theme_override_styles/normal = SubResource("SB_36")
+theme_override_styles/pressed = SubResource("SB_37")
+theme_override_styles/disabled = SubResource("SB_38")
+text = "Total"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+[node name="btnContribution" type="Button" parent="bgTitle"]
+layout_mode = 0
+offset_left = 158.5
+offset_top = 0.0
+offset_right = 329.5
+offset_bottom = 44.0
+theme_override_styles/normal = SubResource("SB_39")
+theme_override_styles/pressed = SubResource("SB_41")
+theme_override_styles/disabled = SubResource("SB_42")
+[node name="iconContribution" type="TextureRect" parent="bgTitle/btnContribution"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 13.0
+offset_right = 34.0
+offset_bottom = 33.0
+texture = ExtResource("t43")
+expand_mode = 1
+stretch_mode = 0
+[node name="lblCurContribution" type="Label" parent="bgTitle/btnContribution"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 10.0
+offset_right = 154.0
+offset_bottom = 38.0
+text = "CONTRIBUTION"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

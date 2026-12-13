@@ -1,0 +1,111 @@
+新手引导完整链（DB_guide_new 主链 1001-1128，源：客户端引导表）
+================================================================
+每行格式：guide_id -> next_guide_id | 交互(hit_state) | 界面/控件
+
+【第1段：开场+第一次招募】（阶段恢复点 phase 1 = SAW_CITY）
+1001-1008  开场对话（无 UI，点击推进）
+1009  点主界面【招募】按钮  MAIN_UI_BASE/panelBtm/btn_summon (hit9)
+1010  打开招募界面  SUMMON_HERO_OVERVIEW (hit2)
+1011-1012  对话
+1013  点【精英】卡包  panel_popup/widgetButtons/group1/btn (hit4)
+1014  点【免费次数】  SUMMON_HERO_PREVIEW (hit4)
+1015  关闭预览  SUMMON_HERO_OVERVIEW (hit4)
+1016-1017  对话（获得首个武将）
+
+【第2段：部署第一队】（phase 2 = GET_FIRST_HERO 从这里恢复）
+1018  点主界面下方  MAIN_UI_BASE (hit4)
+1019  打开地图  MAP_SELECT (hit4)
+1020  进内城  INNER_CITY (hit9)
+1021-1023  拖武将卡上阵  ARMY_GLOBAL_UI/Card_1（hit2 拖拽，1023 hit1）
+1024  点内城返回  img_btm/btn_back1 (hit4)
+1025  对话
+1026  点主界面  MAIN_UI_BASE (hit4)
+1027  打开地图  MAP_SELECT (hit9)
+1028  选择部队  ARMY_SELECT_UI/ArmyOver0 (hit9)
+
+【第3段：第一次出征+战报】（phase 3 = SET_FIRST_HERO_TO_ARMY 恢复点）
+1029  点【出征】  ARMY_OPARMYMOVECONF/Panel_Main/Button_Confirm (hit1)
+1030  对话
+1031  点战报图标  MAIN_UI_BASE/panel/panel_touch_1 (hit9 程序事件)
+1032  打开战报列表  REPORT_UI/panel_report/ReportItem/panel (hit9)
+1033-1036  战报详情（布阵/结果）
+1036 → 1129  防守方布阵详情  REPORT_DETAIL_UI (hit2) → 回 1037
+1037  关详情  REPORT_DETAIL_UI (hit3)
+1038  关战报  REPORT_UI (hit4)
+1039  对话
+
+【第4段：第二次招募+配第二将】（phase 4 = OCCUPIED_FIRST_TILE 恢复点=上面战报段；
+phase 5 = READ_FIRST_REPORT 恢复点=下面 1040）
+1040-1049  第二次招募（流程同 1009-1017）
+1050-1053  地图 → 内城
+1054  点【配置】  ARMY_GLOBAL_UI/Button_deploy (hit9)
+1055  拖第二张卡  scroll_view/panelCardScroll/TableView;Card_2 (hit2)
+1056  确认 (hit1)
+1057  返回 (hit4)
+1058  对话
+
+【第5段：第二次出征+战报】（phase 6 = GET_SECOND_HERO 恢复点=1050；
+phase 7 = SET_SECOND_HERO_TO_ARMY 恢复点=1059）
+1059-1061  主界面 → 地图 → 选部队
+1062  点【出征】  Button_Confirm (hit1)（第二块地）
+1063  对话
+1064  点战报图标 (hit9)
+1065  战报列表  REPORT_UI (hit9)
+1066-1068  战报详情 → 关闭
+1069-1070  对话
+
+【第6段：征兵】（phase 8 = OCCUPIED_SECOND_TILE 恢复点=1064；
+phase 9 = READ_SECOND_REPORT 恢复点=1071）
+1071-1073  主界面 → 地图 → 内城
+1074  点【征兵】  ARMY_GLOBAL_UI/Button_conscript (hit1)
+1075-1076  拖兵量滑条  ARMY_CONSCRIPT_UI pos1/pos2 (hit2)
+1077  点确认  btn_confirm (hit1)
+1078-1080  警告弹窗确认  COM_WARNING_CONFIRM → btn_ok
+1081  关部队界面 (hit1)
+1082  返回 (hit4)
+1083  对话
+
+【第7段：第三次出征+金卡招募】（phase 10 = RECRUIT_SOLDIER 恢复点=1084）
+1084  点主界面  MAIN_UI_BASE (hit4)
+1085-1087  地图 → 选部队 → 【出征】（第三块地）
+1088-1090  钻石提示对话（MAIN_UI_BASE/panel_money/lbl_diamond）
+1091  点【招募】 (hit9)
+1092-1094  招募界面 → 点【金币卡包】  group2/btn (hit4)
+1095  十连预览  SUMMON_HERO_PREVIEW/panel_summoned/pos_10_1|2 (hit0)
+1096-1097  关预览/界面
+1098-1101  对话 → 地图
+
+【第8段：科技+部队调整】（phase 11 = OCCUPIED_THIRD_TILE 恢复点=1091；
+phase 12 = GET_MONEY_HEROES 恢复点=1102）
+1102  点内城兵营升级  INNER_CITY/panelBuilding/btn_op_2 (hit1)
+1103  选科技  TECHNOLOGY_TREE_MANAGER/panel_bg/panel_item (hit9)
+1104  点升级  TECH_UPGRADE_DIALOG/img_bg/btn_upgrade (hit1)
+1105  对话
+1106  再升级 (hit1)
+1107  关升级窗  btn_close (hit1)
+1108  关科技界面 (hit1)
+1109  进内城 (hit9)
+1110-1112  部队调整  ARMY_GLOBAL_UI Card_1→Card_2 (hit2/hit1)
+1113-1115  对话 → 返回
+
+【第9段：第四/五次出征 → 完成】（phase 13 = SET_SECOND_ARMY 恢复点=1116；
+phase 14 = OCCUPIED_FORTH_TILE 恢复点=1120）
+1116-1119  主界面 → 地图 → 选部队(ArmyOver0) → 【出征】（第四块地）
+1120-1123  主界面 → 地图 → 选第二队(ArmyOver1) → 【出征】
+1124-1127  结束对话
+1128  next=0 → 新手引导完成
+
+支线链 3001-3034：演习/其他功能引导（不在主链内，单独触发）。
+
+----------------------------------------------------------------
+阶段推进与恢复机制（客户端 CommonData.NewbiePhases / NewGuideManager）：
+  登录：UserData.getNewbieGuide()（= AttrUser 字段11，服务器下发）
+    = 0        → startGuide 从头初始化（1001 开场）
+    = 1..14    → enterInterruptGuide(phase) → enterForInterrupt:
+                 段表[phase-1] = 上面各段的起始 guide_id
+    = 15       → isNewbieTaskFinished()=true，不再进引导
+  服务器侧推进（mock 已实现，存 characters.txt 第7列）：
+    cmd 301 招募   → 2 / 6 / 12
+    cmd 30  部署   → 3 / 7 / 13
+    cmd 6   占领   → 4 / 8 / 11 / 14，第5次出征 → 15（完成）
+    cmd 504 战报   → 原样存（客户端只报 1 / 5 / 9）

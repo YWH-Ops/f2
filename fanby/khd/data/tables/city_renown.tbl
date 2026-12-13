@@ -1,0 +1,38 @@
+[
+{
+"city_count": 1,
+"renown": 600000
+},
+{
+"city_count": 2,
+"renown": 750000
+},
+{
+"city_count": 3,
+"renown": 900000
+},
+{
+"city_count": 4,
+"renown": 1050000
+},
+{
+"city_count": 5,
+"renown": 1200000
+},
+{
+"city_count": 6,
+"renown": 1350000
+},
+{
+"city_count": 7,
+"renown": 1500000
+},
+{
+"city_count": 8,
+"renown": 1650000
+},
+{
+"city_count": 9,
+"renown": 1800000
+}
+]

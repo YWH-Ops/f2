@@ -1,0 +1,16 @@
+{
+  "pairs": {
+    "exec->auth": 2,
+    "exec->flow": 43,
+    "exec->game": 120,
+    "exec->logic": 38,
+    "exec->session": 1,
+    "flow->game": 34,
+    "flow->logic": 5,
+    "game->logic": 48,
+    "game->perm": 13,
+    "gateway->logic": 9,
+    "session->logic": 1
+  },
+  "total": 314
+}

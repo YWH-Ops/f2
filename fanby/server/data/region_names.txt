@@ -1,0 +1,15 @@
+# 州郡名（由 _peek/gen_server_tables.py 从 langcn zhouming_XX 生成）
+# region	name
+1	57区
+2	哈克
+3	科普罗
+4	蒙斯特
+5	达拉斯
+6	马萨拉
+7	赞比加
+8	雷阿诺
+9	卡拉多纳
+10	安提普斯
+11	亚特拉克
+12	利比蒂
+13	克鲁普

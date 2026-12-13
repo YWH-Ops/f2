@@ -1,0 +1,100 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/bg_11.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/bg_1_2.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_001_40.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/biaoqian_5.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/chuz.png" id="t5"]
+
+[node name="ArmyBriefCell" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 170.0
+offset_bottom = 60.0
+[node name="imgBgSelect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 7.0
+offset_right = 164.0
+offset_bottom = 43.0
+texture = ExtResource("t1")
+patch_margin_left = 28
+patch_margin_top = 10
+patch_margin_right = 1
+patch_margin_bottom = 16
+[node name="imgBgUnselect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 7.0
+offset_right = 164.0
+offset_bottom = 43.0
+texture = ExtResource("t2")
+patch_margin_left = 28
+patch_margin_top = 0
+patch_margin_right = 1
+patch_margin_bottom = 36
+[node name="lblName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 12.5
+offset_right = 152.0
+offset_bottom = 37.5
+text = "ARMY    NAME"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgBgTime" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 43.0
+offset_right = 149.0
+offset_bottom = 61.0
+texture = ExtResource("t3")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="lblTime" type="Label" parent="imgBgTime"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -3.5
+offset_right = 74.0
+offset_bottom = 21.5
+text = "23:59:59"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lblTimes" type="Label" parent="imgBgTime"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = -3.5
+offset_right = 112.0
+offset_bottom = 21.5
+text = "1/3"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.4392, 0.2863, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="imgState" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 45.0
+offset_bottom = 45.0
+texture = ExtResource("t4")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgSign" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.5
+offset_right = 38.0
+offset_bottom = 37.5
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0

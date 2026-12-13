@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_JD_01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t2"]
+
+[node name="BriefArmyContentUI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 180.0
+[node name="img_bg" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 180.0
+texture = ExtResource("t1")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="panelTouch" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 180.0
+[node name="imgLeft" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 77.5
+offset_right = 42.0
+offset_bottom = 102.5
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="imgRight" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 171.0
+offset_top = 77.5
+offset_right = 229.0
+offset_bottom = 102.5
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelContent" type="Control" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 0.0
+offset_right = 216.0
+offset_bottom = 180.0

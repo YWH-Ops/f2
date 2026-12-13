@@ -1,0 +1,87 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_009.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t2"]
+
+[node name="TaskItemOverview" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panel_scroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panel_tasks" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 842.0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="img_title_bg" type="NinePatchRect" parent="panel_tasks"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 438.0
+offset_bottom = 50.0
+texture = ExtResource("t1")
+patch_margin_left = 16
+patch_margin_top = 13
+patch_margin_right = 1
+patch_margin_bottom = 14
+[node name="lbl_title" type="Label" parent="panel_tasks/img_title_bg"]
+layout_mode = 0
+offset_left = 27.3
+offset_top = -0.5
+offset_right = 84.3
+offset_bottom = 38.5
+text = "BASE"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_0" type="Control" parent="panel_tasks"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 60.0
+offset_right = 627.0
+offset_bottom = 160.0
+[node name="panel_finish" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="lbl_finish" type="Label" parent="panel_finish"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 362.0
+offset_right = 620.0
+offset_bottom = 462.0
+text = "Text Label"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="spr_arrow_down" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 980.0
+offset_right = 346.0
+offset_bottom = 1012.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0
+[node name="spr_arrow_up" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 0.0
+offset_right = 346.0
+offset_bottom = 32.0
+texture = ExtResource("t2")
+expand_mode = 1
+stretch_mode = 0

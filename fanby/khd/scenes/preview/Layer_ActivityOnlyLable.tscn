@@ -1,0 +1,13 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="ActivityOnlyLable" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 572.0
+offset_bottom = 676.0
+[node name="panel_content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 26.0
+offset_right = 572.0
+offset_bottom = 656.0

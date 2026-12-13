@@ -1,0 +1,85 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t7"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+
+[node name="RestartConfirm" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 450.0
+offset_bottom = 300.0
+[node name="touchMarsk" type="Control" parent="."]
+layout_mode = 0
+offset_left = -337.5
+offset_top = -1068.0
+offset_right = 787.5
+offset_bottom = 1368.0
+[node name="panel_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 450.0
+offset_bottom = 300.0
+clip_contents = true
+[node name="img_bg" type="NinePatchRect" parent="panel_bg"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 450.0
+offset_bottom = 300.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 63
+patch_margin_right = 16
+patch_margin_bottom = 1
+[node name="label_title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 201.2
+offset_top = 11.0
+offset_right = 256.2
+offset_bottom = 47.0
+text = "TITLE"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 72.0
+offset_right = 431.0
+offset_bottom = 207.0
+[node name="btn_ok" type="Button" parent="."]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 226.0
+offset_right = 318.0
+offset_bottom = 284.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+text = "OK"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)

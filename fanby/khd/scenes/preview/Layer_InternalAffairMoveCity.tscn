@@ -1,0 +1,283 @@
+[gd_scene load_steps=53 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02_select.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_gongyonganniu_02_gray.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_1.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/new_button_wenhao_2.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_diamond.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_01.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/arrow_yellow_down.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t19"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t5")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_6"]
+texture = ExtResource("t7")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 214
+texture_margin_bottom = 46
+[sub_resource type="StyleBoxTexture" id="SB_8"]
+texture = ExtResource("t9")
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t11")
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t9")
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t15")
+texture_margin_left = 14
+texture_margin_top = 19
+texture_margin_right = 1
+texture_margin_bottom = 10
+[sub_resource type="StyleBoxTexture" id="SB_16"]
+texture = ExtResource("t15")
+texture_margin_left = 14
+texture_margin_top = 19
+texture_margin_right = 1
+texture_margin_bottom = 10
+[sub_resource type="StyleBoxTexture" id="SB_17"]
+texture = ExtResource("t15")
+texture_margin_left = 14
+texture_margin_top = 19
+texture_margin_right = 1
+texture_margin_bottom = 10
+
+[node name="InternalAffairMoveCity" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panel_main" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="img_guard" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 24.0
+offset_right = 458.0
+offset_bottom = 300.0
+
+[node name="PH" type="ColorRect" parent="panel_main/img_guard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="panel_main/img_guard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "BG_NZ_10.png | Normal"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="img_diabg" type="NinePatchRect" parent="panel_main"]
+layout_mode = 0
+offset_left = 261.0
+offset_top = 704.0
+offset_right = 378.0
+offset_bottom = 744.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 7
+patch_margin_right = 1
+patch_margin_bottom = 26
+[node name="btn_start" type="Button" parent="panel_main"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 754.0
+offset_right = 442.0
+offset_bottom = 822.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_6")
+text = "开始迁城"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_rule" type="Button" parent="panel_main"]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 24.0
+offset_right = 614.0
+offset_bottom = 68.0
+theme_override_styles/normal = SubResource("SB_8")
+theme_override_styles/pressed = SubResource("SB_10")
+theme_override_styles/disabled = SubResource("SB_12")
+[node name="img_diamond" type="TextureRect" parent="panel_main"]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 707.0
+offset_right = 320.0
+offset_bottom = 740.0
+texture = ExtResource("t13")
+expand_mode = 1
+stretch_mode = 0
+[node name="text_num" type="Label" parent="panel_main"]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 711.0
+offset_right = 360.0
+offset_bottom = 739.0
+text = "500"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_info" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 416.0
+offset_right = 640.0
+offset_bottom = 639.0
+[node name="text_info" type="Label" parent="panel_main/panel_info"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 11.5
+offset_right = 592.0
+offset_bottom = 104.5
+text = "UThe main city can be completely moved to an existing sub-city location"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_widselect" type="Button" parent="panel_main/panel_info"]
+layout_mode = 0
+offset_left = 166.0
+offset_top = 125.0
+offset_right = 474.0
+offset_bottom = 175.0
+theme_override_styles/normal = SubResource("SB_14")
+theme_override_styles/pressed = SubResource("SB_16")
+theme_override_styles/disabled = SubResource("SB_17")
+[node name="lblwid" type="Label" parent="panel_main/panel_info"]
+layout_mode = 0
+offset_left = 282.5
+offset_top = 132.0
+offset_right = 357.5
+offset_bottom = 168.0
+text = "SELECT"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="img_expand" type="TextureRect" parent="panel_main/panel_info"]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 144.0
+offset_right = 203.0
+offset_bottom = 164.0
+texture = ExtResource("t18")
+expand_mode = 1
+stretch_mode = 0
+[node name="text_cdtips" type="Label" parent="panel_main/panel_info"]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 127.5
+offset_right = 406.0
+offset_bottom = 168.5
+text = "COOLING DOWN"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_time" type="Label" parent="panel_main/panel_info"]
+layout_mode = 0
+offset_left = 211.5
+offset_top = 167.0
+offset_right = 418.5
+offset_bottom = 251.0
+text = "00:00:00"
+theme_override_font_sizes/font_size = 58
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+theme_override_constants/outline_size = 2
+[node name="touchMask" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1012.0
+[node name="panel_select" type="Control" parent="panel_main"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 592.0
+offset_right = 500.0
+offset_bottom = 932.0
+[node name="img_bg" type="NinePatchRect" parent="panel_main/panel_select"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 360.0
+offset_bottom = 340.0
+texture = ExtResource("t19")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="panel_item" type="Control" parent="panel_main/panel_select"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 14.0
+offset_right = 330.0
+offset_bottom = 66.0
+[node name="radio" type="CheckButton" parent="panel_main/panel_select/panel_item"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 10.0
+offset_right = 60.0
+offset_bottom = 42.0
+[node name="text_name" type="Label" parent="panel_main/panel_select/panel_item"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 8.0
+offset_right = 246.0
+offset_bottom = 44.0
+text = "yingwen15gezica"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_point" type="Label" parent="panel_main/panel_select/panel_item"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 11.0
+offset_right = 335.0
+offset_bottom = 41.0
+text = "(1030,2460)"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_selectwid" type="Control" parent="panel_main/panel_select/panel_item"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 340.0
+offset_bottom = 52.0

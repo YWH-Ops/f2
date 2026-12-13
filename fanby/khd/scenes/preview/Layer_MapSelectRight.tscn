@@ -1,0 +1,225 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/map_select_0.png" id="t1"]
+
+[node name="MapSelectRight" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 124.0
+[node name="Button_Enter" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 182.0
+offset_bottom = 124.0
+[node name="Img_Enter" type="Control" parent="Button_Enter"]
+layout_mode = 0
+offset_left = 32.2
+offset_top = 3.0
+offset_right = 150.2
+offset_bottom = 121.0
+
+[node name="PH" type="ColorRect" parent="Button_Enter/Img_Enter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="Button_Enter/Img_Enter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "img_enter.png | PlistSubImage"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="Btn_Enter" type="NinePatchRect" parent="Button_Enter"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 75.6
+offset_right = 179.0
+offset_bottom = 121.6
+texture = ExtResource("t1")
+patch_margin_left = 13
+patch_margin_top = 13
+patch_margin_right = 14
+patch_margin_bottom = 14
+[node name="Text_Enter" type="Label" parent="Button_Enter/Btn_Enter"]
+layout_mode = 0
+offset_left = 56.5
+offset_top = 7.0
+offset_right = 119.5
+offset_bottom = 39.0
+text = "Enter"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.8431, 0.2196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Button_Construct" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 182.0
+offset_bottom = 124.0
+[node name="Img_Construct" type="Control" parent="Button_Construct"]
+layout_mode = 0
+offset_left = 32.2
+offset_top = 3.0
+offset_right = 150.2
+offset_bottom = 121.0
+
+[node name="PH" type="ColorRect" parent="Button_Construct/Img_Construct"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.15, 0.85, 0.28)
+
+[node name="Hint" type="Label" parent="Button_Construct/Img_Construct"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "img_enter.png | PlistSubImage"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+[node name="Btn_Construct" type="NinePatchRect" parent="Button_Construct"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 75.6
+offset_right = 179.0
+offset_bottom = 121.6
+texture = ExtResource("t1")
+patch_margin_left = 13
+patch_margin_top = 13
+patch_margin_right = 14
+patch_margin_bottom = 14
+[node name="Text_Construct" type="Label" parent="Button_Construct/Btn_Construct"]
+layout_mode = 0
+offset_left = 31.5
+offset_top = 7.0
+offset_right = 144.5
+offset_bottom = 39.0
+text = "Construct"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.8431, 0.2196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Button_March" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 148.0
+offset_right = 176.0
+offset_bottom = 194.0
+[node name="Text_March" type="Label" parent="Button_March"]
+layout_mode = 0
+offset_left = 51.5
+offset_top = 7.0
+offset_right = 124.5
+offset_bottom = 39.0
+text = "March"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.8431, 0.2196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Button_Allocate" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 218.0
+offset_right = 176.0
+offset_bottom = 264.0
+[node name="Text_Allocate" type="Label" parent="Button_Allocate"]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 7.0
+offset_right = 135.0
+offset_bottom = 39.0
+text = "Allocate"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.8431, 0.2196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Button_Raid" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 288.0
+offset_right = 176.0
+offset_bottom = 334.0
+[node name="Text_Raid" type="Label" parent="Button_Raid"]
+layout_mode = 0
+offset_left = 62.5
+offset_top = 7.0
+offset_right = 113.5
+offset_bottom = 39.0
+text = "Raid"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.8431, 0.2196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Button_Farming" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 358.0
+offset_right = 176.0
+offset_bottom = 404.0
+[node name="Text_Farming" type="Label" parent="Button_Farming"]
+layout_mode = 0
+offset_left = 41.5
+offset_top = 7.0
+offset_right = 134.5
+offset_bottom = 39.0
+text = "Farming"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.8431, 0.2196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Button_Garrison" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 428.0
+offset_right = 176.0
+offset_bottom = 474.0
+[node name="Text_Garrison" type="Label" parent="Button_Garrison"]
+layout_mode = 0
+offset_left = 39.5
+offset_top = 7.0
+offset_right = 136.5
+offset_bottom = 39.0
+text = "Garrison"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.8431, 0.2196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Button_Training" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 498.0
+offset_right = 176.0
+offset_bottom = 544.0
+[node name="Text_Training" type="Label" parent="Button_Training"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 7.0
+offset_right = 134.0
+offset_bottom = 39.0
+text = "Training"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.8431, 0.2196, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

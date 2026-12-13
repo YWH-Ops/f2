@@ -1,0 +1,1007 @@
+{
+ "activity": {
+  "rows": 20,
+  "fields": [
+   "activity_id",
+   "activity_type",
+   "begin_time",
+   "end_time",
+   "show_begin_time",
+   "show_end_time",
+   "time_type",
+   "reward_type",
+   "get_reward_type",
+   "from_open_time",
+   "to_open_time",
+   "priority",
+   "conditions",
+   "rewards",
+   "reward_mail_title",
+   "reward_mail_text",
+   "red_dot",
+   "desc_content",
+   "desc_reward_way",
+   "desc_reward_time",
+   "hero_exchange",
+   "season"
+  ],
+  "source": "b37babebb7d4/43R33382f895155022734N78260438035833Ei52r099.dis",
+  "db_name": "DB_activity"
+ },
+ "army_count": {
+  "rows": 295,
+  "fields": [
+   "npc_army_type",
+   "count",
+   "recover_interval"
+  ],
+  "source": "b37babebb7d4/11691243cl429789901412c7358946109LZ4562f2015.dis",
+  "db_name": "DB_army_count"
+ },
+ "army_title": {
+  "rows": 137,
+  "fields": [
+   "title_id",
+   "title",
+   "heroid_1",
+   "heroid_2",
+   "heroid_3",
+   "skill_id"
+  ],
+  "source": "b37babebb7d4/j10i8V32648v22968P30N379y386395K836U59284897.dis",
+  "db_name": "DB_army_title"
+ },
+ "battle_drop": {
+  "rows": 609,
+  "fields": [
+   "level_id",
+   "drops",
+   "prob"
+  ],
+  "source": "b37babebb7d4/2y2e8n72384N3374415051N500590137V3868P415341.dis",
+  "db_name": "DB_battle_drop"
+ },
+ "black_market": {
+  "rows": 2182,
+  "fields": [
+   "item_id",
+   "good_id",
+   "good_name",
+   "good_num",
+   "good_type",
+   "extra_value",
+   "use_yuanbao",
+   "limit_range",
+   "cost",
+   "prob",
+   "package_res"
+  ],
+  "source": "b37babebb7d4/Q22Jr863040n42720l8t45494039183420878l992459.dis",
+  "db_name": "DB_black_market"
+ },
+ "buff": {
+  "rows": 12,
+  "fields": [
+   "buff_id",
+   "buff_type",
+   "name",
+   "effect_value",
+   "effect_time"
+  ],
+  "source": "b37babebb7d4/34674199m43K8711q731257165748047P71249402596.dis",
+  "db_name": "DB_buff"
+ },
+ "build": {
+  "rows": 41,
+  "fields": [
+   "build_id",
+   "city_type",
+   "name",
+   "area",
+   "pre_condition",
+   "max_level",
+   "description",
+   "description_max"
+  ],
+  "source": "b37babebb7d4/7D86H1393374806726281jPu4S9060J34141853832nb.dis",
+  "db_name": "DB_build"
+ },
+ "build_cost": {
+  "rows": 363,
+  "fields": [
+   "build_id_level",
+   "build_area",
+   "effect",
+   "effect_max",
+   "pre_condition_tech",
+   "time_cost",
+   "res_cost",
+   "show_tips"
+  ],
+  "source": "b37babebb7d4/o3089241l10YW1605n949746a3227739d92m81413563.dis",
+  "db_name": "DB_build_cost"
+ },
+ "build_effect": {
+  "rows": 69,
+  "fields": [
+   "effect_id",
+   "name",
+   "description"
+  ],
+  "source": "b37babebb7d4/79Yd72n42987iF57Z21946696ZR3800856672A9898O9.dis",
+  "db_name": "DB_build_effect"
+ },
+ "card_extract": {
+  "rows": 72,
+  "fields": [
+   "refresh_way_id",
+   "parent_extract_id",
+   "quality_absence",
+   "quality_absence_init",
+   "quality_absence_free",
+   "quality_appear",
+   "quality_appear_hidden",
+   "quality_appear_init",
+   "quality_appear_hidden_init",
+   "quality_prob",
+   "refresh_cost",
+   "refresh_n",
+   "refresh_cost_n",
+   "total_count",
+   "free_count",
+   "daily_count",
+   "free_interval_cd",
+   "valid_time",
+   "valid_time_combine",
+   "repeat_activate",
+   "repeat_refresh",
+   "advanced_way_id",
+   "lower_way_id",
+   "hero_level",
+   "field_event",
+   "quick_recruit",
+   "begin_time",
+   "end_time",
+   "condition_available",
+   "condition_name",
+   "refresh_name",
+   "refresh_word",
+   "name_img",
+   "img_hero_id",
+   "always_show",
+   "priority",
+   "animate",
+   "color_type",
+   "half_count",
+   "need_active_val",
+   "daily_count_ex",
+   "gain_skill_exp",
+   "assign_appear"
+  ],
+  "source": "b37babebb7d4/59363082073422241892301806x3596690314z720950.dis",
+  "db_name": "DB_card_extract"
+ },
+ "card_prob": {
+  "rows": 1157,
+  "fields": [
+   "refresh_way_heroid",
+   "prob",
+   "appear"
+  ],
+  "source": "b37babebb7d4/O29k9087mN4d75071379987444rD5456817T35R17453.dis",
+  "db_name": "DB_card_prob"
+ },
+ "city_renown": {
+  "rows": 9,
+  "fields": [
+   "city_count",
+   "renown"
+  ],
+  "source": "b37babebb7d4/8791f2642v7716102581H34j91085RLS228164052017.dis",
+  "db_name": "DB_city_renown"
+ },
+ "client_mini_map_name": {
+  "rows": 322,
+  "fields": [
+   "wid",
+   "pos"
+  ],
+  "source": "b37babebb7d4/721934Om611l01E3p976g0So76821ey98015VT58q8P7.dis",
+  "db_name": "DB_client_mini_map_name"
+ },
+ "client_mini_map_region": {
+  "rows": 10,
+  "fields": [
+   "region_id",
+   "pos",
+   "left_down_pos",
+   "right_up_pos",
+   "scale_x",
+   "scale_y"
+  ],
+  "source": "b37babebb7d4/75241345NDb4k86WA135275wV0741477BV40984853S0.dis",
+  "db_name": "DB_client_mini_map_region"
+ },
+ "exercise": {
+  "rows": 17,
+  "fields": [
+   "exercise_id",
+   "exercise_name",
+   "exercise_desc",
+   "exercise_level",
+   "exercise_cost",
+   "army_cost",
+   "born_coordinate",
+   "win_condition",
+   "exercise_type",
+   "next_exercise_id",
+   "next_cd_time",
+   "special_reward",
+   "exercise_tips",
+   "open_condition",
+   "special_desc",
+   "show_name",
+   "begin_time",
+   "end_time",
+   "season"
+  ],
+  "source": "b37babebb7d4/z6942094l56511VLq2052194735x7438051983704948.dis",
+  "db_name": "DB_exercise"
+ },
+ "exercise_army": {
+  "rows": 95,
+  "fields": [
+   "exercise_army_id",
+   "army_level",
+   "army_type",
+   "city_type",
+   "durability",
+   "base_hero_hp",
+   "middle_hero_hp",
+   "front_hero_hp",
+   "counsellor_hero",
+   "army_id",
+   "hero_type",
+   "reward"
+  ],
+  "source": "b37babebb7d4/2755257534m07oe47eP0CG74l85197819203V77i7397.dis",
+  "db_name": "DB_exercise_army"
+ },
+ "field_event_exp": {
+  "rows": 10,
+  "fields": [
+   "id",
+   "exp"
+  ],
+  "source": "b37babebb7d4/1033kd5665860114266V1199C3t703957U9R564x5094.dis",
+  "db_name": "DB_field_event_exp"
+ },
+ "fort_renown": {
+  "rows": 35,
+  "fields": [
+   "fort_count",
+   "renown"
+  ],
+  "source": "b37babebb7d4/256762L7024z215j83304o8l83fmI354t05934K58753.dis",
+  "db_name": "DB_fort_renown"
+ },
+ "goods": {
+  "rows": 7,
+  "fields": [
+   "good_id",
+   "name",
+   "rmb",
+   "dollar",
+   "yuan_bao_count",
+   "first_bonus",
+   "description",
+   "img"
+  ],
+  "source": "b37babebb7d4/im8j79137029L597837451u7Ff8066630072743F4467.dis",
+  "db_name": "DB_goods"
+ },
+ "guide_com": {
+  "rows": 33,
+  "fields": [
+   "guide_id",
+   "bg_state",
+   "dialog_id",
+   "wait_ui_load",
+   "ui_id_name",
+   "map_mask_area",
+   "ui_finger_type",
+   "ui_mask_reference",
+   "ui_mask_pos",
+   "hit_state",
+   "tips_content",
+   "tips_dir",
+   "next_guide_id"
+  ],
+  "source": "b37babebb7d4/20611H25186120390530485WV7372906e6529b91W855.dis",
+  "db_name": "DB_guide_com"
+ },
+ "guide_dialog": {
+  "rows": 82,
+  "fields": [
+   "dialog_id",
+   "npc_state",
+   "icon_name",
+   "replace_state",
+   "dialog_content"
+  ],
+  "source": "b37babebb7d4/43LI85822N36I29761542G414X9ki18aS8511RexgUc3.dis",
+  "db_name": "DB_guide_dialog"
+ },
+ "guide_new": {
+  "rows": 163,
+  "fields": [
+   "guide_id",
+   "bg_state",
+   "dialog_id",
+   "ui_wait_state",
+   "wait_ui_load",
+   "ui_id_name",
+   "map_mask_area",
+   "ui_finger_type",
+   "ui_mask_reference",
+   "ui_mask_pos",
+   "hit_state",
+   "tips_content",
+   "tips_dir",
+   "next_guide_id"
+  ],
+  "source": "b37babebb7d4/72k1o4P48Hri253619441360277B6850689F62193845.dis",
+  "db_name": "DB_guide_new"
+ },
+ "help_Lineup": {
+  "rows": 208,
+  "fields": [
+   "ID",
+   "DaYin1ID",
+   "ZhongJun1ID",
+   "QianFeng1ID",
+   "DaYin2ID",
+   "ZhongJun2ID",
+   "QianFeng2ID",
+   "DaYin3ID",
+   "ZhongJun3ID",
+   "QianFeng3ID",
+   "DaYin4ID",
+   "ZhongJun4ID",
+   "QianFeng4ID",
+   "DaYin5ID",
+   "ZhongJun5ID",
+   "QianFeng5ID",
+   "DaYin6ID",
+   "ZhongJun6ID",
+   "QianFeng6ID",
+   "DaYin7ID",
+   "ZhongJun7ID",
+   "QianFeng7ID",
+   "DaYin8ID",
+   "ZhongJun8ID",
+   "QianFeng8ID",
+   "DaYin9ID",
+   "ZhongJun9ID",
+   "QianFeng9ID",
+   "DaYin10ID",
+   "ZhongJun10ID",
+   "QianFeng10ID"
+  ],
+  "source": "b37babebb7d4/2S029P81125469022121A19Q65c65370459z0J6j47k8.dis",
+  "db_name": "DB_help_Lineup"
+ },
+ "help_Skill": {
+  "rows": 203,
+  "fields": [
+   "ID",
+   "baseskill",
+   "skillID1",
+   "skillID2",
+   "skillID3",
+   "skillID4",
+   "skillID5",
+   "skillID6",
+   "skillID7",
+   "skillID8",
+   "skillID9",
+   "skillID10",
+   "skillID11",
+   "skillID12",
+   "skillID21",
+   "skillID22",
+   "skillID31",
+   "skillID32",
+   "skillID41",
+   "skillID42",
+   "skillID51",
+   "skillID52",
+   "skillID61",
+   "skillID62",
+   "skillID71",
+   "skillID72",
+   "skillID81",
+   "skillID82",
+   "skillID91",
+   "skillID92",
+   "skillID101",
+   "skillID102"
+  ],
+  "source": "b37babebb7d4/9W3386J01qa48215355M6040179u8040643XRy6rw725.dis",
+  "db_name": "DB_help_Skill"
+ },
+ "hero": {
+  "rows": 596,
+  "fields": [
+   "heroid",
+   "name",
+   "author",
+   "country",
+   "quality",
+   "cost",
+   "hero_type",
+   "hit_range",
+   "attack_base",
+   "defence_base",
+   "intel_base",
+   "speed_base",
+   "destroy_base",
+   "attack_grow",
+   "defence_grow",
+   "intel_grow",
+   "speed_grow",
+   "destroy_grow",
+   "skill_init",
+   "recruit_time",
+   "recruit_cost",
+   "food_cost",
+   "awake_cost",
+   "description",
+   "birth_and_death_year",
+   "second_name",
+   "sex",
+   "weight",
+   "base_hero_id",
+   "icon_hero_id",
+   "hero_type_availible",
+   "season",
+   "hero_season"
+  ],
+  "source": "b37babebb7d4/513592826h291j17Ku3q243619A9377UG1t5G569Wa11.dis",
+  "db_name": "DB_hero"
+ },
+ "hero_level": {
+  "rows": 300,
+  "fields": [
+   "quality_level_id",
+   "exp",
+   "point_male",
+   "point_female",
+   "total_exp",
+   "total_point_male",
+   "total_point_female"
+  ],
+  "source": "b37babebb7d4/114602i232x742A120s34690N035t9681758K7803S34.dis",
+  "db_name": "DB_hero_level"
+ },
+ "hero_rect": {
+  "rows": 551,
+  "fields": [
+   "heroid",
+   "rect1",
+   "rect2",
+   "rect3",
+   "rect4"
+  ],
+  "source": "b37babebb7d4/79H6838669Sx125a9504S5643034107947434Y974411.dis",
+  "db_name": "DB_hero_rect"
+ },
+ "hero_type": {
+  "rows": 19,
+  "fields": [
+   "hero_type_id",
+   "name",
+   "desc",
+   "desc_xiangke",
+   "desc_tezhi",
+   "recruit_food_cost",
+   "recruit_stone_cost",
+   "recruit_iron_cost",
+   "recruit_wood_cost",
+   "recruit_money_cost",
+   "food_cost",
+   "stone_cost",
+   "iron_cost",
+   "wood_cost",
+   "recruit_quality_factor",
+   "recruit_country_factor",
+   "recruit_cost_factor",
+   "keep_quality_factor",
+   "keep_country_factor",
+   "keep_cost_factor",
+   "recruit_time",
+   "recruit_time_country_factor",
+   "hero_type_exp",
+   "short_name"
+  ],
+  "source": "b37babebb7d4/5N34033556816R41B3376131992l801t684021vk4984.dis",
+  "db_name": "DB_hero_type"
+ },
+ "hero_type_effect": {
+  "rows": 10,
+  "fields": [
+   "id",
+   "effect_id",
+   "effect_value"
+  ],
+  "source": "b37babebb7d4/52DrN877M437617w9I9vA81l5x7JQ19007I8294a355S.dis",
+  "db_name": "DB_hero_type_effect"
+ },
+ "hero_type_restrict": {
+  "rows": 111,
+  "fields": [
+   "restrict_id",
+   "skill_id"
+  ],
+  "source": "b37babebb7d4/3oc217T6971086466a2884x5e2n65f6712D110N00154.dis",
+  "db_name": "DB_hero_type_restrict"
+ },
+ "hero_type_skill": {
+  "rows": 33,
+  "fields": [
+   "id",
+   "skill_id",
+   "condition"
+  ],
+  "source": "b37babebb7d4/y2p670230R11U66187085k35984w35w137j3j484J053.dis",
+  "db_name": "DB_hero_type_skill"
+ },
+ "hero_type_unlock": {
+  "rows": 64,
+  "fields": [
+   "id",
+   "hero_quality",
+   "hero_country",
+   "hero_type",
+   "hero_count"
+  ],
+  "source": "b37babebb7d4/14N77464t8n4E423G8h200W1M9409113O357F1pD37s1.dis",
+  "db_name": "DB_hero_type_unlock"
+ },
+ "login_reward": {
+  "rows": 56,
+  "fields": [
+   "reward_id",
+   "big_award",
+   "rewards"
+  ],
+  "source": "b37babebb7d4/3514667838640n7507g03916Mv416fZiL40727889767.dis",
+  "db_name": "DB_login_reward"
+ },
+ "nation_title": {
+  "rows": 31,
+  "fields": [
+   "id",
+   "title",
+   "param"
+  ],
+  "source": "b37babebb7d4/8686N6697584L9I6216419j62T2Q55nR72831x657GpS.dis",
+  "db_name": "DB_nation_title"
+ },
+ "notice": {
+  "rows": 2,
+  "fields": [
+   "notice_id",
+   "notice_type",
+   "notice_subtype",
+   "notice_title",
+   "notice_text",
+   "begin_time",
+   "end_time",
+   "time_type",
+   "priority",
+   "interval"
+  ],
+  "source": "b37babebb7d4/L8AM765340804Rq2164267203740x2014629o1316H46.dis",
+  "db_name": "DB_notice"
+ },
+ "npc_add": {
+  "rows": 222,
+  "fields": [
+   "city_param",
+   "wood_add",
+   "stone_add",
+   "iron_add",
+   "food_add",
+   "login_money_add",
+   "qi_attack_add",
+   "qi_defend_add",
+   "qi_intel_add",
+   "gong_attack_add",
+   "gong_defend_add",
+   "gong_intel_add",
+   "qiang_attack_add",
+   "qiang_defend_add",
+   "qiang_intel_add",
+   "tech_point_add"
+  ],
+  "source": "b37babebb7d4/24425383Q95d495014429HC04q6629XTN6941D8889Q2.dis",
+  "db_name": "DB_npc_add"
+ },
+ "npc_city_occupy_reward": {
+  "rows": 666,
+  "fields": [
+   "id",
+   "drops"
+  ],
+  "source": "b37babebb7d4/49630137180x324322U99162P194y801950Q8c5693U2.dis",
+  "db_name": "DB_npc_city_occupy_reward"
+ },
+ "progress": {
+  "rows": 25,
+  "fields": [
+   "id",
+   "name",
+   "desc",
+   "detail_desc",
+   "result_desc",
+   "progress_type",
+   "next_progress",
+   "condition",
+   "valid_time",
+   "action",
+   "reward_type",
+   "reward",
+   "reward_ratio",
+   "notice",
+   "mail_title",
+   "mail_detail",
+   "bg_res_type",
+   "newbie_cardex_id"
+  ],
+  "source": "b37babebb7d4/2I8U66274427d33D0l9605j372304967081204C3Q859.dis",
+  "db_name": "DB_progress"
+ },
+ "region": {
+  "rows": 10,
+  "fields": [
+   "region_id",
+   "name",
+   "show_name",
+   "description",
+   "born",
+   "priority",
+   "adjacent_region"
+  ],
+  "source": "b37babebb7d4/2w742039IY3667E0i88287743438Q220s43C552Q5m88.dis",
+  "db_name": "DB_region"
+ },
+ "region_connection": {
+  "rows": 45,
+  "fields": [
+   "wid",
+   "region1",
+   "region2"
+  ],
+  "source": "b37babebb7d4/23Y89h6k034bO8386Z94096805p85f93F1z412Q421h9.dis",
+  "db_name": "DB_region_connection"
+ },
+ "res_output": {
+  "rows": 36,
+  "fields": [
+   "res_type",
+   "res_output"
+  ],
+  "source": "b37babebb7d4/46904P15459p5796734421L5658N3B93391E1816r1n8.dis",
+  "db_name": "DB_res_output"
+ },
+ "skill": {
+  "rows": 1429,
+  "fields": [
+   "skill_id",
+   "name",
+   "description",
+   "skill_season",
+   "skill_quality",
+   "skill_type",
+   "counselor",
+   "hit_range",
+   "prepare",
+   "probability_init",
+   "probability_max",
+   "main_detail",
+   "side_only",
+   "special"
+  ],
+  "source": "b37babebb7d4/y433618Og834445sa7862l477O2668t68UoE82949592.dis",
+  "db_name": "DB_skill"
+ },
+ "skill_detail": {
+  "rows": 2689,
+  "fields": [
+   "detail_id",
+   "effect_id",
+   "effect_param",
+   "calc_pos",
+   "calc_param",
+   "attack_type",
+   "attack_max",
+   "target_type",
+   "target_country",
+   "select_type",
+   "select_attri",
+   "delay_round",
+   "delay_hit",
+   "available_round",
+   "available_hit",
+   "init_effect_ratio",
+   "intel_param",
+   "attri_type",
+   "constant_param",
+   "prob_init_param",
+   "prob_max_param",
+   "display_param",
+   "select_flag",
+   "inherent",
+   "value_add_max",
+   "precondition"
+  ],
+  "source": "b37babebb7d4/n98xUb78p1x992e4125S439E11682364PC0186945048.dis",
+  "db_name": "DB_skill_detail"
+ },
+ "skill_effect": {
+  "rows": 149,
+  "fields": [
+   "effect_id",
+   "buff_type",
+   "replace_type",
+   "name",
+   "tips",
+   "value_type"
+  ],
+  "source": "b37babebb7d4/0O9i9z19r240m59lKXpv040164WK871200s116I8361x.dis",
+  "db_name": "DB_skill_effect"
+ },
+ "skill_learn": {
+  "rows": 492,
+  "fields": [
+   "skill_id",
+   "learn"
+  ],
+  "source": "b37babebb7d4/91121H95531QA6845D83C3L1726m6D7b7407424e0439.dis",
+  "db_name": "DB_skill_learn"
+ },
+ "skill_level": {
+  "rows": 60,
+  "fields": [
+   "quality_level_id",
+   "exp",
+   "total_exp"
+  ],
+  "source": "b37babebb7d4/54846n278628n001J6802n64p520261763128995f679.dis",
+  "db_name": "DB_skill_level"
+ },
+ "skill_research": {
+  "rows": 492,
+  "fields": [
+   "skill_id",
+   "research_num",
+   "allow_quality",
+   "allow_country",
+   "allow_type",
+   "improve_heroid",
+   "improve_quality",
+   "improve_country",
+   "improve_type",
+   "normal_exp"
+  ],
+  "source": "b37babebb7d4/431445lhR621k4934yr6z840152867654f708H025137.dis",
+  "db_name": "DB_skill_research"
+ },
+ "task": {
+  "rows": 167,
+  "fields": [
+   "task_id",
+   "priority",
+   "task_name",
+   "task_type",
+   "follow_tasks",
+   "pre_condition_time",
+   "pre_condition_renown",
+   "description",
+   "condition_name",
+   "conditions",
+   "rewards"
+  ],
+  "source": "b37babebb7d4/593m169c2U32W082767V8746m693655948x8z8876658.dis",
+  "db_name": "DB_task"
+ },
+ "task_guide": {
+  "rows": 29,
+  "fields": [
+   "priority",
+   "task_id"
+  ],
+  "source": "b37babebb7d4/87S0823G349y3Q54328a93897M5118s80702V4069x96.dis",
+  "db_name": "DB_task_guide"
+ },
+ "task_jump": {
+  "rows": 147,
+  "fields": [
+   "task_id",
+   "ui_id",
+   "tips_type",
+   "behavior",
+   "target_id"
+  ],
+  "source": "b37babebb7d4/3215731521874X55592F821M63745894679CD61i268m.dis",
+  "db_name": "DB_task_jump"
+ },
+ "team": {
+  "rows": 721,
+  "fields": [
+   "teamid",
+   "modelid",
+   "difficulty",
+   "hero_index_b",
+   "hero_index_m",
+   "hero_index_f"
+  ],
+  "source": "b37babebb7d4/6495X66q586cT14t23536679Z488E45e31815293g366.dis",
+  "db_name": "DB_team"
+ },
+ "team_hero": {
+  "rows": 1926,
+  "fields": [
+   "hero_index",
+   "modelid",
+   "difficulty",
+   "position",
+   "heroid",
+   "level",
+   "armsid",
+   "troops",
+   "attack",
+   "defense",
+   "intelligence",
+   "speed",
+   "destroy",
+   "range",
+   "skill_id_1",
+   "skill_lv_1",
+   "skill_id_2",
+   "skill_lv_2",
+   "skill_id_3",
+   "skill_lv_3"
+  ],
+  "source": "b37babebb7d4/3206085m826U6040O4216990u2c19533L08878273986.dis",
+  "db_name": "DB_team_hero"
+ },
+ "union_level": {
+  "rows": 50,
+  "fields": [
+   "level_id",
+   "exp",
+   "total_exp",
+   "people_max",
+   "wood_add",
+   "stone_add",
+   "iron_add",
+   "food_add",
+   "exp_add",
+   "official_count",
+   "nation_official_count"
+  ],
+  "source": "b37babebb7d4/97313419p4r4s6m92354Oc466982152U214ko4533Ca5.dis",
+  "db_name": "DB_union_level"
+ },
+ "union_official": {
+  "rows": 22,
+  "fields": [
+   "official_id",
+   "official_name",
+   "official_description",
+   "priority",
+   "world_channel_add"
+  ],
+  "source": "b37babebb7d4/PF3814337429k150182322Y349d646000k302486048r.dis",
+  "db_name": "DB_union_official"
+ },
+ "village": {
+  "rows": 6,
+  "fields": [
+   "level_id",
+   "count",
+   "valid_time"
+  ],
+  "source": "b37babebb7d4/27w477128N832VQx8K9j2805JePS5683226656nB0l6D.dis",
+  "db_name": "DB_village"
+ },
+ "world_anchor": {
+  "rows": 10,
+  "fields": [
+   "region_id",
+   "anchor_wid",
+   "radius",
+   "left_down_wid",
+   "right_up_wid",
+   "x",
+   "y"
+  ],
+  "source": "b37babebb7d4/q556FvO6D2064ybILt2l690p135dO7625871t6903314.dis",
+  "db_name": "DB_world_anchor"
+ },
+ "world_build": {
+  "rows": 22,
+  "fields": [
+   "id",
+   "city_type",
+   "name",
+   "res_cost",
+   "time_cost",
+   "occupy_junxian_time_cost",
+   "land_condition",
+   "tech_condition",
+   "init_build",
+   "group",
+   "power",
+   "get_land"
+  ],
+  "source": "b37babebb7d4/4432U652899t13754093437640P6692791b73mp7XH14.dis",
+  "db_name": "DB_world_build"
+ },
+ "world_build_renown": {
+  "rows": 63,
+  "fields": [
+   "id",
+   "renown"
+  ],
+  "source": "b37babebb7d4/55700506158801497593aH6162jOUh794319U110090m.dis",
+  "db_name": "DB_world_build_renown"
+ },
+ "world_city": {
+  "rows": 6215,
+  "fields": [
+   "wid",
+   "city_type",
+   "param",
+   "facade",
+   "region",
+   "name",
+   "userid",
+   "union_id",
+   "durability_cur",
+   "durability_max",
+   "durability_time",
+   "protect_end_time",
+   "end_time",
+   "belong_city",
+   "state",
+   "description",
+   "guard_end_time"
+  ],
+  "source": "b37babebb7d4/044l49325254vD8i6u19416957v6709s4XO8r2492827.dis",
+  "db_name": "DB_world_city"
+ },
+ "world_join": {
+  "rows": 160,
+  "fields": [
+   "wid",
+   "target_wid"
+  ],
+  "source": "b37babebb7d4/M759VG3u49102G52984QR371498s4839W347w4395Y20.dis",
+  "db_name": "DB_world_join"
+ },
+ "world_junxian": {
+  "rows": 56,
+  "fields": [
+   "junxian_id",
+   "center_wid",
+   "name",
+   "x",
+   "y"
+  ],
+  "source": "b37babebb7d4/6j10KG1U82333F7C513k112806o886342F21G77L6432.dis",
+  "db_name": "DB_world_junxian"
+ }
+}

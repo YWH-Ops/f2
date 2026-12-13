@@ -1,0 +1,911 @@
+[gd_scene load_steps=70 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H40_01.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_03.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/yuanbao_chongzhi.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_diamond.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_money.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_skill_exp.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_05.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_02.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_H50_01.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/arrow_yellow_down.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/xinde_xingxing.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/choose_bg2.png" id="t21"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/choose2.png" id="t22"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Round_5.png" id="t23"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/Radio_01.png" id="t24"]
+
+[sub_resource type="StyleBoxTexture" id="SB_2"]
+texture = ExtResource("t3")
+texture_margin_left = 13
+texture_margin_top = 11
+texture_margin_right = 2
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_4"]
+texture = ExtResource("t3")
+texture_margin_left = 13
+texture_margin_top = 11
+texture_margin_right = 2
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_5"]
+texture = ExtResource("t3")
+texture_margin_left = 13
+texture_margin_top = 11
+texture_margin_right = 2
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_10"]
+texture = ExtResource("t11")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_12"]
+texture = ExtResource("t13")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_14"]
+texture = ExtResource("t15")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_18"]
+texture = ExtResource("t11")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_19"]
+texture = ExtResource("t13")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+[sub_resource type="StyleBoxTexture" id="SB_20"]
+texture = ExtResource("t15")
+texture_margin_left = 14
+texture_margin_top = 11
+texture_margin_right = 1
+texture_margin_bottom = 28
+
+[node name="SummonHeroBase" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 1016.0
+[node name="panel_currency_status" type="Control" parent="."]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 10.0
+offset_right = 640.0
+offset_bottom = 60.0
+[node name="img_bg_0" type="NinePatchRect" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 4.0
+offset_right = 373.0
+offset_bottom = 44.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 19
+patch_margin_right = 1
+patch_margin_bottom = 2
+[node name="btn_plus" type="Button" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 0.0
+offset_right = 397.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("SB_2")
+theme_override_styles/pressed = SubResource("SB_4")
+theme_override_styles/disabled = SubResource("SB_5")
+[node name="Image_4" type="TextureRect" parent="panel_currency_status/btn_plus"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 46.0
+offset_bottom = 44.0
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_diamond" type="Label" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 278.0
+offset_top = 11.0
+offset_right = 340.0
+offset_bottom = 39.0
+text = "200000"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="icon_diamond" type="TextureRect" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 10.0
+offset_right = 286.0
+offset_bottom = 40.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_money" type="Label" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 11.0
+offset_right = 248.0
+offset_bottom = 39.0
+text = "200000"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="icon_money" type="TextureRect" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 10.0
+offset_right = 185.0
+offset_bottom = 40.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="panelExp" type="Control" parent="panel_currency_status"]
+layout_mode = 0
+offset_left = -109.0
+offset_top = 0.0
+offset_right = 91.0
+offset_bottom = 50.0
+[node name="img_bg" type="NinePatchRect" parent="panel_currency_status/panelExp"]
+layout_mode = 0
+offset_left = -9.0
+offset_top = 5.0
+offset_right = 200.0
+offset_bottom = 45.0
+texture = ExtResource("t1")
+patch_margin_left = 14
+patch_margin_top = 19
+patch_margin_right = 1
+patch_margin_bottom = 2
+[node name="lbl_exp" type="Label" parent="panel_currency_status/panelExp"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 11.0
+offset_right = 190.0
+offset_bottom = 39.0
+text = "2000"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_name" type="Label" parent="panel_currency_status/panelExp"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 10.0
+offset_right = 150.0
+offset_bottom = 40.0
+text = "Skill Exp"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9059, 0.6039, 0.2941, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="icon_skill_exp" type="TextureRect" parent="panel_currency_status/panelExp"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 47.0
+texture = ExtResource("t9")
+expand_mode = 1
+stretch_mode = 0
+[node name="panel_summons" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 818.0
+offset_right = 640.0
+offset_bottom = 1016.0
+[node name="panel_scroll" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 65.0
+offset_right = 640.0
+offset_bottom = 1016.0
+[node name="panel_summoned" type="Control" parent="."]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 76.0
+offset_right = 639.0
+offset_bottom = 1016.0
+[node name="pos_1_1" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 356.0
+offset_right = 322.0
+offset_bottom = 356.0
+[node name="pos_2_1" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 371.0
+offset_right = 190.0
+offset_bottom = 371.0
+[node name="pos_2_2" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 451.0
+offset_top = 371.0
+offset_right = 451.0
+offset_bottom = 371.0
+[node name="pos_5_1" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 264.0
+offset_right = 112.0
+offset_bottom = 264.0
+[node name="pos_5_2" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 176.0
+offset_right = 325.0
+offset_bottom = 176.0
+[node name="pos_5_3" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 531.0
+offset_top = 264.0
+offset_right = 531.0
+offset_bottom = 264.0
+[node name="pos_5_4" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 525.0
+offset_right = 215.0
+offset_bottom = 525.0
+[node name="pos_5_5" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 525.0
+offset_right = 432.0
+offset_bottom = 525.0
+[node name="pos_10_1" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 273.0
+offset_right = 84.0
+offset_bottom = 273.0
+scale = Vector2(0.8000, 0.8000)
+[node name="pos_10_2" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 159.0
+offset_right = 238.0
+offset_bottom = 159.0
+scale = Vector2(0.8000, 0.8000)
+[node name="pos_10_3" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 159.0
+offset_right = 400.0
+offset_bottom = 159.0
+scale = Vector2(0.8000, 0.8000)
+[node name="pos_10_4" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 554.0
+offset_top = 273.0
+offset_right = 554.0
+offset_bottom = 273.0
+scale = Vector2(0.8000, 0.8000)
+[node name="pos_10_5" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 555.0
+offset_top = 482.0
+offset_right = 555.0
+offset_bottom = 482.0
+scale = Vector2(0.8000, 0.8000)
+[node name="pos_10_6" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 397.0
+offset_top = 581.0
+offset_right = 397.0
+offset_bottom = 581.0
+scale = Vector2(0.8000, 0.8000)
+[node name="pos_10_7" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 583.0
+offset_right = 241.0
+offset_bottom = 583.0
+scale = Vector2(0.8000, 0.8000)
+[node name="pos_10_8" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 482.0
+offset_right = 84.0
+offset_bottom = 482.0
+scale = Vector2(0.8000, 0.8000)
+[node name="pos_10_9" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 371.0
+offset_right = 240.0
+offset_bottom = 371.0
+scale = Vector2(0.8000, 0.8000)
+[node name="pos_10_10" type="Control" parent="panel_summoned"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 370.0
+offset_right = 400.0
+offset_bottom = 370.0
+scale = Vector2(0.8000, 0.8000)
+[node name="widgetButtons" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 835.0
+offset_right = 640.0
+offset_bottom = 981.0
+[node name="bgEffectPos" type="Control" parent="."]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 432.0
+offset_right = 320.0
+offset_bottom = 432.0
+[node name="panel_bottom" type="Control" parent="."]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 1016.0
+offset_right = 640.0
+offset_bottom = 1080.0
+[node name="btn_popup" type="Button" parent="panel_bottom"]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 6.0
+offset_right = 537.0
+offset_bottom = 56.0
+theme_override_styles/normal = SubResource("SB_10")
+theme_override_styles/pressed = SubResource("SB_12")
+theme_override_styles/disabled = SubResource("SB_14")
+[node name="dec_icon" type="TextureRect" parent="panel_bottom/btn_popup"]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 18.0
+offset_right = 194.0
+offset_bottom = 38.0
+texture = ExtResource("t16")
+expand_mode = 1
+stretch_mode = 0
+[node name="arrow_yellow_down_22" type="TextureRect" parent="panel_bottom/btn_popup"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 16.0
+offset_right = 29.0
+offset_bottom = 36.0
+texture = ExtResource("t16")
+expand_mode = 1
+stretch_mode = 0
+[node name="xinde_xingxing_3" type="TextureRect" parent="panel_bottom/btn_popup"]
+layout_mode = 0
+offset_left = 32.5
+offset_top = 11.0
+offset_right = 63.5
+offset_bottom = 39.0
+scale = Vector2(0.8500, 0.8500)
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="panel_bottom/btn_popup"]
+layout_mode = 0
+offset_left = 19.5
+offset_top = 10.0
+offset_right = 28.5
+offset_bottom = 46.0
+text = "1"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_below" type="Label" parent="panel_bottom/btn_popup"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 10.0
+offset_right = 119.0
+offset_bottom = 46.0
+text = "CARD"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="icon_money" type="TextureRect" parent="panel_bottom/btn_popup"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 10.0
+offset_right = 166.0
+offset_bottom = 40.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="btn_convert" type="Button" parent="panel_bottom"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 6.0
+offset_right = 318.0
+offset_bottom = 56.0
+theme_override_styles/normal = SubResource("SB_18")
+theme_override_styles/pressed = SubResource("SB_19")
+theme_override_styles/disabled = SubResource("SB_20")
+[node name="choose_bg_25" type="TextureRect" parent="panel_bottom/btn_convert"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 58.0
+offset_bottom = 40.0
+texture = ExtResource("t21")
+expand_mode = 1
+stretch_mode = 0
+[node name="choose_26" type="TextureRect" parent="panel_bottom/btn_convert"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 58.0
+offset_bottom = 40.0
+texture = ExtResource("t22")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_below_1" type="Label" parent="panel_bottom/btn_convert"]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 8.0
+offset_right = 267.0
+offset_bottom = 44.0
+text = "CONVERT SKILL EXP"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="panel_mask" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 1016.0
+[node name="panel_filter" type="Control" parent="."]
+layout_mode = 0
+offset_left = 317.0
+offset_top = 521.0
+offset_right = 632.0
+offset_bottom = 1016.0
+[node name="img_btn_bg" type="NinePatchRect" parent="panel_filter"]
+layout_mode = 0
+offset_left = -9.0
+offset_top = 130.0
+offset_right = 322.0
+offset_bottom = 490.0
+texture = ExtResource("t23")
+patch_margin_left = 16
+patch_margin_top = 18
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="btn_0" type="Control" parent="panel_filter/img_btn_bg"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 306.0
+offset_bottom = 66.0
+[node name="radio" type="TextureRect" parent="panel_filter/img_btn_bg/btn_0"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 13.0
+offset_right = 51.0
+offset_bottom = 45.0
+texture = ExtResource("t24")
+expand_mode = 1
+stretch_mode = 0
+[node name="xinde_xingxing_3" type="TextureRect" parent="panel_filter/img_btn_bg/btn_0"]
+layout_mode = 0
+offset_left = 71.5
+offset_top = 15.0
+offset_right = 102.5
+offset_bottom = 43.0
+scale = Vector2(0.8500, 0.8500)
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_money" type="TextureRect" parent="panel_filter/img_btn_bg/btn_0"]
+layout_mode = 0
+offset_left = 163.5
+offset_top = 14.0
+offset_right = 204.5
+offset_bottom = 44.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="panel_filter/img_btn_bg/btn_0"]
+layout_mode = 0
+offset_left = 59.5
+offset_top = 12.5
+offset_right = 68.5
+offset_bottom = 45.5
+text = "1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_below" type="Label" parent="panel_filter/img_btn_bg/btn_0"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 12.5
+offset_right = 156.0
+offset_bottom = 45.5
+text = "CARD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_price" type="Label" parent="panel_filter/img_btn_bg/btn_0"]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 13.0
+offset_right = 285.0
+offset_bottom = 43.0
+text = "30/PAGE"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7922, 0.6471, 0.3686, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_1" type="Control" parent="panel_filter/img_btn_bg"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 67.0
+offset_right = 306.0
+offset_bottom = 121.0
+[node name="radio" type="TextureRect" parent="panel_filter/img_btn_bg/btn_1"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 13.0
+offset_right = 51.0
+offset_bottom = 45.0
+texture = ExtResource("t24")
+expand_mode = 1
+stretch_mode = 0
+[node name="xinde_xingxing_3" type="TextureRect" parent="panel_filter/img_btn_bg/btn_1"]
+layout_mode = 0
+offset_left = 71.5
+offset_top = 15.0
+offset_right = 102.5
+offset_bottom = 43.0
+scale = Vector2(0.8500, 0.8500)
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_money" type="TextureRect" parent="panel_filter/img_btn_bg/btn_1"]
+layout_mode = 0
+offset_left = 163.5
+offset_top = 14.0
+offset_right = 204.5
+offset_bottom = 44.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="panel_filter/img_btn_bg/btn_1"]
+layout_mode = 0
+offset_left = 59.5
+offset_top = 12.5
+offset_right = 68.5
+offset_bottom = 45.5
+text = "1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_below" type="Label" parent="panel_filter/img_btn_bg/btn_1"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 12.5
+offset_right = 156.0
+offset_bottom = 45.5
+text = "CARD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_price" type="Label" parent="panel_filter/img_btn_bg/btn_1"]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 14.0
+offset_right = 285.0
+offset_bottom = 44.0
+text = "30/PAGE"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7922, 0.6471, 0.3686, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_2" type="Control" parent="panel_filter/img_btn_bg"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 122.0
+offset_right = 307.0
+offset_bottom = 176.0
+[node name="radio" type="TextureRect" parent="panel_filter/img_btn_bg/btn_2"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 13.0
+offset_right = 51.0
+offset_bottom = 45.0
+texture = ExtResource("t24")
+expand_mode = 1
+stretch_mode = 0
+[node name="xinde_xingxing_3" type="TextureRect" parent="panel_filter/img_btn_bg/btn_2"]
+layout_mode = 0
+offset_left = 71.5
+offset_top = 15.0
+offset_right = 102.5
+offset_bottom = 43.0
+scale = Vector2(0.8500, 0.8500)
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_money" type="TextureRect" parent="panel_filter/img_btn_bg/btn_2"]
+layout_mode = 0
+offset_left = 163.5
+offset_top = 14.0
+offset_right = 204.5
+offset_bottom = 44.0
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="panel_filter/img_btn_bg/btn_2"]
+layout_mode = 0
+offset_left = 58.5
+offset_top = 12.5
+offset_right = 67.5
+offset_bottom = 45.5
+text = "1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_below" type="Label" parent="panel_filter/img_btn_bg/btn_2"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 12.5
+offset_right = 156.0
+offset_bottom = 45.5
+text = "CARD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_price" type="Label" parent="panel_filter/img_btn_bg/btn_2"]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 14.0
+offset_right = 285.0
+offset_bottom = 44.0
+text = "30/PAGE"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7922, 0.6471, 0.3686, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_3" type="Control" parent="panel_filter/img_btn_bg"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 177.0
+offset_right = 306.0
+offset_bottom = 231.0
+[node name="radio" type="TextureRect" parent="panel_filter/img_btn_bg/btn_3"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 13.0
+offset_right = 51.0
+offset_bottom = 45.0
+texture = ExtResource("t24")
+expand_mode = 1
+stretch_mode = 0
+[node name="xinde_xingxing_3" type="TextureRect" parent="panel_filter/img_btn_bg/btn_3"]
+layout_mode = 0
+offset_left = 71.5
+offset_top = 15.0
+offset_right = 102.5
+offset_bottom = 43.0
+scale = Vector2(0.8500, 0.8500)
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_money" type="TextureRect" parent="panel_filter/img_btn_bg/btn_3"]
+layout_mode = 0
+offset_left = 166.5
+offset_top = 14.0
+offset_right = 201.5
+offset_bottom = 44.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="panel_filter/img_btn_bg/btn_3"]
+layout_mode = 0
+offset_left = 58.5
+offset_top = 12.5
+offset_right = 67.5
+offset_bottom = 45.5
+text = "1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_below" type="Label" parent="panel_filter/img_btn_bg/btn_3"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 12.5
+offset_right = 156.0
+offset_bottom = 45.5
+text = "CARD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_price" type="Label" parent="panel_filter/img_btn_bg/btn_3"]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 14.0
+offset_right = 285.0
+offset_bottom = 44.0
+text = "30/PAGE"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7922, 0.6471, 0.3686, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_4" type="Control" parent="panel_filter/img_btn_bg"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 232.0
+offset_right = 306.0
+offset_bottom = 286.0
+[node name="radio" type="TextureRect" parent="panel_filter/img_btn_bg/btn_4"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 13.0
+offset_right = 51.0
+offset_bottom = 45.0
+texture = ExtResource("t24")
+expand_mode = 1
+stretch_mode = 0
+[node name="xinde_xingxing_3" type="TextureRect" parent="panel_filter/img_btn_bg/btn_4"]
+layout_mode = 0
+offset_left = 71.5
+offset_top = 15.0
+offset_right = 102.5
+offset_bottom = 43.0
+scale = Vector2(0.8500, 0.8500)
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_money" type="TextureRect" parent="panel_filter/img_btn_bg/btn_4"]
+layout_mode = 0
+offset_left = 166.5
+offset_top = 14.0
+offset_right = 201.5
+offset_bottom = 44.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="panel_filter/img_btn_bg/btn_4"]
+layout_mode = 0
+offset_left = 58.5
+offset_top = 12.5
+offset_right = 67.5
+offset_bottom = 45.5
+text = "1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_below" type="Label" parent="panel_filter/img_btn_bg/btn_4"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 12.5
+offset_right = 156.0
+offset_bottom = 45.5
+text = "CARD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_price" type="Label" parent="panel_filter/img_btn_bg/btn_4"]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 14.0
+offset_right = 285.0
+offset_bottom = 44.0
+text = "30/PAGE"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7922, 0.6471, 0.3686, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_5" type="Control" parent="panel_filter/img_btn_bg"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 288.0
+offset_right = 306.0
+offset_bottom = 342.0
+[node name="radio" type="TextureRect" parent="panel_filter/img_btn_bg/btn_5"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 13.0
+offset_right = 51.0
+offset_bottom = 45.0
+texture = ExtResource("t24")
+expand_mode = 1
+stretch_mode = 0
+[node name="xinde_xingxing_3" type="TextureRect" parent="panel_filter/img_btn_bg/btn_5"]
+layout_mode = 0
+offset_left = 71.5
+offset_top = 15.0
+offset_right = 102.5
+offset_bottom = 43.0
+scale = Vector2(0.8500, 0.8500)
+texture = ExtResource("t17")
+expand_mode = 1
+stretch_mode = 0
+[node name="icon_money" type="TextureRect" parent="panel_filter/img_btn_bg/btn_5"]
+layout_mode = 0
+offset_left = 166.5
+offset_top = 14.0
+offset_right = 201.5
+offset_bottom = 44.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="lbl_num" type="Label" parent="panel_filter/img_btn_bg/btn_5"]
+layout_mode = 0
+offset_left = 58.5
+offset_top = 12.5
+offset_right = 67.5
+offset_bottom = 45.5
+text = "1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8824, 0.9216, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_below" type="Label" parent="panel_filter/img_btn_bg/btn_5"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 12.5
+offset_right = 156.0
+offset_bottom = 45.5
+text = "CARD"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="lbl_price" type="Label" parent="panel_filter/img_btn_bg/btn_5"]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 14.0
+offset_right = 330.0
+offset_bottom = 44.0
+text = "30/PAGECE[S]"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.7922, 0.6471, 0.3686, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0

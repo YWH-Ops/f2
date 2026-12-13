@@ -1,0 +1,547 @@
+[gd_scene load_steps=52 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frames/frame_new.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_009.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_JD_01.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_frame_new/K_Icon.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_card_advance.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_diamond_4.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_tips.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_miscs/fengexian.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_02_select.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_06.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_normal.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/btn_close_selected.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_buttons/gongyonganniu_grey.png" id="t20"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlas/ui_main_icons/icon_scroll_arrow.png" id="t21"]
+
+[sub_resource type="StyleBoxTexture" id="SB_9"]
+texture = ExtResource("t10")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_11"]
+texture = ExtResource("t12")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_13"]
+texture = ExtResource("t14")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 156
+texture_margin_bottom = 36
+[sub_resource type="StyleBoxTexture" id="SB_15"]
+texture = ExtResource("t16")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_17"]
+texture = ExtResource("t18")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+[sub_resource type="StyleBoxTexture" id="SB_19"]
+texture = ExtResource("t20")
+texture_margin_left = 15
+texture_margin_top = 11
+texture_margin_right = 30
+texture_margin_bottom = 34
+
+[node name="WorldAchievementsIntroduce" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 819.0
+[node name="Panel_Introduce" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 819.0
+[node name="Image_bg" type="NinePatchRect" parent="Panel_Introduce"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 600.0
+offset_bottom = 819.0
+texture = ExtResource("t1")
+patch_margin_left = 17
+patch_margin_top = 72
+patch_margin_right = 6
+patch_margin_bottom = 1
+[node name="Panel_Title" type="Control" parent="Panel_Introduce"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 600.0
+offset_bottom = 56.0
+[node name="Text_Title" type="Label" parent="Panel_Introduce/Panel_Title"]
+layout_mode = 0
+offset_left = 178.5
+offset_top = 9.3
+offset_right = 421.5
+offset_bottom = 45.3
+text = "Separations of heroses"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="ScrollView" type="ScrollContainer" parent="Panel_Introduce"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 68.0
+offset_right = 600.0
+offset_bottom = 714.0
+clip_contents = true
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="Control" parent="Panel_Introduce/ScrollView"]
+layout_mode = 2
+custom_minimum_size = Vector2(600.0, 646.0)
+[node name="Panel_content" type="Control" parent="Panel_Introduce/ScrollView/Inner"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 0.0
+offset_right = 588.0
+offset_bottom = 646.0
+[node name="Panel_Aim" type="Control" parent="Panel_Introduce/ScrollView/Inner/Panel_content"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 602.0
+offset_bottom = 101.0
+[node name="img_bg" type="NinePatchRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Aim"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = 443.0
+offset_bottom = 46.0
+texture = ExtResource("t2")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="text_title_1" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Aim"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 5.5
+offset_right = 118.0
+offset_bottom = 46.5
+text = "Detail"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="text_state_1" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Aim"]
+layout_mode = 0
+offset_left = 489.6
+offset_top = 51.0
+offset_right = 585.6
+offset_bottom = 84.0
+text = "COMPLETE"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Current" type="Control" parent="Panel_Introduce/ScrollView/Inner/Panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 98.0
+offset_right = 600.0
+offset_bottom = 193.0
+[node name="img_bg" type="NinePatchRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Current"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 4.0
+offset_right = 446.0
+offset_bottom = 44.0
+texture = ExtResource("t2")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Text_title_2" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Current"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 3.5
+offset_right = 274.0
+offset_bottom = 44.5
+text = "CURRENT RANKING"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_rank" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Current"]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 60.0
+offset_right = 295.0
+offset_bottom = 86.0
+text = "1.SPANKER'S SCOURGE"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.898, 0.898, 0.898, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_state_2" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Current"]
+layout_mode = 0
+offset_left = 322.5
+offset_top = 57.5
+offset_right = 457.5
+offset_bottom = 90.5
+text = "NOT OCCUPIED"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.4431, 0.8314, 0.2314, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Time" type="Control" parent="Panel_Introduce/ScrollView/Inner/Panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 289.0
+offset_right = 600.0
+offset_bottom = 385.0
+[node name="img_bg" type="NinePatchRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Time"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 4.0
+offset_right = 444.0
+offset_bottom = 44.0
+texture = ExtResource("t2")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Text_title_3" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Time"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 3.5
+offset_right = 229.0
+offset_bottom = 44.5
+text = "CREATING TIME"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Text_time" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Time"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 59.0
+offset_right = 238.0
+offset_bottom = 92.0
+text = "2017/08/12 08:58:17"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.898, 0.898, 0.898, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Process" type="Control" parent="Panel_Introduce/ScrollView/Inner/Panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 96.0
+offset_right = 600.0
+offset_bottom = 196.0
+[node name="img_bg" type="NinePatchRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Process"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 5.0
+offset_right = 447.0
+offset_bottom = 45.0
+texture = ExtResource("t2")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Text_title_4" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Process"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 4.5
+offset_right = 272.0
+offset_bottom = 45.5
+text = "CURRENT RANKING"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Loading" type="Control" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Process"]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 62.0
+offset_right = 420.0
+offset_bottom = 76.0
+[node name="img_progress_bg" type="NinePatchRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Process/Loading"]
+layout_mode = 0
+offset_left = -34.0
+offset_top = 0.0
+offset_right = 230.0
+offset_bottom = 14.0
+texture = ExtResource("t3")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+[node name="LoadingBar_1" type="ProgressBar" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Process/Loading"]
+layout_mode = 0
+offset_left = -34.0
+offset_top = 0.0
+offset_right = 230.0
+offset_bottom = 14.0
+value = 100.0
+[node name="Text_Progress" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Process/Loading"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = -4.5
+offset_right = 120.0
+offset_bottom = 20.5
+text = "100%"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="taxt_name" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Process"]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 55.0
+offset_right = 333.0
+offset_bottom = 83.0
+text = "NO GUILD ACHIVED"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.898, 0.898, 0.898, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Available" type="Control" parent="Panel_Introduce/ScrollView/Inner/Panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 397.0
+offset_right = 600.0
+offset_bottom = 515.0
+[node name="img_bg" type="NinePatchRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Available"]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 4.0
+offset_right = 446.0
+offset_bottom = 44.0
+texture = ExtResource("t2")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Text_title_5" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Available"]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 3.5
+offset_right = 351.0
+offset_bottom = 44.5
+text = "NEW FUNCTION AVILABLE"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_task0" type="Control" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Available"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 60.0
+offset_right = 86.0
+offset_bottom = 108.0
+[node name="Image_bg" type="NinePatchRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Available/Panel_task0"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 48.0
+texture = ExtResource("t4")
+patch_margin_left = 13
+patch_margin_top = 13
+patch_margin_right = 52
+patch_margin_bottom = 52
+[node name="Image_tast" type="TextureRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Available/Panel_task0"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 48.0
+texture = ExtResource("t5")
+expand_mode = 1
+stretch_mode = 0
+[node name="Text_task0" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Available"]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 59.0
+offset_right = 274.0
+offset_bottom = 109.0
+text = "Open Ex card pack:Heroes\nin Troubled Time"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.898, 0.898, 0.898, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Rewards" type="Control" parent="Panel_Introduce/ScrollView/Inner/Panel_content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 394.0
+offset_right = 600.0
+offset_bottom = 528.0
+[node name="img_bg" type="NinePatchRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Rewards"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 7.0
+offset_right = 448.0
+offset_bottom = 47.0
+texture = ExtResource("t2")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 1
+patch_margin_bottom = 1
+[node name="Text_title_6" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Rewards"]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 6.5
+offset_right = 366.0
+offset_bottom = 47.5
+text = "NEW FUNCTION AVAILABLE"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6588, 0.6588, 0.6588, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_bg" type="Control" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Rewards"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 60.0
+offset_right = 106.0
+offset_bottom = 128.0
+[node name="Image_bg" type="NinePatchRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Rewards/Panel_bg"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 68.0
+texture = ExtResource("t4")
+patch_margin_left = 13
+patch_margin_top = 13
+patch_margin_right = 52
+patch_margin_bottom = 52
+[node name="Image_diamond" type="TextureRect" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Rewards/Panel_bg"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -5.0
+offset_right = 74.0
+offset_bottom = 67.0
+scale = Vector2(0.8400, 0.8400)
+texture = ExtResource("t6")
+expand_mode = 1
+stretch_mode = 0
+[node name="Text_discrible" type="Label" parent="Panel_Introduce/ScrollView/Inner/Panel_content/Panel_Rewards"]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 76.0
+offset_right = 284.0
+offset_bottom = 116.0
+text = "Open EX card pack:Heroes in Troubled time"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.898, 0.898, 0.898, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Panel_Bottom" type="Control" parent="Panel_Introduce"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 725.0
+offset_right = 576.0
+offset_bottom = 798.0
+[node name="Image_tips" type="TextureRect" parent="Panel_Introduce/Panel_Bottom"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 16.0
+offset_right = 61.0
+offset_bottom = 48.0
+texture = ExtResource("t7")
+expand_mode = 1
+stretch_mode = 0
+[node name="Text_tips" type="Label" parent="Panel_Introduce/Panel_Bottom"]
+layout_mode = 0
+offset_left = 98.5
+offset_top = 15.0
+offset_right = 477.5
+offset_bottom = 45.0
+text = "Exchanging heroes will not losing Soldiers"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.6275, 0.8784, 0.5373, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="Image_link" type="TextureRect" parent="Panel_Introduce/Panel_Bottom"]
+layout_mode = 0
+offset_left = 23.5
+offset_top = 2.7
+offset_right = 552.5
+offset_bottom = 4.7
+texture = ExtResource("t8")
+expand_mode = 1
+stretch_mode = 0
+[node name="text_time" type="Label" parent="Panel_Introduce/Panel_Bottom"]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 43.0
+offset_right = 306.0
+offset_bottom = 73.0
+text = "19:00:00"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.8314, 0.1647, 0.1647, 1)
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 0
+[node name="btn_get" type="Button" parent="Panel_Introduce/Panel_Bottom"]
+layout_mode = 0
+offset_left = 195.0
+offset_top = 13.0
+offset_right = 381.0
+offset_bottom = 71.0
+theme_override_styles/normal = SubResource("SB_9")
+theme_override_styles/pressed = SubResource("SB_11")
+theme_override_styles/disabled = SubResource("SB_13")
+text = "FETCH"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+[node name="btn_close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 539.0
+offset_top = -0.9
+offset_right = 599.0
+offset_bottom = 59.1
+theme_override_styles/normal = SubResource("SB_15")
+theme_override_styles/pressed = SubResource("SB_17")
+theme_override_styles/disabled = SubResource("SB_19")
+[node name="img_drag_up" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 271.0
+offset_top = 43.0
+offset_right = 329.0
+offset_bottom = 68.0
+texture = ExtResource("t21")
+expand_mode = 1
+stretch_mode = 0
+[node name="img_drag_down" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 271.0
+offset_top = 689.0
+offset_right = 329.0
+offset_bottom = 714.0
+texture = ExtResource("t21")
+expand_mode = 1
+stretch_mode = 0

@@ -1,0 +1,347 @@
+[
+{
+"effect_id": 101,
+"name": "BiuldingTecDes_101",
+"description": "Biuld_Des_101"
+},
+{
+"effect_id": 102,
+"name": "BiuldingTecDes_102",
+"description": "Biuld_Des_102"
+},
+{
+"effect_id": 103,
+"name": "BiuldingTecDes_103",
+"description": "Biuld_Des_103"
+},
+{
+"effect_id": 112,
+"name": "BiuldingTecDes_112",
+"description": "Biuld_Des_112"
+},
+{
+"effect_id": 113,
+"name": "BiuldingTecDes_113",
+"description": "Biuld_Des_113"
+},
+{
+"effect_id": 114,
+"name": "BiuldingTecDes_114",
+"description": "Biuld_Des_114"
+},
+{
+"effect_id": 131,
+"name": "BiuldingTecDes_131",
+"description": "Biuld_Des_131"
+},
+{
+"effect_id": 151,
+"name": "BiuldingTecDes_151",
+"description": "Biuld_Des_151"
+},
+{
+"effect_id": 201,
+"name": "BiuldingTecDes_201",
+"description": "Biuld_Des_201"
+},
+{
+"effect_id": 211,
+"name": "BiuldingTecDes_211",
+"description": "Biuld_Des_211"
+},
+{
+"effect_id": 212,
+"name": "BiuldingTecDes_212",
+"description": "Biuld_Des_212"
+},
+{
+"effect_id": 221,
+"name": "BiuldingTecDes_221",
+"description": "Biuld_Des_221"
+},
+{
+"effect_id": 222,
+"name": "BiuldingTecDes_222",
+"description": "Biuld_Des_222"
+},
+{
+"effect_id": 231,
+"name": "BiuldingTecDes_231",
+"description": "Biuld_Des_231"
+},
+{
+"effect_id": 232,
+"name": "BiuldingTecDes_232",
+"description": "Biuld_Des_232"
+},
+{
+"effect_id": 241,
+"name": "BiuldingTecDes_241",
+"description": "Biuld_Des_241"
+},
+{
+"effect_id": 242,
+"name": "BiuldingTecDes_242",
+"description": "Biuld_Des_242"
+},
+{
+"effect_id": 251,
+"name": "BiuldingTecDes_251",
+"description": "Biuld_Des_251"
+},
+{
+"effect_id": 301,
+"name": "BiuldingTecDes_301",
+"description": "Biuld_Des_301"
+},
+{
+"effect_id": 311,
+"name": "BiuldingTecDes_311",
+"description": "Biuld_Des_311"
+},
+{
+"effect_id": 312,
+"name": "BiuldingTecDes_312",
+"description": "Biuld_Des_312"
+},
+{
+"effect_id": 313,
+"name": "BiuldingTecDes_313",
+"description": "Biuld_Des_313"
+},
+{
+"effect_id": 321,
+"name": "BiuldingTecDes_321",
+"description": "Biuld_Des_321"
+},
+{
+"effect_id": 322,
+"name": "BiuldingTecDes_322",
+"description": "Biuld_Des_322"
+},
+{
+"effect_id": 323,
+"name": "BiuldingTecDes_323",
+"description": "Biuld_Des_323"
+},
+{
+"effect_id": 331,
+"name": "BiuldingTecDes_331",
+"description": "Biuld_Des_331"
+},
+{
+"effect_id": 332,
+"name": "BiuldingTecDes_332",
+"description": "Biuld_Des_332"
+},
+{
+"effect_id": 333,
+"name": "BiuldingTecDes_333",
+"description": "Biuld_Des_333"
+},
+{
+"effect_id": 341,
+"name": "BiuldingTecDes_341",
+"description": "Biuld_Des_341"
+},
+{
+"effect_id": 342,
+"name": "BiuldingTecDes_342",
+"description": "Biuld_Des_342"
+},
+{
+"effect_id": 343,
+"name": "BiuldingTecDes_343",
+"description": "Biuld_Des_343"
+},
+{
+"effect_id": 351,
+"name": "BiuldingTecDes_351",
+"description": "Biuld_Des_351"
+},
+{
+"effect_id": 352,
+"name": "BiuldingTecDes_352",
+"description": "Biuld_Des_352"
+},
+{
+"effect_id": 353,
+"name": "BiuldingTecDes_353",
+"description": "Biuld_Des_353"
+},
+{
+"effect_id": 361,
+"name": "BiuldingTecDes_361",
+"description": "Biuld_Des_361"
+},
+{
+"effect_id": 362,
+"name": "BiuldingTecDes_362",
+"description": "Biuld_Des_362"
+},
+{
+"effect_id": 364,
+"name": "BiuldingTecDes_364",
+"description": "Biuld_Des_364"
+},
+{
+"effect_id": 365,
+"name": "BiuldingTecDes_365",
+"description": "Biuld_Des_365"
+},
+{
+"effect_id": 366,
+"name": "BiuldingTecDes_366",
+"description": "Biuld_Des_366"
+},
+{
+"effect_id": 371,
+"name": "BiuldingTecDes_371",
+"description": "Biuld_Des_371"
+},
+{
+"effect_id": 401,
+"name": "BiuldingTecDes_401",
+"description": "Biuld_Des_401"
+},
+{
+"effect_id": 402,
+"name": "BiuldingTecDes_402",
+"description": "Biuld_Des_402"
+},
+{
+"effect_id": 421,
+"name": "BiuldingTecDes_421",
+"description": "Biuld_Des_421"
+},
+{
+"effect_id": 431,
+"name": "BiuldingTecDes_431",
+"description": "Biuld_Des_431"
+},
+{
+"effect_id": 441,
+"name": "BiuldingTecDes_441",
+"description": "Biuld_Des_441"
+},
+{
+"effect_id": 442,
+"name": "BiuldingTecDes_442",
+"description": "Biuld_Des_442"
+},
+{
+"effect_id": 461,
+"name": "BiuldingTecDes_461",
+"description": "Biuld_Des_461"
+},
+{
+"effect_id": 511,
+"name": "BiuldingTecDes_511",
+"description": "Biuld_Des_511"
+},
+{
+"effect_id": 512,
+"name": "BiuldingTecDes_512",
+"description": "Biuld_Des_512"
+},
+{
+"effect_id": 521,
+"name": "BiuldingTecDes_521",
+"description": "Biuld_Des_521"
+},
+{
+"effect_id": 522,
+"name": "BiuldingTecDes_522",
+"description": "Biuld_Des_522"
+},
+{
+"effect_id": 531,
+"name": "BiuldingTecDes_531",
+"description": "Biuld_Des_531"
+},
+{
+"effect_id": 532,
+"name": "BiuldingTecDes_532",
+"description": "Biuld_Des_532"
+},
+{
+"effect_id": 541,
+"name": "BiuldingTecDes_541",
+"description": "Biuld_Des_541"
+},
+{
+"effect_id": 542,
+"name": "BiuldingTecDes_542",
+"description": "Biuld_Des_542"
+},
+{
+"effect_id": 611,
+"name": "BiuldingTecDes_611",
+"description": "Biuld_Des_611"
+},
+{
+"effect_id": 621,
+"name": "BiuldingTecDes_621",
+"description": "Biuld_Des_621"
+},
+{
+"effect_id": 631,
+"name": "BiuldingTecDes_631",
+"description": "Biuld_Des_631"
+},
+{
+"effect_id": 641,
+"name": "BiuldingTecDes_641",
+"description": "Biuld_Des_641"
+},
+{
+"effect_id": 642,
+"name": "BiuldingTecDes_642",
+"description": "Biuld_Des_642"
+},
+{
+"effect_id": 651,
+"name": "BiuldingTecDes_651",
+"description": "Biuld_Des_651"
+},
+{
+"effect_id": 652,
+"name": "BiuldingTecDes_652",
+"description": "Biuld_Des_652"
+},
+{
+"effect_id": 661,
+"name": "BiuldingTecDes_661",
+"description": "Biuld_Des_661"
+},
+{
+"effect_id": 662,
+"name": "BiuldingTecDes_662",
+"description": "Biuld_Des_662"
+},
+{
+"effect_id": 671,
+"name": "BiuldingTecDes_671",
+"description": "Biuld_Des_671"
+},
+{
+"effect_id": 811,
+"name": "BiuldingTecDes_811",
+"description": "Biuld_Des_811"
+},
+{
+"effect_id": 821,
+"name": "BiuldingTecDes_821",
+"description": "Biuld_Des_821"
+},
+{
+"effect_id": 831,
+"name": "BiuldingTecDes_831",
+"description": "Biuld_Des_831"
+},
+{
+"effect_id": 841,
+"name": "BiuldingTecDes_841",
+"description": "Biuld_Des_841"
+}
+]
