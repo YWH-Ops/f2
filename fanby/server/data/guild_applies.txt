@@ -1,2 +1,0 @@
-# guild_id	account	uid	name	power	region	time
-7	10001	10001	FZ001	6660	10	1795068594

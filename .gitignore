@@ -36,6 +36,42 @@ fanby/server/logs/
 fanby/server/data/*.png
 fanby/server/tools/**/*.png
 
+# 运行时会话/存档状态（保留在磁盘，不进版本库；静态表与夹具仍跟踪）
+fanby/server/data/characters.txt
+fanby/server/data/player_state.txt
+fanby/server/data/player_intro.txt
+fanby/server/data/player_forts.txt
+fanby/server/data/diamond.txt
+fanby/server/data/builds.txt
+fanby/server/data/build_queue.txt
+fanby/server/data/exercise.txt
+fanby/server/data/mail.txt
+fanby/server/data/newbie.txt
+fanby/server/data/ai_state.txt
+fanby/server/data/ai_host.txt
+fanby/server/data/ai_task_phase.txt
+fanby/server/data/guilds.txt
+fanby/server/data/guild_applies.txt
+fanby/server/data/guild_groups.txt
+fanby/server/data/guild_marks.txt
+fanby/server/data/guild_relations.txt
+fanby/server/data/guild_op_forts.txt
+fanby/server/data/guild_op_teams.txt
+fanby/server/data/guild_operations.txt
+fanby/server/data/guild_operation_events.jsonl
+fanby/server/data/user_guild.txt
+fanby/server/data/union_chat.txt
+fanby/server/data/npc_city_state.txt
+fanby/server/data/progress_state.txt
+fanby/server/data/field_events.txt
+fanby/server/data/field_event_clock.txt
+fanby/server/data/field_event_exp.txt
+fanby/server/data/view_rect.txt
+fanby/server/data/tax.txt
+fanby/server/data/account.txt
+fanby/server/data/skip_guide.txt
+fanby/server/data/admins.txt
+
 # 备份
 **/*.bak
 **/*.bak_*

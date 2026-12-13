@@ -1,2 +1,0 @@
-# op_id	uid	team	role
-9	200001	2	1
