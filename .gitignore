@@ -31,6 +31,8 @@ fanby/verify_1128/
 
 # 运行时大文件与截图（其余 data 夹具保留）
 fanby/server/data/battles.txt
+fanby/server/data/_archive/
+fanby/server/logs/
 fanby/server/data/*.png
 fanby/server/tools/**/*.png
 
