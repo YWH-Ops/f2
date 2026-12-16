@@ -21,6 +21,12 @@ var _world_requested: bool = false
 signal state_changed(state: int, message: String)
 signal entered_game
 signal login_failed(message: String)
+signal recruit_reply(data: Variant)
+signal deploy_reply(ok: bool, data: Variant)
+signal march_reply(ok: bool, data: Variant)
+signal field_info_reply(data: Variant)
+signal world_view_reply(data: Variant)
+signal task_reply(data: Variant)
 
 func _ready() -> void:
 	Net.connection_state_changed.connect(_on_connection_state)
@@ -108,6 +114,24 @@ func _on_json_command(cmd_id: int, data: Variant, pb: PackedByteArray) -> void:
 					_creation_failed("创建角色请求发送失败")
 		400:
 			GameState.apply_task_reply(data)
+			if data is Array and not data.is_empty() and int(data[0]) == 0:
+				GameState.toast.emit("领奖失败：任务未完成或奖励已领取")
+			task_reply.emit(data)
+		301:
+			recruit_reply.emit(data)
+		30:
+			var deploy_ok := data is Dictionary and int(data.get("result", 0)) == 1
+			deploy_reply.emit(deploy_ok, data)
+			if not deploy_ok:
+				GameState.toast.emit("编队被服务端拒绝：" + JSON.stringify(data))
+		6:
+			var march_ok := data is Dictionary and int(data.get("result", 0)) == 1
+			march_reply.emit(march_ok, data)
+			GameState.toast.emit("出征请求已受理" if march_ok else "出征被服务端拒绝：" + JSON.stringify(data))
+		21:
+			field_info_reply.emit(data)
+		2008:
+			world_view_reply.emit(data)
 		90005:
 			GameState.apply_90005(data, pb)
 			if state == State.ENTERING and not GameState.user.is_empty():
@@ -151,6 +175,28 @@ func request_task_reward(task_id: int) -> void:
 	if err != OK:
 		GameState.toast.emit("网络未连接，无法领取奖励")
 
+func request_recruit(kind: int = 0) -> Error:
+	if state != State.IN_GAME:
+		GameState.toast.emit("尚未进入游戏，无法招募")
+		return ERR_UNCONFIGURED
+	return Net.send_json(301, [700101, 0, kind])
+
+func request_deploy(hero_uid: int, team: int, pos: int = 1) -> Error:
+	var city_wid := int(GameState.user.get(5, 0))
+	if city_wid <= 0:
+		return ERR_UNCONFIGURED
+	var army_id := city_wid * 10 + clampi(team, 1, 9)
+	return Net.send_json(30, [city_wid, hero_uid, army_id, clampi(pos, 1, 3)])
+
+func request_march(target_wid: int, team: int) -> Error:
+	var city_wid := int(GameState.user.get(5, 0))
+	if city_wid <= 0:
+		return ERR_UNCONFIGURED
+	return Net.send_json(6, [target_wid, city_wid * 10 + team])
+
+func request_field_info(cell: Vector2i) -> Error:
+	return Net.send_json(21, [cell.x, cell.y])
+
 func _enter_game() -> void:
 	if state == State.IN_GAME:
 		return
@@ -171,7 +217,8 @@ func _request_world_rows() -> void:
 	if x <= 0 or y <= 0:
 		return
 	_world_requested = true
-	Net.send_json(5, [x - 8, x + 8, y - 8, y + 8])
+	# 初始视野与地图的 41×41 请求一致；服务端允许最大 64。
+	Net.send_json(5, [x - 20, x + 20, y - 20, y + 20])
 
 func _need_character() -> void:
 	state = State.NEED_CREATE

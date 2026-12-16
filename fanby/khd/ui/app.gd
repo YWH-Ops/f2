@@ -3,6 +3,7 @@ extends Control
 
 var _current: Control
 var _capture_failures: PackedStringArray = PackedStringArray()
+var _capture_wid := 0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -12,6 +13,9 @@ func _ready() -> void:
 		_capture_login()
 	if OS.get_cmdline_user_args().has("--offline-preview"):
 		Session.offline_preview()
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--capture-wid="):
+			_capture_wid = int(arg.trim_prefix("--capture-wid="))
 	if OS.get_cmdline_user_args().has("--autologin"):
 		var server := ""
 		for arg in OS.get_cmdline_user_args():
@@ -102,12 +106,20 @@ func _capture_panel(label: String, path: String) -> void:
 		var viewport := Rect2(Vector2.ZERO, Layout.viewport_size)
 		if not viewport.encloses(rect):
 			_capture_failures.append("%s 主卡片越界: %s" % [label, str(rect)])
-	else:
+	elif label != "world":
 		_capture_failures.append(label + " 找不到主卡片")
 	if label == "tasks":
 		var title: Label = panel.get("_detail_title")
 		if title == null or title.text == "选择任务":
 			_capture_failures.append("任务详情未绑定真实任务")
+	if label == "world" and _capture_wid > 0:
+		var cell := Vector2i(_capture_wid / 10000, _capture_wid % 10000)
+		panel.call("_center", cell)
+		panel.call("_on_picked", cell)
+		await _settle(0.8)
+		var info: Label = panel.get("_info")
+		if info == null or not info.text.contains("归属") or info.text.contains("选择地块"):
+			_capture_failures.append("真实地块详情未刷新")
 	if label == "world":
 		for prop in ["_top_bar", "_side", "_bottom_card"]:
 			var piece = panel.get(prop) as Control

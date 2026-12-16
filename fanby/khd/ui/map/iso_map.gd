@@ -13,6 +13,7 @@ extends Control
 ## 交互：左键拖拽 / 滚轮缩放 / 单击选中；HUD 调 attack(cell) 出征
 
 signal tile_picked(cell: Vector2i)
+signal tile_info_changed(cell: Vector2i)
 signal assault_done(ok: bool, text: String)
 
 const TW := 200.0
@@ -68,8 +69,9 @@ const COAST := {
 	8: 11, 9: 13, 10: 11, 11: 12, 12: 18, 13: 14, 14: 10, 15: 12,
 }
 
-## false 时不生成虚构势力与军队，仅保留真实静态地形/区块表。
+## 预览可生成明确标记的虚构势力；联网时必须为 false，只使用服务器状态。
 var mock_ownership := true
+var network_live := false
 var zoom := 0.5
 var selected := Vector2i(-1, -1)
 var hovered := Vector2i(-1, -1)
@@ -106,6 +108,15 @@ var _owned := 0
 var _armies: Array = []
 var _marches: Array = []
 var _power := 0
+var _mountain_img: Image = null
+var _resource_codes: Dictionary = {}
+var _live_rows: Dictionary = {}
+var _external_marches: Array = []
+var _field_info: Dictionary = {}
+var _view_timer := 0.0
+var _last_view_cell := Vector2i(-1, -1)
+var _last_army_states: Dictionary = {}
+var _selected_detail: Dictionary = {}
 
 
 func _ready() -> void:
@@ -122,7 +133,10 @@ func _ready() -> void:
 				_center_cell = Vector2i(int(kv[0]), int(kv[1]))
 	_load_tileset()
 	_load_land()
+	_load_resource_codes()
 	_load_world()
+	if Session.state == Session.State.IN_GAME:
+		bind_live_state()
 	if _center_cell == Vector2i.ZERO:
 		_center_cell = _capital
 	_center_on(_center_cell)
@@ -161,7 +175,8 @@ func _load_world() -> void:
 	for r in Tables.all("region"):
 		_region_name[int(r["region_id"])] = Lang.t(String(r["show_name"]))
 
-	# res_output：res_type = 类别*10 + 外观等级（1..4），值是 "资源id,数量;" 的每分钟产出
+	# res_output：res_type = 资源等级*10 + 外观编号，值是 "资源id,每小时数量;"。
+	# 与服务端 land.rs::res_output 保持一致，不再除以 60。
 	_rt_list.clear()
 	_res_out.clear()
 	for r in Tables.all("res_output"):
@@ -196,33 +211,39 @@ func _load_world() -> void:
 			lv = 1
 		var t := int(r["city_type"])
 		var c := Vector2i(x, y)
-		var h := _hash(x, y)
 		if t == 9:
-			# 区块：res_output 里挑一条真实资源产出，res_type 同时决定野地图素材
-			var rt: int = int(_rt_list[h % _rt_list.size()])
+			# 资源等级码与服务端 terrain_resource.txt / land_overrides.txt 同源，
+			# 不能用哈希随机决定林地、矿地或等级。
+			var rt: int = int(_resource_codes.get(str(wid), 11))
+			lv = clampi(rt / 10, 1, 9)
 			var out: Dictionary = {}
 			var best := ""
 			var bestv := 0
-			for k in (_res_out[rt] as Dictionary):
-				var v := float(_res_out[rt][k]) / 60.0
+			for k in (_res_out.get(rt, {}) as Dictionary):
+				var v := float(_res_out[rt][k])
 				out[String(RES_IDS[int(k)])] = v
 				if int(_res_out[rt][k]) > bestv:
 					bestv = int(_res_out[rt][k])
 					best = String(RES_IDS[int(k)])
+			if best.is_empty():
+				best = "粮"
 			_nodes[c] = {
-				"wid": wid, "t": t, "lv": lv, "reg": int(r["region"]),
+				"wid": wid, "t": t, "static_t": t, "lv": lv, "reg": int(r["region"]),
 				"nm": _res_land_name(best, rt), "own": OWNER_NONE,
-				"pow": _garrison(t, lv), "rt": rt, "out": out,
-				"res": best, "rate": float(lv) * 4.0,
+				"pow": 0, "rt": rt, "out": out,
+				"res": best, "rate": 0.0, "userid": 0, "union_id": 0,
+				"dur_cur": 0, "dur_max": 0, "server_row": {},
 			}
 		else:
 			_nodes[c] = {
-				"wid": wid, "t": t, "lv": lv, "reg": int(r["region"]),
+				"wid": wid, "t": t, "static_t": t, "lv": lv, "reg": int(r["region"]),
 				"nm": Lang.t(String(r["name"])), "own": OWNER_NONE,
 				"pow": _garrison(t, lv), "rt": 0,
 				"out": {"粮": float(lv) * 9.0, "木": float(lv) * 5.0,
 					"石": float(lv) * 4.0, "铁": float(lv) * 3.0},
 				"res": "粮", "rate": float(lv) * 21.0,
+				"userid": 0, "union_id": 0, "dur_cur": 0, "dur_max": 0,
+				"server_row": {},
 			}
 
 	for r in Tables.all("world_junxian"):
@@ -284,7 +305,7 @@ func _build_clusters() -> void:
 
 ## 资源地按主产出物取名（野外没有城名）
 func _res_land_name(main_res: String, rt: int) -> String:
-	var lv := rt % 10
+	var lv := rt / 10
 	var nm := ""
 	match main_res:
 		"木":
@@ -442,23 +463,46 @@ var _land_img: Image = null
 
 
 func _load_land() -> void:
-	if not ResourceLoader.exists("res://assets/map/world_land.png"):
+	_land_img = _load_mask("res://assets/map/world_land.png")
+	_mountain_img = _load_mask("res://assets/map/world_mountain.png")
+	if _land_img == null:
 		Log.warn("[WorldMap] 海陆掩码未导入，仅显示已登记区块，不推断未知地块归属")
-		return
-	var tex := load("res://assets/map/world_land.png") as Texture2D
-	if tex != null:
-		_land_img = tex.get_image()
-		if _land_img != null and _land_img.is_compressed():
-			_land_img.decompress()
-		Log.info("[WorldMap] 海陆掩码 %dx%d" % [_land_img.get_width(), _land_img.get_height()])
 	else:
-		Log.warn("[WorldMap] 海陆掩码加载失败，仅显示已登记区块")
+		Log.info("[WorldMap] 海陆/山体掩码已加载 %dx%d" % [_land_img.get_width(), _land_img.get_height()])
+
+
+func _load_resource_codes() -> void:
+	var path := "res://data/map/world_resource_codes.json"
+	if not FileAccess.file_exists(path):
+		Log.warn("[WorldMap] 真实资源码表缺失，资源地回退到 11 级码")
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if parsed is Dictionary:
+		_resource_codes = parsed
+
+
+func _load_mask(path: String) -> Image:
+	if not ResourceLoader.exists(path):
+		return null
+	var tex := load(path) as Texture2D
+	if tex == null:
+		return null
+	var img := tex.get_image()
+	if img != null and img.is_compressed():
+		img.decompress()
+	return img
+
+
+func is_mountain(c: Vector2i) -> bool:
+	if _mountain_img == null or c.x < 0 or c.y < 0 or c.x >= WORLD or c.y >= WORLD:
+		return false
+	return _mountain_img.get_pixel(c.x, c.y).r > 0.5
 
 
 func is_land(c: Vector2i) -> bool:
 	if _land_img == null:
-		# 没有可靠海陆数据时，不把整个 800×800 世界绘成陆地。
-		return _nodes.has("%d,%d" % [c.x, c.y]) or _jun.has("%d,%d" % [c.x, c.y])
+		# 没有可靠海陆数据时，不把整个世界绘成陆地。
+		return _nodes.has(c) or _jun.has(c)
 	if c.x < 0 or c.y < 0 or c.x >= WORLD or c.y >= WORLD:
 		return false
 	return _land_img.get_pixel(c.x, c.y).r > 0.5
@@ -470,39 +514,63 @@ func water_at(c: Vector2i) -> bool:
 
 func info_of(c: Vector2i) -> Dictionary:
 	var n: Dictionary = _nodes.get(c, {})
-	if n.is_empty():
-		if not is_land(c):
-			return {
-				"cell": c, "name": "海域", "kind": "水域", "level": 0, "region": "海域",
-				"owner": OWNER_NONE, "owner_name": "—", "state": "不可占领",
-				"force": 0, "durability": 0, "yield": {"粮": 0, "木": 0, "石": 0, "铁": 0},
-				"desc": "外海，无法驻军或开采。",
-			}
+	if not is_land(c):
 		return {
-			"cell": c, "name": "荒野", "kind": "未开发", "level": 0, "region": "荒野",
-			"owner": OWNER_NONE, "owner_name": "中立", "state": "不可占领",
+			"cell": c, "name": "海域", "kind": "水域", "level": 0, "region": "海域",
+			"owner": OWNER_NONE, "owner_name": "—", "state": "不可占领",
 			"force": 0, "durability": 0, "yield": {"粮": 0, "木": 0, "石": 0, "铁": 0},
-			"is_node": false,
+			"desc": "水域，无法驻军或开采。", "is_node": false, "occupiable": false,
+		}
+	if is_mountain(c):
+		return {
+			"cell": c, "name": "山体", "kind": "特殊地形", "level": 0, "region": region_of(c),
+			"owner": OWNER_NONE, "owner_name": "—", "state": "不可占领",
+			"force": 0, "durability": 0, "yield": {"粮": 0, "木": 0, "石": 0, "铁": 0},
+			"desc": "原版 DecoData 标记的山体，不能出征占领。", "is_node": false, "occupiable": false,
+		}
+	if n.is_empty():
+		return {
+			"cell": c, "name": "荒野", "kind": "未登记地块", "level": 0, "region": "荒野",
+			"owner": OWNER_NONE, "owner_name": "中立", "state": "不可出征",
+			"force": 0, "durability": 0, "yield": {"粮": 0, "木": 0, "石": 0, "铁": 0},
+			"is_node": false, "occupiable": false,
 		}
 	var own := int(n["own"])
 	var y := {"粮": 0, "木": 0, "石": 0, "铁": 0}
 	var o2: Dictionary = n.get("out", {})
 	for k in o2:
 		y[String(k)] = int(round(float(o2[k])))
-	var t := int(n["t"])
+	var t := int(n["static_t"])
+	var uid := int(n.get("userid", 0))
+	var my_uid := int(GameState.user.get(33, GameState.user.get("userId", 0)))
+	var owner_name := String(n.get("owner_name", ""))
+	if uid > 0:
+		owner_name = "我的领地" if uid == my_uid else (owner_name if not owner_name.is_empty() else "玩家 %d" % uid)
+	else:
+		owner_name = "无归属"
+	var fi: Dictionary = _field_info.get(int(n["wid"]), {})
+	var dur_cur := int(fi.get("dur_cur", n.get("dur_cur", 0)))
+	var dur_max := int(fi.get("dur_max", n.get("dur_max", 0)))
+	var force := int(fi.get("garrison_cur", n.get("pow", 0)))
 	return {
 		"cell": c,
+		"wid": int(n["wid"]),
 		"name": String(n["nm"]),
-		"kind": String(TYPE_NAME.get(t, "区块")),
+		"kind": "资源地" if t == 9 else String(TYPE_NAME.get(t, "城池")),
 		"level": int(n["lv"]),
 		"region": region_of(c),
 		"owner": own,
-		"owner_name": OWNER_NAME[own],
-		"state": "己方领地" if own == OWNER_ME else ("敌方领地" if own != OWNER_NONE else "可占领"),
-		"force": int(n["pow"]) if own != OWNER_ME else 0,
-		"durability": int(n["pow"]) * 2 if own != OWNER_ME else 0,
+		"owner_uid": uid,
+		"owner_name": owner_name,
+		"state": "己方领地" if own == OWNER_ME else ("其他玩家领地" if uid > 0 else ("可攻打" if t == 9 else "NPC 城池")),
+		"force": force,
+		"force_max": int(fi.get("garrison_max", 0)),
+		"durability": dur_cur,
+		"durability_max": dur_max,
 		"yield": y,
 		"is_node": true,
+		"occupiable": t == 9 and (uid == 0 or uid != my_uid),
+		"server_row": n.get("server_row", {}),
 	}
 
 
@@ -562,6 +630,12 @@ func attack(cell: Vector2i) -> String:
 
 
 func _best_army() -> Variant:
+	if network_live:
+		var team := GameState.available_team()
+		if team <= 0:
+			return null
+		return {"army_id": int(GameState.user.get(5, 0)) * 10 + team,
+			"team": team, "at": _wid_cell(int(GameState.user.get(5, 0)))}
 	var best = null
 	var bp := -1
 	for a in _armies:
@@ -578,6 +652,273 @@ func _best_army() -> Variant:
 	return best
 
 
+func _wid_cell(wid: int) -> Vector2i:
+	return Vector2i(wid / 10000, wid % 10000) if wid > 0 else _capital
+
+
+# ------------------------------------------------------------------ 联网状态
+func bind_live_state() -> void:
+	network_live = true
+	mock_ownership = false
+	_armies.clear()
+	_marches.clear()
+	if not GameState.table_rows_changed.is_connected(_on_table_rows_changed):
+		GameState.table_rows_changed.connect(_on_table_rows_changed)
+	if not GameState.armies_changed.is_connected(_on_armies_changed):
+		GameState.armies_changed.connect(_on_armies_changed)
+	if not Session.world_view_reply.is_connected(apply_world_view):
+		Session.world_view_reply.connect(apply_world_view)
+	_on_armies_changed()
+	for row in GameState.tables.get("Tb_world_city", {}).values():
+		_apply_live_row(row)
+	request_view(camera_cell() if camera_cell().x > 0 else _capital)
+
+
+func unbind_live_state() -> void:
+	if GameState.table_rows_changed.is_connected(_on_table_rows_changed):
+		GameState.table_rows_changed.disconnect(_on_table_rows_changed)
+	if GameState.armies_changed.is_connected(_on_armies_changed):
+		GameState.armies_changed.disconnect(_on_armies_changed)
+	if Session.world_view_reply.is_connected(apply_world_view):
+		Session.world_view_reply.disconnect(apply_world_view)
+	network_live = false
+
+
+func _on_table_rows_changed(table_name: String) -> void:
+	if table_name != "Tb_world_city":
+		return
+	var active_wids: Dictionary = {}
+	for row in GameState.tables.get("Tb_world_city", {}).values():
+		var wid := int(row.get("wid", 0))
+		if wid > 0:
+			active_wids[wid] = true
+		_apply_live_row(row)
+	for wid in _live_rows.keys():
+		if not active_wids.has(int(wid)):
+			var c := _wid_cell(int(wid))
+			var n: Dictionary = _nodes.get(c, {})
+			if not n.is_empty():
+				n["server_row"] = {}
+				n["userid"] = 0
+				n["union_id"] = 0
+				n["own"] = OWNER_NONE
+			_live_rows.erase(wid)
+	_recount()
+	queue_redraw()
+	if selected.x >= 0:
+		tile_info_changed.emit(selected)
+
+
+func _apply_live_row(row: Dictionary) -> void:
+	var wid := int(row.get("wid", 0))
+	if wid <= 0:
+		return
+	var c := _wid_cell(wid)
+	var n: Dictionary = _nodes.get(c, {})
+	if n.is_empty():
+		return
+	n["server_row"] = row
+	n["userid"] = int(row.get("userid", 0))
+	n["union_id"] = int(row.get("union_id", 0))
+	n["owner_name"] = str(row.get("name", ""))
+	n["dur_cur"] = int(row.get("durability_cur", 0))
+	n["dur_max"] = int(row.get("durability_max", 0))
+	var my_uid := int(GameState.user.get(33, GameState.user.get("userId", 0)))
+	if n["userid"] > 0 and n["userid"] == my_uid:
+		n["own"] = OWNER_ME
+	elif n["union_id"] > 0 and n["union_id"] == int(GameState.user.get(18, GameState.user.get("guildId", 0))):
+		n["own"] = OWNER_BLUE
+	elif n["userid"] > 0 or n["union_id"] > 0:
+		n["own"] = OWNER_RED
+	else:
+		n["own"] = OWNER_NONE
+	_live_rows[wid] = row
+
+
+func _on_armies_changed() -> void:
+	if not network_live:
+		return
+	_armies.clear()
+	_marches.clear()
+	var current_states: Dictionary = {}
+	for a in GameState.army_rows():
+		var state := int(a["state"])
+		current_states[int(a["army_id"])] = state
+		var uids: Array = a["hero_uids"]
+		var soldiers := 0
+		for uid in uids:
+			if int(uid) > 0:
+				soldiers += int(GameState.heroes.get(int(uid), {}).get(17, 0))
+		var from: Vector2i = a["from"]
+		if from.x <= 0:
+			from = _wid_cell(int(GameState.user.get(5, 0)))
+		var display: Dictionary = {
+			"army_id": int(a["army_id"]), "pow": soldiers, "max": soldiers,
+			"nm": "队伍 %d" % (int(a["army_id"]) % 10), "at": from,
+		}
+		_armies.append(display)
+		if state == 1 or state == 4:
+			var to: Vector2i = a["to"]
+			if to.x <= 0:
+				to = _capital
+			_marches.append({
+				"army": display, "army_id": int(a["army_id"]),
+				"from": from, "to": to, "state": state,
+				"t": 0.0, "dur": maxf(1.0, float(int(a["end"]) - int(a["begin"]))),
+				"progress": float(a["progress"]), "remain": int(a["remain"]),
+			})
+		var previous := int(_last_army_states.get(int(a["army_id"]), -1))
+		if previous == 1 and state == 4:
+			assault_done.emit(true, "队伍 %d 已到达目标，正在返程；战果请查看战报与地块归属" % (int(a["army_id"]) % 10))
+		elif previous == 4 and state == 0:
+			assault_done.emit(true, "队伍 %d 已返程归位" % (int(a["army_id"]) % 10))
+	_last_army_states = current_states
+	_recount()
+	queue_redraw()
+
+
+## 2008 data[2] 是 11 字段一条的扁平数组，不是行数组。
+func apply_world_view(data: Variant) -> void:
+	if not network_live or not data is Array or data.size() < 5:
+		return
+	var fields: Variant = data[2]
+	if fields is Array:
+		var i := 0
+		while i + 10 < fields.size():
+			var x := int(fields[i])
+			var y := int(fields[i + 1])
+			var city_type := int(fields[i + 2])
+			var uid := int(fields[i + 3])
+			var wid := x * 10000 + y
+			var c := Vector2i(x, y)
+			var n: Dictionary = _nodes.get(c, {})
+			if not n.is_empty() and wid > 0:
+				n["userid"] = uid
+				n["owner_name"] = str(fields[i + 4])
+				n["view_city_type"] = city_type
+				n["protect_end_time"] = int(fields[i + 6])
+				_update_owner_color(n, uid, 0)
+			i += 11
+	var armies: Variant = data[4]
+	_external_marches.clear()
+	var my_uid := int(GameState.user.get(33, GameState.user.get("userId", 0)))
+	if armies is Array:
+		for row in armies:
+			if not row is Array or row.size() < 12 or int(row[2]) == my_uid:
+				continue
+			var from_wid := int(row[5])
+			var to_wid := int(row[6])
+			var from := _wid_cell(from_wid)
+			var to := _wid_cell(to_wid)
+			var state := int(row[1])
+			if state == 4:
+				var swap := from
+				from = to
+				to = swap
+			var begin := int(row[7])
+			var end := int(row[8])
+			var now := int(Time.get_unix_time_from_system())
+			_external_marches.append({
+				"army_id": int(row[0]), "state": state, "user": str(row[3]),
+				"union": str(row[4]), "from": from, "to": to,
+				"progress": clampf(float(now - begin) / maxf(1.0, float(end - begin)), 0.0, 1.0),
+				"remain": maxi(0, end - now),
+			})
+	queue_redraw()
+
+
+func _update_owner_color(n: Dictionary, uid: int, union_id: int) -> void:
+	var my_uid := int(GameState.user.get(33, GameState.user.get("userId", 0)))
+	if uid > 0 and uid == my_uid:
+		n["own"] = OWNER_ME
+	elif union_id > 0 and union_id == int(GameState.user.get(18, GameState.user.get("guildId", 0))):
+		n["own"] = OWNER_BLUE
+	elif uid > 0 or union_id > 0:
+		n["own"] = OWNER_RED
+	else:
+		n["own"] = OWNER_NONE
+
+
+func request_view(center: Vector2i) -> void:
+	if not network_live or not Net.connected or Session.state != Session.State.IN_GAME:
+		return
+	var x0 := maxi(1, center.x - 20)
+	var x1 := mini(WORLD, center.x + 20)
+	var y0 := maxi(1, center.y - 20)
+	var y1 := mini(WORLD, center.y + 20)
+	if x1 <= x0:
+		x1 = mini(WORLD, x0 + 1)
+	if y1 <= y0:
+		y1 = mini(WORLD, y0 + 1)
+	Net.send_json(5, [x0, x1, y0, y1])
+
+
+func request_field_info(cell: Vector2i) -> void:
+	if not network_live or not Net.connected:
+		return
+	var n: Dictionary = _nodes.get(cell, {})
+	if n.is_empty():
+		return
+	Net.send_json(21, [cell.x, cell.y])
+
+
+func apply_field_info(cell: Vector2i, data: Variant) -> void:
+	if not data is Array or data.size() < 12:
+		return
+	var n: Dictionary = _nodes.get(cell, {})
+	if n.is_empty():
+		return
+	var wid := int(n["wid"])
+	_field_info[wid] = {
+		"owner_name": str(data[1]), "union_name": str(data[2]),
+		"dur_cur": int(data[4]), "dur_max": int(data[5]),
+		"garrison_cur": int(data[10]), "garrison_max": int(data[11]),
+	}
+	if not str(data[1]).is_empty():
+		n["owner_name"] = str(data[1])
+	tile_info_changed.emit(cell)
+	queue_redraw()
+
+
+## 联网出征只发协议；不预先修改归属或军队位置。
+func request_attack(cell: Vector2i) -> String:
+	if not network_live:
+		return attack(cell)
+	var info := info_of(cell)
+	if not bool(info.get("is_node", false)):
+		return "该坐标没有可出征的地块"
+	if bool(info.get("occupiable", false)) == false and int(info.get("owner_uid", 0)) == 0:
+		return "当前地块不可出征"
+	var team := GameState.available_team()
+	if team <= 0:
+		return "没有空闲队伍；请等待行军返程或先编组英雄"
+	var city_wid := int(GameState.user.get(5, 0))
+	var army_id := city_wid * 10 + team
+	var err := Net.send_json(6, [int(info["wid"]), army_id])
+	if err != OK:
+		return "出征请求发送失败：%d" % err
+	selected = cell
+	queue_redraw()
+	return ""
+
+
+func army_status_text() -> String:
+	if not network_live:
+		return "本地预览"
+	var rows := GameState.army_rows()
+	if rows.is_empty():
+		return "暂无军队数据"
+	var parts: PackedStringArray = []
+	for a in rows:
+		var state_name := "待命"
+		if int(a["state"]) == 1:
+			state_name = "出征"
+		elif int(a["state"]) == 4:
+			state_name = "返程"
+		parts.append("队伍%d %s" % [int(a["army_id"]) % 10, state_name + ((" %ds" % int(a["remain"])) if a["remain"] > 0 else "")])
+	return " · ".join(parts)
+
+
 # ------------------------------------------------------------------ 帧循环
 func _process(delta: float) -> void:
 	if size != _last_size:
@@ -585,17 +926,24 @@ func _process(delta: float) -> void:
 		_last_size = size
 	_pulse += delta
 
-	for k in _stock.keys():
-		_stock[k] = float(_stock[k]) + float(_rate[k]) * delta
-
-	var done := []
-	for m in _marches:
-		m["t"] = float(m["t"]) + delta
-		if float(m["t"]) >= float(m["dur"]):
-			done.append(m)
-	for m in done:
-		_marches.erase(m)
-		_resolve(m)
+	if not network_live:
+		for k in _stock.keys():
+			_stock[k] = float(_stock[k]) + float(_rate[k]) * delta
+		var done := []
+		for m in _marches:
+			m["t"] = float(m["t"]) + delta
+			if float(m["t"]) >= float(m["dur"]):
+				done.append(m)
+		for m in done:
+			_marches.erase(m)
+			_resolve(m)
+	else:
+		_view_timer -= delta
+		var center := camera_cell()
+		if _view_timer <= 0.0 and center != _last_view_cell and center.x > 0 and center.y > 0:
+			_last_view_cell = center
+			_view_timer = 1.0
+			request_view(center)
 
 	_redraw_acc += delta
 	if _redraw_acc >= 0.05:
@@ -753,10 +1101,15 @@ func _draw() -> void:
 					continue  # 连片的城交给 _city_compound 统一画成一整座
 				items.append({"c": c2, "k": String(TYPE_ART[t2]), "s": float(TYPE_SCALE[t2]), "z": 3})
 				continue
+			var terrain_hash := _hash(c2.x, c2.y)
+			if is_mountain(c2) and terrain_hash % 3 == 0:
+				var hill: String = ["terrain_hill/hill_1", "terrain_hill/hill_2", "terrain_hill/hill_5"][terrain_hash % 3]
+				if ResourceLoader.exists(ATLAS + hill + ".png"):
+					items.append({"c": c2, "k": hill, "s": 0.8, "z": 2})
 			if t2 == 9:
-				# 区块就是一张野地图（res_<res_type>，2×2 格），全部画出来世界才不空
+				# 区块就是一张野地图；资源码决定真实外观，缺图时不猜测替代资源。
 				var rt2 := int(n2["rt"])
-				if rt2 > 0:
+				if ResourceLoader.exists(ATLAS + "terrain_ground_colors/res_%d.png" % rt2):
 					items.append({"c": c2, "k": "terrain_ground_colors/res_%d" % rt2,
 						"s": 0.5 if int(n2["lv"]) <= 1 else (0.62 if int(n2["lv"]) <= 3 else 0.78), "z": 1})
 	# 3b) 3×3 / 5×5 城寨：城内石地 + 一圈城墙 + 中央城体
@@ -791,18 +1144,32 @@ func _draw() -> void:
 			off = _edge_off(String(it["e"]), hw, hh)
 		_draw_sprite(String(it["k"]), it["c"], 1.0, float(it["s"]), Vector2.INF, off)
 
-	# 4) 部队（行军中按插值位置画，身后拖行军箭头）
+	# 4) 其他玩家在当前视野中的行军（2008 data[4]），只展示，不可选为己方队伍。
+	for m in _external_marches:
+		if m["from"].x <= 0 or m["to"].x <= 0:
+			continue
+		_draw_route(m["from"], m["to"])
+		var pos := Vector2(m["from"]).lerp(Vector2(m["to"]), float(m["progress"]))
+		var cc := Vector2i(roundi(pos.x), roundi(pos.y))
+		_draw_sprite("terrain_army_defend/defend_blue", cc, 0.72, 0.85, pos)
+		_draw_power_tag(pos, "%s %ds" % [str(m["user"]), int(m["remain"])])
+	# 自己的部队。联网时位置/方向/时间全部来自 AttrArmy。
 	for a in _armies:
 		var pos := Vector2(a["at"])
 		for m in _marches:
 			if m["army"] == a:
-				var k := clampf(float(m["t"]) / float(m["dur"]), 0.0, 1.0)
+				var k := float(m["progress"]) if network_live else clampf(float(m["t"]) / float(m["dur"]), 0.0, 1.0)
 				pos = Vector2(m["from"]).lerp(Vector2(m["to"]), k)
 				_draw_route(m["from"], m["to"])
 		var cc := Vector2i(roundi(pos.x), roundi(pos.y))
 		_draw_sprite("terrain_army_select/army_sel_green", cc, 0.8, 1.0, pos)
 		_draw_sprite("terrain_army_select/down_3", cc, 1.0, 0.9, pos)
-		_draw_power_tag(pos, int(a["pow"]))
+		var label := str(int(a["pow"]))
+		if network_live:
+			for m in _marches:
+				if m["army"] == a:
+					label = ("去程 " if int(m["state"]) == 1 else "返程 ") + "%ds" % int(m["remain"])
+		_draw_power_tag(pos, label)
 
 	# 5) 选中 / 悬停
 	if hovered.x >= 0 and hovered != selected and _nodes.has(hovered):
@@ -917,13 +1284,13 @@ func _draw_route(from: Vector2i, to: Vector2i) -> void:
 		_draw_sprite("terrain_army_route/March_route_icon_1", Vector2i(roundi(p.x), roundi(p.y)), 0.75, 0.7, p)
 
 
-func _draw_power_tag(pos: Vector2, pw: int) -> void:
+func _draw_power_tag(pos: Vector2, text: Variant) -> void:
 	var hw := TW * 0.5 * zoom
 	var hh := TH * 0.5 * zoom
 	var sx := (pos.x - pos.y) * hw + _cam.x
 	var sy := (pos.x + pos.y) * hh + _cam.y
 	var font := get_theme_default_font()
-	var txt := "%d" % pw
+	var txt := str(text)
 	var w := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	draw_rect(Rect2(sx - w * 0.5 - 4, sy - hh - 18, w + 8, 15), Color(0, 0, 0, 0.55))
 	draw_string(font, Vector2(sx - w * 0.5, sy - hh - 6), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.75, 0.95, 0.75))

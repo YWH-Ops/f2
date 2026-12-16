@@ -73,7 +73,10 @@ pub fn city(wid: i32) -> Option<&'static City> {
     cities().get(&wid)
 }
 pub fn is_city(wid: i32) -> bool {
-    cities().contains_key(&wid)
+    // npc_city.txt 同时包含 city_type=9 的普通资源地（约 3.7k 行）和
+    // city_type=8 的 NPC 城池主体。前者必须允许 cmd 6 出征占领；
+    // 只有后者以及明确的城池附属格走城池/特殊地形分支。
+    cities().get(&wid).map(|c| c.city_type != 9).unwrap_or(false)
 }
 
 /// 城池附属格（DB_world_city 里 city_type 6=码头 7=NPC城墙）：NPC 城池
@@ -360,6 +363,9 @@ fn advance_guard(guard_pm: i32, teams: i32, main_dead: bool) -> i32 {
 /// 「守军强度」= **主力守军队数**（不是兵力）：上限 `CITY_MAIN_TEAMS`，
 /// 当前按 `guard_pm` 折算。
 pub fn city_panel(dir: &str, wid: i32) -> Option<(i32, i32, i32, i32)> {
+    if !is_city(wid) {
+        return None;
+    }
     let c = city(wid)?;
     let st = state(dir, wid);
     let max = city_main_teams(c);
@@ -1041,6 +1047,15 @@ mod tests {
         assert!(cities().len() > 3000);
         let c = cities().values().next().unwrap();
         assert!(c.level >= 1);
+    }
+
+    #[test]
+    fn resource_rows_are_not_city_targets() {
+        // 6870624 / 6460622 是主城 6660624 附近的普通资源地。
+        assert_eq!(city(6870624).map(|c| c.city_type), Some(9));
+        assert!(!is_city(6870624));
+        assert!(!is_city(6460622));
+        assert!(city_panel("target/resource_panel_test", 6460622).is_none());
     }
 
     #[test]

@@ -11,6 +11,8 @@ var resources: Dictionary = {
 	"food": {"cur": 0, "max": 0, "add": 0},
 }
 var heroes: Dictionary = {}
+## armyId -> AttrArmy 解码字段；1=出征，4=返程，0=回城待命。
+var armies: Dictionary = {}
 var tasks: Dictionary = {}
 var tables: Dictionary = {}
 var last_error: String = ""
@@ -18,6 +20,7 @@ var last_error: String = ""
 signal user_changed
 signal resources_changed
 signal heroes_changed
+signal armies_changed
 signal tasks_changed
 signal table_rows_changed(table_name: String)
 signal toast(message: String)
@@ -27,6 +30,7 @@ func reset() -> void:
 	for key in resources:
 		resources[key] = {"cur": 0, "max": 0, "add": 0}
 	heroes.clear()
+	armies.clear()
 	tasks.clear()
 	tables.clear()
 	emit_signals()
@@ -35,31 +39,29 @@ func emit_signals() -> void:
 	user_changed.emit()
 	resources_changed.emit()
 	heroes_changed.emit()
+	armies_changed.emit()
 	tasks_changed.emit()
 
 ## GCJsonCmd(90005) 的 pb 段是 AttrUpdateList，json 段是表行数组。
 func apply_90005(json_data: Variant, pb: PackedByteArray) -> void:
-	var changed := {"user": false, "res": false, "hero": false, "task": false}
+	var changed := {"user": false, "res": false, "hero": false, "army": false, "task": false}
 	if pb.size() > 0:
 		_apply_attr_pb(pb, changed)
 	if json_data is Array:
-		for entry in json_data:
-			_apply_table_entry(entry, changed)
-	if changed.user:
-		user_changed.emit()
-	if changed.res:
-		resources_changed.emit()
-	if changed.hero:
-		heroes_changed.emit()
-	if changed.task:
-		tasks_changed.emit()
+		# 单条表行也可能直接是 [op, table, row]；JSON 数字解析为 float。
+		if json_data.size() == 3 and (json_data[0] is int or json_data[0] is float) and json_data[1] is String:
+			_apply_table_entry(json_data, changed)
+		else:
+			for entry in json_data:
+				_apply_table_entry(entry, changed)
+	_emit_changed(changed)
 
 ## Msg.Login：field 3 = PlayerAttr，field 4 = regionState。
 func apply_login(pb: PackedByteArray) -> bool:
 	var r := PbReader.new(pb)
 	var has_character := false
 	var found_state := false
-	var changed := {"user": false, "res": false, "hero": false, "task": false}
+	var changed := {"user": false, "res": false, "hero": false, "army": false, "task": false}
 	while not r.eof():
 		var tag := r.read_tag()
 		match tag[0]:
@@ -82,7 +84,7 @@ func apply_login(pb: PackedByteArray) -> bool:
 func apply_create(pb: PackedByteArray) -> bool:
 	var r := PbReader.new(pb)
 	var result := false
-	var changed := {"user": false, "res": false, "hero": false, "task": false}
+	var changed := {"user": false, "res": false, "hero": false, "army": false, "task": false}
 	while not r.eof():
 		var tag := r.read_tag()
 		match tag[0]:
@@ -111,6 +113,9 @@ func _apply_player_attr(raw: PackedByteArray, changed: Dictionary) -> void:
 			continue
 		var list := r.read_bytes()
 		match tag[0]:
+			1:
+				# PlayerAttr.attrArmyList -> AttrArmyList，field 1 为军队行。
+				_apply_repeated_rows(list, "_apply_army_list_item", changed)
 			2:
 				# PlayerAttr.attrHeroList 本身就是 AttrHeroList，field 1 为英雄行。
 				_apply_repeated_rows(list, "_apply_hero_list_item", changed)
@@ -153,6 +158,9 @@ func _apply_hero_list_item(raw: PackedByteArray, changed: Dictionary) -> void:
 		heroes[uid] = current
 		changed.hero = true
 
+func _apply_army_list_item(raw: PackedByteArray, changed: Dictionary) -> void:
+	_apply_army(raw, 2, 0, changed)
+
 func _apply_user_list_item(raw: PackedByteArray, changed: Dictionary) -> void:
 	_apply_user(raw, changed)
 
@@ -166,6 +174,8 @@ func _emit_changed(changed: Dictionary) -> void:
 		resources_changed.emit()
 	if changed.hero:
 		heroes_changed.emit()
+	if changed.army:
+		armies_changed.emit()
 	if changed.task:
 		tasks_changed.emit()
 
@@ -196,6 +206,8 @@ func _apply_attr_update(raw: PackedByteArray, changed: Dictionary) -> void:
 				update_type = r.read_varint()
 			3:
 				attr_id = r.read_varint()
+			4:
+				_apply_army(r.read_bytes(), update_type, attr_id, changed)
 			5:
 				_apply_hero(r.read_bytes(), update_type, attr_id, changed)
 			6:
@@ -222,6 +234,93 @@ func _apply_hero(raw: PackedByteArray, update_type: int, attr_id: int, changed: 
 		current[key] = row[key]
 	heroes[uid] = current
 	changed.hero = true
+
+func _apply_army(raw: PackedByteArray, update_type: int, attr_id: int, changed: Dictionary) -> void:
+	if update_type == 3 or update_type == 4:
+		armies.erase(attr_id)
+		changed.army = true
+		return
+	var row := _decode_fields(raw)
+	var army_id := int(row.get(4, attr_id))
+	if army_id <= 0:
+		army_id = attr_id
+	if army_id <= 0:
+		return
+	var current: Dictionary = armies.get(army_id, {})
+	for key in row:
+		current[key] = row[key]
+	# 服务端归位推送可能省略 targetWid/begin/end；明确清空行程字段，
+	# 避免地图把 state=0 的队伍继续画在旧目标上。
+	if int(current.get(18, 0)) == 0:
+		current[8] = 0
+		current[10] = 0
+		current[20] = 0
+	armies[army_id] = current
+	changed.army = true
+
+func army_rows() -> Array:
+	var out: Array = []
+	for army_id_key in armies:
+		var raw: Dictionary = armies[army_id_key]
+		var army_id := int(raw.get(4, army_id_key))
+		var state := int(raw.get(18, 0))
+		var begin := int(raw.get(8, 0))
+		var end := int(raw.get(10, 0))
+		var now := int(Time.get_unix_time_from_system())
+		var from_wid := int(raw.get(16, 0))
+		var target_wid := int(raw.get(20, 0))
+		var progress := 1.0
+		if state == 1 or state == 4:
+			if end > begin:
+				progress = clampf(float(now - begin) / float(end - begin), 0.0, 1.0)
+			if state == 4 and target_wid > 0:
+				var swap := from_wid
+				from_wid = target_wid
+				target_wid = swap
+		var from_cell := _wid_cell(from_wid)
+		var to_cell := _wid_cell(target_wid)
+		out.append({
+			"army_id": army_id,
+			"state": state,
+			"begin": begin,
+			"end": end,
+			"remain": maxi(0, end - now) if state == 1 or state == 4 else 0,
+			"progress": progress,
+			"from_wid": from_wid,
+			"target_wid": target_wid,
+			"from": from_cell,
+			"to": to_cell,
+			"hero_uids": [int(raw.get(5, 0)), int(raw.get(6, 0)), int(raw.get(7, 0))],
+			"raw": raw,
+		})
+	out.sort_custom(func(a, b): return a["army_id"] < b["army_id"])
+	return out
+
+func army_for_team(team: int) -> Dictionary:
+	var city_wid := int(user.get(5, 0))
+	var army_id := city_wid * 10 + team
+	return armies.get(army_id, {})
+
+func available_team() -> int:
+	# army_max 由主城建筑效果决定；遍历 armyId 末位槽位，未解锁/空队伍
+	# 因没有英雄会被跳过，不能用固定 5 截断后期队伍。
+	for team in range(1, 10):
+		var army: Dictionary = army_for_team(team)
+		if int(army.get(18, 0)) != 0:
+			continue
+		var has_hero := false
+		for field in [5, 6, 7]:
+			if int(army.get(field, 0)) > 0:
+				has_hero = true
+				break
+		if has_hero:
+			return team
+	return 0
+
+func _wid_cell(wid: int) -> Vector2i:
+	if wid <= 0:
+		return Vector2i(-1, -1)
+	return Vector2i(wid / 10000, wid % 10000)
 
 func _apply_user(raw: PackedByteArray, changed: Dictionary) -> void:
 	var row := _decode_fields(raw)
@@ -289,25 +388,30 @@ func _apply_table_entry(entry: Variant, changed: Dictionary) -> void:
 	var op: int = int(entry[0])
 	var table_name: String = str(entry[1])
 	var row: Variant = entry[2]
+	if op == 3 or op == 4:
+		if not tables.has(table_name):
+			return
+		var remove_key := str(row) if not row is Dictionary else _row_key(table_name, row)
+		tables[table_name].erase(remove_key)
+		if table_name == "Tb_task":
+			tasks.erase(remove_key)
+			changed.task = true
+		else:
+			table_rows_changed.emit(table_name)
+		return
 	if not row is Dictionary:
 		return
 	if not tables.has(table_name):
 		tables[table_name] = {}
 	var store: Dictionary = tables[table_name]
 	var key := _row_key(table_name, row)
-	if op == 3 or op == 4:
-		store.erase(key)
-	else:
-		var current: Dictionary = store.get(key, {})
-		for k in row:
-			current[k] = row[k]
-		store[key] = current
+	var current: Dictionary = store.get(key, {})
+	for k in row:
+		current[k] = row[k]
+	store[key] = current
 	match table_name:
 		"Tb_task":
-			if op == 3 or op == 4:
-				tasks.erase(key)
-			else:
-				tasks[key] = store[key]
+			tasks[key] = store[key]
 			changed.task = true
 		_:
 			table_rows_changed.emit(table_name)
@@ -321,6 +425,10 @@ func _row_key(table_name: String, row: Dictionary) -> String:
 			candidates = ["heroid_u", "hero_uid", "heroId", "id"]
 		"Tb_user_res":
 			candidates = ["user_id", "userId"]
+		"Tb_world_city", "Tb_sys_world_res":
+			candidates = ["wid"]
+		"Tb_game_log":
+			candidates = ["log_id"]
 		_:
 			candidates = ["id", table_name.trim_prefix("Tb_") + "_id_u", table_name.trim_prefix("Tb_") + "_id"]
 	for key: String in candidates:
@@ -365,6 +473,7 @@ func hero_rows() -> Array:
 			"wounded": int(raw.get(31, raw.get("woundedSoldier", 0))),
 			"energy": int(raw.get(10, raw.get("energy", 0))),
 			"advance": int(raw.get(3, raw.get("advanceNum", 0))),
+			"army_id": int(raw.get(4, raw.get("armyId", 0))),
 			"state": int(raw.get(29, raw.get("state", 0))),
 			"raw": raw,
 			"static": static_row,

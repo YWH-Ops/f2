@@ -1,15 +1,24 @@
 class_name WorldScreen
 extends Control
-## 世界地图导航。真实地块归属/行军协议接入前，只做静态表查询和地图定位。
+## 世界地图导航 + 真实地块详情/出征。静态地形来自 APK 同源数据，
+## 归属、耐久、守军和军队只来自服务器回包与 90005。
 
 var _map: Control
 var _coord_x: LineEdit
 var _coord_y: LineEdit
 var _info: Label
+var _army_status: Label
+var _attack: Button
+var _deploy: Button
 var _regions: VBoxContainer
 var _top_bar: MarginContainer
 var _side: PanelContainer
 var _bottom_card: PanelContainer
+var _selected_cell := Vector2i(-1, -1)
+var _pending_attack := false
+var _field_reply_cell := Vector2i(-1, -1)
+var _queued_field_cell := Vector2i(-1, -1)
+var _field_timeout := 0.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -24,10 +33,18 @@ func _ready() -> void:
 	_map.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_map.set("mock_ownership", false)
 	_map.tile_picked.connect(_on_picked)
+	_map.tile_info_changed.connect(_on_tile_info_changed)
+	_map.assault_done.connect(_on_army_event)
 	add_child(_map)
+	if Session.state == Session.State.IN_GAME:
+		_map.call("bind_live_state")
 	_build_top_bar()
 	_build_regions()
 	_build_bottom_card()
+	Session.field_info_reply.connect(_on_field_info_reply)
+	Session.march_reply.connect(_on_march_reply)
+	GameState.armies_changed.connect(_refresh_army_status)
+	_refresh_army_status()
 
 func _build_top_bar() -> void:
 	_top_bar = MarginContainer.new()
@@ -86,20 +103,39 @@ func _build_regions() -> void:
 		_regions.add_child(b)
 
 func _build_bottom_card() -> void:
-	_bottom_card = OriginalTheme.panel(Color(0.045, 0.043, 0.035, 0.95))
+	_bottom_card = OriginalTheme.panel(Color(0.045, 0.043, 0.035, 0.97))
 	_bottom_card.anchor_left = 0.0
 	_bottom_card.anchor_right = 1.0
 	_bottom_card.anchor_top = 1.0
 	_bottom_card.anchor_bottom = 1.0
 	_bottom_card.offset_left = Layout.content_left() + Layout.s(24)
 	_bottom_card.offset_right = Layout.content_left() + Layout.content_width() - Layout.s(24) - Layout.viewport_size.x
-	_bottom_card.offset_top = -Layout.safe_bottom - Layout.s(208)
+	_bottom_card.offset_top = -Layout.safe_bottom - Layout.s(238)
 	_bottom_card.offset_bottom = -Layout.safe_bottom - Layout.s(24)
 	add_child(_bottom_card)
-	_info = OriginalTheme.label("地图图集待导入：当前仅显示静态区块表与州域导航。\n归属、守军与行军请求尚未接入。", 18, OriginalTheme.TEXT_DIM)
+	var hbox := OriginalTheme.hbox(18)
+	_bottom_card.add_child(hbox)
+	var left := OriginalTheme.vbox(6)
+	left.size_flags_horizontal = SIZE_EXPAND_FILL
+	hbox.add_child(left)
+	_info = OriginalTheme.label("选择地块查看真实归属与守军", 18, OriginalTheme.TEXT)
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_info.size_flags_horizontal = SIZE_EXPAND_FILL
-	_bottom_card.add_child(_info)
+	_info.size_flags_vertical = SIZE_EXPAND_FILL
+	left.add_child(_info)
+	_army_status = OriginalTheme.label("", 15, OriginalTheme.GREEN)
+	_army_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	left.add_child(_army_status)
+	var actions := OriginalTheme.vbox(8)
+	hbox.add_child(actions)
+	_attack = OriginalTheme.button("出征", 20)
+	_attack.custom_minimum_size = Vector2(Layout.s(160), Layout.s(58))
+	_attack.pressed.connect(_on_attack)
+	actions.add_child(_attack)
+	_deploy = OriginalTheme.button("英雄编队", 17, false)
+	_deploy.custom_minimum_size = Vector2(Layout.s(160), Layout.s(50))
+	_deploy.pressed.connect(func(): UIRouter.open("res://ui/hero/hero_screen.tscn", {}, UIRouter.Layer.POPUP))
+	actions.add_child(_deploy)
 
 func _line(placeholder: String) -> LineEdit:
 	var e := LineEdit.new()
@@ -112,6 +148,7 @@ func _center(cell: Vector2i) -> void:
 	if cell.x > 0:
 		_map.set("_center_cell", cell)
 		_map.call("_center_on", cell)
+		_map.call("request_view", cell)
 
 func _goto_coord() -> void:
 	var x := int(_coord_x.text)
@@ -120,6 +157,95 @@ func _goto_coord() -> void:
 		_center(Vector2i(x, y))
 		_on_picked(Vector2i(x, y))
 
+func _process(delta: float) -> void:
+	if _field_reply_cell.x > 0:
+		_field_timeout -= delta
+		if _field_timeout <= 0.0:
+			_field_reply_cell = Vector2i(-1, -1)
+			if _queued_field_cell.x > 0:
+				var next := _queued_field_cell
+				_queued_field_cell = Vector2i(-1, -1)
+				_request_field(next)
+
+
+func _request_field(cell: Vector2i) -> void:
+	_field_reply_cell = cell
+	_field_timeout = 2.0
+	_map.call("request_field_info", cell)
+
+
 func _on_picked(cell: Vector2i) -> void:
-	var region: String = _map.region_of(cell)
-	_info.text = "坐标 (%d, %d) · %s\n静态区块数据；服务器归属、守军和出征状态待接入。" % [cell.x, cell.y, region]
+	_selected_cell = cell
+	_map.selected = cell
+	if _field_reply_cell.x > 0:
+		_queued_field_cell = cell
+	else:
+		_request_field(cell)
+	_render_info()
+
+func _on_tile_info_changed(cell: Vector2i) -> void:
+	if cell == _selected_cell:
+		_render_info()
+
+func _on_field_info_reply(data: Variant) -> void:
+	var reply_cell := _field_reply_cell
+	_field_reply_cell = Vector2i(-1, -1)
+	if reply_cell.x >= 0:
+		_map.call("apply_field_info", reply_cell, data)
+	if _queued_field_cell.x > 0:
+		var next := _queued_field_cell
+		_queued_field_cell = Vector2i(-1, -1)
+		_request_field(next)
+
+func _render_info() -> void:
+	if _selected_cell.x < 0:
+		return
+	var info: Dictionary = _map.call("info_of", _selected_cell)
+	var yields: Dictionary = info.get("yield", {})
+	var yield_text := "粮%d 木%d 石%d 铁%d/时" % [int(yields.get("粮", 0)), int(yields.get("木", 0)), int(yields.get("石", 0)), int(yields.get("铁", 0))]
+	var durability := "—"
+	if int(info.get("durability_max", 0)) > 0:
+		durability = "%d/%d" % [int(info["durability"]), int(info["durability_max"])]
+	var garrison := "待查询"
+	if int(info.get("wid", 0)) > 0 and int(info.get("level", 0)) > 0 and str(info.get("kind", "")) == "资源地":
+		var defender_teams := [1, 1, 1, 1, 1, 2, 2, 2, 2]
+		var lv_idx := clampi(int(info["level"]) - 1, 0, defender_teams.size() - 1)
+		garrison = "Lv.%d 守军 %d 队（详情接口兵力 %d）" % [int(info["level"]), defender_teams[lv_idx], int(info.get("force", 0))]
+	elif int(info.get("force_max", 0)) > 0:
+		garrison = "%d/%d（主力守军队数）" % [int(info["force"]), int(info["force_max"])]
+	elif int(info.get("force", 0)) > 0:
+		garrison = str(int(info["force"]))
+	_info.text = "(%d,%d) %s · %s Lv.%d · %s\n归属：%s ｜ 耐久：%s ｜ 守军：%s\n%s" % [
+		_selected_cell.x, _selected_cell.y, info.get("name", ""), info.get("kind", ""),
+		int(info.get("level", 0)), info.get("state", ""), info.get("owner_name", "—"),
+		durability, garrison, yield_text,
+	]
+	var can_attack := bool(info.get("is_node", false)) and bool(info.get("occupiable", false))
+	_attack.disabled = not can_attack or _pending_attack or Session.state != Session.State.IN_GAME
+	_attack.text = "出征中…" if _pending_attack else "出征"
+	_attack.tooltip_text = "" if can_attack else "仅未归属或敌方资源地可出征；水域、山体和己方领地不可攻打"
+
+func _on_attack() -> void:
+	if _selected_cell.x < 0 or _pending_attack:
+		return
+	var info: Dictionary = _map.call("info_of", _selected_cell)
+	if GameState.available_team() <= 0:
+		GameState.toast.emit("没有空闲且已编队的队伍，请先在英雄页编组或等待返程")
+		return
+	var error: String = _map.call("request_attack", _selected_cell)
+	if not error.is_empty():
+		GameState.toast.emit(error)
+		return
+	_pending_attack = true
+	_render_info()
+
+func _on_march_reply(ok: bool, _data: Variant) -> void:
+	_pending_attack = false
+	_render_info()
+
+func _on_army_event(ok: bool, text: String) -> void:
+	GameState.toast.emit(text)
+
+func _refresh_army_status() -> void:
+	if is_instance_valid(_army_status):
+		_army_status.text = str(_map.call("army_status_text"))

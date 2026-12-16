@@ -80,6 +80,7 @@ pub(crate) fn conquer_field(
         None => true,
     };
     if !hostile_ok {
+        cx.conquer_denied = true;
         log_line(&format!(
             "[{peer}] conquer denied: wid={wid} owned by {:?}, guilds not hostile",
             foreign.as_ref().map(|(a, _)| a.clone())

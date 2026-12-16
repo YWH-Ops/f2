@@ -121,6 +121,135 @@
    ],
    "plist_sha256": "08c8fc2e2699bb11909f3c209aad3f3ba2310813dd08cee1a558e0611c401b01",
    "legacy_atlas": "ui_main_frame_new"
+  },
+  {
+   "logical": "Deco",
+   "source_texture": "Deco.png",
+   "texture_size": [
+    1054,
+    239
+   ],
+   "plist_sha256": "9cfbb7f2a4cb1ab0362e54bed9387c9594c044a618d909c3e2c67fae403615e4",
+   "legacy_atlas": "terrain_deco",
+   "additional_legacy_atlases": [
+    "terrain_hill"
+   ]
+  },
+  {
+   "logical": "BaseTile",
+   "source_texture": "BaseTile.png",
+   "texture_size": [
+    508,
+    1734
+   ],
+   "plist_sha256": "e3296670557568eff5773d90b8fa13b46c943d6869e695a7d61e3b59635d5271",
+   "legacy_atlas": "terrain_base_tile_ids"
+  },
+  {
+   "logical": "OtherCityPart",
+   "source_texture": "OtherCityPart.png",
+   "texture_size": [
+    1310,
+    210
+   ],
+   "plist_sha256": "539879aa94dd71c4ce9b4b7a3cad2a65bc61b8d8091bf7a7f44eedcdbcfc6789",
+   "legacy_atlas": "terrain_city_part"
+  },
+  {
+   "logical": "Residence",
+   "source_texture": "Residence.png",
+   "texture_size": [
+    1002,
+    1112
+   ],
+   "plist_sha256": "b6a77bb7bf35dc73f5b779e487674970224431134366aed07b636aa26470a3ab",
+   "legacy_atlas": "terrain_deco"
+  },
+  {
+   "logical": "ArmyDefend",
+   "source_texture": "ArmyDefend.png",
+   "texture_size": [
+    798,
+    168
+   ],
+   "plist_sha256": "a4812cf04e9fdae018d41fc9150f74c267df3e4b0ed22ac9946af3e986d46444",
+   "legacy_atlas": "terrain_army_defend"
+  },
+  {
+   "logical": "FogTile",
+   "source_texture": "FogTile.png",
+   "texture_size": [
+    256,
+    512
+   ],
+   "plist_sha256": "a6e6f881b1e64dd4f98641966e464d6e6abff4cafdc5e959f60e0eaf8fc71db8",
+   "legacy_atlas": "terrain_fog"
+  },
+  {
+   "logical": "Res",
+   "source_texture": "Res.png",
+   "texture_size": [
+    2026,
+    1764
+   ],
+   "plist_sha256": "63b2a85d29872625e6b5a41b1f3de21b88cd669738a43ef90512376cf7273ea7",
+   "legacy_atlas": "terrain_ground_colors"
+  },
+  {
+   "logical": "WallNotHide",
+   "source_texture": "WallNotHide.png",
+   "texture_size": [
+    1208,
+    204
+   ],
+   "plist_sha256": "06384bb8adc093980ab59da1c8030f6792f584a8552749f548ba362ecbe8ae77",
+   "legacy_atlas": "terrain_city_part",
+   "additional_legacy_atlases": [
+    "terrain_city_part2"
+   ]
+  },
+  {
+   "logical": "CityPart",
+   "source_texture": "CityPart.png",
+   "texture_size": [
+    608,
+    1994
+   ],
+   "plist_sha256": "79cf36b4a4430aac4bf736847bce0e582c8ed3fd9f959d5223b70557664147cf",
+   "legacy_atlas": "terrain_city_part",
+   "additional_legacy_atlases": [
+    "terrain_wall"
+   ]
+  },
+  {
+   "logical": "ArmyPass",
+   "source_texture": "ArmyPass.png",
+   "texture_size": [
+    480,
+    235
+   ],
+   "plist_sha256": "8744a6700799d785b8c46d38f54b47610da51c28c3fca462b49c4c9409525f18",
+   "legacy_atlas": "terrain_army_route"
+  },
+  {
+   "logical": "flag",
+   "source_texture": "flag.png",
+   "texture_size": [
+    47,
+    637
+   ],
+   "plist_sha256": "0fc303d6583f9c19940adcc91d5b34c7964eda315dd78dbd25fab56a23d1987a",
+   "legacy_atlas": "terrain_flags"
+  },
+  {
+   "logical": "armysign",
+   "source_texture": "armysign.png",
+   "texture_size": [
+    1072,
+    1072
+   ],
+   "plist_sha256": "bdd8adf09d848ba027e5e9165ab6280f9e23fbcc3c5082b90a5e16daf46e63e3",
+   "legacy_atlas": "terrain_army_select"
   }
  ],
  "frames": [
@@ -3368,6 +3497,1766 @@
    "atlas": "Main_UI_Frame_New",
    "name": "slider_bg2.png",
    "res_path": "res://assets/original/frames/Main_UI_Frame_New/slider_bg2.png"
+  },
+  {
+   "atlas": "Deco",
+   "name": "hill_1.png",
+   "res_path": "res://assets/original/frames/Deco/hill_1.png"
+  },
+  {
+   "atlas": "Deco",
+   "name": "hill_2.png",
+   "res_path": "res://assets/original/frames/Deco/hill_2.png"
+  },
+  {
+   "atlas": "Deco",
+   "name": "hill_5.png",
+   "res_path": "res://assets/original/frames/Deco/hill_5.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "1.png",
+   "res_path": "res://assets/original/frames/BaseTile/1.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "10.png",
+   "res_path": "res://assets/original/frames/BaseTile/10.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "11.png",
+   "res_path": "res://assets/original/frames/BaseTile/11.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "12.png",
+   "res_path": "res://assets/original/frames/BaseTile/12.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "13.png",
+   "res_path": "res://assets/original/frames/BaseTile/13.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "14.png",
+   "res_path": "res://assets/original/frames/BaseTile/14.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "15.png",
+   "res_path": "res://assets/original/frames/BaseTile/15.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "16.png",
+   "res_path": "res://assets/original/frames/BaseTile/16.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "17.png",
+   "res_path": "res://assets/original/frames/BaseTile/17.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "18.png",
+   "res_path": "res://assets/original/frames/BaseTile/18.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "19.png",
+   "res_path": "res://assets/original/frames/BaseTile/19.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "2.png",
+   "res_path": "res://assets/original/frames/BaseTile/2.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "20.png",
+   "res_path": "res://assets/original/frames/BaseTile/20.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "21.png",
+   "res_path": "res://assets/original/frames/BaseTile/21.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "22.png",
+   "res_path": "res://assets/original/frames/BaseTile/22.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "23.png",
+   "res_path": "res://assets/original/frames/BaseTile/23.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "24.png",
+   "res_path": "res://assets/original/frames/BaseTile/24.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "25.png",
+   "res_path": "res://assets/original/frames/BaseTile/25.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "26.png",
+   "res_path": "res://assets/original/frames/BaseTile/26.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "27.png",
+   "res_path": "res://assets/original/frames/BaseTile/27.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "28.png",
+   "res_path": "res://assets/original/frames/BaseTile/28.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "29.png",
+   "res_path": "res://assets/original/frames/BaseTile/29.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "3.png",
+   "res_path": "res://assets/original/frames/BaseTile/3.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "30.png",
+   "res_path": "res://assets/original/frames/BaseTile/30.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "31.png",
+   "res_path": "res://assets/original/frames/BaseTile/31.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "32.png",
+   "res_path": "res://assets/original/frames/BaseTile/32.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "33.png",
+   "res_path": "res://assets/original/frames/BaseTile/33.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "34.png",
+   "res_path": "res://assets/original/frames/BaseTile/34.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "35.png",
+   "res_path": "res://assets/original/frames/BaseTile/35.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "36.png",
+   "res_path": "res://assets/original/frames/BaseTile/36.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "37.png",
+   "res_path": "res://assets/original/frames/BaseTile/37.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "40.png",
+   "res_path": "res://assets/original/frames/BaseTile/40.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "41.png",
+   "res_path": "res://assets/original/frames/BaseTile/41.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "42.png",
+   "res_path": "res://assets/original/frames/BaseTile/42.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "43.png",
+   "res_path": "res://assets/original/frames/BaseTile/43.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "44.png",
+   "res_path": "res://assets/original/frames/BaseTile/44.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "45.png",
+   "res_path": "res://assets/original/frames/BaseTile/45.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "46.png",
+   "res_path": "res://assets/original/frames/BaseTile/46.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "47.png",
+   "res_path": "res://assets/original/frames/BaseTile/47.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "50.png",
+   "res_path": "res://assets/original/frames/BaseTile/50.png"
+  },
+  {
+   "atlas": "BaseTile",
+   "name": "51.png",
+   "res_path": "res://assets/original/frames/BaseTile/51.png"
+  },
+  {
+   "atlas": "OtherCityPart",
+   "name": "part_119.png",
+   "res_path": "res://assets/original/frames/OtherCityPart/part_119.png"
+  },
+  {
+   "atlas": "OtherCityPart",
+   "name": "part_120.png",
+   "res_path": "res://assets/original/frames/OtherCityPart/part_120.png"
+  },
+  {
+   "atlas": "OtherCityPart",
+   "name": "part_121.png",
+   "res_path": "res://assets/original/frames/OtherCityPart/part_121.png"
+  },
+  {
+   "atlas": "OtherCityPart",
+   "name": "part_130.png",
+   "res_path": "res://assets/original/frames/OtherCityPart/part_130.png"
+  },
+  {
+   "atlas": "OtherCityPart",
+   "name": "part_56.png",
+   "res_path": "res://assets/original/frames/OtherCityPart/part_56.png"
+  },
+  {
+   "atlas": "OtherCityPart",
+   "name": "part_57.png",
+   "res_path": "res://assets/original/frames/OtherCityPart/part_57.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "farming_around.png",
+   "res_path": "res://assets/original/frames/Residence/farming_around.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "farming_center.png",
+   "res_path": "res://assets/original/frames/Residence/farming_center.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "mountain1.png",
+   "res_path": "res://assets/original/frames/Residence/mountain1.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "mountain2.png",
+   "res_path": "res://assets/original/frames/Residence/mountain2.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "mountain3.png",
+   "res_path": "res://assets/original/frames/Residence/mountain3.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "mountain4.png",
+   "res_path": "res://assets/original/frames/Residence/mountain4.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "mountain5.png",
+   "res_path": "res://assets/original/frames/Residence/mountain5.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "part_122.png",
+   "res_path": "res://assets/original/frames/Residence/part_122.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "part_123.png",
+   "res_path": "res://assets/original/frames/Residence/part_123.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "part_124.png",
+   "res_path": "res://assets/original/frames/Residence/part_124.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "part_75.png",
+   "res_path": "res://assets/original/frames/Residence/part_75.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "part_76.png",
+   "res_path": "res://assets/original/frames/Residence/part_76.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "part_77.png",
+   "res_path": "res://assets/original/frames/Residence/part_77.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "part_94.png",
+   "res_path": "res://assets/original/frames/Residence/part_94.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "part_95.png",
+   "res_path": "res://assets/original/frames/Residence/part_95.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "part_96.png",
+   "res_path": "res://assets/original/frames/Residence/part_96.png"
+  },
+  {
+   "atlas": "Residence",
+   "name": "training_center.png",
+   "res_path": "res://assets/original/frames/Residence/training_center.png"
+  },
+  {
+   "atlas": "ArmyDefend",
+   "name": "defend_big.png",
+   "res_path": "res://assets/original/frames/ArmyDefend/defend_big.png"
+  },
+  {
+   "atlas": "ArmyDefend",
+   "name": "defend_blue.png",
+   "res_path": "res://assets/original/frames/ArmyDefend/defend_blue.png"
+  },
+  {
+   "atlas": "ArmyDefend",
+   "name": "defend_green.png",
+   "res_path": "res://assets/original/frames/ArmyDefend/defend_green.png"
+  },
+  {
+   "atlas": "ArmyDefend",
+   "name": "defend_mid.png",
+   "res_path": "res://assets/original/frames/ArmyDefend/defend_mid.png"
+  },
+  {
+   "atlas": "ArmyDefend",
+   "name": "defend_red.png",
+   "res_path": "res://assets/original/frames/ArmyDefend/defend_red.png"
+  },
+  {
+   "atlas": "ArmyDefend",
+   "name": "defend_small.png",
+   "res_path": "res://assets/original/frames/ArmyDefend/defend_small.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_angle_down.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_angle_down.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_angle_left.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_angle_left.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_angle_right.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_angle_right.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_angle_up.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_angle_up.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_center.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_center.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_inangle_down.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_inangle_down.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_inangle_left.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_inangle_left.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_inangle_right.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_inangle_right.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_inangle_up.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_inangle_up.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_line_down.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_line_down.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_line_left.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_line_left.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_line_right.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_line_right.png"
+  },
+  {
+   "atlas": "FogTile",
+   "name": "fog_line_up.png",
+   "res_path": "res://assets/original/frames/FogTile/fog_line_up.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "blue_1.png",
+   "res_path": "res://assets/original/frames/Res/blue_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "blue_2.png",
+   "res_path": "res://assets/original/frames/Res/blue_2.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "build_ground_1.png",
+   "res_path": "res://assets/original/frames/Res/build_ground_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "build_ground_2.png",
+   "res_path": "res://assets/original/frames/Res/build_ground_2.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "build_ground_3.png",
+   "res_path": "res://assets/original/frames/Res/build_ground_3.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "build_ground_4.png",
+   "res_path": "res://assets/original/frames/Res/build_ground_4.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "build_ground_5.png",
+   "res_path": "res://assets/original/frames/Res/build_ground_5.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "build_ground_6.png",
+   "res_path": "res://assets/original/frames/Res/build_ground_6.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "build_ground_7.png",
+   "res_path": "res://assets/original/frames/Res/build_ground_7.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "build_ground_8.png",
+   "res_path": "res://assets/original/frames/Res/build_ground_8.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "build_ground_9.png",
+   "res_path": "res://assets/original/frames/Res/build_ground_9.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "dark_red_1.png",
+   "res_path": "res://assets/original/frames/Res/dark_red_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "dark_red_2.png",
+   "res_path": "res://assets/original/frames/Res/dark_red_2.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "dark_red_2_gray.png",
+   "res_path": "res://assets/original/frames/Res/dark_red_2_gray.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "expansion_of_tips_1.png",
+   "res_path": "res://assets/original/frames/Res/expansion_of_tips_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "expansion_of_tips_2.png",
+   "res_path": "res://assets/original/frames/Res/expansion_of_tips_2.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "expansion_of_tips_3.png",
+   "res_path": "res://assets/original/frames/Res/expansion_of_tips_3.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "green_1.png",
+   "res_path": "res://assets/original/frames/Res/green_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "green_2.png",
+   "res_path": "res://assets/original/frames/Res/green_2.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "green_2_gray_1.png",
+   "res_path": "res://assets/original/frames/Res/green_2_gray_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "orange_1.png",
+   "res_path": "res://assets/original/frames/Res/orange_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "orange_2.png",
+   "res_path": "res://assets/original/frames/Res/orange_2.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "orange_2_gray.png",
+   "res_path": "res://assets/original/frames/Res/orange_2_gray.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "purple_1.png",
+   "res_path": "res://assets/original/frames/Res/purple_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "purple_2.png",
+   "res_path": "res://assets/original/frames/Res/purple_2.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "red_1.png",
+   "res_path": "res://assets/original/frames/Res/red_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "red_2.png",
+   "res_path": "res://assets/original/frames/Res/red_2.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_22.png",
+   "res_path": "res://assets/original/frames/Res/res_22.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_23.png",
+   "res_path": "res://assets/original/frames/Res/res_23.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_24.png",
+   "res_path": "res://assets/original/frames/Res/res_24.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_25.png",
+   "res_path": "res://assets/original/frames/Res/res_25.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_31.png",
+   "res_path": "res://assets/original/frames/Res/res_31.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_32.png",
+   "res_path": "res://assets/original/frames/Res/res_32.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_33.png",
+   "res_path": "res://assets/original/frames/Res/res_33.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_34.png",
+   "res_path": "res://assets/original/frames/Res/res_34.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_41.png",
+   "res_path": "res://assets/original/frames/Res/res_41.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_42.png",
+   "res_path": "res://assets/original/frames/Res/res_42.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_43.png",
+   "res_path": "res://assets/original/frames/Res/res_43.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_44.png",
+   "res_path": "res://assets/original/frames/Res/res_44.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_51.png",
+   "res_path": "res://assets/original/frames/Res/res_51.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_52.png",
+   "res_path": "res://assets/original/frames/Res/res_52.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_53.png",
+   "res_path": "res://assets/original/frames/Res/res_53.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_54.png",
+   "res_path": "res://assets/original/frames/Res/res_54.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_61.png",
+   "res_path": "res://assets/original/frames/Res/res_61.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_62.png",
+   "res_path": "res://assets/original/frames/Res/res_62.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_63.png",
+   "res_path": "res://assets/original/frames/Res/res_63.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_64.png",
+   "res_path": "res://assets/original/frames/Res/res_64.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_71.png",
+   "res_path": "res://assets/original/frames/Res/res_71.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_72.png",
+   "res_path": "res://assets/original/frames/Res/res_72.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_73.png",
+   "res_path": "res://assets/original/frames/Res/res_73.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_74.png",
+   "res_path": "res://assets/original/frames/Res/res_74.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_81.png",
+   "res_path": "res://assets/original/frames/Res/res_81.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_82.png",
+   "res_path": "res://assets/original/frames/Res/res_82.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_83.png",
+   "res_path": "res://assets/original/frames/Res/res_83.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_84.png",
+   "res_path": "res://assets/original/frames/Res/res_84.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_91.png",
+   "res_path": "res://assets/original/frames/Res/res_91.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_92.png",
+   "res_path": "res://assets/original/frames/Res/res_92.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_93.png",
+   "res_path": "res://assets/original/frames/Res/res_93.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "res_94.png",
+   "res_path": "res://assets/original/frames/Res/res_94.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "yellow_1.png",
+   "res_path": "res://assets/original/frames/Res/yellow_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "yellow_2.png",
+   "res_path": "res://assets/original/frames/Res/yellow_2.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "zise_1.png",
+   "res_path": "res://assets/original/frames/Res/zise_1.png"
+  },
+  {
+   "atlas": "Res",
+   "name": "zise_2.png",
+   "res_path": "res://assets/original/frames/Res/zise_2.png"
+  },
+  {
+   "atlas": "WallNotHide",
+   "name": "part_104.png",
+   "res_path": "res://assets/original/frames/WallNotHide/part_104.png"
+  },
+  {
+   "atlas": "WallNotHide",
+   "name": "part_105.png",
+   "res_path": "res://assets/original/frames/WallNotHide/part_105.png"
+  },
+  {
+   "atlas": "WallNotHide",
+   "name": "part_106.png",
+   "res_path": "res://assets/original/frames/WallNotHide/part_106.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "down.png",
+   "res_path": "res://assets/original/frames/CityPart/down.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "down4.png",
+   "res_path": "res://assets/original/frames/CityPart/down4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "downangle.png",
+   "res_path": "res://assets/original/frames/CityPart/downangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "downangle4.png",
+   "res_path": "res://assets/original/frames/CityPart/downangle4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "downcornerangle.png",
+   "res_path": "res://assets/original/frames/CityPart/downcornerangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "downcornerangle2.png",
+   "res_path": "res://assets/original/frames/CityPart/downcornerangle2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "downcornerangle4.png",
+   "res_path": "res://assets/original/frames/CityPart/downcornerangle4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "downdoor.png",
+   "res_path": "res://assets/original/frames/CityPart/downdoor.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "downdoor2.png",
+   "res_path": "res://assets/original/frames/CityPart/downdoor2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "downdoor4.png",
+   "res_path": "res://assets/original/frames/CityPart/downdoor4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_blue_1.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_blue_1.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_blue_2.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_blue_2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_blue_3.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_blue_3.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_blue_4.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_blue_4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_blue_5.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_blue_5.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_green_1.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_green_1.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_green_2.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_green_2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_green_3.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_green_3.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_green_4.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_green_4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_green_5.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_green_5.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_purple_1.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_purple_1.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_purple_2.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_purple_2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_purple_3.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_purple_3.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_purple_4.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_purple_4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_purple_5.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_purple_5.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_red_1.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_red_1.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_red_2.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_red_2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_red_3.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_red_3.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_red_4.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_red_4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_red_5.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_red_5.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_yellow_1.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_yellow_1.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_yellow_2.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_yellow_2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_yellow_3.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_yellow_3.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_yellow_4.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_yellow_4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "flag_yellow_5.png",
+   "res_path": "res://assets/original/frames/CityPart/flag_yellow_5.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "home_defend.png",
+   "res_path": "res://assets/original/frames/CityPart/home_defend.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "left.png",
+   "res_path": "res://assets/original/frames/CityPart/left.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "left4.png",
+   "res_path": "res://assets/original/frames/CityPart/left4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "leftangle.png",
+   "res_path": "res://assets/original/frames/CityPart/leftangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "leftangle4.png",
+   "res_path": "res://assets/original/frames/CityPart/leftangle4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "leftcornerangle.png",
+   "res_path": "res://assets/original/frames/CityPart/leftcornerangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "leftcornerangle2.png",
+   "res_path": "res://assets/original/frames/CityPart/leftcornerangle2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "leftcornerangle4.png",
+   "res_path": "res://assets/original/frames/CityPart/leftcornerangle4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "leftdoor.png",
+   "res_path": "res://assets/original/frames/CityPart/leftdoor.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "leftdoor2.png",
+   "res_path": "res://assets/original/frames/CityPart/leftdoor2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "leftdoor4.png",
+   "res_path": "res://assets/original/frames/CityPart/leftdoor4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_down.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_down.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_downangle.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_downangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_downcornerangle.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_downcornerangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_downdoor.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_downdoor.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_left.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_left.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_leftangle.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_leftangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_leftcornerangle.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_leftcornerangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_leftdoor.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_leftdoor.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_right.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_right.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_rightangle.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_rightangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_rightcornerangle.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_rightcornerangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_rightdoor.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_rightdoor.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_up.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_up.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_upangle.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_upangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_upcornerangle.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_upcornerangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "npc_updoor.png",
+   "res_path": "res://assets/original/frames/CityPart/npc_updoor.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_1.png",
+   "res_path": "res://assets/original/frames/CityPart/part_1.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_100.png",
+   "res_path": "res://assets/original/frames/CityPart/part_100.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_101.png",
+   "res_path": "res://assets/original/frames/CityPart/part_101.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_109.png",
+   "res_path": "res://assets/original/frames/CityPart/part_109.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_11.png",
+   "res_path": "res://assets/original/frames/CityPart/part_11.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_110.png",
+   "res_path": "res://assets/original/frames/CityPart/part_110.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_111.png",
+   "res_path": "res://assets/original/frames/CityPart/part_111.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_114.png",
+   "res_path": "res://assets/original/frames/CityPart/part_114.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_115.png",
+   "res_path": "res://assets/original/frames/CityPart/part_115.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_116.png",
+   "res_path": "res://assets/original/frames/CityPart/part_116.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_118.png",
+   "res_path": "res://assets/original/frames/CityPart/part_118.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_12.png",
+   "res_path": "res://assets/original/frames/CityPart/part_12.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_260.png",
+   "res_path": "res://assets/original/frames/CityPart/part_260.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_270.png",
+   "res_path": "res://assets/original/frames/CityPart/part_270.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_280.png",
+   "res_path": "res://assets/original/frames/CityPart/part_280.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_33.png",
+   "res_path": "res://assets/original/frames/CityPart/part_33.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_34.png",
+   "res_path": "res://assets/original/frames/CityPart/part_34.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_35.png",
+   "res_path": "res://assets/original/frames/CityPart/part_35.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_36.png",
+   "res_path": "res://assets/original/frames/CityPart/part_36.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_37.png",
+   "res_path": "res://assets/original/frames/CityPart/part_37.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_38.png",
+   "res_path": "res://assets/original/frames/CityPart/part_38.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_39.png",
+   "res_path": "res://assets/original/frames/CityPart/part_39.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_40.png",
+   "res_path": "res://assets/original/frames/CityPart/part_40.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_41.png",
+   "res_path": "res://assets/original/frames/CityPart/part_41.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_42.png",
+   "res_path": "res://assets/original/frames/CityPart/part_42.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_43.png",
+   "res_path": "res://assets/original/frames/CityPart/part_43.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_44.png",
+   "res_path": "res://assets/original/frames/CityPart/part_44.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_45.png",
+   "res_path": "res://assets/original/frames/CityPart/part_45.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_48.png",
+   "res_path": "res://assets/original/frames/CityPart/part_48.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_49.png",
+   "res_path": "res://assets/original/frames/CityPart/part_49.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_50.png",
+   "res_path": "res://assets/original/frames/CityPart/part_50.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_51.png",
+   "res_path": "res://assets/original/frames/CityPart/part_51.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_52.png",
+   "res_path": "res://assets/original/frames/CityPart/part_52.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_53.png",
+   "res_path": "res://assets/original/frames/CityPart/part_53.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_54.png",
+   "res_path": "res://assets/original/frames/CityPart/part_54.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_55.png",
+   "res_path": "res://assets/original/frames/CityPart/part_55.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_59.png",
+   "res_path": "res://assets/original/frames/CityPart/part_59.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_60.png",
+   "res_path": "res://assets/original/frames/CityPart/part_60.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_61.png",
+   "res_path": "res://assets/original/frames/CityPart/part_61.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_64.png",
+   "res_path": "res://assets/original/frames/CityPart/part_64.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_65.png",
+   "res_path": "res://assets/original/frames/CityPart/part_65.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_66.png",
+   "res_path": "res://assets/original/frames/CityPart/part_66.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_67.png",
+   "res_path": "res://assets/original/frames/CityPart/part_67.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_68.png",
+   "res_path": "res://assets/original/frames/CityPart/part_68.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_69.png",
+   "res_path": "res://assets/original/frames/CityPart/part_69.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_70.png",
+   "res_path": "res://assets/original/frames/CityPart/part_70.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_71.png",
+   "res_path": "res://assets/original/frames/CityPart/part_71.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_78.png",
+   "res_path": "res://assets/original/frames/CityPart/part_78.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_79.png",
+   "res_path": "res://assets/original/frames/CityPart/part_79.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_80.png",
+   "res_path": "res://assets/original/frames/CityPart/part_80.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_81.png",
+   "res_path": "res://assets/original/frames/CityPart/part_81.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_84.png",
+   "res_path": "res://assets/original/frames/CityPart/part_84.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_85.png",
+   "res_path": "res://assets/original/frames/CityPart/part_85.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_86.png",
+   "res_path": "res://assets/original/frames/CityPart/part_86.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_87.png",
+   "res_path": "res://assets/original/frames/CityPart/part_87.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_88.png",
+   "res_path": "res://assets/original/frames/CityPart/part_88.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_89.png",
+   "res_path": "res://assets/original/frames/CityPart/part_89.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_90.png",
+   "res_path": "res://assets/original/frames/CityPart/part_90.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_91.png",
+   "res_path": "res://assets/original/frames/CityPart/part_91.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "part_99.png",
+   "res_path": "res://assets/original/frames/CityPart/part_99.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "right.png",
+   "res_path": "res://assets/original/frames/CityPart/right.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "right4.png",
+   "res_path": "res://assets/original/frames/CityPart/right4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "rightangle.png",
+   "res_path": "res://assets/original/frames/CityPart/rightangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "rightangle4.png",
+   "res_path": "res://assets/original/frames/CityPart/rightangle4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "rightcornerangle.png",
+   "res_path": "res://assets/original/frames/CityPart/rightcornerangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "rightcornerangle2.png",
+   "res_path": "res://assets/original/frames/CityPart/rightcornerangle2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "rightcornerangle4.png",
+   "res_path": "res://assets/original/frames/CityPart/rightcornerangle4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "rightdoor.png",
+   "res_path": "res://assets/original/frames/CityPart/rightdoor.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "rightdoor2.png",
+   "res_path": "res://assets/original/frames/CityPart/rightdoor2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "rightdoor4.png",
+   "res_path": "res://assets/original/frames/CityPart/rightdoor4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "up.png",
+   "res_path": "res://assets/original/frames/CityPart/up.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "up4.png",
+   "res_path": "res://assets/original/frames/CityPart/up4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "upangle.png",
+   "res_path": "res://assets/original/frames/CityPart/upangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "upangle4.png",
+   "res_path": "res://assets/original/frames/CityPart/upangle4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "upcornerangle.png",
+   "res_path": "res://assets/original/frames/CityPart/upcornerangle.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "upcornerangle2.png",
+   "res_path": "res://assets/original/frames/CityPart/upcornerangle2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "upcornerangle4.png",
+   "res_path": "res://assets/original/frames/CityPart/upcornerangle4.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "updoor.png",
+   "res_path": "res://assets/original/frames/CityPart/updoor.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "updoor2.png",
+   "res_path": "res://assets/original/frames/CityPart/updoor2.png"
+  },
+  {
+   "atlas": "CityPart",
+   "name": "updoor4.png",
+   "res_path": "res://assets/original/frames/CityPart/updoor4.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "March_route_Icon_1.png",
+   "res_path": "res://assets/original/frames/ArmyPass/March_route_Icon_1.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "March_route_Icon_11.png",
+   "res_path": "res://assets/original/frames/ArmyPass/March_route_Icon_11.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "March_route_Icon_2.png",
+   "res_path": "res://assets/original/frames/ArmyPass/March_route_Icon_2.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "March_route_Icon_3.png",
+   "res_path": "res://assets/original/frames/ArmyPass/March_route_Icon_3.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "March_route_Icon_33.png",
+   "res_path": "res://assets/original/frames/ArmyPass/March_route_Icon_33.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "March_route_Icon_4.png",
+   "res_path": "res://assets/original/frames/ArmyPass/March_route_Icon_4.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "March_route_Icon_5.png",
+   "res_path": "res://assets/original/frames/ArmyPass/March_route_Icon_5.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "Pass_by_route_Icon.png",
+   "res_path": "res://assets/original/frames/ArmyPass/Pass_by_route_Icon.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "Pass_by_route_Icon_1.png",
+   "res_path": "res://assets/original/frames/ArmyPass/Pass_by_route_Icon_1.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "Pass_by_route_Icon_2.png",
+   "res_path": "res://assets/original/frames/ArmyPass/Pass_by_route_Icon_2.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "Pass_by_route_Icon_3.png",
+   "res_path": "res://assets/original/frames/ArmyPass/Pass_by_route_Icon_3.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "Pass_by_route_Icon_33.png",
+   "res_path": "res://assets/original/frames/ArmyPass/Pass_by_route_Icon_33.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "Pass_by_route_Icon_4.png",
+   "res_path": "res://assets/original/frames/ArmyPass/Pass_by_route_Icon_4.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "Pass_by_route_Icon_5.png",
+   "res_path": "res://assets/original/frames/ArmyPass/Pass_by_route_Icon_5.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "armyground_black.png",
+   "res_path": "res://assets/original/frames/ArmyPass/armyground_black.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "armyground_edge.png",
+   "res_path": "res://assets/original/frames/ArmyPass/armyground_edge.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "armyground_left.png",
+   "res_path": "res://assets/original/frames/ArmyPass/armyground_left.png"
+  },
+  {
+   "atlas": "ArmyPass",
+   "name": "armyground_up.png",
+   "res_path": "res://assets/original/frames/ArmyPass/armyground_up.png"
+  },
+  {
+   "atlas": "flag",
+   "name": "flag_1.png",
+   "res_path": "res://assets/original/frames/flag/flag_1.png"
+  },
+  {
+   "atlas": "flag",
+   "name": "flag_2.png",
+   "res_path": "res://assets/original/frames/flag/flag_2.png"
+  },
+  {
+   "atlas": "flag",
+   "name": "flag_3.png",
+   "res_path": "res://assets/original/frames/flag/flag_3.png"
+  },
+  {
+   "atlas": "flag",
+   "name": "flag_4.png",
+   "res_path": "res://assets/original/frames/flag/flag_4.png"
+  },
+  {
+   "atlas": "flag",
+   "name": "flag_5.png",
+   "res_path": "res://assets/original/frames/flag/flag_5.png"
+  },
+  {
+   "atlas": "flag",
+   "name": "flag_6.png",
+   "res_path": "res://assets/original/frames/flag/flag_6.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "army_sel_blue.png",
+   "res_path": "res://assets/original/frames/armysign/army_sel_blue.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "army_sel_green.png",
+   "res_path": "res://assets/original/frames/armysign/army_sel_green.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "army_sel_purple.png",
+   "res_path": "res://assets/original/frames/armysign/army_sel_purple.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "army_sel_red.png",
+   "res_path": "res://assets/original/frames/armysign/army_sel_red.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "down_1.png",
+   "res_path": "res://assets/original/frames/armysign/down_1.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "down_2.png",
+   "res_path": "res://assets/original/frames/armysign/down_2.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "down_3.png",
+   "res_path": "res://assets/original/frames/armysign/down_3.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "down_4.png",
+   "res_path": "res://assets/original/frames/armysign/down_4.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "down_5.png",
+   "res_path": "res://assets/original/frames/armysign/down_5.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "down_6.png",
+   "res_path": "res://assets/original/frames/armysign/down_6.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "left_1.png",
+   "res_path": "res://assets/original/frames/armysign/left_1.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "left_2.png",
+   "res_path": "res://assets/original/frames/armysign/left_2.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "left_3.png",
+   "res_path": "res://assets/original/frames/armysign/left_3.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "left_4.png",
+   "res_path": "res://assets/original/frames/armysign/left_4.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "left_5.png",
+   "res_path": "res://assets/original/frames/armysign/left_5.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "left_6.png",
+   "res_path": "res://assets/original/frames/armysign/left_6.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftdown_1.png",
+   "res_path": "res://assets/original/frames/armysign/leftdown_1.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftdown_2.png",
+   "res_path": "res://assets/original/frames/armysign/leftdown_2.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftdown_3.png",
+   "res_path": "res://assets/original/frames/armysign/leftdown_3.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftdown_4.png",
+   "res_path": "res://assets/original/frames/armysign/leftdown_4.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftdown_5.png",
+   "res_path": "res://assets/original/frames/armysign/leftdown_5.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftdown_6.png",
+   "res_path": "res://assets/original/frames/armysign/leftdown_6.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftup_1.png",
+   "res_path": "res://assets/original/frames/armysign/leftup_1.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftup_2.png",
+   "res_path": "res://assets/original/frames/armysign/leftup_2.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftup_3.png",
+   "res_path": "res://assets/original/frames/armysign/leftup_3.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftup_4.png",
+   "res_path": "res://assets/original/frames/armysign/leftup_4.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftup_5.png",
+   "res_path": "res://assets/original/frames/armysign/leftup_5.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "leftup_6.png",
+   "res_path": "res://assets/original/frames/armysign/leftup_6.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "up_1.png",
+   "res_path": "res://assets/original/frames/armysign/up_1.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "up_2.png",
+   "res_path": "res://assets/original/frames/armysign/up_2.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "up_3.png",
+   "res_path": "res://assets/original/frames/armysign/up_3.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "up_4.png",
+   "res_path": "res://assets/original/frames/armysign/up_4.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "up_5.png",
+   "res_path": "res://assets/original/frames/armysign/up_5.png"
+  },
+  {
+   "atlas": "armysign",
+   "name": "up_6.png",
+   "res_path": "res://assets/original/frames/armysign/up_6.png"
   }
  ],
  "loose": [
@@ -3391,5 +5280,54 @@
    "logical": "Texture/K_004.png",
    "res_path": "res://assets/original/loose/k_004.png"
   }
- ]
+ ],
+ "legacy_map_atlases": {
+  "BaseTile": [
+   "terrain_base_tile_ids"
+  ],
+  "Res": [
+   "terrain_ground_colors"
+  ],
+  "CityPart": [
+   "terrain_city_part",
+   "terrain_wall"
+  ],
+  "OtherCityPart": [
+   "terrain_city_part"
+  ],
+  "WallNotHide": [
+   "terrain_city_part",
+   "terrain_city_part2"
+  ],
+  "Residence": [
+   "terrain_deco"
+  ],
+  "ArmyPass": [
+   "terrain_army_route"
+  ],
+  "ArmyDefend": [
+   "terrain_army_defend"
+  ],
+  "armysign": [
+   "terrain_army_select"
+  ],
+  "FogTile": [
+   "terrain_fog"
+  ],
+  "flag": [
+   "terrain_flags"
+  ],
+  "Deco": [
+   "terrain_deco",
+   "terrain_hill"
+  ]
+ },
+ "legacy_frame_aliases": {
+  "ArmyPass": {
+   "March_route_Icon_1.png": [
+    "March_route_icon_1.png"
+   ]
+  }
+ },
+ "legacy_conflicts": []
 }

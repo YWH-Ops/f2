@@ -3,6 +3,7 @@
 """从 v52 APK 或已解密缓存导入 UI 图集，并生成 Godot manifest 与旧路径 alias。
 
 用法：
+  python3 tools/import_v52_assets.py --cache /tmp/f2_apk_analysis/decrypted
   python3 tools/import_v52_assets.py --cache /tmp/f2_apk_analysis/decrypted --core-only
   python3 tools/import_v52_assets.py --apk ../apk/stardust_v52_signed.apk
   python3 tools/import_v52_assets.py --cache ... --all-atlases --no-frames
@@ -44,6 +45,36 @@ CORE = {
     "Main_UI_Backgrounds": "ui_main_backgrounds",
     "Main_UI_Decorates": "ui_main_decorates",
     "MainTop_Effect": "ui_main_top_effect",
+}
+
+# 旧地图场景按 terrain_* 目录读帧。值是元组，因为多个 Texture 会合并到同一目录。
+# 合并时先到先得；重名帧绝不覆盖，冲突会写入 manifest 并打印。
+MAP_LEGACY = {
+    "BaseTile": ("terrain_base_tile_ids",),
+    "Res": ("terrain_ground_colors",),
+    # CityPart 在旧导出工程中主要是城墙，OtherCityPart 才是 part_119..130 等城区。
+    # 第一个是 legacy_atlas 主目录，其余是为旧场景/锚点表保留的附加目录。
+    "CityPart": ("terrain_city_part", "terrain_wall"),
+    "OtherCityPart": ("terrain_city_part",),
+    "WallNotHide": ("terrain_city_part", "terrain_city_part2"),
+    "Residence": ("terrain_deco",),
+    "ArmyPass": ("terrain_army_route",),
+    "ArmyDefend": ("terrain_army_defend",),
+    "armysign": ("terrain_army_select",),
+    "FogTile": ("terrain_fog",),
+    "flag": ("terrain_flags",),
+    # Deco 是可选的山丘图集；terrain_hill 是旧场景实际使用的目录。
+    "Deco": ("terrain_deco", "terrain_hill"),
+}
+MAP_ATLASES = tuple(MAP_LEGACY)
+DEFAULT_ATLASES = CORE | MAP_LEGACY
+REQUIRED_MAP_ATLASES = tuple(name for name in MAP_ATLASES if name != "Deco")
+
+# 旧场景中的历史拼写与 APK 帧名不同。这里只增加旧路径别名，不改 manifest 原帧名。
+LEGACY_FRAME_ALIASES = {
+    "ArmyPass": {
+        "March_route_Icon_1.png": ("March_route_icon_1.png",),
+    },
 }
 
 # 仅登记已经按原图视觉/尺寸确认的散图。未确认项不按尺寸瞎配。
@@ -180,8 +211,20 @@ def import_atlas(plist_path: Path, texture: Path, logical: str, cut_frames: bool
                 source_w, source_h = crop.size
             if sw <= 0 or sh <= 0:
                 sx, sy, sw, sh = 0, 0, crop.width, crop.height
+            # format 2 的 sourceColorRect 是去透明边距后的未旋转矩形；
+            # 旋转还原后必须与 crop 一致，且四周透明边距必须落在 sourceSize 内。
+            if crop.size != (sw, sh):
+                raise ValueError(
+                    f"{texture_name}/{name}: 裁剪尺寸 {crop.size} 与 sourceColorRect "
+                    f"{(sx, sy, sw, sh)} 不一致"
+                )
+            if sx < 0 or sy < 0 or sx + sw > source_w or sy + sh > source_h:
+                raise ValueError(
+                    f"{texture_name}/{name}: sourceColorRect {(sx, sy, sw, sh)} "
+                    f"超出 sourceSize {(source_w, source_h)}"
+                )
             full = Image.new("RGBA", (source_w, source_h), (0, 0, 0, 0))
-            full.alpha_composite(crop, (max(0, sx), max(0, sy)))
+            full.alpha_composite(crop, (sx, sy))
             frame_name = Path(name).stem + ".png"
             rel = frame_dir / frame_name
             full.save(rel, optimize=False)
@@ -199,6 +242,65 @@ def import_atlas(plist_path: Path, texture: Path, logical: str, cut_frames: bool
     return atlas, frames, frame_count
 
 
+def publish_legacy(
+    logical: str,
+    frame_rows: list[dict],
+    aliases: tuple[str, ...],
+    no_frames: bool,
+    legacy_sources: dict[tuple[str, str], str],
+) -> tuple[dict[str, str], list[dict]]:
+    """把已还原的帧复制到旧目录；同名帧归属冲突时保留先导入者。"""
+    published: dict[str, str] = {}
+    conflicts: list[dict] = []
+    if no_frames:
+        return published, conflicts
+    for alias in aliases:
+        if alias != logical:
+            (LEGACY / alias).mkdir(parents=True, exist_ok=True)
+        for row in frame_rows:
+            frame_name = Path(str(row["name"])).stem + ".png"
+            src = ORIGINAL / "frames" / logical / frame_name
+            output_names = (frame_name,) + LEGACY_FRAME_ALIASES.get(logical, {}).get(frame_name, ())
+            for output_name in output_names:
+                dst = LEGACY / alias / output_name
+                key = (alias, output_name)
+                previous = legacy_sources.get(key)
+                same_file = (
+                    dst.exists()
+                    and src.stat().st_size == dst.stat().st_size
+                    and hashlib.sha256(src.read_bytes()).digest()
+                    == hashlib.sha256(dst.read_bytes()).digest()
+                )
+                if previous is not None and previous != logical:
+                    kept = previous
+                elif previous is None and dst.exists() and not same_file:
+                    # 也保护此前由其他版本/图集留下、本轮尚未登记来源的旧文件。
+                    kept = "existing"
+                else:
+                    kept = ""
+                if kept:
+                    conflict = {
+                        "atlas": logical,
+                        "name": str(row["name"]),
+                        "legacy_atlas": alias,
+                        "frame": output_name,
+                        "kept_atlas": kept,
+                        "res_path": "res://" + dst.relative_to(ROOT).as_posix(),
+                    }
+                    conflicts.append(conflict)
+                    print(
+                        f"警告：旧路径冲突 {alias}/{output_name}：保留 {kept}，"
+                        f"不覆盖 {logical}",
+                        file=sys.stderr,
+                    )
+                    continue
+                if src != dst:
+                    shutil.copy2(src, dst)
+                legacy_sources[key] = logical
+                published[f"{alias}/{output_name}"] = logical
+    return published, conflicts
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apk", type=Path)
@@ -210,10 +312,18 @@ def main() -> int:
     cache = prepare_cache(args.apk, args.cache)
     png_index = list((cache / "png").rglob("*.png"))
     plists = sorted((cache / "plist").rglob("*.plist"))
-    selected = CORE if not args.all_atlases else None
+    selected = set(CORE) if args.core_only else (None if args.all_atlases else set(DEFAULT_ATLASES))
+    required = (
+        set(CORE)
+        if args.core_only
+        else set(CORE) | set(REQUIRED_MAP_ATLASES)
+    )
     atlases: list[dict] = []
     frames: list[dict] = []
     loose: list[dict] = []
+    seen: set[str] = set()
+    legacy_sources: dict[tuple[str, str], str] = {}
+    legacy_conflicts: list[dict] = []
     for plist in plists:
         try:
             with plist.open("rb") as f:
@@ -229,6 +339,9 @@ def main() -> int:
             continue
         expected = size_of(data.get("metadata", {}).get("size", ""))
         if expected == (0, 0):
+            if selected is not None and logical in selected:
+                print(f"错误：{logical} 缺少 metadata.size", file=sys.stderr)
+                return 2
             continue
         try:
             texture = find_texture(cache, texture_name, expected, png_index)
@@ -238,23 +351,25 @@ def main() -> int:
             if selected is not None:
                 return 2
             continue
-        if logical in CORE:
-            atlas["legacy_atlas"] = CORE[logical]
-            # 同时输出到旧场景使用的 atlas 目录名（文件已按 logical 写入，下面复制目录）。
-            legacy_logical = CORE[logical]
-            if legacy_logical != logical:
-                legacy_src = LEGACY / logical
-                legacy_dst = LEGACY / legacy_logical
-                if legacy_src.exists() and not args.no_frames:
-                    legacy_dst.mkdir(parents=True, exist_ok=True)
-                    for p in legacy_src.glob("*.png"):
-                        shutil.copy2(p, legacy_dst / p.name)
-                    for fr in frame_rows:
-                        # manifest 的 atlas 仍是逻辑名；旧路径不需要进入 manifest。
-                        pass
+        aliases = (CORE[logical],) if logical in CORE else MAP_LEGACY.get(logical, ())
+        if aliases:
+            atlas["legacy_atlas"] = aliases[0]
+            if len(aliases) > 1:
+                atlas["additional_legacy_atlases"] = list(aliases[1:])
+            _, conflicts = publish_legacy(
+                logical, frame_rows, aliases, args.no_frames, legacy_sources
+            )
+            legacy_conflicts.extend(conflicts)
         atlases.append(atlas)
         frames.extend(frame_rows)
+        seen.add(logical)
         print(f"图集 {logical}: {count} 帧")
+
+    if selected is not None:
+        missing = sorted(required - seen)
+        if missing:
+            print(f"错误：以下必选图集未成功导入：{', '.join(missing)}", file=sys.stderr)
+            return 2
 
     for logical_path, (filename, alias) in LOOSE.items():
         matches = list((cache / "png").rglob(filename))
@@ -271,9 +386,19 @@ def main() -> int:
             copy_if_needed(src, dst)
 
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    manifest = {"version": 52, "design_width": 640, "atlases": atlases, "frames": frames, "loose": loose}
+    manifest = {
+        "version": 52,
+        "design_width": 640,
+        "atlases": atlases,
+        "frames": frames,
+        "loose": loose,
+        "legacy_map_atlases": {name: list(aliases) for name, aliases in MAP_LEGACY.items()},
+        "legacy_frame_aliases": LEGACY_FRAME_ALIASES,
+        "legacy_conflicts": legacy_conflicts,
+    }
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"完成：{len(atlases)} 图集 / {len(frames)} 帧 / {len(loose)} 已确认散图")
+    print(f"旧路径冲突：{len(legacy_conflicts)}（详见 manifest.legacy_conflicts）")
     print(MANIFEST)
     return 0
 

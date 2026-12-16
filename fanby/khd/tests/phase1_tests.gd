@@ -73,14 +73,18 @@ func _res_row() -> PackedByteArray:
 	return _int(5, 9100) + _int(7, 100000) + _int(2, 150) + _int(14, 6200) + _int(16, 100000) + _int(11, 120) + _int(30, 4800) + _int(32, 100000) + _int(27, 90) + _int(39, 8000) + _int(41, 100000) + _int(36, 180) + _int(25, 50000)
 
 func _hero_row() -> PackedByteArray:
-	return _int(1, 90001) + _int(2, 100001) + _int(22, 20) + _int(17, 3000)
+	return _int(1, 90001) + _int(2, 100001) + _int(4, 66606241) + _int(22, 20) + _int(17, 3000)
+
+func _army_row(state: int = 1) -> PackedByteArray:
+	return _int(4, 66606241) + _int(5, 90001) + _int(16, 6660624) + _int(18, state) + _int(20, 6870624)
 
 func _test_login_player_attr() -> void:
 	GameState.reset()
 	var user_list := _bytes(1, _user_row())
 	var res_list := _bytes(1, _res_row())
 	var hero_list := _bytes(1, _hero_row())
-	var player_attr := _bytes(2, hero_list) + _bytes(3, user_list) + _bytes(4, res_list)
+	var army_list := _bytes(1, _army_row(0))
+	var player_attr := _bytes(1, army_list) + _bytes(2, hero_list) + _bytes(3, user_list) + _bytes(4, res_list)
 	var login := _int(1, 20001) + _int(2, 123456) + _bytes(3, player_attr) + _int(4, 1)
 	_check(GameState.apply_login(login), "login regionState=true")
 	_check(GameState.player_name() == "测试领主", "login user name")
@@ -93,6 +97,10 @@ func _test_login_player_attr() -> void:
 	_check(GameState.heroes.size() == 1 and GameState.hero_rows().size() == 1, "login owned hero only")
 	_check(GameState.hero_rows()[0]["uid"] == 90001, "hero uid decoded")
 	_check(GameState.hero_rows()[0]["soldiers"] == 3000, "hero troops decoded")
+	_check(GameState.heroes[90001][4] == 66606241, "hero deployment armyId decoded from field 4")
+	GameState.user[5] = 6660624
+	_check(GameState.armies.size() == 1 and GameState.army_for_team(1).size() > 0 and GameState.available_team() == 1, "login army list decoded separately")
+	_check(GameState.armies.has(66606241) and not GameState.armies.has(1), "AttrArmy must not create hero uid=1")
 	var no_role := _bytes(3, player_attr) + _int(4, 0)
 	_check(not GameState.apply_login(no_role), "login regionState=false")
 
@@ -102,6 +110,15 @@ func _test_attr_update_and_tasks() -> void:
 	var pb := _bytes(1, update)
 	GameState.apply_90005([], pb)
 	_check(GameState.resources["iron"]["cur"] == 6200, "90005 nested AttrUserRes")
+	var army_update := _string(1, "AttrArmy") + _int(2, 2) + _int(3, 66606241) + _bytes(4, _army_row(1))
+	var hero_update := _string(1, "AttrHero") + _int(2, 2) + _int(3, 90001) + _bytes(5, _hero_row())
+	GameState.apply_90005([], _bytes(1, army_update) + _bytes(1, hero_update))
+	_check(GameState.armies.size() == 1 and int(GameState.armies[66606241][18]) == 1, "90005 field 4 applies AttrArmy")
+	_check(GameState.heroes.size() == 1 and GameState.heroes.has(90001), "90005 field 5 applies AttrHero")
+	_check(not GameState.heroes.has(1), "army alertDeceaseRate is not a hero uid")
+	var returning := _string(1, "AttrArmy") + _int(2, 2) + _int(3, 66606241) + _bytes(4, _army_row(4))
+	GameState.apply_90005([], _bytes(1, returning))
+	_check(int(GameState.armies[66606241][18]) == 4, "returning state decoded")
 	var rows: Array = [
 		[2, "Tb_task", {"task_id_u": 10101, "task_id": 10101, "got_award": 0, "is_completed": 1, "complete_amounts": "3;0;0", "amounts": "3;1;1"}],
 		[2, "Tb_task", {"task_id_u": 10102, "task_id": 10102, "got_award": 0, "is_completed": 0, "complete_amounts": "0;0", "amounts": "2;1"}],

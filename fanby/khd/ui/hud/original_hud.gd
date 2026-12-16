@@ -101,7 +101,7 @@ func _build_bottom() -> void:
 	_bind_button(bottom, "panelBtm/btn_opt_1", func(): UIRouter.open("res://ui/hero/hero_screen.tscn", {}, UIRouter.Layer.POPUP))
 	_bind_button(bottom, "panelBtm/btn_opt_2", func(): show_toast("技能系统将在英雄深度阶段开放"))
 	_bind_button(bottom, "panelBtm/btn_opt_3", func(): show_toast("主城经营将在阶段 2 开放"))
-	_bind_button(bottom, "panelBtm/btn_summon", func(): show_toast("招募将在英雄阶段开放"))
+	_bind_button(bottom, "panelBtm/btn_summon", func(): UIRouter.open("res://ui/hero/hero_screen.tscn", {}, UIRouter.Layer.POPUP))
 	_bind_button(bottom, "panelBtm/btn_unfold", _toggle_more)
 	_bind_button(bottom, "panelBtm/panelOptPop/btn_opt_12", func(): show_toast("商城订单将在支付阶段开放"))
 	_bind_button(bottom, "panelBtm/panelOptPop/btn_opt_4", func(): show_toast("联盟系统尚未开放"))

@@ -61,6 +61,7 @@ func _ready() -> void:
 	_scroll.add_child(_list)
 	_build_detail(content)
 	GameState.tasks_changed.connect(_reload)
+	Session.task_reply.connect(_on_task_reply)
 	_reload()
 
 func _build_detail(parent: HBoxContainer) -> void:
@@ -151,6 +152,14 @@ func _on_action() -> void:
 		Session.request_task_reward(task_id)
 	else:
 		_jump_to_task(task_id)
+
+func _on_task_reply(data: Variant) -> void:
+	if not is_instance_valid(_detail_action):
+		return
+	_detail_action.disabled = false
+	_detail_action.text = "领取奖励" if bool(_selected.get("completed", false)) else "前往"
+	if data is Array and not data.is_empty() and int(data[0]) > 0:
+		_selected = {}
 
 func _jump_to_task(task_id: int) -> void:
 	var jump := Tables.row("task_jump", task_id)
