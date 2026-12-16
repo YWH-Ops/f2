@@ -26,6 +26,7 @@ signal deploy_reply(ok: bool, data: Variant)
 signal march_reply(ok: bool, data: Variant)
 signal field_info_reply(data: Variant)
 signal world_view_reply(data: Variant)
+signal guild_city_list_reply(cities: Array)
 signal task_reply(data: Variant)
 
 func _ready() -> void:
@@ -132,6 +133,8 @@ func _on_json_command(cmd_id: int, data: Variant, pb: PackedByteArray) -> void:
 			field_info_reply.emit(data)
 		2008:
 			world_view_reply.emit(data)
+		135:
+			guild_city_list_reply.emit(parse_guild_cities(pb))
 		90005:
 			GameState.apply_90005(data, pb)
 			if state == State.ENTERING and not GameState.user.is_empty():
@@ -196,6 +199,42 @@ func request_march(target_wid: int, team: int) -> Error:
 
 func request_field_info(cell: Vector2i) -> Error:
 	return Net.send_json(21, [cell.x, cell.y])
+
+func request_guild_cities() -> Error:
+	return Net.send_json(135, {})
+
+## GuildNpcCityList.field1 重复 GuildNpcCityInfo：
+## 1=name、2=type、3=region、4=wid。未知字段继续由 PB reader 跳过。
+func parse_guild_cities(pb: PackedByteArray) -> Array:
+	var cities: Array = []
+	var r := PbReader.new(pb)
+	while not r.eof():
+		var tag := r.read_tag()
+		if tag[0] == 0:
+			break
+		if tag[0] == 1 and tag[1] == 2:
+			var raw := r.read_bytes()
+			var city := {"name": "", "type": 0, "region": 0, "wid": 0}
+			var cr := PbReader.new(raw)
+			while not cr.eof():
+				var ct := cr.read_tag()
+				if ct[0] == 0:
+					break
+				if ct[1] == 0:
+					var v := cr.read_varint()
+					match ct[0]:
+						2: city["type"] = v
+						3: city["region"] = v
+						4: city["wid"] = v
+				elif ct[1] == 2 and ct[0] == 1:
+					city["name"] = cr.read_string()
+				else:
+					cr.skip(ct[1])
+			if int(city["wid"]) > 0:
+				cities.append(city)
+		else:
+			r.skip(tag[1])
+	return cities
 
 func _enter_game() -> void:
 	if state == State.IN_GAME:

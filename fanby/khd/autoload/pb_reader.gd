@@ -1,3 +1,4 @@
+class_name PbReader
 extends RefCounted
 ## 最小 proto2 wire 读取器，只负责 v52 登录属性所需的 varint/length-delimited。
 ## 不生成代码、不依赖外部 protobuf；未知字段直接跳过，保持前向兼容。

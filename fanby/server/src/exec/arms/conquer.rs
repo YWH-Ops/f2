@@ -35,7 +35,19 @@ pub(crate) fn conquer_field(
     // 直接发奖并移除事件，不进 march。与真人共用同一套数值
     // （奖励来自 data/field_event_exp.txt）。
     let mut event_swept = None;
-    if wid > 0 {
+    let attacking_city = crate::game::world::is_city(wid);
+    if attacking_city && user.guild_id <= 0 {
+        cx.conquer_denied = true;
+        log_line(&format!("[{peer}] conquer denied: city wid={wid} requires a guild"));
+    }
+    if attacking_city && crate::game::world::state(&cfg.data_dir, wid).owner == user.guild_id {
+        cx.conquer_denied = true;
+        log_line(&format!(
+            "[{peer}] conquer denied: city wid={wid} already owned by guild {}",
+            user.guild_id
+        ));
+    }
+    if wid > 0 && !cx.conquer_denied {
         if let Some(ev) =
             crate::flow::conquer::field_event(&cfg.data_dir, &user.account, wid, unix_now())
         {

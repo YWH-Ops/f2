@@ -548,6 +548,10 @@ func info_of(c: Vector2i) -> Dictionary:
 		owner_name = "我的领地" if uid == my_uid else (owner_name if not owner_name.is_empty() else "玩家 %d" % uid)
 	else:
 		owner_name = "无归属"
+	var is_npc_city := t == 8
+	var guild_id := int(GameState.user.get(18, GameState.user.get("guildId", 0)))
+	var city_owner := int(n.get("union_id", 0))
+	var can_attack_city := is_npc_city and guild_id > 0 and city_owner != guild_id
 	var fi: Dictionary = _field_info.get(int(n["wid"]), {})
 	var dur_cur := int(fi.get("dur_cur", n.get("dur_cur", 0)))
 	var dur_max := int(fi.get("dur_max", n.get("dur_max", 0)))
@@ -561,15 +565,17 @@ func info_of(c: Vector2i) -> Dictionary:
 		"region": region_of(c),
 		"owner": own,
 		"owner_uid": uid,
-		"owner_name": owner_name,
-		"state": "己方领地" if own == OWNER_ME else ("其他玩家领地" if uid > 0 else ("可攻打" if t == 9 else "NPC 城池")),
+		"owner_name": owner_name if not is_npc_city else ("公会 %d" % city_owner if city_owner > 0 else "NPC 守军"),
+		"guild_id": city_owner,
+		"state": ("己方公会城池" if city_owner == guild_id and city_owner > 0 else ("可攻城" if can_attack_city else "NPC 城池（需加入公会）")) if is_npc_city else ("己方领地" if own == OWNER_ME else ("其他玩家领地" if uid > 0 else "可攻打")),
 		"force": force,
 		"force_max": int(fi.get("garrison_max", 0)),
 		"durability": dur_cur,
 		"durability_max": dur_max,
 		"yield": y,
 		"is_node": true,
-		"occupiable": t == 9 and (uid == 0 or uid != my_uid),
+		"occupiable": (t == 9 and (uid == 0 or uid != my_uid)) or can_attack_city,
+		"is_npc_city": is_npc_city,
 		"server_row": n.get("server_row", {}),
 	}
 
@@ -769,7 +775,9 @@ func _on_armies_changed() -> void:
 			})
 		var previous := int(_last_army_states.get(int(a["army_id"]), -1))
 		if previous == 1 and state == 4:
-			assault_done.emit(true, "队伍 %d 已到达目标，正在返程；战果请查看战报与地块归属" % (int(a["army_id"]) % 10))
+			assault_done.emit(true, "队伍 %d 已完成交战并返程；正在读取真实战报与归属" % (int(a["army_id"]) % 10))
+			BattleReports.request_list()
+			request_view(camera_cell())
 		elif previous == 4 and state == 0:
 			assault_done.emit(true, "队伍 %d 已返程归位" % (int(a["army_id"]) % 10))
 	_last_army_states = current_states
@@ -887,8 +895,10 @@ func request_attack(cell: Vector2i) -> String:
 	var info := info_of(cell)
 	if not bool(info.get("is_node", false)):
 		return "该坐标没有可出征的地块"
-	if bool(info.get("occupiable", false)) == false and int(info.get("owner_uid", 0)) == 0:
-		return "当前地块不可出征"
+	if not bool(info.get("occupiable", false)):
+		if bool(info.get("is_npc_city", false)) and int(info.get("guild_id", 0)) <= 0:
+			return "攻打 NPC 城池需要先加入公会"
+		return "当前目标不可出征；己方领地、特殊地形和城墙码头不能攻打"
 	var team := GameState.available_team()
 	if team <= 0:
 		return "没有空闲队伍；请等待行军返程或先编组英雄"

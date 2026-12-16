@@ -111,6 +111,7 @@ func _build_bottom() -> void:
 	_bind_button(bottom, "panel_task_tips/panelTouch", func(): UIRouter.open("res://ui/task/task_screen.tscn", {}, UIRouter.Layer.POPUP))
 	_bind_button(bottom, "panelChat/btn_chat", func(): show_toast("聊天将在地图与社交阶段开放"))
 	_bind_button(bottom, "panel_coord/btn_coord", func(): UIRouter.open("res://ui/world/world_screen.tscn", {}, UIRouter.Layer.POPUP))
+	_build_report_entry()
 	var labels := {
 		"panelBtm/btn_quest/lbl_quest": "任务",
 		"panelBtm/btn_opt_1/lbl_opt_1": "英雄",
@@ -122,6 +123,18 @@ func _build_bottom() -> void:
 		var label := _bind_label(bottom, path)
 		if label:
 			label.text = labels[path]
+
+func _build_report_entry() -> void:
+	if top == null:
+		return
+	var button := OriginalTheme.button("战报", 18, true)
+	button.name = "hud_reports"
+	button.position = Vector2(500, 72)
+	button.size = Vector2(116, 44)
+	button.pressed.connect(func():
+		UIRouter.open("res://ui/report/battle_report_screen.tscn", {}, UIRouter.Layer.POPUP))
+	top.add_child(button)
+
 
 func _chrome_label(parent: Control, node_name: String, text: String, pos: Vector2, size: Vector2, font_size: int, color: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var label := Label.new()

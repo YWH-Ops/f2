@@ -63,14 +63,21 @@ struct CitySnap {
 
 static CITY_CACHE: Mutex<Option<CitySnap>> = Mutex::new(None);
 
-/// npc_city_state.txt 的修改时间戳（毫秒）。用「时间戳 + 5 秒 TTL」双重校验，
+/// npc_city_state.txt 的修改签名（纳秒时间 + 文件长度）。用「签名 + 5 秒 TTL」双重校验，
 /// 保证刚打完城（chief 变化）时任务进度能立刻反映，又不至于每条任务都读盘。
 fn state_stamp(dir: &str) -> u128 {
     std::fs::metadata(format!("{dir}/npc_city_state.txt"))
-        .and_then(|m| m.modified())
-        .ok()
-        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-        .map(|d| d.as_millis())
+        .map(|m| {
+            let nanos = m
+                .modified()
+                .ok()
+                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                .map(|d| d.as_nanos())
+                .unwrap_or(0);
+            // 同一纳秒内重写且长度相同的概率极低，但仍把长度纳入签名；
+            // 不能只用毫秒：测试/连续攻城可能在 5 秒 TTL 内覆盖 chief。
+            nanos ^ ((m.len() as u128) << 64)
+        })
         .unwrap_or(0)
 }
 
@@ -747,8 +754,8 @@ mod tests {
     /// 不给进度。用真实表里的 1560939（州10 的 8 级首府）造状态文件验证。
     #[test]
     fn city_conditions_require_self_capture() {
-        let dir = "target/task_city_test";
-        let _ = std::fs::create_dir_all(dir);
+        let dir = crate::testutil::tmp("task_city");
+        let dir = dir.to_str().unwrap();
         let mut u = test_user();
         u.data_dir = dir.to_string();
         u.user_id = 10001;

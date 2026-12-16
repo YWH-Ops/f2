@@ -662,6 +662,13 @@ pub fn attr_user(u: &User) -> Vec<u8> {
 // attackHeroType/defendHeroType 是 ','-join 的兵种 id，同样带占位 0 段。
 pub fn battle_report_info(rec: &crate::logic::BattleRecord, name: &str) -> Vec<u8> {
     let def = crate::game::land::land_def(rec.wid);
+    let city = crate::game::world::city(rec.wid).filter(|c| c.city_type == 8);
+    let place_name = city
+        .map(|c| format!("Lv.{} NPC城池", c.level))
+        .unwrap_or_else(|| def.name.clone());
+    let defender_name = city
+        .map(|c| format!("Lv.{} NPC守军", c.level))
+        .unwrap_or_else(|| def.garrison_name.clone());
     let enc = |cards: &[crate::logic::BattleCard]| -> (String, String) {
         let mut adv = vec!["0,0".to_string()];
         let mut typ = vec!["0".to_string()];
@@ -700,7 +707,7 @@ pub fn battle_report_info(rec: &crate::logic::BattleRecord, name: &str) -> Vec<u
     uint32(&mut out, 16, dlv as u32); // defendBaseLevel
     string(&mut out, 17, &dtyp); // defendHeroType
     uint32(&mut out, 18, rec.def_hp() as u32); // defendHp = 守军总兵力
-    string(&mut out, 19, &def.garrison_name); // defendName
+    string(&mut out, 19, &defender_name); // defendName
     string(&mut out, 20, ""); // defendGuildName
     uint32(&mut out, 21, 0); // defendGuildId
     uint32(&mut out, 22, 1); // defenderBandit (NPC garrison)
@@ -713,7 +720,7 @@ pub fn battle_report_info(rec: &crate::logic::BattleRecord, name: &str) -> Vec<u
     uint32(&mut out, 25, if rec.won { 2 } else { 0 });
     uint32(&mut out, 26, rec.time); // time
     uint32(&mut out, 27, rec.wid as u32); // wid
-    string(&mut out, 28, &def.name); // widName (Lv.N <资源地>)
+    string(&mut out, 28, &place_name); // widName：资源地或 NPC 城池
     uint32(&mut out, 29, 0); // bandit：攻方是玩家自己，不是土匪
     out
 }
@@ -735,6 +742,63 @@ pub fn battle_report_detail(battle_id: i32, report: &str) -> Vec<u8> {
     uint32(&mut out, 1, battle_id as u32);
     string(&mut out, 2, report);
     out
+}
+
+#[cfg(test)]
+mod report_tests {
+    use super::*;
+
+    fn take_varint(pb: &mut &[u8]) -> u64 {
+        let mut value = 0u64;
+        for shift in (0..70).step_by(7) {
+            let Some((&b, rest)) = pb.split_first() else { break };
+            *pb = rest;
+            value |= ((b & 0x7f) as u64) << shift;
+            if b < 0x80 {
+                break;
+            }
+        }
+        value
+    }
+
+    fn take_string_field(mut pb: &[u8], wanted: u32) -> String {
+        while !pb.is_empty() {
+            let tag = take_varint(&mut pb) as u32;
+            let field = tag >> 3;
+            match tag & 7 {
+                0 => { take_varint(&mut pb); }
+                2 => {
+                    let len = take_varint(&mut pb) as usize;
+                    if pb.len() < len {
+                        break;
+                    }
+                    let (bytes, rest) = pb.split_at(len);
+                    pb = rest;
+                    if field == wanted {
+                        return String::from_utf8_lossy(bytes).into_owned();
+                    }
+                }
+                _ => break,
+            }
+        }
+        String::new()
+    }
+
+    #[test]
+    fn city_report_uses_city_name_not_resource_land_name() {
+        let rec = crate::logic::BattleRecord {
+            battle_id: 3,
+            wid: 6850612,
+            time: 0,
+            atk: Vec::new(),
+            def: Vec::new(),
+            won: true,
+            report_body: None,
+        };
+        let pb = battle_report_info(&rec, "测试领主");
+        assert_eq!(take_string_field(&pb, 28), "Lv.6 NPC城池");
+        assert_eq!(take_string_field(&pb, 19), "Lv.6 NPC守军");
+    }
 }
 
 // GCJsonCmd carries the protobuf snappy-compressed (snappy::Uncompress is

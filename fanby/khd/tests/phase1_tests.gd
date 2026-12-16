@@ -9,6 +9,7 @@ func _ready() -> void:
 	_test_snappy()
 	_test_login_player_attr()
 	_test_attr_update_and_tasks()
+	_test_battle_reports()
 	await _test_net_fragmentation()
 	if _failures.is_empty():
 		print("PHASE1 TESTS PASS: %d checks" % _checks)
@@ -133,6 +134,25 @@ func _test_attr_update_and_tasks() -> void:
 	_check(GameState.tasks.size() == 2, "failed reward does not remove task")
 	GameState.apply_task_reply([10101])
 	_check(GameState.tasks.size() == 1 and GameState.task_by_id(10101).is_empty(), "successful reward removes only claimed task")
+
+func _test_battle_reports() -> void:
+	var info := _int(12, 90125) + _int(25, 2) + _int(27, 6700601) + _int(7, 2700) + _int(18, 9000) + _string(28, "Lv.1 农田")
+	var list_pb := _bytes(1, info)
+	var list := BattleReports.parse_list(list_pb)
+	_check(list.size() == 1 and int(list[0]["battle_id"]) == 90125, "battle report list field1/repeated info")
+	_check(bool(list[0]["won"]) and int(list[0]["wid"]) == 6700601, "battle result and wid decoded without local simulation")
+	var atoms := "0e1,100338#0e4,100269#5p,1,20,3000#5p,4,20,9000#68,1,1800,1200#68,4,0,9000#6p,1,1200#6p,4,9000#0d#3j,0"
+	var detail_pb := _int(1, 90125) + _string(2, atoms)
+	var detail := BattleReports.parse_detail(detail_pb)
+	_check(int(detail["battle_id"]) == 90125 and str(detail["report"]).contains("5p,1,20,3000"), "battle detail id/report decoded")
+	var slots: Array = detail["slots"]
+	_check(slots.size() == 2, "battle report before/after atoms paired")
+	var first: Dictionary = slots[0]
+	_check(int(first["hero_id"]) == 100338 and int(first["before"]) == 3000 and int(first["after"]) == 1800 and int(first["wounded"]) == 1200, "attacker troops and wounded parsed")
+	var city := _string(1, "Lv.8 测试城") + _int(2, 8) + _int(3, 1) + _int(4, 1560939)
+	var cities := Session.parse_guild_cities(_bytes(1, city))
+	_check(cities.size() == 1 and int(cities[0]["wid"]) == 1560939 and str(cities[0]["name"]) == "Lv.8 测试城", "guild NPC city list PB decoded")
+
 
 func _encode_server_packet(packet_id: int, body: PackedByteArray) -> PackedByteArray:
 	var header := PackedByteArray()

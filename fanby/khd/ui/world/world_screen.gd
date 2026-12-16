@@ -10,6 +10,9 @@ var _info: Label
 var _army_status: Label
 var _attack: Button
 var _deploy: Button
+var _reports: Button
+var _guild_cities: Button
+var _guild_city_rows: Array = []
 var _regions: VBoxContainer
 var _top_bar: MarginContainer
 var _side: PanelContainer
@@ -43,6 +46,7 @@ func _ready() -> void:
 	_build_bottom_card()
 	Session.field_info_reply.connect(_on_field_info_reply)
 	Session.march_reply.connect(_on_march_reply)
+	Session.guild_city_list_reply.connect(_on_guild_city_list)
 	GameState.armies_changed.connect(_refresh_army_status)
 	_refresh_army_status()
 
@@ -136,6 +140,14 @@ func _build_bottom_card() -> void:
 	_deploy.custom_minimum_size = Vector2(Layout.s(160), Layout.s(50))
 	_deploy.pressed.connect(func(): UIRouter.open("res://ui/hero/hero_screen.tscn", {}, UIRouter.Layer.POPUP))
 	actions.add_child(_deploy)
+	_reports = OriginalTheme.button("战报", 17, false)
+	_reports.custom_minimum_size = Vector2(Layout.s(160), Layout.s(46))
+	_reports.pressed.connect(func(): UIRouter.open("res://ui/report/battle_report_screen.tscn", {}, UIRouter.Layer.POPUP))
+	actions.add_child(_reports)
+	_guild_cities = OriginalTheme.button("我方城池", 17, false)
+	_guild_cities.custom_minimum_size = Vector2(Layout.s(160), Layout.s(46))
+	_guild_cities.pressed.connect(_request_guild_cities)
+	actions.add_child(_guild_cities)
 
 func _line(placeholder: String) -> LineEdit:
 	var e := LineEdit.new()
@@ -222,8 +234,8 @@ func _render_info() -> void:
 	]
 	var can_attack := bool(info.get("is_node", false)) and bool(info.get("occupiable", false))
 	_attack.disabled = not can_attack or _pending_attack or Session.state != Session.State.IN_GAME
-	_attack.text = "出征中…" if _pending_attack else "出征"
-	_attack.tooltip_text = "" if can_attack else "仅未归属或敌方资源地可出征；水域、山体和己方领地不可攻打"
+	_attack.text = "攻城出征中…" if _pending_attack and bool(info.get("is_npc_city", false)) else ("出征中…" if _pending_attack else ("攻城出征" if bool(info.get("is_npc_city", false)) else "出征"))
+	_attack.tooltip_text = "" if can_attack else ("NPC 城池需加入公会且不属于己方公会；水域、山体、城墙码头和己方领地不可攻打")
 
 func _on_attack() -> void:
 	if _selected_cell.x < 0 or _pending_attack:
@@ -242,6 +254,46 @@ func _on_attack() -> void:
 func _on_march_reply(ok: bool, _data: Variant) -> void:
 	_pending_attack = false
 	_render_info()
+	if ok:
+		# 到达后由军队 state=1→4 再拉一次战报；这里先刷新城池耐久/归属。
+		_request_field(_selected_cell)
+
+
+func _request_guild_cities() -> void:
+	if Session.request_guild_cities() != OK:
+		GameState.toast.emit("尚未进入游戏，无法读取我方城池")
+	else:
+		_guild_cities.text = "读取中…"
+
+
+func _on_guild_city_list(cities: Array) -> void:
+	_guild_city_rows = cities
+	_guild_cities.text = "我方城池(%d)" % cities.size()
+	if cities.is_empty():
+		GameState.toast.emit("我方公会尚未占领 NPC 城池；修复、驻防和放弃指令服务端暂未开放")
+		return
+	for child in _regions.get_children():
+		if child.name == "guild_cities_header" or child.name.begins_with("guild_city_"):
+			child.queue_free()
+	var header := OriginalTheme.label("我方公会城池", 19, OriginalTheme.GOLD)
+	header.name = "guild_cities_header"
+	_regions.add_child(header)
+	_regions.move_child(header, 0)
+	var insert_at := 1
+	for city in cities:
+		var wid := int(city["wid"])
+		var cell := Vector2i(wid / 10000, wid % 10000)
+		var b := OriginalTheme.button("%s\n%s" % [String(city["name"]), "%d,%d" % [cell.x, cell.y]], 16, false)
+		b.name = "guild_city_%d" % wid
+		b.custom_minimum_size.y = Layout.s(62)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.pressed.connect(func():
+			_center(cell)
+			_on_picked(cell))
+		_regions.add_child(b)
+		_regions.move_child(b, insert_at)
+		insert_at += 1
+	GameState.toast.emit("我方城池 %d 座，已固定在州域列表顶部；点击定位查看真实耐久" % cities.size())
 
 func _on_army_event(ok: bool, text: String) -> void:
 	GameState.toast.emit(text)

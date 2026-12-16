@@ -26,7 +26,8 @@ pub fn hostile_with(data_dir: &str, my_guild: i32, other_account: &str) -> bool 
     guild::hostile_between(data_dir, my_guild, other_guild)
 }
 
-/// 水面 / 山体 / 城池本体 / 城墙码头附属格：不可占领。
+/// 水面 / 山体 / 城墙码头附属格不可直接占领；city_type=8 的 NPC 城池
+/// 本体允许 cmd6 出征，行军到期后由 world::attack_city 逐波攻城。
 pub fn unoccupiable(wid: i32) -> bool {
-    land::is_special(wid) || world::is_city(wid) || world::is_city_area(wid)
+    land::is_special(wid) || world::is_city_area(wid)
 }

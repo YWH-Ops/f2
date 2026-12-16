@@ -74,6 +74,8 @@ func _run_capture(scene: String) -> void:
 		await _capture_panel("heroes", "res://ui/hero/hero_screen.tscn")
 	if scene in ["all", "world"]:
 		await _capture_panel("world", "res://ui/world/world_screen.tscn")
+	if scene in ["all", "reports"]:
+		await _capture_panel("reports", "res://ui/report/battle_report_screen.tscn")
 	if scene in ["settings"]:
 		await _capture_panel("settings", "res://ui/settings/settings_screen.tscn")
 	if not _capture_failures.is_empty():
@@ -112,10 +114,30 @@ func _capture_panel(label: String, path: String) -> void:
 		var title: Label = panel.get("_detail_title")
 		if title == null or title.text == "选择任务":
 			_capture_failures.append("任务详情未绑定真实任务")
+	if label == "reports":
+		var report_wait := 10.0
+		while BattleReports.reports.is_empty() and report_wait > 0.0:
+			await get_tree().create_timer(0.25).timeout
+			report_wait -= 0.25
+		if BattleReports.reports.is_empty() and Net.connected:
+			_capture_failures.append("真实战报列表为空")
+		elif not BattleReports.reports.is_empty():
+			panel.call("_select", BattleReports.reports[0])
+			var detail_wait := 5.0
+			while not String(panel.get("_detail_atoms").text).contains("阵位") and detail_wait > 0.0:
+				await get_tree().create_timer(0.25).timeout
+				detail_wait -= 0.25
+			if not String(panel.get("_detail_atoms").text).contains("兵力"):
+				_capture_failures.append("战报详情未显示真实逐卡兵力")
 	if label == "world" and _capture_wid > 0:
 		var cell := Vector2i(_capture_wid / 10000, _capture_wid % 10000)
 		panel.call("_center", cell)
 		panel.call("_on_picked", cell)
+		if _capture_wid == 6850612:
+			panel.call("_request_guild_cities")
+			await _settle(0.8)
+			if panel.get("_guild_city_rows").is_empty():
+				_capture_failures.append("我方城池列表未返回已占领城池")
 		await _settle(0.8)
 		var info: Label = panel.get("_info")
 		if info == null or not info.text.contains("归属") or info.text.contains("选择地块"):
