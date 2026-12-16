@@ -27,46 +27,14 @@ pub(crate) fn revenue(
     text: &str,
 ) -> std::io::Result<String> {
     let now = now_u32();
-    user.tax.daily_reset(now);
     let ok = if cmd_id == 751 {
-        // 清 CD：上次征税时间归零（客户端 CD 判断
-        // now - revenue_time <= REVENUE_CD 即失效），已征条目保留。
-        user.tax.revenue_time = 0;
-        user.tax.next_refresh_time = 0;
-        true
+        crate::flow::tax::clear_cd(&mut user.tax, now)
     } else {
         let force = json_int_at(text, 0).unwrap_or(0) == 1;
-        // CD 中（已有条目且未到 7200s）-> 拒绝；客户端此时也不显示征税按钮，
-        // 这是防御性校验。
-        let in_cd = !user.tax.revenue_info.is_empty()
-            && now.saturating_sub(user.tax.revenue_time) <= crate::game::tax::TAX_CD;
-        if in_cd {
-            false
-        } else if force {
-            if user.tax.force_count >= crate::game::tax::TAX_FORCE_DAILY {
-                false
-            } else {
-                user.tax.force_count += 1;
-                user.tax
-                    .revenue_info
-                    .push((now, crate::game::tax::tax_amount(user.level)));
-                user.tax.revenue_time = now;
-                user.tax.next_refresh_time = now + crate::game::tax::TAX_CD;
-                true
-            }
-        } else if user.tax.revenue_info.len() as i32 >= crate::game::tax::TAX_FREE_DAILY {
-            false
-        } else {
-            user.tax
-                .revenue_info
-                .push((now, crate::game::tax::tax_amount(user.level)));
-            user.tax.revenue_time = now;
-            user.tax.next_refresh_time = now + crate::game::tax::TAX_CD;
-            true
-        }
+        crate::flow::tax::revenue(&mut user.tax, user.level, force, now)
     };
     if ok {
-        crate::game::tax::write_state(&cfg.data_dir, &user.account, &user.tax);
+        crate::flow::tax::write_state(&cfg.data_dir, &user.account, &user.tax);
     }
     log_line(&format!(
         "[{peer}] tax cmd={cmd_id} ok={ok} entries={} force={} rev_time={}",

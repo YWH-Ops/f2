@@ -12,10 +12,10 @@ use std::net::SocketAddr;
 use crate::exec::json::json_int_at;
 use crate::log::log_line;
 use crate::load::config::Config;
-use crate::logic::{unix_now, UserCtx};
+use crate::logic::UserCtx;
 
 pub(crate) fn info(cfg: &Config, user: &UserCtx) -> String {
-    crate::game::world::progress_json(&cfg.data_dir, user.region, unix_now())
+    crate::flow::misc::progress(cfg, user)
 }
 
 pub(crate) fn reward(

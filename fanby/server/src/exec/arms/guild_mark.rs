@@ -29,12 +29,10 @@ pub(crate) fn add_or_edit(
     let wid = json_int_at(text, 0).unwrap_or(0) as i32;
     let title = json_string_at(text, 1).unwrap_or_default();
     let content = json_string_at(text, 2).unwrap_or_default();
-    let official = crate::game::guild::member_of(&cfg.data_dir, user.guild_id, user.user_id)
-        .map(|m| m.position)
-        .unwrap_or(0);
+    let official = crate::flow::guild_ops::position_of(&cfg.data_dir, user.guild_id, user.user_id);
     let now = unix_now();
     let res = if cmd_id == 621 {
-        crate::game::guild_mark::add(
+        crate::flow::guild_ops::mark_add(
             &user.data_dir,
             user.guild_id,
             user.user_id,
@@ -46,7 +44,7 @@ pub(crate) fn add_or_edit(
             now,
         )
     } else {
-        crate::game::guild_mark::edit(
+        crate::flow::guild_ops::mark_edit(
             &user.data_dir,
             user.guild_id,
             user.user_id,
@@ -57,7 +55,7 @@ pub(crate) fn add_or_edit(
         )
     };
     match res {
-        Ok(m) => {
+        Ok((mark_id, mark_title)) => {
             let mut op_failed = false;
             // 增强请求：第 4 个 JSON 对象，或原生描述框里的 @OP 紧凑任务。
             if crate::flow::guild_operation::is_enhanced(text)
@@ -66,7 +64,7 @@ pub(crate) fn add_or_edit(
             {
                 let mut op = crate::flow::guild_operation::Op {
                     guild_id: user.guild_id,
-                    mark_id: m.id,
+                    mark_id: mark_id,
                     kind: crate::flow::guild_operation::KIND_CITY,
                     creator_uid: user.user_id,
                     creator_ai: false,
@@ -85,7 +83,7 @@ pub(crate) fn add_or_edit(
                 }
                 let saved = if cmd_id == 621 {
                     crate::flow::guild_operation::create(&user.data_dir, op, now)
-                } else if let Some(old) = crate::flow::guild_operation::by_mark(&user.data_dir, m.id)
+                } else if let Some(old) = crate::flow::guild_operation::by_mark(&user.data_dir, mark_id)
                 {
                     if old.is_done() {
                         // 旧任务已结束：先把旧记录与标记解绑，
@@ -125,8 +123,7 @@ pub(crate) fn add_or_edit(
                     }
                     Err(e) => {
                         log_line(&format!(
-                            "[{peer}] operation rejected: {e}; mark id={} kept but unlinked",
-                            m.id
+                            "[{peer}] operation rejected: {e}; mark id={mark_id} kept but unlinked"
                         ));
                         op_failed = true;
                     }
@@ -135,25 +132,24 @@ pub(crate) fn add_or_edit(
             let push_cmd = if cmd_id == 621 { 2121 } else { 2123 };
             let payload = format!(
                 "[{}]",
-                crate::game::guild_mark::row_json_with_op(&user.data_dir, &m)
+                crate::flow::guild_ops::mark_row_with_op(&user.data_dir, user.guild_id, mark_id)
             );
             push_to_guild(cfg, shared, user.guild_id, push_cmd, &payload);
             if cmd_id == 621 {
                 // 自己：冷却已由 add 写入，推一次让「发布标记」面板立刻
                 // 显示「还需%d秒」；别人：置 new_union_mark=1 亮红点。
                 push_union_attr(cfg, shared, &user.data_dir, user.user_id, user.guild_id);
-                for mem in crate::game::guild::members_of(&cfg.data_dir, user.guild_id) {
-                    if mem.uid != user.user_id {
-                        crate::game::guild_mark::set_new(&user.data_dir, mem.uid, 1);
-                        push_union_attr(cfg, shared, &user.data_dir, mem.uid, user.guild_id);
+                for uid in crate::flow::guild_ops::member_uids(&cfg.data_dir, user.guild_id) {
+                    if uid != user.user_id {
+                        crate::flow::guild_ops::mark_set_new(&user.data_dir, uid, 1);
+                        push_union_attr(cfg, shared, &user.data_dir, uid, user.guild_id);
                     }
                 }
             }
             log_line(&format!(
-                "[{peer}] guild mark {} id={} wid={wid} title={:?} gid={} official={official}",
+                "[{peer}] guild mark {} id={mark_id} wid={wid} title={:?} gid={} official={official}",
                 if cmd_id == 621 { "add" } else { "edit" },
-                m.id,
-                m.title,
+                mark_title,
                 user.guild_id
             ));
             if op_failed {
@@ -164,7 +160,7 @@ pub(crate) fn add_or_edit(
         }
         Err(e) => {
             let left = if e == "cooldown" {
-                crate::game::guild_mark::cooldown_left(&user.data_dir, user.user_id, now)
+                crate::flow::guild_ops::mark_cooldown_left(&user.data_dir, user.user_id, now)
             } else {
                 0
             };
@@ -187,7 +183,7 @@ pub(crate) fn delete(
 ) -> String {
     let id = json_int_at(text, 0).unwrap_or(0) as i32;
     let linked = crate::flow::guild_operation::by_mark(&user.data_dir, id);
-    match crate::game::guild_mark::delete(&user.data_dir, user.guild_id, user.user_id, id) {
+    match crate::flow::guild_ops::mark_delete(&user.data_dir, user.guild_id, user.user_id, id) {
         Ok(id) => {
             if let Some(o) = linked {
                 crate::flow::guild_operation::set_state(
@@ -220,7 +216,7 @@ pub(crate) fn delete(
 /// `624` `UNION_MARK_NOTIFY_CLEAR`：客户端打开标记列表后清「新标记」红点。
 /// 回包被忽略；必须推 `Tb_user_union_attr` 才会真正灭掉红点。
 pub(crate) fn clear_notify(user: &mut UserCtx, cfg: &Config, shared: &Shared) -> String {
-    crate::game::guild_mark::set_new(&user.data_dir, user.user_id, 0);
+    crate::flow::guild_ops::mark_set_new(&user.data_dir, user.user_id, 0);
     push_union_attr(cfg, shared, &user.data_dir, user.user_id, user.guild_id);
     "[0]".to_string()
 }

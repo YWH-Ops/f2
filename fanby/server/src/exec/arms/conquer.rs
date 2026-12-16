@@ -34,9 +34,11 @@ pub(crate) fn conquer_field(
     // 地面事件（经验箱/卡包/流寇/黑市经验箱）走扫荡：无需战斗，
     // 直接发奖并移除事件，不进 march。与真人共用同一套数值
     // （奖励来自 data/field_event_exp.txt）。
-    let mut event_swept: Option<crate::game::event::FieldEvent> = None;
+    let mut event_swept = None;
     if wid > 0 {
-        if let Some(ev) = crate::game::event::at(&cfg.data_dir, &user.account, wid, unix_now()) {
+        if let Some(ev) =
+            crate::flow::conquer::field_event(&cfg.data_dir, &user.account, wid, unix_now())
+        {
             let heroes = army_heroes(user, army_id);
             let per_card = if in_newbie(user, now_u32()) {
                 ENERGY_COST_NEWBIE
@@ -45,7 +47,7 @@ pub(crate) fn conquer_field(
             };
             let cost = deduct_energy(user, &heroes, per_card);
             let desc = apply_event_reward(user, &heroes, &ev);
-            crate::game::event::drop_at(&cfg.data_dir, &user.account, wid);
+            crate::flow::conquer::drop_event(&cfg.data_dir, &user.account, wid);
             user.save(&cfg.data_dir);
             cx.refresh_attr = true;
             cx.event_changed = true;
@@ -74,10 +76,7 @@ pub(crate) fn conquer_field(
     // 否则拒绝（与客户端「目标土地不属于敌对方」提示一致）。
     let foreign = land_owner(&cfg.data_dir, wid).filter(|(acc, _)| acc != &user.account);
     let hostile_ok = match &foreign {
-        Some((acc, _)) => {
-            let dg = crate::game::guild::guild_id_of(&cfg.data_dir, acc);
-            crate::game::guild::hostile_between(&cfg.data_dir, user.guild_id, dg)
-        }
+        Some((acc, _)) => crate::flow::conquer::hostile_with(&cfg.data_dir, user.guild_id, acc),
         None => true,
     };
     if !hostile_ok {
@@ -89,12 +88,7 @@ pub(crate) fn conquer_field(
     // 特殊地形（水面/山体）与城池格（城池本体/城墙码头附属格）不可占领：
     // 直接拒绝，不登记行军。城池本体走 cmd 6 城池攻打分支，城墙码头原版
     // 根本不是可占地块。
-    if event_swept.is_none()
-        && wid > 0
-        && (crate::game::land::is_special(wid)
-            || crate::game::world::is_city(wid)
-            || crate::game::world::is_city_area(wid))
-    {
+    if event_swept.is_none() && wid > 0 && crate::flow::conquer::unoccupiable(wid) {
         cx.conquer_denied = true;
         log_line(&format!(
             "[{peer}] conquer denied: wid={wid} ({},{}) is special terrain (water/mountain)",

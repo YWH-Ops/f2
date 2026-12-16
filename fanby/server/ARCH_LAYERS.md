@@ -233,6 +233,16 @@ load ──→ data
     所以闸门改成**棘轮**：`--save-baseline` 把当前 314 处写进 `tools/layer_audit_baseline.json`，`--gate` 只拦「某组比基线更多」（`GREEN(棘轮): 总量 314 ≤ 基线 314，无新增组`）。宁可诚实记录 314，也不为指标好看写假的重导出。
   - 下一步优先级（按杠杆排）：`exec→game 120` 里的 `log_line` 已经归零，剩下的是臂直接调玩法层（应当经 `flow` 收口）；`game→logic 91 处` 要等 `UserCtx` 真正独立成模型层，属大手术。
 
+- **S48 完成（命令臂分层收口：`exec/arms` → `flow`）**：`src/exec/arms/` 里 13 个文件 / 50 处 `crate::game` 全部迁到 6 个新 flow 模块，命令臂只剩参数解析 + `flow::…` 调用 + 回包/推送组装。迁移清单：
+  - `flow::conquer`（32 行）：出征的地面事件（`event::at/drop_at`）、敌对判定（`guild::guild_id_of/hostile_between`）、不可占领地形（`land::is_special` + `world::is_city/is_city_area`）；
+  - `flow::land_info`（32 行）：`21/22` 的城池面板（`world::city_panel`）、资源地定义（`land::land_def/GARRISON_MAX`）、归属与公会名（`guild::land_owner_of/guild_name_of`）；
+  - `flow::guild_ops`（161 行）：31 条 `UNION_*` + `621~629`；回包与 4 个后处理钩子收进 `CmdReply`（比 `GuildOutcome` 多一个 `reload_guild`，只有建会/入会/退会重读公会名），标记 CRUD / 红点 / 冷却 / 行 JSON 一并包住；
+  - `flow::mail`（26 行）：`202/204/208/211` 的收发与已读；
+  - `flow::tax`（43 行）：`750/751` 的 CD、免费 3 次、强征 3 次（`TaxState` 定义在 `game::tax`，直接收 `&mut TaxState`，所以**不新增** `flow→logic`）；
+  - `flow::misc`（57 行）：`400/501/502/700/871/872/1001/821~827`（任务发放、个人介绍、排行榜、天下大势、AI 托管、演武）。
+  - 结果：`exec→game` **120 → 70**，`exec/arms` 内 `crate::game` **50 → 0**；逆向依赖总量 **314 → 311**；`exec→flow` 43 → 82（预期：臂改为经 flow）；`flow→game` 34 → 41（预期：按 `use crate::game::{…}` **每文件 1 处**计）；`flow→logic` 5 → 6（`flow::misc` 需要 `UserCtx`：`task::grant` 与 `exercise::exercise_cmd` 的签名就是 `&mut UserCtx`）。`cargo build --release` 0 warning、`cargo test --release` **110 passed**、`probe_all.py` 14 条全绿。
+  - **新硬规则（不吃棘轮）**：`tools/layer_audit.py` 见到 `src/exec/arms/` 下有 `crate::game` 直接判红并打印 `文件:行号`（负向验证：临时插一行 → `RED(硬规则): exec/arms 直接引用 crate::game 1 处 / exec/arms/_hardrule_probe.rs:4`、exit=1）。理由：命令臂是最外层协议适配，玩法规则必须经 `flow`；否则新臂会继续复制「直接调 game」的写法，棘轮只能记录不能阻止。
+
 - **S28 实测输出**（新二进制，端口 9100）：
 
 ```
@@ -258,17 +268,18 @@ src/  main.rs 58（装配：读配置 → 启动网关 → 起管理端）+ log 
 ├── data/      atomic 78  chars 101  store 7  mod 14             ← 数据层
 ├── exec/      pb 763  cmds 459  dispatch 449  deliver 410
 │   │          json 229  wire 150  ctx 31  mod 15               ← 原子执行层
-│   ├── arms/  army 290  guild_mark 226  conquer 176
-│   │          guild_task 154  guild_cmd 106  build 102  fort 100
-│   │          land_pick 93  tax 92  land_drop 82  conscript 68
-│   │          character 63  exercise 58  mail 54  retreat 53
+│   ├── arms/  army 290  guild_mark 222  conquer 170
+│   │          guild_task 152  guild_cmd 99  build 102  fort 100
+│   │          land_pick 93  tax 60  land_drop 82  conscript 68
+│   │          exercise 63  character 63  mail 54  retreat 53
 │   │          recruit 52  mod 52  nation 44  report 44  ai_host 39
 │   │          progress 38  profile 36  task 35  noop 31  guide 31
-│   │          minimap 27  battle_read 22  rank 21  fallback 21   ← 原子执行·命令臂（S26–S44）
+│   │          minimap 27  battle_read 22  fallback 21  rank 11   ← 原子执行·命令臂（S26–S48）
 │   └── reply/ map 512  shell 484  world 274  push 199  report 157
 │              user 131  packet 123  init 66  mod 48  power 41   ← 原子执行·回包（S24 拆）
 ├── flow/      guild_operation 1515  guild_operation_ai 529
-│              fort 341  army_eval 177                           ← 组合层
+│              fort 349  army_eval 177  guild_ops 161  misc 57
+│              tax 43  conquer 32  land_info 32  mail 26         ← 组合层（S48 新增 6 个）
 ├── game/      world 1287  exercise 1026  task 814  land 684
 │              battle 445  event 364  guild_mark 462 guild_group 300
 │              mail 295  guild_number 268  tax 181  chat 158

@@ -23,7 +23,7 @@ pub(crate) fn set_intro(
     text: &str,
 ) -> (String, bool) {
     let text_in = json_string_at(text, 0).unwrap_or_default();
-    crate::game::guild_number::set_base(&cfg.data_dir, user.user_id, &text_in);
+    crate::flow::misc::set_intro_base(&cfg.data_dir, user.user_id, &text_in);
     log_line(&format!(
         "[{peer}] introduction set by {}: {}",
         user.user_id, text_in

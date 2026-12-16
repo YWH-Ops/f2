@@ -49,36 +49,29 @@ pub(crate) fn handle(
     cmd_id: u32,
     text: &str,
 ) -> GuildOutcome {
-    let uv = crate::game::guild::UserView {
-        account: user.account.clone(),
-        user_id: user.user_id,
-        name: user.name.clone(),
-        region: user.region as u32,
-        power: user.forces_power() as u32,
-    };
-    let reply = crate::game::guild::json_reply(&cfg.data_dir, cmd_id, text, &uv);
-    let mut out = GuildOutcome {
-        reply,
-        ..Default::default()
-    };
-    if matches!(cmd_id, 102 | 106 | 120 | 108 | 109) {
-        user.guild_id = crate::game::guild::guild_id_of(&cfg.data_dir, &user.account);
-        user.guild_name =
-            crate::game::guild::guild_name_of(&cfg.data_dir, user.guild_id).unwrap_or_default();
-        out.refresh_attr = true;
+    let r = crate::flow::guild_ops::handle(
+        &cfg.data_dir,
+        cmd_id,
+        text,
+        &user.account,
+        user.user_id,
+        &user.name,
+        user.region,
+        user.forces_power() as u32,
+    );
+    if r.reload_guild {
+        let (gid, gname) = crate::flow::guild_ops::guild_of(&cfg.data_dir, &user.account);
+        user.guild_id = gid;
+        user.guild_name = gname;
     }
-    if matches!(cmd_id, 139 | 140 | 141 | 144 | 145 | 146) {
-        out.push_intros = true;
-        out.resync_forts = true;
-        out.refresh_attr = true;
+    GuildOutcome {
+        reply: r.reply,
+        refresh_attr: r.refresh_attr,
+        push_intros: r.push_intros,
+        resync_forts: r.resync_forts,
+        overview: r.overview,
+        relations: r.relations,
     }
-    if cmd_id == 101 && out.reply.starts_with("[1") {
-        out.overview = true;
-    }
-    if cmd_id == 631 && out.reply.starts_with("[1") {
-        out.relations = true;
-    }
-    out
 }
 
 /// 231 关系变更广播：给公会每个成员账号排一条 2131。
@@ -88,8 +81,8 @@ pub(crate) fn queue_relations(
     gid: i32,
     peer: &SocketAddr,
 ) {
-    let rel = crate::game::guild::relations_json(&cfg.data_dir, gid);
-    for acc in crate::game::guild::member_accounts(&cfg.data_dir, gid) {
+    let rel = crate::flow::guild_ops::relations_json(&cfg.data_dir, gid);
+    for acc in crate::flow::guild_ops::member_accounts(&cfg.data_dir, gid) {
         let gp = JsonCmd {
             cmd_id: 2131,
             json: rel.clone().into_bytes(),

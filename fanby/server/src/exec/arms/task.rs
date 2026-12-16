@@ -20,7 +20,7 @@ use crate::logic::UserCtx;
 
 pub(crate) fn award(cfg: &Config, user: &mut UserCtx, peer: &SocketAddr, text: &str) -> (String, bool) {
     let tid = json_int_at(text, 0).unwrap_or(0) as i32;
-    let granted = crate::game::task::grant(user, tid).is_ok();
+    let granted = crate::flow::misc::task_award(user, tid);
     if granted {
         user.save(&cfg.data_dir);
         log_line(&format!(

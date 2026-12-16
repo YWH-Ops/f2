@@ -26,7 +26,11 @@
      gateway 收到连接回调 logic::handle_conn）。
 所以闸门不是「必须为 0」，而是「**不许变多**」：宁可诚实记录 314 处，
 也不为了指标好看去写假的重导出。
-退出码：0 = 通过；1 = 有新增逆向依赖。
+
+另有一条**不参与棘轮**的硬规则（S48）：`src/exec/arms/`（命令臂 = 最外层
+协议适配）出现 `crate::game` 即判红。命令臂必须经 `flow` 访问玩法层，不能
+直接读世界 / 公会 / 邮件规则；这条规则不吃基线，删臂里的引用才算修好。
+退出码：0 = 通过；1 = 有逆向依赖 / 硬规则命中。
 """
 import json
 import os
@@ -63,6 +67,7 @@ def main():
     verbose = "--verbose" in sys.argv
     pairs = collections.Counter()
     detail = collections.defaultdict(list)
+    arms_hits = []
     files = 0
     refs = 0
 
@@ -76,6 +81,10 @@ def main():
                 continue
             files += 1
             body = open(path, encoding="utf-8").read()
+            rel = os.path.relpath(path, ROOT).replace("\\", "/")
+            if rel.startswith("exec/arms/"):
+                for hit in re.finditer(r"crate::game", body):
+                    arms_hits.append(f"{rel}:{body[: hit.start()].count(chr(10)) + 1}")
             for m in REF.finditer(body):
                 dst = m.group(1)
                 if dst == src_mod or dst not in LAYERS:
@@ -90,6 +99,15 @@ def main():
                     )
 
     print(f"扫描 {files} 个 .rs，跨层引用 {refs} 处")
+
+    # 硬规则：命令臂（最外层协议适配）不得直视玩法层，必须经 flow。
+    # 这条不吃棘轮基线——写进基线也不许。
+    if arms_hits:
+        print(f"RED(硬规则): exec/arms 直接引用 crate::game {len(arms_hits)} 处")
+        for loc in arms_hits:
+            print(f"  {loc}")
+        return 1
+
     total = sum(pairs.values())
 
     if "--save-baseline" in sys.argv:

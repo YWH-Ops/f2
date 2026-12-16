@@ -6,6 +6,12 @@
 //! 「这几步按什么顺序、什么时候发生」。
 
 pub mod army_eval;
+pub mod conquer;
 pub mod fort;
 pub mod guild_operation;
 pub mod guild_operation_ai;
+pub mod guild_ops;
+pub mod land_info;
+pub mod mail;
+pub mod misc;
+pub mod tax;

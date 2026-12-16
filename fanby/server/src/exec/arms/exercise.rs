@@ -27,7 +27,7 @@ pub(crate) fn cmd(
     peer: &SocketAddr,
     text: &str,
 ) -> (String, Vec<Packet>) {
-    let (reply, push_json) = match crate::game::exercise::exercise_cmd(user, cfg, cmd_id, text) {
+    let (reply, push_json) = match crate::flow::misc::exercise_cmd(user, cfg, cmd_id, text) {
         Some(x) => x,
         None => ("{\"result\":0}".to_string(), None),
     };
@@ -47,10 +47,15 @@ pub(crate) fn cmd(
         ));
         out.push(Packet::new(wire::GC_JSON_CMD, wire::encode_gc_json(&gp)));
         // 打赢会生成训练战报行，紧跟推一份让记录面板立即可见。
-        if let Some(rep) = crate::game::exercise::exercise_report_push(user) {
+        if let Some(rows) = crate::flow::misc::exercise_report_json(user) {
             log_line(&format!(
                 "[{peer}] -> push GCJsonCmd cmd=90005 (exercise reports)"
             ));
+            let rep = JsonCmd {
+                cmd_id: 90005,
+                json: rows,
+                pb: Vec::new(),
+            };
             out.push(Packet::new(wire::GC_JSON_CMD, wire::encode_gc_json(&rep)));
         }
     }

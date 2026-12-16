@@ -26,7 +26,7 @@ pub(crate) fn toggle(cfg: &Config, user: &mut UserCtx, peer: &SocketAddr, text: 
     let on = first == "true"
         || first == "1"
         || first.parse::<i64>().map(|v| v != 0).unwrap_or(false);
-    let ok = crate::game::ai::set_host(cfg, &user.account, on);
+    let ok = crate::flow::misc::ai_host(cfg, &user.account, on);
     log_line(&format!(
         "[{peer}] ai host {} -> {} (handle_ready={ok})",
         user.account, on

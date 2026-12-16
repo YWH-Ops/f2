@@ -75,9 +75,7 @@ pub(crate) fn list(user: &mut UserCtx) -> String {
 /// `628`：取消任务。创建者本人或会长(1)/副会长(2)/指挥官(5) 可操作。
 pub(crate) fn cancel(user: &mut UserCtx, cfg: &Config, text: &str) -> String {
     let id = json_int_at(text, 0).unwrap_or(0) as i32;
-    let official = crate::game::guild::member_of(&cfg.data_dir, user.guild_id, user.user_id)
-        .map(|m| m.position)
-        .unwrap_or(0);
+    let official = crate::flow::guild_ops::position_of(&cfg.data_dir, user.guild_id, user.user_id);
     match op::find(&user.data_dir, id) {
         Some(o)
             if o.guild_id == user.guild_id

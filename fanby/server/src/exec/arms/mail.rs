@@ -30,25 +30,25 @@ fn mail_id(text: &str) -> i64 {
 }
 
 pub(crate) fn inbox(cfg: &Config, user: &UserCtx) -> String {
-    crate::game::mail::inbox_json(&cfg.data_dir, &user.account)
+    crate::flow::mail::inbox_json(&cfg.data_dir, &user.account)
 }
 
 pub(crate) fn read(cfg: &Config, user: &UserCtx, peer: &SocketAddr, text: &str) -> String {
     let id = mail_id(text);
-    crate::game::mail::mark_read(&cfg.data_dir, &user.account, id);
+    crate::flow::mail::mark_read(&cfg.data_dir, &user.account, id);
     log_line(&format!("[{peer}] mail read id={id}"));
-    crate::game::mail::detail_json(&cfg.data_dir, &user.account, id)
+    crate::flow::mail::detail_json(&cfg.data_dir, &user.account, id)
 }
 
 pub(crate) fn claim(cfg: &Config, user: &UserCtx, peer: &SocketAddr, text: &str) -> String {
     let id = mail_id(text);
-    let reply = crate::game::mail::claim(&cfg.data_dir, &user.account, id);
+    let reply = crate::flow::mail::claim(&cfg.data_dir, &user.account, id);
     log_line(&format!("[{peer}] mail claim id={id} -> {reply}"));
     reply
 }
 
 pub(crate) fn all_read(cfg: &Config, user: &UserCtx, peer: &SocketAddr) -> String {
-    crate::game::mail::set_all_read(&cfg.data_dir, &user.account);
+    crate::flow::mail::set_all_read(&cfg.data_dir, &user.account);
     log_line(&format!("[{peer}] mail set all read"));
     "[1]".to_string()
 }
