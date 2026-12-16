@@ -10,7 +10,14 @@
 # 逆向工作区与生成资源（体量大，不入库）
 fanby/_peek/
 fanby/godot_export/
-fanby/khd/assets/
+fanby/khd/assets/*
+!fanby/khd/assets/manifest/
+!fanby/khd/assets/manifest/v52_assets.json
+!fanby/khd/assets/theme/
+!fanby/khd/assets/theme/original_theme.tres
+!fanby/khd/assets/fonts/
+!fanby/khd/assets/fonts/cjk_ui.otf
+!fanby/khd/assets/fonts/NOTICE.txt
 fanby/khd/docs/shots/
 fanby/verify_1127/
 fanby/verify_1128/

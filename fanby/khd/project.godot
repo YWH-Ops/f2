@@ -12,7 +12,7 @@ config_version=5
 
 config/name="星尘：燃烧之地"
 config/version="0.1.0"
-run/main_scene="res://ui/hud/MainHUD.tscn"
+run/main_scene="res://ui/app.tscn"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 
@@ -25,17 +25,24 @@ UserStore="*res://autoload/user_store.gd"
 Audio="*res://autoload/audio.gd"
 UIRouter="*res://autoload/ui_router.gd"
 Net="*res://autoload/net.gd"
+GameState="*res://autoload/game_state.gd"
+Session="*res://autoload/session.gd"
+Layout="*res://autoload/layout.gd"
+Assets="*res://autoload/assets.gd"
 
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1080
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=540
+window/size/window_height_override=960
+window/handheld/orientation=1
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [gui]
 
-theme/custom="res://assets/theme/app_theme.tres"
+theme/custom="res://assets/theme/original_theme.tres"
 
 [physics]
 

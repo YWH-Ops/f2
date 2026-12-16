@@ -1,0 +1,3395 @@
+{
+ "version": 52,
+ "design_width": 640,
+ "atlases": [
+  {
+   "logical": "MainTop_Effect",
+   "source_texture": "MainTop_Effect.png",
+   "texture_size": [
+    548,
+    56
+   ],
+   "plist_sha256": "085a9c1239066a341c6ba42b72ba81d1240a3f5291eac441a63d2a7927521d46",
+   "legacy_atlas": "ui_main_top_effect"
+  },
+  {
+   "logical": "Main_UI_Icons",
+   "source_texture": "Main_UI_Icons.png",
+   "texture_size": [
+    1952,
+    448
+   ],
+   "plist_sha256": "03945ff8b2e466784cb1ed83b494587fe3927fa69fc26242856325b7f4cb782e",
+   "legacy_atlas": "ui_main_icons"
+  },
+  {
+   "logical": "Main_UI_Frames",
+   "source_texture": "Main_UI_Frames.png",
+   "texture_size": [
+    1673,
+    232
+   ],
+   "plist_sha256": "8e29c5b9043072de22be076c4573781d3a9ca532d3a6b7c0632363b4013909e4",
+   "legacy_atlas": "ui_main_frames"
+  },
+  {
+   "logical": "Main_UI_Miscs",
+   "source_texture": "Main_UI_Miscs.png",
+   "texture_size": [
+    507,
+    83
+   ],
+   "plist_sha256": "37f97fe10e725b1a1e6182d3316a68caf1f1292d4eb10b7b28ed01c10a24a0e5",
+   "legacy_atlas": "ui_main_miscs"
+  },
+  {
+   "logical": "Main_UI_CardFrame",
+   "source_texture": "Main_UI_CardFrame.png",
+   "texture_size": [
+    2011,
+    696
+   ],
+   "plist_sha256": "71f61eaae9fc30e85d71cd04ce6a65412fcfd9a50c88d157c6ca36c6e46a50ce",
+   "legacy_atlas": "ui_main_card_frame"
+  },
+  {
+   "logical": "Main_UI_Backgrounds",
+   "source_texture": "Main_UI_Backgrounds.png",
+   "texture_size": [
+    239,
+    624
+   ],
+   "plist_sha256": "c5bce97e6f4506f56b4d207e11bc3a4fa9eb770efa9425bad365ec5f019e0f39",
+   "legacy_atlas": "ui_main_backgrounds"
+  },
+  {
+   "logical": "Login_UI",
+   "source_texture": "Login_UI.png",
+   "texture_size": [
+    128,
+    1300
+   ],
+   "plist_sha256": "f27fa925f5e17117793ec03bcbe89db17c3c9e3769ab0167fb44feb1559050ce",
+   "legacy_atlas": "login_ui"
+  },
+  {
+   "logical": "Main_UI_Decorates",
+   "source_texture": "Main_UI_Decorates.png",
+   "texture_size": [
+    1328,
+    225
+   ],
+   "plist_sha256": "fe32675b9ec3b0e1d65be7f9f85bc332e3866da9c03ad928c23640c9a10cb569",
+   "legacy_atlas": "ui_main_decorates"
+  },
+  {
+   "logical": "Main_UI_MiniMap",
+   "source_texture": "Main_UI_MiniMap.png",
+   "texture_size": [
+    95,
+    95
+   ],
+   "plist_sha256": "284dfa80257a3dcd0620a009a452029f066c9efec5885411dadec0db96772edf",
+   "legacy_atlas": "ui_main_minimap"
+  },
+  {
+   "logical": "Main_UI_LandSelect",
+   "source_texture": "Main_UI_LandSelect.png",
+   "texture_size": [
+    555,
+    555
+   ],
+   "plist_sha256": "84a00348af69410ffba95cf770653603fcf8cb92e4fa82681b22c48807c36bd3",
+   "legacy_atlas": "ui_main_land_select"
+  },
+  {
+   "logical": "Main_UI_Buttons",
+   "source_texture": "Main_UI_Buttons.png",
+   "texture_size": [
+    2008,
+    294
+   ],
+   "plist_sha256": "0fa977e2de8f84e6d42c30ba07b839615ee96522459c8d93eca804e580fe2d04",
+   "legacy_atlas": "ui_main_buttons"
+  },
+  {
+   "logical": "Main_UI_Frame_New",
+   "source_texture": "Main_UI_Frame_New.png",
+   "texture_size": [
+    199,
+    1663
+   ],
+   "plist_sha256": "08c8fc2e2699bb11909f3c209aad3f3ba2310813dd08cee1a558e0611c401b01",
+   "legacy_atlas": "ui_main_frame_new"
+  }
+ ],
+ "frames": [
+  {
+   "atlas": "MainTop_Effect",
+   "name": "HD_0.png",
+   "res_path": "res://assets/original/frames/MainTop_Effect/HD_0.png"
+  },
+  {
+   "atlas": "MainTop_Effect",
+   "name": "HD_1.png",
+   "res_path": "res://assets/original/frames/MainTop_Effect/HD_1.png"
+  },
+  {
+   "atlas": "MainTop_Effect",
+   "name": "HD_2.png",
+   "res_path": "res://assets/original/frames/MainTop_Effect/HD_2.png"
+  },
+  {
+   "atlas": "MainTop_Effect",
+   "name": "HD_3.png",
+   "res_path": "res://assets/original/frames/MainTop_Effect/HD_3.png"
+  },
+  {
+   "atlas": "MainTop_Effect",
+   "name": "HD_4.png",
+   "res_path": "res://assets/original/frames/MainTop_Effect/HD_4.png"
+  },
+  {
+   "atlas": "MainTop_Effect",
+   "name": "HD_5.png",
+   "res_path": "res://assets/original/frames/MainTop_Effect/HD_5.png"
+  },
+  {
+   "atlas": "MainTop_Effect",
+   "name": "HD_6.png",
+   "res_path": "res://assets/original/frames/MainTop_Effect/HD_6.png"
+  },
+  {
+   "atlas": "MainTop_Effect",
+   "name": "HD_7.png",
+   "res_path": "res://assets/original/frames/MainTop_Effect/HD_7.png"
+  },
+  {
+   "atlas": "MainTop_Effect",
+   "name": "HD_8.png",
+   "res_path": "res://assets/original/frames/MainTop_Effect/HD_8.png"
+  },
+  {
+   "atlas": "MainTop_Effect",
+   "name": "HD_9.png",
+   "res_path": "res://assets/original/frames/MainTop_Effect/HD_9.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Attack_small_icon_s.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Attack_small_icon_s.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Attacking_ash.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Attacking_ash.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Attacking_t.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Attacking_t.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "City_information_and_click_the_icon_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/City_information_and_click_the_icon_1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "City_information_and_click_the_icon_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/City_information_and_click_the_icon_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Defense_ash.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Defense_ash.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Defense_small_icon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Defense_small_icon.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Defense_t.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Defense_t.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Help_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Help_03.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_001.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_001.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_002.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_002.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_005.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_005.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_006.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_006.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_011_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_011_1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_034.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_034.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_035.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_035.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_040.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_040.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_046.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_046.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_049.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_049.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_052.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_052.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_053.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_053.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_060.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_060.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_061.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_061.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_062.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_062.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_063.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_063.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_64.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_64.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_Army_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_Army_02.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_Army_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_Army_03.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_Army_07.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_Army_07.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_Arrow.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_Arrow.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_Circle_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_Circle_01.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_Close.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_Close.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_Corner_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_Corner_01.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_Corner_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_Corner_02.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_HB_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_HB_03.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_Msg_04.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_Msg_04.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ICON_Slide_Bar.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ICON_Slide_Bar.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "LV.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/LV.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Radio_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Radio_01.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Radio_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Radio_02.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Speed_of_the_small_icon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Speed_of_the_small_icon.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "Tactical_small_icon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/Tactical_small_icon.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "army_icon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/army_icon.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "arrow_yellow_down.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/arrow_yellow_down.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "arrow_yellow_up.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/arrow_yellow_up.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "attack.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/attack.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "biaoqian_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/biaoqian_1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "biaoqian_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/biaoqian_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "biaoqian_3.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/biaoqian_3.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "biaoqian_4.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/biaoqian_4.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "biaoqian_5.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/biaoqian_5.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "biaoqian_6.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/biaoqian_6.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "biaoqian_7.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/biaoqian_7.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "biaoqian_8.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/biaoqian_8.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "biaoqian_9.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/biaoqian_9.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "big_jiqiaozhi_tubiao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/big_jiqiaozhi_tubiao.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "bingzhongtubiao_waifangguang.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/bingzhongtubiao_waifangguang.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "buff1_off.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/buff1_off.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "buff1_on.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/buff1_on.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "buff2_off.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/buff2_off.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "buff2_on.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/buff2_on.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "buff3_off.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/buff3_off.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "buff3_on.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/buff3_on.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "bukexuan.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/bukexuan.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "chat.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/chat.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "choose.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/choose.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "choose2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/choose2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "choose_bg.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/choose_bg.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "choose_bg2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/choose_bg2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "chuz.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/chuz.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "city_name_plate.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/city_name_plate.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "defend.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/defend.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "distance_icon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/distance_icon.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "expand.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/expand.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "fangyu_xintubiao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/fangyu_xintubiao.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "flag.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/flag.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "gongji_xintubiao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/gongji_xintubiao.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "gradual_Icon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/gradual_Icon.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "hero_card_remind.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/hero_card_remind.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "hero_card_selected.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/hero_card_selected.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_accept.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_accept.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_activity.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_activity.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_activity1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_activity1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_add.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_add.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_add2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_add2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_back.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_back.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_back2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_back2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_back_dark.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_back_dark.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_born_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_born_1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_broadcast.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_broadcast.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_bron_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_bron_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_build.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_build.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_cancel.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_cancel.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_cancelapply.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_cancelapply.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_card.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_card.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_card_advance.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_card_advance.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_chat_group.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_chat_group.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_chat_multi.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_chat_multi.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_chat_single.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_chat_single.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_close_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_close_1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_close_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_close_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_construction.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_construction.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_construction_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_construction_01.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_coord.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_coord.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_cost.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_cost.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_coupon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_coupon.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_decree.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_decree.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_101.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_101.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_3.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_3.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_4.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_4.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_5.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_5.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_6.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_6.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_build_queue.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_build_queue.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_card_pack.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_card_pack.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_diamond.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_diamond.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_diamond_new_skill.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_diamond_new_skill.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_edit.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_edit.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_elite.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_elite.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_exercise_record.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_exercise_record.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_flag_small.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_flag_small.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_food.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_food.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_force_small.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_force_small.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_guard.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_guard.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_honor.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_honor.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_iron.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_iron.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_jijie.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_jijie.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_junying.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_junying.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_junying_mark.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_junying_mark.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_landguildmark.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_landguildmark.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_landmark.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_landmark.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_level_bg.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_level_bg.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_location.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_location.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_lock.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_lock.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_lock1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_lock1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_lock2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_lock2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_maincity.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_maincity.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_manage.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_manage.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_menu.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_menu.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_mianzhan.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_mianzhan.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_money.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_money.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_newbie.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_newbie.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_notice.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_notice.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_notice_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_notice_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_notice_3.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_notice_3.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_occupied.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_occupied.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_pos.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_pos.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_pvp.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_pvp.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_remove.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_remove.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_renown.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_renown.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_reward_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_reward_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_reward_new.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_reward_new.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_round_brown.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_round_brown.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_round_green.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_round_green.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_round_yellow.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_round_yellow.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_scale.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_scale.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_scroll_arrow.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_scroll_arrow.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_search.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_search.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_setting2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_setting2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_skeleton.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_skeleton.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_skill_blue.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_skill_blue.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_skill_exp.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_skill_exp.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_skill_green.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_skill_green.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_skill_orange.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_skill_orange.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_skill_purple.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_skill_purple.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_bubing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_bubing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_changqiangbing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_changqiangbing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_cike.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_cike.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_gongbing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_gongbing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_huoqiangbing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_huoqiangbing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_jinweijun.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_jinweijun.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_jufubing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_jufubing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_kuaiqiangbing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_kuaiqiangbing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_langqibing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_langqibing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_pijiabing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_pijiabing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_qibing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_qibing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_qingqibing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_qingqibing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_tieqibing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_tieqibing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_yerenbing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_yerenbing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_zhonggongbing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_zhonggongbing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_zhongjiabing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_zhongjiabing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_soldier_zhongqibing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_soldier_zhongqibing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_stone.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_stone.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_stronghold.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_stronghold.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_subcity.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_subcity.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_task.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_task.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_task_3.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_task_3.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_tili.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_tili.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_tips.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_tips.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_tribute.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_tribute.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_wood.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_wood.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_yaosai.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_yaosai.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "icon_zhengling.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/icon_zhengling.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "jiadian_jiahao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/jiadian_jiahao.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "jiadian_jiahao_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/jiadian_jiahao_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "jiadian_jianhao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/jiadian_jianhao.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "jiadian_jianhao_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/jiadian_jianhao_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "jinjie_xingxing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/jinjie_xingxing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "jixian_tubiao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/jixian_tubiao.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "kapai_huadong_biaoqian_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/kapai_huadong_biaoqian_1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "kapai_huadong_biaoqian_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/kapai_huadong_biaoqian_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "kapaixuanzhe_xiaotubiao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/kapaixuanzhe_xiaotubiao.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "lianghao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/lianghao.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "ling_small.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/ling_small.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "locate_small.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/locate_small.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "naijiu_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/naijiu_1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "qi.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/qi.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "rank_fst.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/rank_fst.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "rank_scd.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/rank_scd.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "rank_trd.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/rank_trd.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_black_market.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_black_market.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_coin.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_coin.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_food.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_food.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_gold.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_gold.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_hero_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_hero_1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_hero_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_hero_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_hero_3.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_hero_3.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_hero_4.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_hero_4.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_heropack_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_heropack_2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_heropack_3.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_heropack_3.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_heropack_4.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_heropack_4.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_heropack_more.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_heropack_more.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_heropack_open.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_heropack_open.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_iron.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_iron.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_iron_valley.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_iron_valley.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_march_distance.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_march_distance.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_recruit.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_recruit.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_renown.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_renown.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_season_info.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_season_info.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_skill_value.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_skill_value.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_skill_value_more.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_skill_value_more.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_stone.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_stone.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_unit_exchange.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_unit_exchange.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_unit_value.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_unit_value.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "res_icon_wood.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/res_icon_wood.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "sandglass.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/sandglass.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "siege_of_small_icon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/siege_of_small_icon.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "slider1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/slider1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "slider2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/slider2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "speed.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/speed.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "star.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/star.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "task_icon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/task_icon.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "task_icon2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/task_icon2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "tishixinxi.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/tishixinxi.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "tubiao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/tubiao.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "tubiao1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/tubiao1.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "tubiao2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/tubiao2.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "uparrow.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/uparrow.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "xinde_xingxing.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/xinde_xingxing.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "yiman.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/yiman.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "zhandou.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/zhandou.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "zhangpeng.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/zhangpeng.png"
+  },
+  {
+   "atlas": "Main_UI_Icons",
+   "name": "zhanxiu.png",
+   "res_path": "res://assets/original/frames/Main_UI_Icons/zhanxiu.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_11.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_11.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_11_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_11_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_15.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_15.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_15_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_15_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_1_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_1_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_1_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_1_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_22.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_22.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_2_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_2_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_3.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_3.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_3_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_3_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_chat_gray.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_chat_gray.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_chat_green.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_chat_green.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_chat_green_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_chat_green_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_chat_white.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_chat_white.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_chat_white_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_chat_white_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_gray.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_gray.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "bg_summary.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/bg_summary.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "black_head.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/black_head.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "conscript_slider.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/conscript_slider.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_NR_black.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_NR_black.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_NR_red.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_NR_red.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_NR_yellow.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_NR_yellow.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_black.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_black.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_blue.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_blue.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_grey_big.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_grey_big.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_grey_four.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_grey_four.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_grid.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_grid.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_highlight_yellow.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_highlight_yellow.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_icon_big.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_icon_big.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_new.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_new.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_orange_glow.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_orange_glow.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_tab_normal.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_tab_normal.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_tab_selected.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_tab_selected.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_top_new.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_top_new.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "frame_top_white.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/frame_top_white.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "green_hero.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/green_hero.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "kuang_black.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/kuang_black.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "kuang_brown.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/kuang_brown.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "kuang_brown_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/kuang_brown_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "kuang_di.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/kuang_di.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "kuang_di2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/kuang_di2.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "kuang_gray2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/kuang_gray2.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "kuang_gray2_highlight.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/kuang_gray2_highlight.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "kuang_gray_tint.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/kuang_gray_tint.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "new_progress_floor.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/new_progress_floor.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "progress_bg.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/progress_bg.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "progress_blue.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/progress_blue.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "progress_green.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/progress_green.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "progress_red.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/progress_red.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "progress_skill_blue.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/progress_skill_blue.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "progress_skill_green.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/progress_skill_green.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "progress_skill_orange.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/progress_skill_orange.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "progress_skill_purple.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/progress_skill_purple.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "progress_yellow.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/progress_yellow.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "scrollbar_vertical.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/scrollbar_vertical.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "slider_bg.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/slider_bg.png"
+  },
+  {
+   "atlas": "Main_UI_Frames",
+   "name": "summon_shade.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frames/summon_shade.png"
+  },
+  {
+   "atlas": "Main_UI_Miscs",
+   "name": "edit_text_bg_0.png",
+   "res_path": "res://assets/original/frames/Main_UI_Miscs/edit_text_bg_0.png"
+  },
+  {
+   "atlas": "Main_UI_Miscs",
+   "name": "fengexian.png",
+   "res_path": "res://assets/original/frames/Main_UI_Miscs/fengexian.png"
+  },
+  {
+   "atlas": "Main_UI_Miscs",
+   "name": "misc_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Miscs/misc_2.png"
+  },
+  {
+   "atlas": "Main_UI_Miscs",
+   "name": "separator.png",
+   "res_path": "res://assets/original/frames/Main_UI_Miscs/separator.png"
+  },
+  {
+   "atlas": "Main_UI_Miscs",
+   "name": "text_under_line.png",
+   "res_path": "res://assets/original/frames/Main_UI_Miscs/text_under_line.png"
+  },
+  {
+   "atlas": "Main_UI_Miscs",
+   "name": "white_dot.png",
+   "res_path": "res://assets/original/frames/Main_UI_Miscs/white_dot.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_black.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_black.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_blue.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_blue.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_gray.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_gray.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_green.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_green.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_highlight_inside.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_highlight_inside.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_highlight_outside.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_highlight_outside.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_purple.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_purple.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_tiny_black.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_tiny_black.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_tiny_blue.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_tiny_blue.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_tiny_gray_04.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_tiny_gray_04.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_tiny_green.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_tiny_green.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_frame_tiny_pruple.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_frame_tiny_pruple.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_in_black.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_in_black.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_in_blue.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_in_blue.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_in_gray.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_in_gray.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_in_green.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_in_green.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "card_in_purple.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/card_in_purple.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "heroavatar_black.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/heroavatar_black.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "heroavatar_black_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/heroavatar_black_1.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "heroavatar_blue.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/heroavatar_blue.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "heroavatar_gray.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/heroavatar_gray.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "heroavatar_green.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/heroavatar_green.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "heroavatar_purple.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/heroavatar_purple.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "icon_race_dead.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/icon_race_dead.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "icon_race_elf.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/icon_race_elf.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "icon_race_human.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/icon_race_human.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "icon_race_mercenary.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/icon_race_mercenary.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "icon_race_orc.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/icon_race_orc.png"
+  },
+  {
+   "atlas": "Main_UI_CardFrame",
+   "name": "round_heroavatar.png",
+   "res_path": "res://assets/original/frames/Main_UI_CardFrame/round_heroavatar.png"
+  },
+  {
+   "atlas": "Main_UI_Backgrounds",
+   "name": "bg_avatar_unhero.png",
+   "res_path": "res://assets/original/frames/Main_UI_Backgrounds/bg_avatar_unhero.png"
+  },
+  {
+   "atlas": "Main_UI_Backgrounds",
+   "name": "graycircle.png",
+   "res_path": "res://assets/original/frames/Main_UI_Backgrounds/graycircle.png"
+  },
+  {
+   "atlas": "Main_UI_Backgrounds",
+   "name": "highlight_frame.png",
+   "res_path": "res://assets/original/frames/Main_UI_Backgrounds/highlight_frame.png"
+  },
+  {
+   "atlas": "Main_UI_Backgrounds",
+   "name": "outeryellowcircle.png",
+   "res_path": "res://assets/original/frames/Main_UI_Backgrounds/outeryellowcircle.png"
+  },
+  {
+   "atlas": "Main_UI_Backgrounds",
+   "name": "violetcircle.png",
+   "res_path": "res://assets/original/frames/Main_UI_Backgrounds/violetcircle.png"
+  },
+  {
+   "atlas": "Main_UI_Backgrounds",
+   "name": "yellow_frame.png",
+   "res_path": "res://assets/original/frames/Main_UI_Backgrounds/yellow_frame.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "K_Tab_1.png",
+   "res_path": "res://assets/original/frames/Login_UI/K_Tab_1.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "K_Tab_2.png",
+   "res_path": "res://assets/original/frames/Login_UI/K_Tab_2.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "loading_1.png",
+   "res_path": "res://assets/original/frames/Login_UI/loading_1.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "loading_2.png",
+   "res_path": "res://assets/original/frames/Login_UI/loading_2.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "loading_3.png",
+   "res_path": "res://assets/original/frames/Login_UI/loading_3.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "loading_4.png",
+   "res_path": "res://assets/original/frames/Login_UI/loading_4.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "loading_5.png",
+   "res_path": "res://assets/original/frames/Login_UI/loading_5.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_K_009.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_K_009.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_K_Binding.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_K_Binding.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_K_H50_01.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_K_H50_01.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_K_H50_02.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_K_H50_02.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_K_H68_01.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_K_H68_01.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_K_H68_02.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_K_H68_02.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_bg_mask.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_bg_mask.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_btn_bg.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_btn_bg.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_button_question_1.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_button_question_1.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_button_question_2.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_button_question_2.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_buttonbg_orange.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_buttonbg_orange.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_buttonbg_orange_select.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_buttonbg_orange_select.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_edit_bg.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_edit_bg.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_facebook.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_facebook.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_fengexian.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_fengexian.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_frame.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_frame.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_frame_name_enter.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_frame_name_enter.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_framebg.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_framebg.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_gamecenter.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_gamecenter.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_gongyonganniu_02.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_gongyonganniu_02.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_gongyonganniu_02_select.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_gongyonganniu_02_select.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_gongyonganniu_04.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_gongyonganniu_04.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_gongyonganniu_04_select.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_gongyonganniu_04_select.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_googleplay.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_googleplay.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_green_corner.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_green_corner.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_icon_040.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_icon_040.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_icon_money.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_icon_money.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_icon_role.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_icon_role.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_icon_tips.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_icon_tips.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_item_sel.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_item_sel.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_progress.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_progress.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_progress_bg.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_progress_bg.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_text_underline.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_text_underline.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_vertical_01.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_vertical_01.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_vertical_02.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_vertical_02.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_vk.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_vk.png"
+  },
+  {
+   "atlas": "Login_UI",
+   "name": "login_warning_bg.png",
+   "res_path": "res://assets/original/frames/Login_UI/login_warning_bg.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "Black_text_base_new_q.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/Black_text_base_new_q.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "Blue_diban.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/Blue_diban.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "activity_diban.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/activity_diban.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "background_click.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/background_click.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "background_click_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/background_click_2.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "biaotou_difangguang.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/biaotou_difangguang.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "black_vertical.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/black_vertical.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "center_green_fade.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/center_green_fade.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "center_red_fade.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/center_red_fade.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "frame_cloudlike.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/frame_cloudlike.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "golden_border_fade.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/golden_border_fade.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "green_diban.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/green_diban.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "kuang_jianbian.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/kuang_jianbian.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "landinformation_top1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/landinformation_top1.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "light_green_vertical.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/light_green_vertical.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "vertical_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/vertical_03.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "vertical_05.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/vertical_05.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "word_bg_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/word_bg_01.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "yellow_diban.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/yellow_diban.png"
+  },
+  {
+   "atlas": "Main_UI_Decorates",
+   "name": "zimenban.png",
+   "res_path": "res://assets/original/frames/Main_UI_Decorates/zimenban.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "city_big.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/city_big.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "city_branch.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/city_branch.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "city_county.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/city_county.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "city_dot.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/city_dot.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "city_fort.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/city_fort.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "city_fort_small.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/city_fort_small.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "city_main.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/city_main.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "city_small.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/city_small.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "city_state.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/city_state.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "city_wharf.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/city_wharf.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "guild_mark.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/guild_mark.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "map_all_border.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/map_all_border.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "map_border.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/map_border.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "map_sign.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/map_sign.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "map_sign_frame.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/map_sign_frame.png"
+  },
+  {
+   "atlas": "Main_UI_MiniMap",
+   "name": "pass_gate.png",
+   "res_path": "res://assets/original/frames/Main_UI_MiniMap/pass_gate.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "BottonFrame_0.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/BottonFrame_0.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "BottonFrame_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/BottonFrame_1.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "Coordinate_icon.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/Coordinate_icon.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "Defender_Icon_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/Defender_Icon_1.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "Line_0.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/Line_0.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "Line_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/Line_1.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "avoidwar.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/avoidwar.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "avoidwarflag.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/avoidwarflag.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "btn_ellipse.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/btn_ellipse.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "btn_ellipse_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/btn_ellipse_2.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "icon_drop.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/icon_drop.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "icon_drop_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/icon_drop_2.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "icon_guild_mark.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/icon_guild_mark.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "icon_guild_mark_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/icon_guild_mark_2.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "icon_mark.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/icon_mark.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "icon_mark_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/icon_mark_2.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "icon_share.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/icon_share.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "icon_share_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/icon_share_2.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "img_build_branchcity.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/img_build_branchcity.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "img_build_stronghold.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/img_build_stronghold.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "new_experience_bar_a.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/new_experience_bar_a.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "new_progress_of_the_floor.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/new_progress_of_the_floor.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "selectground.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/selectground.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "selectground_marchable.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/selectground_marchable.png"
+  },
+  {
+   "atlas": "Main_UI_LandSelect",
+   "name": "selectground_notconnect.png",
+   "res_path": "res://assets/original/frames/Main_UI_LandSelect/selectground_notconnect.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "btn_close_normal.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/btn_close_normal.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "btn_close_selected.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/btn_close_selected.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "btn_lock_open.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/btn_lock_open.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "btn_round2_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/btn_round2_1.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "btn_round2_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/btn_round2_2.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "btn_share_normal.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/btn_share_normal.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "btn_share_selected.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/btn_share_selected.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "btn_statistic_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/btn_statistic_1.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "btn_statistic_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/btn_statistic_2.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "btn_translate.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/btn_translate.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "ditu_tubiao_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/ditu_tubiao_1.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "ditu_tubiao_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/ditu_tubiao_2.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "diwei_tubiao_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/diwei_tubiao_2.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_02.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_02_select.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_02_select.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_03.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_04.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_04.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_04_select.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_04_select.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_06.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_06.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_07.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_07.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_07_select.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_07_select.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_grey.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_grey.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_grey_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_grey_02.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_red_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_red_01.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "gongyonganniu_red_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/gongyonganniu_red_02.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "mail.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/mail.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "mail_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/mail_2.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_01.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_01_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_01_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_02.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_02_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_02_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_03.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_03_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_03_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_04.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_04.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_04_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_04_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_05.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_05.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_05_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_05_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_06.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_06.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_06_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_06_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_07.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_07.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_07_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_07_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_08.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_08.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_08_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_08_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_09.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_09.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_09_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_09_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_10.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_10.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_10_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_10_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_11.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_11.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_11_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_11_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_12.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_12.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_12_light.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_12_light.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_queste.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_queste.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_queste_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_queste_2.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_summon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_summon.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "main_opt_summon_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/main_opt_summon_2.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "map_select_0.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/map_select_0.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "map_select_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/map_select_1.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_button_wenhao_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_button_wenhao_1.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_button_wenhao_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_button_wenhao_2.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_01.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_01_select.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_01_select.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_01_small.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_01_small.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_01_small_gray.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_01_small_gray.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_01_small_select.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_01_small_select.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_02.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_02_gray.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_02_gray.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_02_select.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_02_select.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_05.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_05.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_05_select.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_05_select.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_bind_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_bind_1.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "new_gongyonganniu_bind_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/new_gongyonganniu_bind_2.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "report.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/report.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "screen_in.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/screen_in.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "screen_out.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/screen_out.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "share.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/share.png"
+  },
+  {
+   "atlas": "Main_UI_Buttons",
+   "name": "yuanbao_chongzhi.png",
+   "res_path": "res://assets/original/frames/Main_UI_Buttons/yuanbao_chongzhi.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_001_00.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_001_00.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_001_10.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_001_10.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_001_15.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_001_15.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_001_20.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_001_20.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_001_40.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_001_40.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_001_90.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_001_90.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_001_black.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_001_black.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_001_header.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_001_header.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_005.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_005.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_005_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_005_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_009.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_009.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_010.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_010.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_010_95.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_010_95.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_010_table.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_010_table.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_011.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_011.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_36_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_36_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_36_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_36_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_36_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_36_03.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_36_04.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_36_04.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Activity_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Activity_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Activity_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Activity_03.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Annouce_Bg_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Annouce_Bg_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Annouce_Bg_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Annouce_Bg_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Binding.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Binding.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_BlackMarket_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_BlackMarket_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_BlackMarket_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_BlackMarket_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Chat_Event_Bg.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Chat_Event_Bg.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Chat_Event_Bg2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Chat_Event_Bg2.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Corner.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Corner.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Exercise.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Exercise.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Exercise_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Exercise_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H128_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H128_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H128_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H128_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H166.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H166.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H24_ZB.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H24_ZB.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H28_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H28_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H36_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H36_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H36_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H36_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H40_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H40_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H44_dianji_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H44_dianji_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H44_dianji_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H44_dianji_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H46_ICON_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H46_ICON_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H46_ICON_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H46_ICON_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H46_ICON_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H46_ICON_03.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H50_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H50_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H50_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H50_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H50_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H50_03.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H50_04.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H50_04.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H50_05.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H50_05.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H68_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H68_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H68_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H68_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H68_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H68_03.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H74_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H74_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H74_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H74_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_H90.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_H90.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_HighLight.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_HighLight.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_HighLight2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_HighLight2.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Icon.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Icon.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Input.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Input.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Input_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Input_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_JD_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_JD_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_JD_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_JD_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_JD_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_JD_03.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_JD_04.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_JD_04.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_JD_05.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_JD_05.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Login_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Login_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Login_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Login_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Mark_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Mark_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Mark_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Mark_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Notice_Bg.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Notice_Bg.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_P_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_P_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_P_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_P_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_P_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_P_03.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_P_04.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_P_04.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Page_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Page_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Page_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Page_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Round_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Round_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Round_4.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Round_4.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Round_5.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Round_5.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Round_6.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Round_6.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Second_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Second_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Second_02.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Second_02.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Second_03.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Second_03.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Summon_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Summon_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Tab_1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Tab_1.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Tab_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Tab_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_Word_01.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_Word_01.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_chongzi.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_chongzi.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_chongzi_2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_chongzi_2.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_drop.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_drop.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_gonggao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_gonggao.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_tubiao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_tubiao.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_world_progress.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_world_progress.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "K_xiaola_gaoliang.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/K_xiaola_gaoliang.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "chouka_zhezhao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/chouka_zhezhao.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "frame_grid_black.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/frame_grid_black.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "friends_list_bg.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/friends_list_bg.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "huatiao.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/huatiao.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "k_001_grey.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/k_001_grey.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "k_xiaotouX.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/k_xiaotouX.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "slider_bg1.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/slider_bg1.png"
+  },
+  {
+   "atlas": "Main_UI_Frame_New",
+   "name": "slider_bg2.png",
+   "res_path": "res://assets/original/frames/Main_UI_Frame_New/slider_bg2.png"
+  }
+ ],
+ "loose": [
+  {
+   "logical": "Texture/LOGO.png",
+   "res_path": "res://assets/original/loose/logo.png"
+  },
+  {
+   "logical": "Texture/btn_login.png",
+   "res_path": "res://assets/original/loose/btn_login.png"
+  },
+  {
+   "logical": "Texture/Card_background.png",
+   "res_path": "res://assets/original/loose/card_background.png"
+  },
+  {
+   "logical": "Texture/K_005.png",
+   "res_path": "res://assets/original/loose/k_005.png"
+  },
+  {
+   "logical": "Texture/K_004.png",
+   "res_path": "res://assets/original/loose/k_004.png"
+  }
+ ]
+}

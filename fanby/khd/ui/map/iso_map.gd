@@ -68,6 +68,8 @@ const COAST := {
 	8: 11, 9: 13, 10: 11, 11: 12, 12: 18, 13: 14, 14: 10, 15: 12,
 }
 
+## false 时不生成虚构势力与军队，仅保留真实静态地形/区块表。
+var mock_ownership := true
 var zoom := 0.5
 var selected := Vector2i(-1, -1)
 var hovered := Vector2i(-1, -1)
@@ -147,6 +149,7 @@ func _t(key: String) -> Texture2D:
 		return _tex[key]
 	var path := ATLAS + key + ".png"
 	if not ResourceLoader.exists(path):
+		# 地图扩展素材尚未导入时静默跳过；海陆掩码等关键缺失由加载处单独报告。
 		_tex[key] = null
 		return null
 	var tx: Texture2D = load(path)
@@ -231,8 +234,9 @@ func _load_world() -> void:
 		_jun[Vector2i(cx, cy)] = {"nm": Lang.t(String(r["name"])), "reg": int(r["junxian_id"]) / 100}
 
 	_pick_capital()
-	_seed_territory()
-	_seed_armies()
+	if mock_ownership:
+		_seed_territory()
+		_seed_armies()
 	_recount()
 	_build_clusters()
 
@@ -438,6 +442,9 @@ var _land_img: Image = null
 
 
 func _load_land() -> void:
+	if not ResourceLoader.exists("res://assets/map/world_land.png"):
+		Log.warn("[WorldMap] 海陆掩码未导入，仅显示已登记区块，不推断未知地块归属")
+		return
 	var tex := load("res://assets/map/world_land.png") as Texture2D
 	if tex != null:
 		_land_img = tex.get_image()
@@ -445,12 +452,13 @@ func _load_land() -> void:
 			_land_img.decompress()
 		Log.info("[WorldMap] 海陆掩码 %dx%d" % [_land_img.get_width(), _land_img.get_height()])
 	else:
-		Log.err("[WorldMap] 海陆掩码缺失，全部按陆地处理")
+		Log.warn("[WorldMap] 海陆掩码加载失败，仅显示已登记区块")
 
 
 func is_land(c: Vector2i) -> bool:
 	if _land_img == null:
-		return true
+		# 没有可靠海陆数据时，不把整个 800×800 世界绘成陆地。
+		return _nodes.has("%d,%d" % [c.x, c.y]) or _jun.has("%d,%d" % [c.x, c.y])
 	if c.x < 0 or c.y < 0 or c.x >= WORLD or c.y >= WORLD:
 		return false
 	return _land_img.get_pixel(c.x, c.y).r > 0.5

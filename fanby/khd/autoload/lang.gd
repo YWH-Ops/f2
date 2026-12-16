@@ -21,6 +21,19 @@ func _ready() -> void:
 		Log.err("语言表加载失败：" + PATH)
 
 
+func text(key: String, fallback: String = "") -> String:
+	if key.is_empty():
+		return fallback
+	var value := t(key)
+	if value == key and not _t.has(key):
+		return fallback
+	return value.replace("\\n", "\n")
+
+
+func hero_name(hero_id: int, fallback: String = "") -> String:
+	return text("Hero_%d" % hero_id, fallback)
+
+
 func t(key: String) -> String:
 	if key.is_empty():
 		return ""
