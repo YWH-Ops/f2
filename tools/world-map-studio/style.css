@@ -228,7 +228,9 @@ select {
 .switch-row input:focus-visible + i { outline: 2px solid var(--gold); outline-offset: 2px; }
 .switch-row.compact { margin-top: 11px; }
 
-.density-field { margin: 13px 0 0; }
+.boundary-field { margin-top: 13px; }
+.boundary-note { margin-top: 6px; }
+.density-field { margin: 10px 0 0; }
 .density-field > span b { color: var(--gold); font-family: var(--mono); font-weight: 400; }
 .density-field input { width: 100%; accent-color: var(--gold); height: 18px; }
 .road-style-row { display: grid; grid-template-columns: 1fr 62px; gap: 8px; margin-top: 12px; align-items: end; }

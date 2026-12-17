@@ -120,6 +120,13 @@ function renderTop() {
   $("#project-name").value = project.name || "";
   $("#seed").value = project.seed;
   $("#auto-roads").checked = project.autoRoads !== false;
+  const boundaryStyle = project.boundaryStyle || "natural";
+  $$("#boundary-style-segment button").forEach((b) => b.classList.toggle("active", b.dataset.boundary === boundaryStyle));
+  $("#boundary-style-label").textContent = boundaryStyle === "natural" ? "自然噪声曲线" : "规则弧边 / 直线";
+  $("#boundary-roughness").value = String(project.boundaryRoughness ?? 65);
+  $("#boundary-roughness-value").textContent = `${project.boundaryRoughness ?? 65}%`;
+  $("#boundary-affinity").value = String(project.boundaryAffinity ?? 70);
+  $("#boundary-affinity-value").textContent = `${project.boundaryAffinity ?? 70}%`;
   $("#resource-density").value = String(project.resourceNodeDensity ?? 0.5);
   $("#resource-density-value").textContent = `${project.resourceNodeDensity ?? 0.5}%`;
   $("#export-terrain").checked = project.exportTerrainStrings !== false;
@@ -310,7 +317,7 @@ function renderStateEditor() {
         ${state.barrier === "mountain" ? singlePicker("mountainAsset", "mountain", "选择山体素材") : singlePicker("riverAsset", "river", "选择河流素材")}
       </div>
       <label class="range-field"><span class="field-label" style="margin:0">隔离带宽度</span><input id="barrier-density" type="range" min="20" max="100" value="${state.barrierDensity}"><output>${state.barrierDensity}%</output></label>
-      <p class="inline-note">沿内州界生成隔离带，并在每座关卡周围保留通道；宽度同时影响导出的水面/山体格，替换服务端前仍需核对通路。</p>
+      <p class="inline-note">${state.boundaryModel === "natural" || (!generated && (project.boundaryStyle || "natural") === "natural") ? "隔离带沿自然内边界折线生成，山口/渡口从低地貌阻力点选取并保留通道；" : "当前为规则几何对比模式；"}宽度同时影响导出的水面/山体格，替换服务端前仍需核对通路。</p>
     </section>
 
     <div class="state-actions">
@@ -471,7 +478,8 @@ function updateCoordinate(picked) {
   }
   if (picked.kind === "city" || picked.kind === "gate") {
     const c = picked.item;
-    node.textContent = `x ${c.x} · y ${c.y} · wid ${c.wid} · ${c.name}`;
+    const passage = c.passageKind === "mountainPass" ? " · 山口" : c.passageKind === "riverCrossing" ? " · 渡口" : "";
+    node.textContent = `x ${c.x} · y ${c.y} · wid ${c.wid} · ${c.name}${passage}`;
   } else {
     const featureNames = ["", "道路", "河流", "山体", "城区", "关隘"];
     node.textContent = `x ${picked.x} · y ${picked.y} · wid ${picked.wid}${picked.state ? ` · ${picked.state.name}` : " · 海外"}${picked.feature ? ` · ${featureNames[picked.feature] || ""}` : ""}`;
@@ -805,6 +813,21 @@ function bindGlobal() {
     markDirty("层数已切换，点击「生成地图」重建");
   }));
   $("#auto-roads").addEventListener("change", (e) => { project.autoRoads = e.target.checked; markDirty(); });
+  $$("#boundary-style-segment button").forEach((button) => button.addEventListener("click", () => {
+    project.boundaryStyle = button.dataset.boundary;
+    renderTop();
+    markDirty("边界形态已切换，点击「生成地图」对比");
+  }));
+  $("#boundary-roughness").addEventListener("input", (e) => {
+    project.boundaryRoughness = Number(e.target.value);
+    $("#boundary-roughness-value").textContent = `${project.boundaryRoughness}%`;
+    markDirty();
+  });
+  $("#boundary-affinity").addEventListener("input", (e) => {
+    project.boundaryAffinity = Number(e.target.value);
+    $("#boundary-affinity-value").textContent = `${project.boundaryAffinity}%`;
+    markDirty();
+  });
   $("#resource-density").addEventListener("input", (e) => {
     project.resourceNodeDensity = Number(e.target.value);
     $("#resource-density-value").textContent = `${project.resourceNodeDensity}%`;

@@ -48,6 +48,16 @@
                 <button type="button" data-layers="4">4 层州</button>
               </div>
             </div>
+            <div class="field boundary-field">
+              <span>州界形态 <b id="boundary-style-label">自然噪声曲线</b></span>
+              <div class="segmented" id="boundary-style-segment">
+                <button type="button" data-boundary="natural" class="active">自然边界</button>
+                <button type="button" data-boundary="geometric">规则几何（对比）</button>
+              </div>
+            </div>
+            <label class="field density-field"><span>边界曲折度 <b id="boundary-roughness-value">65%</b></span><input id="boundary-roughness" type="range" min="0" max="100" step="1" value="65"></label>
+            <label class="field density-field"><span>山脊 / 河道贴合 <b id="boundary-affinity-value">70%</b></span><input id="boundary-affinity" type="range" min="0" max="100" step="1" value="70"></label>
+            <p class="inline-note boundary-note">相邻州共享噪声边界；关卡优先落在低脊线山口或低水流渡口，隔离带沿同一界线延伸。</p>
             <label class="field density-field"><span>可占领资源点密度 <b id="resource-density-value">0.5%</b></span><input id="resource-density" type="range" min="0" max="10" step="0.1" value="0.5"></label>
             <label class="switch-row"><span><b>根据城池生成道路</b><small>州城连接诸城、关卡与内层州城</small></span><input id="auto-roads" type="checkbox" checked><i></i></label>
             <div class="road-style-row">

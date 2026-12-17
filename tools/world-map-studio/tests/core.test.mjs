@@ -12,6 +12,7 @@ import {
   syncStates,
   updateLayer,
   validateProject,
+  stateContains,
   widOf,
 } from "../core.mjs";
 
@@ -77,6 +78,109 @@ test("default generation satisfies coordinates, unique city cells and terrain fo
   assert.match(r.terrain.resource, /^[a-zA-Z]+$/);
   assert.match(r.terrain.terrainAll, /^[a-zA-Z]+$/);
   assert.match(r.terrain.terrainDeco, /^[a-zA-Z]+$/);
+});
+
+test("natural states have irregular shared boundaries and cities stay inside", () => {
+  const p = createDefaultProject();
+  const r = generateMap(p);
+  const outer = r.states.filter((s) => s.layerId === "L1");
+  assert.ok(outer.every((s) => s.boundaryModel === "natural"));
+  assert.ok(outer.every((s) => s.polygon.length > 45));
+  assert.ok(outer.every((s) => s.boundaries.start.some((pt, i) => i > 1 && Math.abs(pt.x - s.boundaries.start[0].x) + Math.abs(pt.y - s.boundaries.start[0].y) > 8)));
+
+  for (let i = 0; i < outer.length; i++) {
+    const a = outer[i];
+    const b = outer[(i + 1) % outer.length];
+    const sharedA = a.boundaries.end;
+    const sharedB = b.boundaries.start;
+    assert.equal(sharedA.length, sharedB.length);
+    for (let j = 0; j < sharedA.length; j++) {
+      assert.ok(Math.abs(sharedA[j].x - sharedB[j].x) < 1e-8, `shared x ${i}/${j}`);
+      assert.ok(Math.abs(sharedA[j].y - sharedB[j].y) < 1e-8, `shared y ${i}/${j}`);
+    }
+  }
+
+  for (const city of r.cities) {
+    const state = r.states.find((s) => s.id === city.stateId);
+    const radius = city.footprint === 5 ? 2 : city.footprint === 3 ? 1 : 0;
+    for (let dy = -radius; dy <= radius; dy++) {
+      for (let dx = -radius; dx <= radius; dx++) {
+        assert.ok(stateContains(state, city.x + dx + 0.5, city.y + dy + 0.5, 625, 625), `${city.id} footprint ${dx},${dy}`);
+      }
+    }
+  }
+});
+
+test("boundary seed and roughness change polylines deterministically", () => {
+  const p = createDefaultProject();
+  const a = generateMap(p);
+  const b = generateMap(p);
+  assert.deepEqual(a.states[0].boundaries.start, b.states[0].boundaries.start);
+  const changedSeed = createDefaultProject();
+  changedSeed.seed += 1;
+  const c = generateMap(changedSeed);
+  assert.notDeepEqual(a.states[0].boundaries.start, c.states[0].boundaries.start);
+  const rough = createDefaultProject();
+  rough.boundaryRoughness = 5;
+  const d = generateMap(rough);
+  const deviation = (result) => {
+    const line = result.states[0].boundaries.start;
+    const a = line[0];
+    const b = line[line.length - 1];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const length = Math.hypot(dx, dy) || 1;
+    return line.reduce((sum, p) => sum + Math.abs((p.x - a.x) * dy - (p.y - a.y) * dx) / length, 0);
+  };
+  assert.ok(deviation(a) > deviation(d));
+});
+
+test("gates sit on natural passages and barrier gaps remain open", () => {
+  const p = createDefaultProject();
+  const r = generateMap(p);
+  assert.ok(r.gates.every((g) => g.passageKind === "riverCrossing"));
+  for (const gate of r.gates) {
+    assertCoordinate(gate.x, gate.y);
+    const state = r.states.find((s) => s.id === gate.stateId);
+    const path = state.boundaries.inner;
+    const anchor = path[gate.boundaryIndex];
+    assert.ok(Math.hypot(anchor.x - gate.x, anchor.y - gate.y) < 1.6);
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        assert.notEqual(r.featureByCell[(gate.y + dy) * 1250 + gate.x + dx], 2);
+      }
+    }
+  }
+  for (const barrier of r.barriers || []) assert.ok(barrier.points.length > 1);
+});
+
+test("mountain passages and barriers follow natural boundary", () => {
+  const p = createDefaultProject();
+  for (const s of p.states) s.barrier = "mountain";
+  const r = generateMap(p);
+  assert.ok(r.gates.every((g) => g.passageKind === "mountainPass"));
+  assert.ok(r.stats.mountainCells > 100);
+  assert.ok(r.terrain.terrainDeco.includes("Z"));
+});
+
+test("legacy projects without boundary settings default to natural", () => {
+  const p = createDefaultProject();
+  delete p.boundaryStyle;
+  delete p.boundaryRoughness;
+  delete p.boundaryAffinity;
+  const r = generateMap(p);
+  assert.ok(r.states.every((s) => s.boundaryModel === "natural"));
+  assert.equal(r.states.length, 13);
+});
+
+test("geometric comparison mode preserves straight radial sides", () => {
+  const p = createDefaultProject();
+  p.boundaryStyle = "geometric";
+  const r = generateMap(p);
+  assert.ok(r.states.every((s) => s.boundaryModel !== "natural"));
+  const side = r.states[0].polygon;
+  assert.ok(side.length < 50);
+  assert.equal(r.stats.cities, 41);
 });
 
 test("same seed is deterministic", () => {

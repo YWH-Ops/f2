@@ -350,8 +350,9 @@ export class MapPreview {
       ctx.globalAlpha = state.id === this.selectedStateId ? 1 : 0.88;
       ctx.fill();
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = state.id === this.selectedStateId ? "#f2d28b" : "rgba(226,211,172,.30)";
-      ctx.lineWidth = state.id === this.selectedStateId ? 2 : 1;
+      ctx.strokeStyle = state.id === this.selectedStateId ? "#f2d28b" : state.boundaryModel === "natural" ? "rgba(226,211,172,.38)" : "rgba(226,211,172,.30)";
+      ctx.lineWidth = state.id === this.selectedStateId ? 2 : state.boundaryModel === "natural" ? 1.15 : 1;
+      ctx.lineJoin = state.boundaryModel === "natural" ? "round" : "miter";
       ctx.stroke();
     }
 
@@ -611,7 +612,8 @@ export class MapPreview {
         ctx.font = `${clamp(size * 0.19, 8, 10)}px ui-monospace, monospace`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(`${isGate ? "关 " : ""}${city.level}`, 0, badgeY + badgeH / 2 + 0.5);
+        const gatePrefix = city.passageKind === "mountainPass" ? "山 " : city.passageKind === "riverCrossing" ? "渡 " : "关 ";
+        ctx.fillText(`${isGate ? gatePrefix : ""}${city.level}`, 0, badgeY + badgeH / 2 + 0.5);
       }
       ctx.restore();
     }

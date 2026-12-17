@@ -196,6 +196,9 @@ export function createDefaultProject() {
     worldSize: WORLD_SIZE,
     layerCount: 3,
     autoRoads: true,
+    boundaryStyle: "natural",
+    boundaryRoughness: 65,
+    boundaryAffinity: 70,
     layers,
     states: [],
     cityLevels: Array.from({ length: 10 }, (_, i) => ({
@@ -368,7 +371,362 @@ function point(cx, cy, radius, angle) {
   return { x: Math.round(cx + Math.cos(angle) * radius), y: Math.round(cy + Math.sin(angle) * radius) };
 }
 
-function makeGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius) {
+function pointInPolygon(x, y, polygon) {
+  if (!polygon?.length) return false;
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const a = polygon[i];
+    const b = polygon[j];
+    const crosses = (a.y > y) !== (b.y > y);
+    if (crosses && x < ((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
+
+function buildScanlines(polygon, bbox) {
+  const rows = new Map();
+  for (let y = bbox.minY; y <= bbox.maxY; y++) {
+    const scanY = y + 0.5;
+    const intersections = [];
+    for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+      const a = polygon[i];
+      const b = polygon[j];
+      if ((a.y > scanY) === (b.y > scanY)) continue;
+      intersections.push(a.x + ((b.x - a.x) * (scanY - a.y)) / (b.y - a.y));
+    }
+    intersections.sort((a, b) => a - b);
+    if (intersections.length) rows.set(y, intersections);
+  }
+  return rows;
+}
+
+function insideScanlines(state, x, y) {
+  const intersections = state.scanlines?.get(Math.floor(y));
+  if (!intersections?.length) return false;
+  let inside = false;
+  for (let i = 0; i + 1 < intersections.length; i += 2) {
+    if (x >= intersections[i] && x <= intersections[i + 1]) return true;
+  }
+  return inside;
+}
+
+function pathPointAt(path, t) {
+  if (!path?.length) return null;
+  const value = clamp(t, 0, 1) * (path.length - 1);
+  const i = Math.min(path.length - 2, Math.floor(value));
+  const f = value - i;
+  return {
+    x: path[i].x + (path[i + 1].x - path[i].x) * f,
+    y: path[i].y + (path[i + 1].y - path[i].y) * f,
+  };
+}
+
+function appendPath(target, path, skipFirst = false) {
+  for (let i = skipFirst ? 1 : 0; i < path.length; i++) target.push(path[i]);
+}
+
+function circularNoise(theta, seed, frequency = 2.2, octaves = 3) {
+  let sum = 0;
+  let weight = 0;
+  let amplitude = 0.58;
+  for (let octave = 0; octave < octaves; octave++) {
+    const f = frequency * 2.05 ** octave;
+    sum += valueNoise(
+      Math.cos(theta) * f + 17.31 + octave * 5.7,
+      Math.sin(theta) * f - 9.17 - octave * 3.9,
+      seed + octave * 1013,
+    ) * amplitude;
+    weight += amplitude;
+    amplitude *= 0.46;
+  }
+  return sum / weight;
+}
+
+function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, seed) {
+  const [innerFraction, outerFraction] = layerFractions(project.layerCount, layerIndex, layer.kind);
+  let innerBase = worldRadius * innerFraction;
+  let outerBase = worldRadius * outerFraction;
+  if (layer.kind === "core" && layer.count > 1) innerBase = worldRadius * 0.10;
+  const configs = project.states
+    .filter((s) => s.layerId === layer.id)
+    .sort((a, b) => Number(a.id.split("-S")[1]) - Number(b.id.split("-S")[1]));
+  const weights = configs.map((s) => clamp(int(s.size, 100, 40, 140) / 100, 0.55, 1.4));
+  const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+  const offset = -Math.PI / 2;
+  const angles = [offset];
+  for (const weight of weights) angles.push(angles[angles.length - 1] + TAU * (weight / totalWeight));
+  const count = configs.length;
+  const pitch = TAU / Math.max(1, count);
+  const roughness = clamp(Number(project.boundaryRoughness ?? 65), 0, 100) / 100;
+  const warpAmount = 24 * roughness * (layer.kind === "core" ? 0.7 : 1);
+  const sideSteps = 20;
+
+  function baseRadius(which) {
+    return which === "inner" ? innerBase : outerBase;
+  }
+
+  function ringRadius(which, theta) {
+    const base = baseRadius(which);
+    if (base < 1) return 0;
+    const broad = circularNoise(theta + (which === "inner" ? 0.17 : -0.11), seed + (which === "inner" ? 317 : 619) + layerIndex * 97, 2.0, 3);
+    const fine = circularNoise(theta + 0.41, seed + (which === "inner" ? 911 : 127) + layerIndex * 131, 5.4, 2);
+    const amplitude = (4 + 11 * roughness) * (which === "inner" ? 1 : 0.82);
+    return base + (broad - 0.5) * 2 * amplitude + (fine - 0.5) * 6 * roughness;
+  }
+
+  function ringPoint(which, theta) {
+    const r = ringRadius(which, theta);
+    return { x: cx + Math.cos(theta) * r, y: cy + Math.sin(theta) * r };
+  }
+
+  function sidePoint(index, t) {
+    const theta = angles[index];
+    const inner = ringRadius("inner", theta);
+    const outer = ringRadius("outer", theta);
+    const envelope = Math.sin(Math.PI * clamp(t, 0, 1));
+    const baseR = inner + (outer - inner) * t;
+    const domain = valueNoise(Math.cos(theta) * 2.7 + t * 1.4, Math.sin(theta) * 2.7 - t * 0.9, seed + layerIndex * 173 + 17);
+    // 沿圆周采样的噪声必须周期化，否则最后一条闭合边会与第 0 州起始边不一致。
+    const meander = circularNoise(theta + t * 0.72, seed + 401, 1.7, 3);
+    const fine = circularNoise(theta - t * 0.38, seed + 887, 4.2, 2);
+    const angleOffset = envelope * (
+      (domain - 0.5) * 2 * Math.min(0.095, pitch * 0.28) * roughness
+      + (meander - 0.5) * 2 * Math.min(0.065, pitch * 0.19) * roughness
+      + (fine - 0.5) * Math.min(0.012, pitch * 0.04) * roughness
+    );
+    const wx = (circularNoise(theta + t * 0.46, seed + 121, 1.35, 3) - 0.5) * 2 * warpAmount * envelope;
+    const wy = (circularNoise(theta - t * 0.39, seed + 257, 1.55, 3) - 0.5) * 2 * warpAmount * envelope;
+    const tangent = wx;
+    const radialWarp = wy;
+    const angle = theta + angleOffset + tangent / Math.max(80, baseR);
+    const r = baseR + radialWarp + (fine - 0.5) * 10 * roughness * envelope;
+    return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r };
+  }
+
+  const sides = [];
+  const affinityAmount = clamp(Number(project.boundaryAffinity ?? 70), 0, 100) / 100;
+  for (let i = 0; i <= count; i++) {
+    const previous = configs[(i - 1 + count) % count];
+    const next = configs[i % count];
+    const preferredKind = previous.barrier === next.barrier && ["river", "mountain"].includes(previous.barrier)
+      ? previous.barrier
+      : "either";
+    const base = Array.from({ length: sideSteps + 1 }, (_, step) => sidePoint(i, step / sideSteps));
+    sides[i] = affinityAmount > 0 && roughness > 0
+      ? snapSideToLandform(base, seed + layerIndex * 173 + (i % count) * 31, affinityAmount, preferredKind, roughness)
+      : base;
+  }
+
+  return {
+    angles,
+    count,
+    pitch,
+    innerBase,
+    outerBase,
+    roughness,
+    ringRadius,
+    ringPoint,
+    sides,
+    seed,
+  };
+}
+
+function snapSideToLandform(path, seed, amount, preferredKind, roughness = 0.65) {
+  if (path.length < 4 || amount <= 0 || roughness <= 0) return path;
+  const maxOffset = 2 + 7 * roughness;
+  const offsets = [-maxOffset, -maxOffset / 2, 0, maxOffset / 2, maxOffset];
+  const m = offsets.length;
+  const n = path.length;
+  const costs = Array.from({ length: n }, () => new Array(m).fill(Infinity));
+  const previous = Array.from({ length: n }, () => new Array(m).fill(-1));
+  const candidates = path.map((p, i) => {
+    const a = path[Math.max(0, i - 1)];
+    const b = path[Math.min(n - 1, i + 1)];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+    return offsets.map((offset) => {
+      const x = p.x + nx * offset;
+      const y = p.y + ny * offset;
+      const mountain = geomorphPotential(x, y, seed, "mountain");
+      const river = geomorphPotential(x, y, seed, "river");
+      const potential = preferredKind === "mountain" ? mountain : preferredKind === "river" ? river : Math.max(mountain, river);
+      return { x, y, score: potential };
+    });
+  });
+  for (let j = 0; j < m; j++) costs[0][j] = j === 2 ? 0 : Infinity;
+  for (let i = 1; i < n; i++) {
+    const endpoint = i === n - 1;
+    for (let j = 0; j < m; j++) {
+      if (endpoint && j !== 2) continue;
+      let best = Infinity;
+      let bestK = -1;
+      for (let k = 0; k < m; k++) {
+        const value = costs[i - 1][k] + Math.abs(offsets[j] - offsets[k]) * 0.22 + Math.abs(offsets[j]) * 0.012;
+        if (value < best) { best = value; bestK = k; }
+      }
+      costs[i][j] = best - candidates[i][j].score * amount * 2.1;
+      previous[i][j] = bestK;
+    }
+  }
+  const chosen = new Array(n).fill(2);
+  chosen[n - 1] = 2;
+  for (let i = n - 1; i > 0; i--) chosen[i - 1] = previous[i][chosen[i]];
+  return path.map((p, i) => i === 0 || i === n - 1 ? p : candidates[i][chosen[i]]);
+}
+
+function geomorphPotential(x, y, seed, kind) {
+  if (kind === "mountain") {
+    const ridge = 1 - Math.abs(2 * valueNoise(x / 115 + 19.2, y / 115 - 7.4, seed + 1709) - 1);
+    const relief = valueNoise(x / 43 - 4.1, y / 43 + 12.7, seed + 233);
+    return ridge * 0.72 + relief * 0.28;
+  }
+  const channel = 1 - Math.abs(2 * valueNoise(x / 155 - 11.3, y / 155 + 8.6, seed + 733) - 1);
+  const detail = 1 - Math.abs(2 * valueNoise(x / 48 + 3.7, y / 48 - 15.1, seed + 281) - 1);
+  return Math.pow(channel, 2.4) * 0.82 + detail * 0.18;
+}
+
+function optimizeInnerBoundary(project, layout, state, startAngle, endAngle, seed) {
+  const count = Math.max(20, Math.ceil(Math.abs(endAngle - startAngle) * 46));
+  const base = Array.from({ length: count + 1 }, (_, i) => layout.ringPoint("inner", startAngle + ((endAngle - startAngle) * i) / count));
+  const kind = state.barrier;
+  const affinityAmount = kind === "none" ? 0 : clamp(Number(project.boundaryAffinity ?? 70), 0, 100) / 100;
+  if (!affinityAmount || (kind !== "river" && kind !== "mountain")) {
+    return { points: base, scores: base.map(() => 0), offsets: base.map(() => 0) };
+  }
+  const offsets = [-12, -6, 0, 6, 12];
+  const n = base.length;
+  const m = offsets.length;
+  const costs = Array.from({ length: n }, () => new Array(m).fill(Infinity));
+  const previous = Array.from({ length: n }, () => new Array(m).fill(-1));
+  const affinity = base.map((p) => offsets.map((offset) => {
+    const r = Math.hypot(p.x - layout.cx, p.y - layout.cy) + offset;
+    const a = Math.atan2(p.y - layout.cy, p.x - layout.cx);
+    const x = layout.cx + Math.cos(a) * r;
+    const y = layout.cy + Math.sin(a) * r;
+    return geomorphPotential(x, y, seed + state.layerIndex * 37, kind);
+  }));
+
+  for (let j = 0; j < m; j++) costs[0][j] = j === 2 ? 0 : Infinity;
+  for (let i = 1; i < n; i++) {
+    const endpoint = i === n - 1;
+    for (let j = 0; j < m; j++) {
+      if (endpoint && j !== 2) continue;
+      const continuity = i === n - 1 ? 0 : 0.16;
+      let best = Infinity;
+      let bestK = -1;
+      for (let k = 0; k < m; k++) {
+        const transition = Math.abs(offsets[j] - offsets[k]) * continuity + Math.abs(offsets[j]) * 0.008;
+        const value = costs[i - 1][k] + transition;
+        if (value < best) { best = value; bestK = k; }
+      }
+      costs[i][j] = best - affinity[i][j] * affinityAmount * 3.4;
+      previous[i][j] = bestK;
+    }
+  }
+  const chosen = new Array(n).fill(2);
+  chosen[n - 1] = 2;
+  for (let i = n - 1; i > 0; i--) chosen[i - 1] = previous[i][chosen[i]];
+  const points = base.map((p, i) => {
+    if (i === 0 || i === n - 1) return p;
+    const cx = layout.cx;
+    const cy = layout.cy;
+    const a = Math.atan2(p.y - cy, p.x - cx);
+    const r = layout.ringRadius("inner", a) + offsets[chosen[i]];
+    return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+  });
+  const scores = points.map((p) => geomorphPotential(p.x, p.y, seed + state.layerIndex * 37, kind));
+  return { points, scores, offsets: chosen.map((j) => offsets[j]) };
+}
+
+function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, layout) {
+  layout.cx = cx;
+  layout.cy = cy;
+  const startAngle = layout.angles[index];
+  const endAngle = layout.angles[index + 1];
+  const midAngle = (startAngle + endAngle) / 2;
+  const fullDisk = layer.kind === "core" && layer.count === 1 && layout.innerBase < 1;
+  const outer = [];
+  const outerSteps = Math.max(22, Math.ceil((endAngle - startAngle) * 48));
+  for (let i = 0; i <= outerSteps; i++) {
+    outer.push(layout.ringPoint("outer", startAngle + ((endAngle - startAngle) * i) / outerSteps));
+  }
+  let inner = [];
+  let innerScores = [];
+  if (!fullDisk) {
+    const optimized = optimizeInnerBoundary(project, layout, { ...state, layerIndex }, startAngle, endAngle, layout.seed);
+    inner = optimized.points;
+    innerScores = optimized.scores;
+  }
+  const startSide = layout.sides[index];
+  const endSide = layout.sides[index + 1];
+  const polygon = [];
+  appendPath(polygon, outer);
+  if (!fullDisk) {
+    appendPath(polygon, [...endSide].reverse(), true);
+    appendPath(polygon, [...inner].reverse(), true);
+    appendPath(polygon, startSide, true);
+  }
+  if (polygon.length > 1) {
+    const first = polygon[0];
+    const last = polygon[polygon.length - 1];
+    if (Math.abs(first.x - last.x) < 1e-7 && Math.abs(first.y - last.y) < 1e-7) polygon.pop();
+  }
+
+  function sample(u, t) {
+    if (fullDisk) {
+      const a = startAngle + (endAngle - startAngle) * u;
+      const r = layout.outerRadiusForSample ? layout.outerRadiusForSample * (0.25 + t * 0.65) : layout.outerBase * (0.25 + t * 0.65);
+      return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+    }
+    // 先按角度取内外环，再沿径向插值；直接连接两侧边在宽扇区会形成内切弦。
+    const innerPoint = pathPointAt(inner, u);
+    const outerPoint = pathPointAt(outer, u);
+    if (innerPoint && outerPoint) {
+      return {
+        x: innerPoint.x + (outerPoint.x - innerPoint.x) * t,
+        y: innerPoint.y + (outerPoint.y - innerPoint.y) * t,
+      };
+    }
+    const angle = startAngle + (endAngle - startAngle) * u;
+    const r = layout.ringRadius("inner", angle) + (layout.ringRadius("outer", angle) - layout.ringRadius("inner", angle)) * t;
+    return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r };
+  }
+
+  const anchor = fullDisk ? { x: cx, y: cy } : sample(0.5, 0.48);
+  const hue = (LAYER_HUES[layerIndex] + index * 4.5) % 360;
+  const light = (layer.kind === "core" ? 39 : 34) + (index % 3) * 2;
+  const rgb = hslToRgb(hue, layer.kind === "spawn" ? 24 : 20, light);
+  return {
+    anchor,
+    centroid: anchor,
+    innerRadius: layout.innerBase,
+    outerRadius: layout.outerBase,
+    startAngle,
+    endAngle,
+    midAngle,
+    midRadius: (layout.innerBase + layout.outerBase) / 2,
+    fullDisk,
+    polygon,
+    sampleStatePoint: sample,
+    boundaries: { outer, inner, start: startSide, end: endSide, innerScores },
+    boundaryModel: "natural",
+    boundaryKind: state.barrier,
+    color: `hsl(${hue} 24% ${light}%)`,
+    rgb,
+  };
+}
+
+function makeGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, seed, layout) {
+  if (project.boundaryStyle === "geometric") {
+    return makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius);
+  }
+  return makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, layout);
+}
+
+function makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius) {
   const [innerFraction, outerFraction] = layerFractions(project.layerCount, layerIndex, layer.kind);
   let innerRadius = worldRadius * innerFraction;
   let outerRadius = worldRadius * outerFraction;
@@ -434,6 +792,9 @@ function angleInState(angle, geometry) {
 }
 
 export function stateContains(state, x, y, cx, cy) {
+  if (state.boundaryModel === "natural") {
+    return state.scanlines ? insideScanlines(state, x, y) : pointInPolygon(x, y, state.polygon);
+  }
   const dx = x - cx;
   const dy = y - cy;
   const r = Math.hypot(dx, dy);
@@ -486,14 +847,28 @@ function chooseCityPoint(state, geometry, rng, occupied, isCapital) {
   if (isCapital) return { ...geometry.anchor };
   const span = geometry.endAngle - geometry.startAngle;
   const depth = geometry.outerRadius - geometry.innerRadius;
-  for (let attempt = 0; attempt < 70; attempt++) {
-    const angle = geometry.startAngle + span * (0.16 + rng() * 0.68);
-    const radius = geometry.innerRadius + depth * (0.20 + rng() * 0.65);
-    // 直接用世界圆心重算，避免角度跨越 -π 时产生歧义。
-    const cx = geometry.worldCx;
-    const cy = geometry.worldCy;
-    const q = point(cx, cy, radius, angle);
+  for (let attempt = 0; attempt < 90; attempt++) {
+    let q;
+    if (geometry.boundaryModel === "natural") {
+      q = geometry.sampleStatePoint(0.18 + rng() * 0.64, 0.30 + rng() * 0.48);
+    } else {
+      const angle = geometry.startAngle + span * (0.16 + rng() * 0.68);
+      const radius = geometry.innerRadius + depth * (0.20 + rng() * 0.65);
+      q = point(geometry.worldCx, geometry.worldCy, radius, angle);
+    }
+    q = { x: Math.round(q.x), y: Math.round(q.y) };
     if (q.x < 2 || q.y < 2 || q.x >= WORLD_SIZE - 2 || q.y >= WORLD_SIZE - 2) continue;
+    const margin = isCapital ? 2 : 0;
+    let footprintInside = true;
+    for (let dy = -margin; dy <= margin && footprintInside; dy++) {
+      for (let dx = -margin; dx <= margin; dx++) {
+        if (!stateContains(geometry, q.x + dx + 0.5, q.y + dy + 0.5, geometry.worldCx, geometry.worldCy)) {
+          footprintInside = false;
+          break;
+        }
+      }
+    }
+    if (!footprintInside) continue;
     if (occupied.some((o) => distanceSq(o, q) < 11 * 11)) continue;
     return q;
   }
@@ -532,12 +907,19 @@ export function generateMap(inputProject) {
   const levelByCell = new Uint8Array(worldSize * worldSize);
   const featureByCell = new Uint8Array(worldSize * worldSize); // 0 普通 1 道路 2 河流 3 山体 4 城区 5 关隘
   const states = [];
+  const naturalLayouts = new Map();
+  if (project.boundaryStyle !== "geometric") {
+    project.layers.forEach((layer, layerIndex) => {
+      naturalLayouts.set(layer.id, buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, seed + layerIndex * 7919));
+    });
+  }
 
   project.layers.forEach((layer, layerIndex) => {
+    const layout = naturalLayouts.get(layer.id);
     project.states.filter((s) => s.layerId === layer.id).forEach((config) => {
       const index = Number(config.id.split("-S")[1]) - 1;
       const stateIndex = states.length;
-      const geometry = makeGeometry(project, layer, layerIndex, config, index, cx, cy, worldRadius);
+      const geometry = makeGeometry(project, layer, layerIndex, config, index, cx, cy, worldRadius, seed, layout);
       geometry.worldCx = cx;
       geometry.worldCy = cy;
       const state = {
@@ -551,6 +933,7 @@ export function generateMap(inputProject) {
         gateIds: [],
         barrierPaths: [],
       };
+      if (state.boundaryModel === "natural") state.scanlines = buildScanlines(state.polygon, state.bbox);
       states.push(state);
       if (!state.enabled) return;
       for (let y = state.bbox.minY; y <= state.bbox.maxY; y++) {
@@ -587,6 +970,7 @@ export function generateMap(inputProject) {
   const gateByState = new Map();
 
   function addCity(state, p, kind, level, isCapital) {
+    p = { x: Math.round(p.x), y: Math.round(p.y) };
     const id = `${kind === "capital" ? "C" : "T"}-${state.id}-${String(cities.length + 1).padStart(3, "0")}`;
     const footprint = kind === "capital" ? 5 : kind === "regionCity" ? 3 : 1;
     const city = {
@@ -625,16 +1009,44 @@ export function generateMap(inputProject) {
     cityByState.set(state.id, list.map((p) => cities.find((c) => c.x === p.x && c.y === p.y && c.stateId === state.id)).filter(Boolean));
   }
 
-  // 关卡与隔离带：关卡在内侧边界，隔离带在关卡之间留口。
+  // 关卡与隔离带：共用内侧自然边界折线；关口优先选择低脊线/低水流出口。
   for (const state of states.filter((s) => s.enabled && !s.fullDisk)) {
     const count = int(state.passCount, 0, 0, 8);
     const stateGates = [];
-    const gateAngles = [];
+    const span = state.endAngle - state.startAngle;
+    const pathLength = Math.max(32, Math.ceil(Math.abs(span) * 46));
+    let boundaryPath;
+    let boundaryScores;
+    if (state.boundaryModel === "natural" && state.boundaries?.inner?.length > 2) {
+      boundaryPath = state.boundaries.inner;
+      boundaryScores = state.boundaries.innerScores || boundaryPath.map(() => 0.5);
+    } else {
+      boundaryPath = Array.from({ length: pathLength + 1 }, (_, i) => {
+        const angle = state.startAngle + (span * i) / pathLength;
+        return point(cx, cy, state.innerRadius, angle);
+      });
+      boundaryScores = boundaryPath.map((p) => geomorphPotential(p.x, p.y, seed + state.layerIndex * 37, state.barrier));
+    }
+    const n = boundaryPath.length;
+    const usedIndices = [];
     for (let i = 0; i < count; i++) {
-      const angle = state.startAngle + ((i + 0.5) / count) * (state.endAngle - state.startAngle);
-      const p = point(cx, cy, state.innerRadius, angle);
-      p.x = clamp(p.x, 1, worldSize - 2);
-      p.y = clamp(p.y, 1, worldSize - 2);
+      const target = ((i + 0.5) / count) * (n - 1);
+      const radiusWindow = Math.max(4, Math.floor((n - 1) / count * 0.34));
+      const from = Math.max(1, Math.floor(target - radiusWindow));
+      const to = Math.min(n - 2, Math.ceil(target + radiusWindow));
+      let bestIndex = Math.round(target);
+      let bestCost = Infinity;
+      for (let j = from; j <= to; j++) {
+        if (usedIndices.some((k) => Math.abs(k - j) < 3)) continue;
+        const passageCost = Number(boundaryScores[j] || 0) * 1.15;
+        const spacingCost = Math.abs(j - target) / Math.max(1, radiusWindow) * 0.24;
+        const cost = passageCost + spacingCost;
+        if (cost < bestCost) { bestCost = cost; bestIndex = j; }
+      }
+      usedIndices.push(bestIndex);
+      const raw = boundaryPath[bestIndex];
+      const p = { x: clamp(Math.round(raw.x), 1, worldSize - 2), y: clamp(Math.round(raw.y), 1, worldSize - 2) };
+      const angle = Math.atan2(p.y - cy, p.x - cx);
       const level = clamp(9 - state.layerIndex * 2, 3, 9);
       const gate = {
         id: `G-${state.id}-${String(i + 1).padStart(2, "0")}`,
@@ -646,15 +1058,18 @@ export function generateMap(inputProject) {
         level,
         kind: "gate",
         footprint: 1,
-        name: `${state.name}·${i + 1}号关`,
+        name: `${state.name}·${i + 1}号${state.barrier === "river" ? "渡口" : state.barrier === "mountain" ? "山口" : "关"}`,
         asset: "builtin:city-stone",
         scale: 0.82,
         angle,
+        boundaryT: bestIndex / (n - 1),
+        boundaryIndex: bestIndex,
+        passageKind: state.barrier === "river" ? "riverCrossing" : state.barrier === "mountain" ? "mountainPass" : "gate",
+        geomorphScore: Number(boundaryScores[bestIndex] || 0),
       };
       gates.push(gate);
       state.gateIds.push(gate.id);
       stateGates.push(gate);
-      gateAngles.push(angle);
       for (let yy = p.y - 1; yy <= p.y + 1; yy++) {
         for (let xx = p.x - 1; xx <= p.x + 1; xx++) {
           if (xx >= 0 && yy >= 0 && xx < worldSize && yy < worldSize) featureByCell[yy * worldSize + xx] = 5;
@@ -663,41 +1078,40 @@ export function generateMap(inputProject) {
     }
     gateByState.set(state.id, stateGates);
 
-    if (state.barrier === "none" || count === 0) {
-      // 没有关卡时不自动封死边界；策划仍可手动在导出数据中补墙。
-      if (state.barrier === "none") continue;
-    }
     if (state.barrier !== "river" && state.barrier !== "mountain") continue;
-    const span = state.endAngle - state.startAngle;
-    const gap = Math.min(0.055, (span / Math.max(1, count)) * 0.16);
+    const sortedGates = [...stateGates].sort((a, b) => a.boundaryIndex - b.boundaryIndex);
+    const gap = Math.max(3, Math.round(n * 0.045));
     const intervals = [];
-    if (!count) {
-      intervals.push([state.startAngle, state.endAngle]);
-    } else {
-      intervals.push([state.startAngle, gateAngles[0] - gap]);
-      for (let i = 0; i < gateAngles.length - 1; i++) intervals.push([gateAngles[i] + gap, gateAngles[i + 1] - gap]);
-      intervals.push([gateAngles[gateAngles.length - 1] + gap, state.endAngle]);
+    let cursor = 0;
+    for (const gate of sortedGates) {
+      const end = gate.boundaryIndex - gap;
+      if (end > cursor + 1) intervals.push([cursor, end]);
+      cursor = gate.boundaryIndex + gap;
     }
-    for (const [a, b] of intervals) {
-      if (b <= a) continue;
-      const path = [];
-      const steps = Math.max(4, Math.ceil((b - a) * state.innerRadius / 5));
-      for (let i = 0; i <= steps; i++) {
-        const angle = a + ((b - a) * i) / steps;
-        const p = point(cx, cy, state.innerRadius, angle);
-        path.push(p);
-        const halfWidth = state.barrierDensity > 80 ? 2 : state.barrierDensity > 42 ? 1 : 0;
+    if (n - 1 > cursor + 1) intervals.push([cursor, n - 1]);
+
+    for (const [from, to] of intervals) {
+      if (to <= from) continue;
+      const path = boundaryPath.slice(from, to + 1).map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) }));
+      const halfWidth = state.barrierDensity > 80 ? 2 : state.barrierDensity > 42 ? 1 : 0;
+      for (const p of path) {
         for (let oy = -halfWidth; oy <= halfWidth; oy++) {
           for (let ox = -halfWidth; ox <= halfWidth; ox++) {
             const x = p.x + ox;
             const y = p.y + oy;
             if (x < 0 || y < 0 || x >= worldSize || y >= worldSize) continue;
-            if (stateGates.some((g) => distanceSq(g, { x, y }) < 16)) continue;
+            if (stateGates.some((g) => distanceSq(g, { x, y }) < 20)) continue;
             featureByCell[y * worldSize + x] = state.barrier === "river" ? 2 : 3;
           }
         }
       }
-      state.barrierPaths.push({ kind: state.barrier, points: path, asset: state.barrier === "river" ? state.riverAsset : state.mountainAsset });
+      state.barrierPaths.push({
+        kind: state.barrier,
+        points: path,
+        fromT: from / (n - 1),
+        toT: to / (n - 1),
+        asset: state.barrier === "river" ? state.riverAsset : state.mountainAsset,
+      });
     }
   }
 
@@ -873,6 +1287,8 @@ export function generateMap(inputProject) {
     allStates: states.length,
     cities: cities.length,
     gates: gates.length,
+    mountainPasses: gates.filter((g) => g.passageKind === "mountainPass").length,
+    riverCrossings: gates.filter((g) => g.passageKind === "riverCrossing").length,
     resourceNodes: resourceNodes.length,
     roads: roads.length,
     roadCells,
@@ -1034,6 +1450,14 @@ export function buildExport(project, result, options = {}) {
       note: "这是新布局，不是原版 10 州边界；导入现有客户端前需转换并处理 region/语言表。",
     },
     stats: result.stats,
+    boundary: {
+      style: project.boundaryStyle || "natural",
+      roughness: project.boundaryRoughness ?? 65,
+      affinity: project.boundaryAffinity ?? 70,
+      model: "shared seeded domain-warped polyline + geomorph dynamic programming",
+      gateSelection: "lowest local ridge relief for mountain passes / low flow potential for river crossings",
+      note: "相邻州共享径向边界；内侧隔离带按州独立进行地貌贴合，交界处转换前仍需合并。",
+    },
     states: result.states.filter((s) => s.enabled).map((s) => ({
       id: s.id,
       layerId: s.layerId,
@@ -1047,6 +1471,14 @@ export function buildExport(project, result, options = {}) {
       outerRadius: s.outerRadius,
       startAngle: s.startAngle,
       endAngle: s.endAngle,
+      boundaryModel: s.boundaryModel || "geometric",
+      boundaries: s.boundaries ? {
+        outer: s.boundaries.outer,
+        inner: s.boundaries.inner,
+        start: s.boundaries.start,
+        end: s.boundaries.end,
+        innerScores: s.boundaries.innerScores,
+      } : null,
       polygon: s.polygon,
       bbox: s.bbox,
       barrier: s.barrier,
