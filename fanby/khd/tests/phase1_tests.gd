@@ -10,6 +10,7 @@ func _ready() -> void:
 	_test_login_player_attr()
 	_test_attr_update_and_tasks()
 	_test_battle_reports()
+	await _test_world_map_rules()
 	await _test_net_fragmentation()
 	if _failures.is_empty():
 		print("PHASE1 TESTS PASS: %d checks" % _checks)
@@ -55,6 +56,49 @@ func _snappy_literal(raw: PackedByteArray) -> PackedByteArray:
 	_check(raw.size() <= 60, "test literal must be short")
 	out.append((raw.size() - 1) << 2)
 	return out + raw
+
+func _test_world_map_rules() -> void:
+	var script: GDScript = load("res://ui/map/iso_map.gd")
+	_check(script != null, "world map script loads")
+	if script == null:
+		return
+	var grid: Array = script._facade_grid("63WN(mZNdPF+NEFEY*))N*((c'")
+	_check(grid.size() == 81 and grid[40] == "6", "facade center is main building")
+	# changeTable：服务器序号 2/3/4 对应运行时 row3 col3/4/5。
+	_check(grid[30] == "W" and grid[31] == "N" and grid[32] == "(", "facade inner ring follows spiral table")
+	# changeTable[1] 不赋值；第二字符只作为墙型返回，不进入建筑数组。
+	_check(not grid.has("3"), "facade wall byte is not consumed as a building")
+	var short_grid: Array = script._facade_grid("33")
+	_check(short_grid[40] == "3" and short_grid.count("~") == 80,
+		"NPC stronghold facade only contains its main component")
+	_check(script.TYPE_NAME[9] == "资源地（NPC 守军）", "city type 9 is NPC stronghold, not generic block")
+	var blank: Array = script._facade_grid("52~}")
+	_check(blank[40] == "5" and blank[30] == "~", "facade } maps to empty")
+
+	var map: Control = script.new()
+	add_child(map)
+	await get_tree().process_frame
+	var stronghold := Vector2i(6, 379)
+	var stronghold_info: Dictionary = map.info_of(stronghold)
+	_check(int(stronghold_info.get("level", 0)) > 0, "NPC stronghold keeps real resource level")
+	var found_wild := Vector2i.ZERO
+	for x in range(600, 650):
+		for y in range(600, 650):
+			var c := Vector2i(x, y)
+			if not map._nodes.has(c) and map.wilderness_resource(c) > 0 and map.is_land(c) and not map.is_mountain(c):
+				found_wild = c
+				break
+		if found_wild != Vector2i.ZERO:
+			break
+	_check(found_wild != Vector2i.ZERO, "wilderness resource mask exposes unregistered node")
+	if found_wild != Vector2i.ZERO:
+		var wild_info: Dictionary = map.info_of(found_wild)
+		_check(bool(wild_info.get("is_node", false)) and bool(wild_info.get("occupiable", false)),
+			"unregistered wilderness resource can be scouted and attacked")
+		_check(int(wild_info.get("wid", 0)) == found_wild.x * 10000 + found_wild.y,
+			"wilderness wid follows x*10000+y")
+	map.queue_free()
+
 
 func _test_snappy() -> void:
 	var raw := PackedByteArray("hello snappy".to_utf8_buffer())

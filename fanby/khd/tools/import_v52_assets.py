@@ -131,7 +131,7 @@ def prepare_cache(apk: Path | None, cache: Path | None) -> Path:
             ext = Path(info.filename).suffix.lower()
             if ext not in (".plist", ".png"):
                 continue
-            if "/assets/resourceclient_encrypt/" not in info.filename.replace("\\", "/"):
+            if "resourceclient_encrypt/" not in info.filename.replace("\\", "/").lower():
                 continue
             data = decrypt(info.filename, z.read(info))
             category = ext[1:]

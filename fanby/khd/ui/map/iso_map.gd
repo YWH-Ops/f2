@@ -2,8 +2,10 @@ extends Control
 ## 原版世界地图渲染 + 地图操作
 ##
 ## 地图数据全部来自 APK 导出的真表，不是程序生成的地形：
-##   world_city       6215 个区块。wid = x*10000 + y，坐标 6~1246（世界 1250×1250）
-##                    city_type 6=王城(69) 7=城(2232) 8=关隘(228) 9=区块(3686)，param%100 = 等级 1~10
+##   world_city       6215 个地块。wid = x*10000 + y，坐标 6~1246（世界 1250×1250）
+##                    city_type 1=玩家中心 2=领地 3=分城 4=要塞 5=玩家墙
+##                    6=码头(69) 7=NPC 城墙(2232) 8=NPC 城/关隘(228) 9=NPC 要塞资源地(3686)
+##                    野外普通资源点不在该表，由 terrain_resource.txt 全图解码。
 ##   world_junxian    56 个郡城（center_wid 同口径）
 ##   region           10 个州，名字在语言表（57区 / 哈克 / 科普罗 / 蒙斯特 / 达拉斯 / 马萨拉 / 赞比加 / 雷阿诺 / 卡拉多纳 / 安提普斯）
 ##   res_output       区块产出（res_type = 类别*10 + 等级）
@@ -43,24 +45,17 @@ const GLOW := {
 }
 const GLOW_NEUTRAL := "terrain_ground_colors/expansion_of_tips_2"
 
-const TYPE_NAME := {6: "王城", 7: "城", 8: "关隘", 9: "区块"}
-const TYPE_ART := {
-	6: "terrain_city_part/part_121",
-	7: "terrain_city_part/part_119",
-	8: "terrain_city_part/part_130",
-}
-const TYPE_SCALE := {6: 0.95, 7: 0.62, 8: 0.72}
-const TYPE_SCALE_MID := {6: 1.5, 7: 1.45, 8: 1.5}
-const TYPE_SCALE_BIG := {6: 2.2, 7: 2.2, 8: 2.2}
-
-## 高等级区块挂一块野地图，低等级只有地面光环
-const TIER_ART := {
-	"粮": ["terrain_ground_colors/res_24", "terrain_ground_colors/res_34", "terrain_ground_colors/res_44"],
-	"石": ["terrain_ground_colors/res_22", "terrain_ground_colors/res_32", "terrain_ground_colors/res_42"],
-	"铁": ["terrain_ground_colors/res_23", "terrain_ground_colors/res_33", "terrain_ground_colors/res_43"],
-	"木": ["terrain_ground_colors/res_31", "terrain_ground_colors/res_41", "terrain_ground_colors/res_51"],
-}
+# CommonData.landTypeDefine：6 码头、7 NPC 城墙、8 NPC 城市、9 NPC 要塞。
+# 注意：9 同时是带 NPC 守军的可争夺资源格，不等同于普通野外无主资源点。
+const TYPE_NAME := {6: "码头", 7: "NPC 城墙", 8: "NPC 城池", 9: "资源地（NPC 守军）"}
 const RES_IDS := {1: "木", 2: "石", 3: "铁", 4: "粮"}
+const MAIN_BUILDING_PARTS := [95, 119, 120, 121, 130]
+const BETWEEN_BUILDING_PARTS := [94, 95, 96, 130]
+const WALL_HIDE_PARTS := [104, 105, 106]
+## BuildComponentType.getBuildingScaleTime() == 0.5。
+const BUILDING_SCALE := 0.5
+## 9×9 槽位中心为 row=4,col=4；原脚本以 5 为 1-based 中心。
+const BUILDING_CENTER := 4
 
 ## 四邻水位（bit1=N 2=S 4=W 8=E）→ APK 海岸过渡砖 id
 ## 由 tools/_build_land.py 用实测水向（tools/_tile_water.json）在 10..19 里做最近匹配得出
@@ -109,7 +104,11 @@ var _armies: Array = []
 var _marches: Array = []
 var _power := 0
 var _mountain_img: Image = null
+var _tile_id_img: Image = null
+var _deco_id_img: Image = null
+var _wild_res_img: Image = null
 var _resource_codes: Dictionary = {}
+var _facades: Dictionary = {}
 var _live_rows: Dictionary = {}
 var _external_marches: Array = []
 var _field_info: Dictionary = {}
@@ -211,6 +210,7 @@ func _load_world() -> void:
 			lv = 1
 		var t := int(r["city_type"])
 		var c := Vector2i(x, y)
+		_facades[c] = String(r.get("facade", ""))
 		if t == 9:
 			# 资源等级码与服务端 terrain_resource.txt / land_overrides.txt 同源，
 			# 不能用哈希随机决定林地、矿地或等级。
@@ -465,10 +465,13 @@ var _land_img: Image = null
 func _load_land() -> void:
 	_land_img = _load_mask("res://assets/map/world_land.png")
 	_mountain_img = _load_mask("res://assets/map/world_mountain.png")
+	_tile_id_img = _load_mask("res://assets/map/world_tile_ids.png")
+	_deco_id_img = _load_mask("res://assets/map/world_deco_ids.png")
+	_wild_res_img = _load_mask("res://assets/map/world_resource_codes.png")
 	if _land_img == null:
 		Log.warn("[WorldMap] 海陆掩码未导入，仅显示已登记区块，不推断未知地块归属")
 	else:
-		Log.info("[WorldMap] 海陆/山体掩码已加载 %dx%d" % [_land_img.get_width(), _land_img.get_height()])
+		Log.info("[WorldMap] 原版地形/地貌/资源掩码已加载 %dx%d" % [_land_img.get_width(), _land_img.get_height()])
 
 
 func _load_resource_codes() -> void:
@@ -493,19 +496,38 @@ func _load_mask(path: String) -> Image:
 	return img
 
 
+func _image_byte(img: Image, c: Vector2i) -> int:
+	if img == null or c.x < 1 or c.y < 1 or c.x > WORLD or c.y > WORLD:
+		return 0
+	# 生成器按 (x-1,y-1) 写像素；这些掩码使用无损压缩，不把编号当颜色混合。
+	return int(round(img.get_pixel(c.x - 1, c.y - 1).r * 255.0))
+
+
+func terrain_id(c: Vector2i) -> int:
+	var tid := _image_byte(_tile_id_img, c)
+	return tid if tid > 0 else (1 if is_land(c) else 3)
+
+
+func deco_id(c: Vector2i) -> int:
+	return _image_byte(_deco_id_img, c)
+
+
+func wilderness_resource(c: Vector2i) -> int:
+	return _image_byte(_wild_res_img, c)
+
+
 func is_mountain(c: Vector2i) -> bool:
-	if _mountain_img == null or c.x < 0 or c.y < 0 or c.x >= WORLD or c.y >= WORLD:
-		return false
-	return _mountain_img.get_pixel(c.x, c.y).r > 0.5
+	var d := deco_id(c)
+	return d >= 10 and d < 20
 
 
 func is_land(c: Vector2i) -> bool:
 	if _land_img == null:
 		# 没有可靠海陆数据时，不把整个世界绘成陆地。
 		return _nodes.has(c) or _jun.has(c)
-	if c.x < 0 or c.y < 0 or c.x >= WORLD or c.y >= WORLD:
+	if c.x < 1 or c.y < 1 or c.x > WORLD or c.y > WORLD:
 		return false
-	return _land_img.get_pixel(c.x, c.y).r > 0.5
+	return _land_img.get_pixel(c.x - 1, c.y - 1).r > 0.5
 
 
 func water_at(c: Vector2i) -> bool:
@@ -529,9 +551,37 @@ func info_of(c: Vector2i) -> Dictionary:
 			"desc": "原版 DecoData 标记的山体，不能出征占领。", "is_node": false, "occupiable": false,
 		}
 	if n.is_empty():
+		var wild_rt := wilderness_resource(c)
+		if wild_rt > 0:
+			var wild_out: Dictionary = _res_out.get(wild_rt, {})
+			var wild_y := {"粮": 0, "木": 0, "石": 0, "铁": 0}
+			for rid in wild_out:
+				var res_name := String(RES_IDS.get(int(rid), ""))
+				if not res_name.is_empty():
+					wild_y[res_name] = int(wild_out[rid])
+			var main_res := "粮"
+			var best_rate := -1
+			for rid in wild_out:
+				if int(wild_out[rid]) > best_rate:
+					best_rate = int(wild_out[rid])
+					main_res = String(RES_IDS.get(int(rid), "粮"))
+			var wild_wid := c.x * 10000 + c.y
+			var wild_fi: Dictionary = _field_info.get(wild_wid, {})
+			return {
+				"cell": c, "wid": wild_wid, "name": _res_land_name(main_res, wild_rt),
+				"kind": "野外资源地", "level": wild_rt / 10, "res_type": wild_rt,
+				"region": region_of(c), "owner": OWNER_NONE, "owner_uid": 0,
+				"owner_name": "中立守军", "state": "可攻打",
+				"force": int(wild_fi.get("garrison_cur", 0)),
+				"force_max": int(wild_fi.get("garrison_max", 0)),
+				"durability": int(wild_fi.get("dur_cur", 0)),
+				"durability_max": int(wild_fi.get("dur_max", 0)),
+				"yield": wild_y, "is_node": true, "occupiable": true,
+				"is_npc_city": false, "server_row": {},
+			}
 		return {
-			"cell": c, "name": "荒野", "kind": "未登记地块", "level": 0, "region": "荒野",
-			"owner": OWNER_NONE, "owner_name": "中立", "state": "不可出征",
+			"cell": c, "name": "荒野", "kind": "普通地形", "level": 0, "region": region_of(c),
+			"owner": OWNER_NONE, "owner_name": "—", "state": "无可占领资源",
 			"force": 0, "durability": 0, "yield": {"粮": 0, "木": 0, "石": 0, "铁": 0},
 			"is_node": false, "occupiable": false,
 		}
@@ -562,6 +612,7 @@ func info_of(c: Vector2i) -> Dictionary:
 		"name": String(n["nm"]),
 		"kind": "资源地" if t == 9 else String(TYPE_NAME.get(t, "城池")),
 		"level": int(n["lv"]),
+		"res_type": int(n.get("rt", 0)),
 		"region": region_of(c),
 		"owner": own,
 		"owner_uid": uid,
@@ -619,8 +670,12 @@ func busy() -> bool:
 func attack(cell: Vector2i) -> String:
 	var n: Dictionary = _nodes.get(cell, {})
 	if n.is_empty():
-		return "这块地不能打"
-	if int(n["own"]) == OWNER_ME:
+		var wild := info_of(cell)
+		if not bool(wild.get("occupiable", false)):
+			return "这块地不能打"
+	elif int(n["t"]) in [6, 7] or is_mountain(cell) or not is_land(cell):
+		return "城墙、码头和特殊地形不能出征"
+	if not n.is_empty() and int(n["own"]) == OWNER_ME:
 		return "已经是你的地"
 	for m in _marches:
 		if m["to"] == cell:
@@ -789,6 +844,19 @@ func _on_armies_changed() -> void:
 func apply_world_view(data: Variant) -> void:
 	if not network_live or not data is Array or data.size() < 5:
 		return
+	# data[3] 是 [x,y,facade,...] 三元组，原版用于 changeIndexWithServer。
+	var building_data: Variant = data[3] if data.size() > 3 else []
+	if building_data is Array:
+		var bi := 0
+		while bi + 2 < building_data.size():
+			var bx := int(building_data[bi])
+			var by := int(building_data[bi + 1])
+			var bc := Vector2i(bx, by)
+			_facades[bc] = str(building_data[bi + 2])
+			var bn: Dictionary = _nodes.get(bc, {})
+			if not bn.is_empty():
+				bn["facade"] = _facades[bc]
+			bi += 3
 	var fields: Variant = data[2]
 	if fields is Array:
 		var i := 0
@@ -864,25 +932,21 @@ func request_view(center: Vector2i) -> void:
 func request_field_info(cell: Vector2i) -> void:
 	if not network_live or not Net.connected:
 		return
-	var n: Dictionary = _nodes.get(cell, {})
-	if n.is_empty():
-		return
-	Net.send_json(21, [cell.x, cell.y])
+	if _nodes.has(cell) or wilderness_resource(cell) > 0:
+		Net.send_json(21, [cell.x, cell.y])
 
 
 func apply_field_info(cell: Vector2i, data: Variant) -> void:
 	if not data is Array or data.size() < 12:
 		return
 	var n: Dictionary = _nodes.get(cell, {})
-	if n.is_empty():
-		return
-	var wid := int(n["wid"])
+	var wid := cell.x * 10000 + cell.y
 	_field_info[wid] = {
 		"owner_name": str(data[1]), "union_name": str(data[2]),
 		"dur_cur": int(data[4]), "dur_max": int(data[5]),
 		"garrison_cur": int(data[10]), "garrison_max": int(data[11]),
 	}
-	if not str(data[1]).is_empty():
+	if not n.is_empty() and not str(data[1]).is_empty():
 		n["owner_name"] = str(data[1])
 	tile_info_changed.emit(cell)
 	queue_redraw()
@@ -1004,155 +1068,109 @@ func _draw() -> void:
 	var sand := _t("terrain_base_tile_ids/1")
 	var sea := _t("terrain_base_tile_ids/3")
 
-	# 1) 荒野底砖：APK 的 41 张 terrain_base_tile_ids 混铺（1/2 = 纯沙，20..37 = 沙+干裂/草斑）
-	#    世界外是 3 号水砖（海）
+	# 1) BaseTile：terrain_all 经 TerrainConfig.returnTerrain 映射后的真实编号。
+	#    世界范围外补 3 号水砖；不再根据四邻哈希伪造海岸。
 	for y in range(b.position.y, b.position.y + b.size.y):
 		for x in range(b.position.x, b.position.x + b.size.x):
 			var sx := float(x - y) * hw + _cam.x
 			var sy := float(x + y) * hh + _cam.y
 			if sx < -dw or sx > size.x + dw or sy < -dh or sy > size.y + dh * 2.0:
 				continue
-			var inside := x >= 0 and y >= 0 and x < WORLD and y < WORLD
-			var land := inside and is_land(Vector2i(x, y))
-			if not land:
-				# 海：孤立/半孤立的水格改用 40..47（沙里的小水坑），大面积才铺 3 号整水砖
-				var nb := 0
-				if is_land(Vector2i(x, y - 1)):
-					nb += 1
-				if is_land(Vector2i(x, y + 1)):
-					nb += 1
-				if is_land(Vector2i(x - 1, y)):
-					nb += 1
-				if is_land(Vector2i(x + 1, y)):
-					nb += 1
-				var wtid := 3
-				if nb == 4:
-					wtid = [40, 42, 44, 46][_hash(x, y) % 4]
-				elif nb == 3:
-					wtid = [41, 43, 45, 47][_hash(x, y) % 4]
-				var wt := _t("terrain_base_tile_ids/%d" % wtid)
-				if wt != null:
-					draw_texture_rect(wt, Rect2(sx - hw - 0.8, sy - 0.8, dw + 1.6, dh + 1.6), false,
-						Color(1, 1, 1, 1))
-				continue
-			# 陆地：四邻有海就换 APK 的海岸过渡砖，否则铺沙地砖
-			var m := 0
-			if not is_land(Vector2i(x, y - 1)):
-				m |= 1
-			if not is_land(Vector2i(x, y + 1)):
-				m |= 2
-			if not is_land(Vector2i(x - 1, y)):
-				m |= 4
-			if not is_land(Vector2i(x + 1, y)):
-				m |= 8
-			var tid: int = int(COAST[m]) if m != 0 else 1
-			var lt := _t("terrain_base_tile_ids/%d" % tid)
-			if lt != null:
-				var mv := 1.0 + float(_hash(x, y) % 7 - 3) * 0.006
-				draw_texture_rect(lt, Rect2(sx - hw - 0.8, sy - 0.8, dw + 1.6, dh + 1.6), false,
-					Color(mv, mv, mv, 1.0))
+			var ctile := Vector2i(x, y)
+			var inside := x >= 1 and y >= 1 and x <= WORLD and y <= WORLD
+			var tid := terrain_id(ctile) if inside else 3
+			var tile := _t("terrain_base_tile_ids/%d" % tid)
+			if tile == null and tid != 1:
+				tile = _t("terrain_base_tile_ids/1")
+			if tile != null:
+				draw_texture_rect(tile, Rect2(sx - hw - 0.8, sy - 0.8, dw + 1.6, dh + 1.6), false,
+					Color.WHITE)
 
-	# 2) 区块地面光环（原版的领地表达就是逐格色环）
-	for y in range(b.position.y, b.position.y + b.size.y):
-		for x in range(b.position.x, b.position.x + b.size.x):
-			var c := Vector2i(x, y)
-			var n: Dictionary = _nodes.get(c, {})
-			if n.is_empty():
-				continue
-			var sx2 := float(x - y) * hw + _cam.x
-			var sy2 := float(x + y) * hh + _cam.y
-			var own := int(n["own"])
-			var ci: int = int(_cl_of.get(c, -1))
-			if ci >= 0 and int((_clusters[ci] as Dictionary)["n"]) > 1:
-				continue  # 连片城寨的归属改用城内地面颜色表达
-			var al := 0.0
-			if own == OWNER_ME:
-				al = 0.85
-			elif own != OWNER_NONE:
-				al = 0.7
-			else:
-				al = 0.14 + 0.006 * float(int(n["lv"]))
-			var key := String(GLOW.get(own, GLOW_NEUTRAL)) if own != OWNER_NONE else GLOW_NEUTRAL
-			var g := _t(key)
-			if g != null:
-				draw_texture_rect(g, Rect2(sx2 - hw, sy2, dw, dh), false, Color(1, 1, 1, al))
+	# 2) 归属/选择色环只用于动态状态；NPC 城不铺虚构的彩色石地。
+	for c in _nodes.keys():
+		if c.x < b.position.x or c.x > b.position.x + b.size.x \
+			or c.y < b.position.y or c.y > b.position.y + b.size.y:
+			continue
+		var n: Dictionary = _nodes[c]
+		var own := int(n["own"])
+		if own == OWNER_NONE and int(n["t"]) != 9:
+			continue
+		var al := 0.22
+		if own == OWNER_ME:
+			al = 0.72
+		elif own != OWNER_NONE:
+			al = 0.58
+		var key := String(GLOW.get(own, GLOW_NEUTRAL)) if own != OWNER_NONE else GLOW_NEUTRAL
+		var g := _t(key)
+		if g != null:
+			var gp := _ground_pos(Vector2(c), 0.0, 0.0)
+			draw_texture_rect(g, Rect2(gp.x - hw, gp.y, dw, dh), false, Color(1, 1, 1, al))
 
-	# 3) 立体物件：按 (x+y)*8+z 深度排序
+	# 3) Deco → Res → CityPart/Wall → OtherCityPart → Residence。
+	# 所有条目带精确世界坐标、层级和独立锚点，排序不再把大型建筑强行塞进单格。
 	var items: Array = []
 	for y in range(b.position.y, b.position.y + b.size.y):
 		for x in range(b.position.x, b.position.x + b.size.x):
 			var c2 := Vector2i(x, y)
-			var n2: Dictionary = _nodes.get(c2, {})
+			var node_here: Dictionary = _nodes.get(c2, {})
+			if not is_land(c2) and (node_here.is_empty() or int(node_here["t"]) != 6):
+				continue
+			var dcode := deco_id(c2)
+			if dcode == 1:
+				# addHill：x%3==0 → hill_5，x%3==1 → hill_1，其余 hill_2。
+				var hill_name := "hill_2"
+				if x % 3 == 0:
+					hill_name = "hill_5"
+				elif x % 3 == 1:
+					hill_name = "hill_1"
+				items.append(_map_item("terrain_hill/" + hill_name, Vector2(c2), 0.5, 0, Vector2(0.5, 0.0)))
+			elif dcode >= 10 and dcode < 20:
+				var mountain_name := "mountain1"
+				if dcode == 12:
+					mountain_name = "mountain5" if x % 2 == 0 else "mountain2"
+				elif dcode == 13:
+					mountain_name = "mountain3" if x % 2 == 0 else "mountain4"
+				items.append(_map_item("terrain_deco/" + mountain_name, Vector2(c2), 0.5, 0, Vector2(0.5, 0.0)))
+			var n2: Dictionary = node_here
 			if n2.is_empty():
-				# 荒野点缀：APK 的沙丘 / 山 / 遗迹 / 农田 / 训练场（纯装饰，不参与玩法）
-				if not is_land(c2):
-					continue
-				var hv := _hash(x * 3 + 7, y * 5 + 11) % 1000
-				if hv < 10:
-					items.append({"c": c2, "k": "terrain_hill/hill_%d" % [1, 2, 5][_hash(x, y) % 3],
-						"s": 0.85 + float(_hash(x * 11, y) % 30) * 0.01, "z": 0})
-				elif hv < 38:
-					items.append({"c": c2, "k": "terrain_deco/mountain%d" % (1 + _hash(x * 5, y) % 5),
-						"s": 0.85 + float(_hash(x, y * 13) % 30) * 0.01, "z": 0})
-				elif hv < 56:
-					var ruins := ["part_75", "part_76", "part_77", "part_94", "part_95", "part_96",
-						"part_122", "part_123", "part_124"]
-					items.append({"c": c2, "k": "terrain_deco/" + String(ruins[_hash(x, y) % ruins.size()]),
-						"s": 0.8 + float(_hash(x * 7, y * 3) % 25) * 0.01, "z": 0})
-				elif hv < 64:
-					items.append({"c": c2, "k": "terrain_deco/farming_center", "s": 0.95, "z": 0})
-				elif hv < 66:
-					items.append({"c": c2, "k": "terrain_deco/training_center", "s": 0.95, "z": 0})
+				var rt := wilderness_resource(c2)
+				if rt > 0:
+					items.append(_map_item("terrain_ground_colors/res_%d" % rt, Vector2(c2), 0.5, 1,
+						Vector2(0.5, 0.0), true, rt))
+					items[-1]["screen_offset"] = Vector2(TW * 0.5, 0.0)
 				continue
 			var t2 := int(n2["t"])
-			if TYPE_ART.has(t2):
-				var ci: int = int(_cl_of.get(c2, -1))
-				if ci >= 0 and int((_clusters[ci] as Dictionary)["n"]) > 1:
-					continue  # 连片的城交给 _city_compound 统一画成一整座
-				items.append({"c": c2, "k": String(TYPE_ART[t2]), "s": float(TYPE_SCALE[t2]), "z": 3})
-				continue
-			var terrain_hash := _hash(c2.x, c2.y)
-			if is_mountain(c2) and terrain_hash % 3 == 0:
-				var hill: String = ["terrain_hill/hill_1", "terrain_hill/hill_2", "terrain_hill/hill_5"][terrain_hash % 3]
-				if ResourceLoader.exists(ATLAS + hill + ".png"):
-					items.append({"c": c2, "k": hill, "s": 0.8, "z": 2})
 			if t2 == 9:
-				# 区块就是一张野地图；资源码决定真实外观，缺图时不猜测替代资源。
-				var rt2 := int(n2["rt"])
-				if ResourceLoader.exists(ATLAS + "terrain_ground_colors/res_%d.png" % rt2):
-					items.append({"c": c2, "k": "terrain_ground_colors/res_%d" % rt2,
-						"s": 0.5 if int(n2["lv"]) <= 1 else (0.62 if int(n2["lv"]) <= 3 else 0.78), "z": 1})
-	# 3b) 3×3 / 5×5 城寨：城内石地 + 一圈城墙 + 中央城体
-	for cl2 in _clusters:
-		if int(cl2["n"]) < 5:
+				# addBuilding 对 npc_stronghold 强制使用 part_130，并跳过 addSmallPart 补墙。
+				items.append(_building_item(130, Vector2(c2), 0, 0))
+			elif t2 == 8 or t2 == 6:
+				_add_facade_items(c2, String(_facades.get(c2, n2.get("facade", ""))), items)
+
+	# 3b) 7 是 NPC 城墙附属格，不是独立主楼；只沿外轮廓放墙，主城 facade 已在 8 的中心绘制。
+	for c3 in _nodes.keys():
+		if int(_nodes[c3]["t"]) != 7:
 			continue
-		var cen3: Vector2i = cl2["cen"]
-		if cen3.x < b.position.x - 10 or cen3.x > b.position.x + b.size.x + 10 \
-			or cen3.y < b.position.y - 10 or cen3.y > b.position.y + b.size.y + 10:
+		if c3.x < b.position.x - 5 or c3.x > b.position.x + b.size.x + 5 \
+			or c3.y < b.position.y - 5 or c3.y > b.position.y + b.size.y + 5:
 			continue
-		var n3: Dictionary = _nodes.get(cen3, {})
-		if n3.is_empty():
+		_add_npc_wall(c3, items)
+
+	for c4 in _jun.keys():
+		if c4.x < b.position.x - 2 or c4.x > b.position.x + b.size.x + 2 \
+			or c4.y < b.position.y - 2 or c4.y > b.position.y + b.size.y + 2:
 			continue
-		_city_compound(cl2, n3, items)
-	for c3 in _jun.keys():
-		var jc: Vector2i = c3
-		if jc.x < b.position.x - 2 or jc.x > b.position.x + b.size.x + 2 \
-			or jc.y < b.position.y - 2 or jc.y > b.position.y + b.size.y + 2:
-			continue
-		if not _cl_of.has(jc):
-			items.append({"c": jc, "k": "terrain_city_part/part_120", "s": 1.12, "z": 3})
-		items.append({"c": jc + Vector2i(1, 0), "k": "terrain_flags/flag_1", "s": 1.0, "z": 4})
+		items.append(_building_item(120, Vector2(c4), 0, 0))
+		items.append(_map_item("terrain_flags/flag_1", Vector2(c4 + Vector2i(1, 0)), 1.0, 8, Vector2(0.5, 0.0)))
 	items.sort_custom(func(p, q):
-		var cp: Vector2i = p["c"]
-		var cq: Vector2i = q["c"]
-		var d1: int = (cp.x + cp.y) * 8 + int(p["z"])
-		var d2: int = (cq.x + cq.y) * 8 + int(q["z"])
-		return d1 < d2)
+		var a: Vector2 = p["world"]
+		var c: Vector2 = q["world"]
+		var da := (a.x + a.y) * 16.0 + float(p["z"])
+		var db := (c.x + c.y) * 16.0 + float(q["z"])
+		if is_equal_approx(da, db):
+			return int(p["z"]) < int(q["z"])
+		return da < db)
 	for it in items:
-		var off := Vector2.ZERO
-		if it.has("e"):
-			off = _edge_off(String(it["e"]), hw, hh)
-		_draw_sprite(String(it["k"]), it["c"], 1.0, float(it["s"]), Vector2.INF, off)
+		_draw_map_item(it)
 
 	# 4) 其他玩家在当前视野中的行军（2008 data[4]），只展示，不可选为己方队伍。
 	for m in _external_marches:
@@ -1194,22 +1212,25 @@ func _draw() -> void:
 		draw_polyline(poly, Color(1, 0.82, 0.24, 0.95), 2.5, true)
 		draw_polyline(poly, Color(1, 0.82, 0.24, 0.25), 7.0, true)
 
-	# 6) 城名（放大后才画，免得糊成一团）
+	# 6) 城名/资源点名（放大后才画，免得糊成一团）
 	if zoom >= 0.55:
 		var font := get_theme_default_font()
-		for cl2 in _clusters:
-			var cen2: Vector2i = cl2["cen"]
-			if cen2.x < b.position.x - 2 or cen2.x > b.position.x + b.size.x + 2 \
-				or cen2.y < b.position.y - 2 or cen2.y > b.position.y + b.size.y + 2:
+		for cname in _nodes.keys():
+			var n4: Dictionary = _nodes[cname]
+			var nt := int(n4["t"])
+			if nt == 7:
 				continue
-			var n4: Dictionary = _nodes.get(cen2, {})
-			if n4.is_empty():
+			if nt == 9 and zoom < 0.8:
 				continue
-			var sx4 := float(cen2.x - cen2.y) * hw + _cam.x
-			var sy4 := float(cen2.x + cen2.y) * hh + _cam.y
-			var big := int(cl2["n"]) >= 5
-			draw_string(font, Vector2(sx4 - 60, sy4 - (34.0 if big else 20.0)), String(n4["nm"]),
-				HORIZONTAL_ALIGNMENT_CENTER, 120, 13 if big else 11, Color(1, 0.86, 0.4, 0.92))
+			if cname.x < b.position.x - 2 or cname.x > b.position.x + b.size.x + 2 \
+				or cname.y < b.position.y - 2 or cname.y > b.position.y + b.size.y + 2:
+				continue
+			var sx4 := float(cname.x - cname.y) * hw + _cam.x
+			var sy4 := float(cname.x + cname.y) * hh + _cam.y
+			var big := nt == 8 and int(n4["lv"]) >= 7
+			draw_string(font, Vector2(sx4 - 60, sy4 - (44.0 if big else 30.0)), String(n4["nm"]),
+				HORIZONTAL_ALIGNMENT_CENTER, 120, 13 if big else 11,
+				Color(1, 0.86, 0.4, 0.92) if nt != 9 else Color(0.92, 0.88, 0.72, 0.82))
 		for jc2 in _jun.keys():
 			var jj: Vector2i = jc2
 			if jj.x < b.position.x or jj.x > b.position.x + b.size.x \
@@ -1220,70 +1241,167 @@ func _draw() -> void:
 			draw_string(font, Vector2(jx - 70, jy + 46), String((_jun[jj] as Dictionary)["nm"]),
 				HORIZONTAL_ALIGNMENT_CENTER, 140, 12, Color(0.92, 0.86, 0.7, 0.9))
 
-## 一座城寨：城内石地（多边形填充）+ 四周城墙 + 中央城体 + 城门
-func _city_compound(cl: Dictionary, node: Dictionary, items: Array) -> void:
-	var cells: Array = cl["cells"]
-	var cen: Vector2i = cl["cen"]
-	var big := int(cl["n"]) >= 21
-	var t := int(node["t"])
+func _map_item(key: String, world: Vector2, sc: float, z: int, anchor: Vector2,
+		resource_top := false, res_code := 0) -> Dictionary:
+	return {"key": key, "world": world, "scale": sc, "z": z, "anchor": anchor,
+		"resource_top": resource_top, "res_code": res_code}
+
+
+func _building_item(part: int, center: Vector2, row: int, col: int) -> Dictionary:
+	var drow := row - BUILDING_CENTER
+	var dcol := col - BUILDING_CENTER
+	# addBuilding 的屏幕偏移为 X=50*(dr+dc)、Y=25*(dc-dr)。
+	# 代入本项目的 X=100*(wx-wy)、Y=50*(wx+wy)，得到 wx=dc/2、wy=-dr/2。
+	var world := center + Vector2(float(dcol) * 0.5, -float(drow) * 0.5)
+	var atlas := "terrain_city_part"
+	if part == 56 or part == 57 or (part >= 119 and part <= 130):
+		atlas = "terrain_city_part"  # 导入器将 OtherCityPart 合并到同一逻辑目录
+	elif WALL_HIDE_PARTS.has(part):
+		atlas = "terrain_city_part2"
+	var anchor := Vector2(0.5, 1.0 / 3.0)
+	if MAIN_BUILDING_PARTS.has(part):
+		anchor = Vector2(0.5, 0.45)
+	elif WALL_HIDE_PARTS.has(part):
+		anchor = Vector2(0.5, 0.0)
+	return _map_item("%s/part_%d" % [atlas, part], world, BUILDING_SCALE,
+		5 if not WALL_HIDE_PARTS.has(part) else 4, anchor)
+
+
+## 复刻 BuildComponentType.init 的 changeTable：服务器字符序列 -> 9×9 行列。
+static func _facade_grid(facade: String) -> Array:
+	var grid: Array = []
+	grid.resize(81)
+	for i in range(81):
+		grid[i] = "~"
+	if facade.is_empty():
+		return grid
+	grid[40] = facade.substr(0, 1) if facade.length() > 0 else "~"
+	var order: Array[int] = []
+	var n := 1
+	while n <= 4:
+		var top := BUILDING_CENTER - n
+		var bottom := BUILDING_CENTER + n
+		for col in range(top, bottom + 1):
+			order.append(top * 9 + col)
+		for row in range(top + 1, bottom + 1):
+			order.append(row * 9 + bottom)
+		for col in range(bottom - 1, top - 1, -1):
+			order.append(bottom * 9 + col)
+		for row in range(bottom - 1, top, -1):
+			order.append(row * 9 + top)
+		n += 1
+	for i in range(mini(order.size(), maxi(0, facade.length() - 2))):
+		var ch := facade.substr(i + 2, 1)
+		grid[order[i]] = "~" if ch == "}" else ch
+	return grid
+
+
+func _add_facade_items(center: Vector2i, facade: String, items: Array) -> void:
+	if facade.is_empty():
+		return
+	var grid := _facade_grid(facade)
+	var wall_char := facade.substr(1, 1) if facade.length() > 1 else "~"
+	for row in range(9):
+		for col in range(9):
+			var ch := String(grid[row * 9 + col])
+			if ch == "~" or ch.is_empty():
+				continue
+			# 码头 facade 的 A/B/C/D 是岸边连接点，CityPart 中对应 1×1 空帧。
+			var code := ch.unicode_at(0)
+			if code == 0 or (code >= 64 and code <= 68):
+				continue
+			items.append(_building_item(code, Vector2(center), row, col))
+	if wall_char != "~" and wall_char != "}":
+		_add_facade_wall(center, wall_char, items)
+
+
+## 主城墙型只决定墙体资源后缀；具体墙段沿 7 格占地轮廓生成。
+func _add_facade_wall(center: Vector2i, wall_char: String, items: Array) -> void:
+	if wall_char == "2":
+		pass  # 玩家石墙
+	elif wall_char == "4":
+		pass  # 高墙
+	elif wall_char == "3":
+		pass  # NPC 墙，_add_npc_wall 使用 npc_* 帧
+	else:
+		return
+	# 没有 7 附属格的孤立 8 城也至少显示主城自带的四面墙。
+	if not _has_city_neighbor(center):
+		for edge in ["up", "right", "down", "left"]:
+			items.append(_wall_item(center, edge, "npc_", false))
+
+
+func _has_city_neighbor(c: Vector2i) -> bool:
+	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		var n: Dictionary = _nodes.get(c + d, {})
+		if not n.is_empty() and int(n["t"]) == 7:
+			return true
+	return false
+
+
+func _add_npc_wall(c: Vector2i, items: Array) -> void:
+	# 等距投影中的四条边：+x=down、+y=left、-x=up、-y=right。
+	var checks := [
+		[Vector2i(1, 0), "down"], [Vector2i(0, 1), "left"],
+		[Vector2i(-1, 0), "up"], [Vector2i(0, -1), "right"]]
+	for pair in checks:
+		var d: Vector2i = pair[0]
+		var edge: String = pair[1]
+		var q := c + d
+		var n: Dictionary = _nodes.get(q, {})
+		var adjacent_city := not n.is_empty() and int(n["t"]) in [7, 8]
+		if not adjacent_city:
+			items.append(_wall_item(c, edge, "npc_", false))
+
+
+func _wall_item(c: Vector2i, edge: String, prefix: String, door: bool) -> Dictionary:
+	var key := "terrain_wall/%s%s" % [prefix, edge + "door" if door else edge]
+	# 旧锚点表保留原版实测墙边位置；edge 偏移与旧版贴边规则一致。
+	return {"key": key, "world": Vector2(c), "scale": 0.5, "z": 4,
+		"anchor": Vector2(-1, -1), "edge": edge}
+
+
+func _ground_pos(world: Vector2, dx: float, dy: float) -> Vector2:
 	var hw := TW * 0.5 * zoom
 	var hh := TH * 0.5 * zoom
-	# 城内石地：逐格填菱形（互相压边，看不出接缝）
-	for p in cells:
-		var pc: Vector2i = p
-		var sx := float(pc.x - pc.y) * hw + _cam.x
-		var sy := float(pc.x + pc.y) * hh + _cam.y
-		var pts := PackedVector2Array([
-			Vector2(sx, sy + 0.6), Vector2(sx + hw + 0.6, sy + hh),
-			Vector2(sx, sy + hh * 2.0 - 0.6), Vector2(sx - hw - 0.6, sy + hh)])
-		var mv := 1.0 + float(_hash(pc.x, pc.y) % 7 - 3) * 0.012
-		var base := Color(0.40 * mv, 0.365 * mv, 0.325 * mv, 1.0)
-		match int(node["own"]):
-			OWNER_ME:
-				base = Color(0.34 * mv, 0.42 * mv, 0.30 * mv, 1.0)
-			OWNER_RED:
-				base = Color(0.44 * mv, 0.29 * mv, 0.27 * mv, 1.0)
-			OWNER_BLUE:
-				base = Color(0.28 * mv, 0.35 * mv, 0.45 * mv, 1.0)
-			OWNER_PURPLE:
-				base = Color(0.34 * mv, 0.28 * mv, 0.43 * mv, 1.0)
-		draw_colored_polygon(pts, base)
-	# 城墙：外露的每一条边贴一段墙，最南角开门
-	var south := Vector2i(-1, -1)
-	var smax := -100000
-	for p in cells:
-		var pc0: Vector2i = p
-		if pc0.x + pc0.y > smax:
-			smax = pc0.x + pc0.y
-			south = pc0
-	var walls: Array = []
-	for p in cells:
-		var pc3: Vector2i = p
-		var is_south := pc3 == south
-		if not _is_city(pc3 + Vector2i(1, 0)):
-			walls.append({"c": pc3, "e": "down", "k": "terrain_wall/" + ("downdoor" if is_south else "down")})
-		if not _is_city(pc3 + Vector2i(0, 1)):
-			walls.append({"c": pc3, "e": "left", "k": "terrain_wall/" + ("leftdoor" if is_south else "left")})
-		if not _is_city(pc3 + Vector2i(-1, 0)):
-			walls.append({"c": pc3, "e": "up", "k": "terrain_wall/up"})
-		if not _is_city(pc3 + Vector2i(0, -1)):
-			walls.append({"c": pc3, "e": "right", "k": "terrain_wall/right"})
-	for w in walls:
-		items.append({"c": w["c"], "k": String(w["k"]), "s": 1.0, "z": 1, "e": String(w["e"])})
-	# 中央城体
-	items.append({"c": cen, "k": String(TYPE_ART[t]), "s": 2.35 if big else 1.62, "z": 2})
-	# 四角军旗（州城/王城才插）
-	if big:
-		for d in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
-			items.append({"c": cen + d * 2, "k": "terrain_flags/flag_3", "s": 0.9, "z": 3})
+	var px := world.x + dx
+	var py := world.y + dy
+	return Vector2((px - py) * hw + _cam.x, (px + py) * hh + _cam.y)
 
 
-func _is_city(c: Vector2i) -> bool:
-	var n: Dictionary = _nodes.get(c, {})
-	if n.is_empty():
-		return false
-	var t := int(n["t"])
-	return t >= 6 and t <= 8
+func _draw_map_item(it: Dictionary) -> void:
+	var key := String(it["key"])
+	var tex := _t(key)
+	if tex == null:
+		return
+	var sc := float(it["scale"]) * zoom
+	var w := float(tex.get_width()) * sc
+	var h := float(tex.get_height()) * sc
+	var world: Vector2 = it["world"]
+	var edge := String(it.get("edge", ""))
+	var dx := 0.0
+	var dy := 0.0
+	var pos := _ground_pos(world, dx, dy)
+	if not edge.is_empty():
+		var hw := TW * 0.5 * zoom
+		var hh := TH * 0.5 * zoom
+		pos += _edge_off(edge, hw, hh)
+		pos.y -= TH * zoom  # 旧锚点以格子底边为基准，_ground_pos 是菱形中心。
+	pos += Vector2(it.get("screen_offset", Vector2.ZERO)) * zoom
+	var anchor: Vector2 = it["anchor"]
+	if anchor.x < 0.0:
+		var old: Dictionary = _sprites.get(key, {})
+		if not old.is_empty():
+			draw_texture_rect(tex, Rect2(pos.x - float(old["ax"]) * sc,
+				pos.y + TH * zoom - float(old["ay"]) * sc, w, h), false, Color.WHITE)
+		return
+	# Cocos 锚点从左下角计算；Godot 从左上角绘制。
+	var top := pos.y + TH * zoom * 0.5 - h * anchor.y
+	# 建筑的定位点是 getTerrainSpritePos 返回的菱形中心，资源则是格子底边。
+	if it.has("resource_top") or key.begins_with("terrain_hill/") or key.begins_with("terrain_deco/"):
+		top = pos.y + TH * zoom - h * anchor.y
+	var left := pos.x - w * anchor.x
+	draw_texture_rect(tex, Rect2(left, top, w, h), false, Color.WHITE)
 
 
 func _draw_route(from: Vector2i, to: Vector2i) -> void:

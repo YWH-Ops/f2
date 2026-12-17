@@ -60,6 +60,12 @@ def main() -> int:
 
     land = bytearray(N * N)
     mountain = bytearray(N * N)
+    # terrain_all 的字符经 returnTerrain 映射后就是 BaseTile 图集编号；
+    # 不能只保留海陆二值，否则会丢失 20..37 的地貌变化和 40..47 的海岸形状。
+    tile_ids = bytearray(N * N)
+    deco_ids = bytearray(N * N)
+    # 每格一个 res_type；0 表示原版不创建资源（水域、山体、G/H=11/12、已登记城池）。
+    resource_codes = bytearray(N * N)
     water_count = mountain_count = 0
 
     def index(x: int, y: int) -> int:
@@ -71,8 +77,12 @@ def main() -> int:
             t = SPECIAL_CHARS.get(terrain[i], terrain[i])
             is_water = t == 3 or t // 10 == 4 or t // 10 == 1
             d = DECO_CHARS.get(deco[i], deco[i])
-            is_mountain = d // 10 == 1
+            is_mountain = 10 <= d < 20
             p = (x - 1) * N + (y - 1)
+            # 常规 ASCII 码即贴图编号；特殊映射 10/13/59/34/26 中只有
+            # 10、13、34、26 属于 BaseTile 已有编号，59 没有对应地砖。
+            tile_ids[p] = t if 1 <= t <= 255 else 1
+            deco_ids[p] = d if 0 <= d <= 255 else 0
             if not is_water:
                 land[p] = 255
             else:
@@ -85,6 +95,8 @@ def main() -> int:
     args.table_out.mkdir(parents=True, exist_ok=True)
     write_gray_png(args.out / "world_land.png", bytes(land))
     write_gray_png(args.out / "world_mountain.png", bytes(mountain))
+    write_gray_png(args.out / "world_tile_ids.png", bytes(tile_ids))
+    write_gray_png(args.out / "world_deco_ids.png", bytes(deco_ids))
 
     overrides: dict[int, int] = {}
     override_path = args.server_data / "land_overrides.txt"
@@ -100,19 +112,41 @@ def main() -> int:
                 pass
 
     world_rows = json.loads((root / "data" / "tables" / "world_city.tbl").read_text(encoding="utf-8"))
+    registered: set[int] = set()
     codes: dict[str, int] = {}
     for row in world_rows:
         wid = int(row["wid"])
         x, y = wid // 10000, wid % 10000
+        registered.add(wid)
         code = overrides.get(wid)
         if code is None and 1 <= x <= N and 1 <= y <= N:
             code = CODE_OF_CHAR.get(resource[index(x, y)], 11)
         if code is not None:
             codes[str(wid)] = code
+
+    # 与 TerrainController.addResource 一致：terrain=1、非水、非山体、
+    # 不在 DB_world_city，且不是没有素材的 11/12 码。
+    resource_count = 0
+    for x in range(1, N + 1):
+        for y in range(1, N + 1):
+            wid = x * 10000 + y
+            i = index(x, y)
+            t = SPECIAL_CHARS.get(terrain[i], terrain[i])
+            d = DECO_CHARS.get(deco[i], deco[i])
+            if t != 1 or t == 3 or t // 10 in (1, 4) or 10 <= d < 20 or wid in registered:
+                continue
+            code = int(overrides.get(wid, CODE_OF_CHAR.get(resource[i], 0)))
+            if code in (0, 11, 12):
+                continue
+            resource_codes[(x - 1) * N + y - 1] = code
+            resource_count += 1
+
     table_path = args.table_out / "world_resource_codes.json"
     table_path.write_text(json.dumps(codes, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    write_gray_png(args.out / "world_resource_codes.png", bytes(resource_codes))
     print(f"world terrain: land={N*N-water_count} water={water_count} mountain={mountain_count}")
-    print(f"resource codes: {len(codes)} -> {table_path}")
+    print(f"registered resource codes: {len(codes)}; wilderness sprites: {resource_count}")
+    print(f"resource codes: {table_path}")
     print(f"masks -> {args.out}")
     return 0
 

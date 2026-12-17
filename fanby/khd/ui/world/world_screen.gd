@@ -174,13 +174,16 @@ func _process(delta: float) -> void:
 		_field_timeout -= delta
 		if _field_timeout <= 0.0:
 			_field_reply_cell = Vector2i(-1, -1)
-			if _queued_field_cell.x > 0:
+			if _queued_field_cell.x > 0 and Session.state == Session.State.IN_GAME and Net.connected:
 				var next := _queued_field_cell
 				_queued_field_cell = Vector2i(-1, -1)
 				_request_field(next)
 
 
 func _request_field(cell: Vector2i) -> void:
+	if not Net.connected or Session.state != Session.State.IN_GAME:
+		_field_reply_cell = Vector2i(-1, -1)
+		return
 	_field_reply_cell = cell
 	_field_timeout = 2.0
 	_map.call("request_field_info", cell)
@@ -219,7 +222,8 @@ func _render_info() -> void:
 	if int(info.get("durability_max", 0)) > 0:
 		durability = "%d/%d" % [int(info["durability"]), int(info["durability_max"])]
 	var garrison := "待查询"
-	if int(info.get("wid", 0)) > 0 and int(info.get("level", 0)) > 0 and str(info.get("kind", "")) == "资源地":
+	var is_resource_node := int(info.get("res_type", 0)) > 0 or str(info.get("kind", "")) in ["资源地", "野外资源地"]
+	if int(info.get("wid", 0)) > 0 and int(info.get("level", 0)) > 0 and is_resource_node:
 		var defender_teams := [1, 1, 1, 1, 1, 2, 2, 2, 2]
 		var lv_idx := clampi(int(info["level"]) - 1, 0, defender_teams.size() - 1)
 		garrison = "Lv.%d 守军 %d 队（详情接口兵力 %d）" % [int(info["level"]), defender_teams[lv_idx], int(info.get("force", 0))]
