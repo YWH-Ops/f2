@@ -5,9 +5,11 @@ import {
   TERRAIN_LENGTH,
   buildExport,
   buildWorldRows,
+  computeRadialBands,
   createDefaultProject,
   generateMap,
   resourceCode,
+  resetStateSizeToLayer,
   setLayerCount,
   syncStates,
   updateLayer,
@@ -33,6 +35,56 @@ test("default project has three layers and independent state configs", () => {
   assert.equal(new Set(p.states.map((s) => s.id)).size, 13);
   assert.ok(p.states.every((s) => s.landTypes.length === 4));
   assert.ok(p.states.every((s) => s.landTypes[0].levels.length === 3));
+});
+
+function layerAreaSummaries(result) {
+  return result.project.layers.map((layer) => result.stats.layerAreas[layer.id]);
+}
+
+test("default state sizes and actual areas decrease from outer to inner for 3 and 4 layers", () => {
+  for (const count of [3, 4]) {
+    const p = createDefaultProject();
+    if (count === 4) setLayerCount(p, 4);
+    assert.deepEqual(p.layers.map((l) => l.size), count === 3 ? [140, 110, 50] : [140, 110, 85, 50]);
+    const bands = computeRadialBands(p);
+    assert.ok(bands.every((b) => b.outer > b.inner));
+    const r = generateMap(p);
+    const areas = layerAreaSummaries(r);
+    for (let i = 0; i < areas.length - 1; i++) {
+      assert.ok(areas[i].average > areas[i + 1].average * 1.08, `${count} layers avg ${i}: ${areas[i].average} > ${areas[i + 1].average}`);
+      assert.ok(areas[i].min > areas[i + 1].max, `${count} layers min/max ${i}: ${areas[i].min} > ${areas[i + 1].max}`);
+    }
+  }
+});
+
+test("manual per-state size changes its angle share without being overwritten by layer defaults", () => {
+  const p = createDefaultProject();
+  const state = p.states.find((s) => s.layerId === "L1");
+  const before = generateMap(p);
+  const beforeArea = before.states.find((s) => s.id === state.id).areaCells;
+  state.size = 200;
+  state.sizeOverride = true;
+  updateLayer(p, "L1", { size: 120 });
+  const preserved = p.states.find((s) => s.id === state.id);
+  assert.equal(preserved.size, 200);
+  assert.equal(preserved.sizeOverride, true);
+  assert.equal(p.states.find((s) => s.layerId === "L1" && s.id !== state.id).size, 120);
+  const after = generateMap(p);
+  const afterArea = after.states.find((s) => s.id === state.id).areaCells;
+  assert.ok(afterArea > beforeArea * 1.25, `manual area ${beforeArea} -> ${afterArea}`);
+  resetStateSizeToLayer(p, state.id);
+  assert.equal(preserved.sizeOverride, false);
+  assert.equal(preserved.size, 120);
+});
+
+test("legacy uniform default 100 sizes migrate to the decreasing size layout", () => {
+  const p = createDefaultProject();
+  delete p.sizeLayoutVersion;
+  for (const layer of p.layers) layer.size = 100;
+  for (const state of p.states) { state.size = 100; delete state.sizeOverride; }
+  syncStates(p);
+  assert.deepEqual(p.layers.map((l) => l.size), [140, 110, 50]);
+  assert.ok(p.states.every((s) => s.size === p.layers.find((l) => l.id === s.layerId).size));
 });
 
 test("default generation satisfies coordinates, unique city cells and terrain format", () => {

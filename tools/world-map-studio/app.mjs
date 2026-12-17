@@ -7,6 +7,7 @@ import {
   createDefaultProject,
   duplicateStateTerrain,
   generateMap,
+  resetStateSizeToLayer,
   setLayerCount,
   syncStates,
   updateLayer,
@@ -92,6 +93,10 @@ function markDirty(message = "配置已修改，点击「生成地图」预览")
   }, 350);
 }
 
+function formatArea(value) {
+  return Number(value || 0).toLocaleString("zh-CN");
+}
+
 function categoryName(category) {
   return ASSET_CATEGORIES.find((c) => c.id === category)?.name || category;
 }
@@ -148,11 +153,11 @@ function renderLayers() {
       <div class="layer-card-head">
         <i class="layer-swatch"></i>
         <div class="layer-card-title"><b>${esc(layer.name)}</b><small>${layer.kind === "spawn" ? "出生州" : layer.kind === "resource" ? "资源州" : "核心州"} · 内层边界布关</small></div>
-        <span class="layer-total">${layer.count} 州</span>
+        <span class="layer-total">${layer.count} 州${generated?.stats.layerAreas?.[layer.id] ? `<small>均 ${formatArea(generated.stats.layerAreas[layer.id].average)} 格</small>` : ""}</span>
       </div>
       <div class="layer-fields">
         <label><span>州数量</span><input data-layer-id="${layer.id}" data-layer-key="count" type="number" min="1" max="24" value="${layer.count}"></label>
-        <label><span>州大小 %</span><input data-layer-id="${layer.id}" data-layer-key="size" type="number" min="40" max="140" value="${layer.size}"></label>
+        <label><span>默认州大小 %</span><input data-layer-id="${layer.id}" data-layer-key="size" type="number" min="20" max="220" value="${layer.size}"></label>
         <label><span>关卡 / 州</span><input data-layer-id="${layer.id}" data-layer-key="passCount" type="number" min="0" max="8" value="${layer.passCount}" ${layer.kind === "core" && layer.count <= 1 ? "disabled" : ""}></label>
         <label><span>城池 / 州</span><input data-layer-id="${layer.id}" data-layer-key="cityCount" type="number" min="1" max="12" value="${layer.cityCount}"></label>
         <label><span>最低城级</span><input data-layer-id="${layer.id}" data-layer-key="levelMin" type="number" min="1" max="10" value="${layer.levelMin}"></label>
@@ -165,6 +170,9 @@ function renderLayers() {
       const layer = project.layers.find((l) => l.id === input.dataset.layerId);
       if (!layer) return;
       updateLayer(project, layer.id, { [input.dataset.layerKey]: Number(input.value) });
+      if (input.dataset.layerKey === "size") {
+        toast("层默认大小已更新；标记为“独立”的州保持手动值", "info", 3000);
+      }
       if (layer.levelMin > layer.levelMax && input.dataset.layerKey === "levelMin") {
         updateLayer(project, layer.id, { levelMax: layer.levelMin });
       }
@@ -211,7 +219,14 @@ function renderStateOptions() {
 }
 
 function currentState() {
-  return project.states.find((s) => s.id === selectedStateId) || null;
+  const config = project.states.find((s) => s.id === selectedStateId) || null;
+  if (!config) return null;
+  const generatedState = generated?.states.find((s) => s.id === config.id);
+  return {
+    ...config,
+    areaCells: generatedState?.areaCells || null,
+    boundaryModel: generatedState?.boundaryModel || (project.boundaryStyle === "geometric" ? "geometric" : "natural"),
+  };
 }
 
 function singlePicker(field, category, title) {
@@ -276,8 +291,8 @@ function renderStateEditor() {
   host.innerHTML = `
     <section class="state-group">
       <div class="state-basic-grid">
-        <label class="wide"><span>州名称</span><input id="state-name" value="${esc(state.name)}"></label>
-        <label><span>大小 %</span><input id="state-size" type="number" min="40" max="140" value="${state.size}"></label>
+        <label class="wide"><span>州名称 ${state.areaCells ? `<b class="size-mode follow">实测 ${formatArea(state.areaCells)} 格</b>` : ""}</span><input id="state-name" value="${esc(state.name)}"></label>
+        <label><span>大小 % ${state.sizeOverride === true ? "<b class=\"size-mode\">独立</b>" : "<b class=\"size-mode follow\">跟随层</b>"}</span><input id="state-size" type="number" min="20" max="220" value="${state.size}"></label>
         <label><span>关卡数</span><input id="state-passes" type="number" min="0" max="8" value="${state.passCount}" ${project.layers.find((l) => l.id === state.layerId)?.kind === "core" && project.layers.find((l) => l.id === state.layerId)?.count <= 1 ? "disabled" : ""}></label>
         <label><span>城池数</span><input id="state-cities" type="number" min="1" max="12" value="${state.cityCount}"></label>
         <label><span>最低城级</span><input id="state-level-min" type="number" min="1" max="10" value="${state.levelMin}"></label>
@@ -321,6 +336,7 @@ function renderStateEditor() {
     </section>
 
     <div class="state-actions">
+      <button class="btn" id="reset-state-size" type="button" ${state.sizeOverride !== true ? "disabled" : ""}>大小恢复跟随层</button>
       <button class="btn" id="copy-terrain-layer" type="button">地形复制到同层</button>
       <button class="btn" id="copy-terrain-all" type="button">地形复制到全部州</button>
     </div>`;
@@ -329,12 +345,22 @@ function renderStateEditor() {
 }
 
 function bindStateEditor() {
-  const state = currentState();
+  const state = project.states.find((s) => s.id === selectedStateId);
   if (!state) return;
   const on = (id, event, fn) => $(id)?.addEventListener(event, fn);
   on("#state-name", "input", (e) => { state.name = e.target.value; markDirty(); });
   on("#state-name", "change", renderStateOptions);
-  on("#state-size", "change", (e) => { state.size = Number(e.target.value); markDirty(); });
+  on("#state-size", "change", (e) => {
+    state.size = Math.max(20, Math.min(220, Number(e.target.value) || 100));
+    state.sizeOverride = true;
+    renderStateEditor();
+    markDirty("单州大小已独立调整，点击「生成地图」查看实际面积");
+  });
+  on("#reset-state-size", "click", () => {
+    resetStateSizeToLayer(project, state.id);
+    renderStateEditor();
+    markDirty("州大小已恢复跟随层默认，点击「生成地图」");
+  });
   on("#state-passes", "change", (e) => { state.passCount = Number(e.target.value); markDirty(); });
   on("#state-cities", "change", (e) => { state.cityCount = Number(e.target.value); markDirty(); });
   on("#state-level-min", "change", (e) => {
@@ -501,6 +527,8 @@ async function generate({ notify = true } = {}) {
     generated = generateMap(project);
     preview.setData(generated, allAssets());
     preview.setSelectedState(selectedStateId);
+    renderLayers();
+    renderStateEditor();
     const s = generated.stats;
     $("#summary-name").textContent = project.name;
     $("#summary-stats").textContent = `${s.states} 州 · ${s.cities} 城 · ${s.gates} 关 · ${s.resourceNodes} 资源点 · ${s.roads} 路`;

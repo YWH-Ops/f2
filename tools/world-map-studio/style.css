@@ -247,7 +247,8 @@ select {
 .layer-card-title { flex: 1; min-width: 0; }
 .layer-card-title b { display: block; font-size: 10px; font-weight: 600; }
 .layer-card-title small { display: block; color: var(--muted-2); font-size: 8px; margin-top: 3px; }
-.layer-total { font-family: var(--mono); font-size: 9px; color: var(--muted); }
+.layer-total { font-family: var(--mono); font-size: 9px; color: var(--muted); text-align: right; white-space: nowrap; }
+.layer-total small { display: block; color: #788d70; font-size: 8px; margin-top: 3px; }
 .layer-fields { display: grid; grid-template-columns: .72fr 1fr 1fr; gap: 6px; padding: 2px 9px 9px; }
 .layer-fields label { min-width: 0; }
 .layer-fields span { display: block; color: var(--muted-2); font-size: 8px; margin-bottom: 4px; }
@@ -351,7 +352,9 @@ select {
 .text-button:hover { color: var(--gold-bright); text-decoration: underline; }
 .state-basic-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
 .state-basic-grid .wide { grid-column: 1 / -1; }
-.state-basic-grid label > span { display: block; color: var(--muted-2); font-size: 8px; margin-bottom: 4px; }
+.state-basic-grid label > span { display: flex; justify-content: space-between; align-items: center; gap: 4px; color: var(--muted-2); font-size: 8px; margin-bottom: 4px; }
+.size-mode { color: var(--gold); font-size: 7px; font-weight: 400; }
+.size-mode.follow { color: #71876d; }
 .state-basic-grid input, .state-basic-grid select { height: 28px; font-size: 10px; }
 .enabled-toggle { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #aab3b5; }
 .enabled-toggle input { width: 13px; height: 13px; }

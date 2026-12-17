@@ -63,11 +63,17 @@ export const ASSET_CATEGORIES = [
 ];
 
 const LAYER_BASE = [
-  { id: "L1", name: "外围出生州", kind: "spawn", count: 8, size: 100, passCount: 2, cityCount: 3, levelMin: 1, levelMax: 4 },
-  { id: "L2", name: "中间资源州", kind: "resource", count: 4, size: 100, passCount: 2, cityCount: 4, levelMin: 4, levelMax: 7 },
-  { id: "L3", name: "内层资源州", kind: "resource", count: 3, size: 100, passCount: 2, cityCount: 4, levelMin: 5, levelMax: 8 },
-  { id: "L4", name: "中央核心州", kind: "core", count: 1, size: 100, passCount: 0, cityCount: 1, levelMin: 8, levelMax: 10 },
+  { id: "L1", name: "外围出生州", kind: "spawn", count: 8, size: 140, passCount: 2, cityCount: 3, levelMin: 1, levelMax: 4 },
+  { id: "L2", name: "中间资源州", kind: "resource", count: 4, size: 110, passCount: 2, cityCount: 4, levelMin: 4, levelMax: 7 },
+  { id: "L3", name: "内层资源州", kind: "resource", count: 3, size: 85, passCount: 2, cityCount: 4, levelMin: 5, levelMax: 8 },
+  { id: "L4", name: "中央核心州", kind: "core", count: 1, size: 50, passCount: 0, cityCount: 1, levelMin: 8, levelMax: 10 },
 ];
+export const SIZE_LAYOUT_VERSION = 2;
+
+function recommendedLayerSize(layer, layerIndex, layerCount) {
+  if (layer?.kind === "core") return 50;
+  return [140, 110, 85][layerIndex] ?? 85;
+}
 
 const LAYER_HUES = [32, 82, 154, 268];
 
@@ -172,6 +178,7 @@ export function createStateConfig(layer, layerIndex, index) {
     name: stateName(layer, index),
     enabled: true,
     size: layer.size,
+    sizeOverride: false,
     passCount: layer.passCount,
     cityCount: layer.cityCount,
     levelMin: layer.levelMin,
@@ -199,6 +206,7 @@ export function createDefaultProject() {
     boundaryStyle: "natural",
     boundaryRoughness: 65,
     boundaryAffinity: 70,
+    sizeLayoutVersion: SIZE_LAYOUT_VERSION,
     layers,
     states: [],
     cityLevels: Array.from({ length: 10 }, (_, i) => ({
@@ -235,7 +243,12 @@ export function setLayerCount(project, count) {
   }
   project.layerCount = nextCount;
   project.layers = bases.map((v) => ({ ...v }));
+  project.sizeLayoutVersion = SIZE_LAYOUT_VERSION;
   project.states = oldStates;
+  for (const state of project.states) {
+    const layer = project.layers.find((l) => l.id === state.layerId);
+    if (layer && state.sizeOverride !== true) state.size = layer.size;
+  }
   syncStates(project);
   return project;
 }
@@ -258,8 +271,10 @@ export function syncStates(project) {
   const old = new Map((project.states || []).map((s) => [s.id, s]));
   const next = [];
   project.layers.forEach((layer, layerIndex) => {
-    layer.count = int(layer.count, 1, 1, 24);
-    layer.size = int(layer.size, 100, 40, 140);
+    if (project.sizeLayoutVersion !== SIZE_LAYOUT_VERSION && Number(layer.size) === 100) {
+      layer.size = recommendedLayerSize(layer, layerIndex, project.layerCount);
+    }
+    layer.size = int(layer.size, recommendedLayerSize(layer, layerIndex, project.layerCount), 20, 220);
     layer.passCount = int(layer.passCount, 2, 0, 8);
     layer.cityCount = int(layer.cityCount, 3, 1, 12);
     layer.levelMin = int(layer.levelMin, 1, 1, 10);
@@ -277,6 +292,10 @@ export function syncStates(project) {
           layerId: layer.id,
           kind: layer.kind,
           name: previous.name || stateName(layer, i),
+          sizeOverride: previous.sizeOverride === true || (previous.size !== undefined && Number(previous.size) !== 100 && previous.sizeOverride !== false),
+          size: previous.sizeOverride === true || (previous.size !== undefined && Number(previous.size) !== 100 && previous.sizeOverride !== false)
+            ? previous.size
+            : layer.size,
         });
       } else {
         next.push(fresh);
@@ -284,6 +303,7 @@ export function syncStates(project) {
     }
   });
   project.states = next;
+  project.sizeLayoutVersion = SIZE_LAYOUT_VERSION;
   return project;
 }
 
@@ -292,20 +312,31 @@ export function updateLayer(project, layerId, patch) {
   if (!layer) return;
   Object.assign(layer, patch);
   if (patch.count !== undefined) layer.count = int(layer.count, 1, 1, 24);
-  if (patch.size !== undefined) layer.size = int(layer.size, 100, 40, 140);
+  if (patch.size !== undefined) {
+    const layerIndex = project.layers.findIndex((l) => l.id === layerId);
+    layer.size = int(layer.size, recommendedLayerSize(layer, layerIndex, project.layerCount), 20, 220);
+  }
   if (patch.passCount !== undefined) layer.passCount = int(layer.passCount, 0, 0, 8);
   if (patch.cityCount !== undefined) layer.cityCount = int(layer.cityCount, 1, 1, 12);
   if (patch.levelMin !== undefined) layer.levelMin = int(layer.levelMin, 1, 1, 10);
   if (patch.levelMax !== undefined) layer.levelMax = int(layer.levelMax, 10, 1, 10);
   if (layer.levelMin > layer.levelMax) layer.levelMin = layer.levelMax;
   for (const state of project.states.filter((s) => s.layerId === layerId)) {
-    if (patch.size !== undefined) state.size = layer.size;
+    if (patch.size !== undefined && state.sizeOverride !== true) state.size = layer.size;
     if (patch.passCount !== undefined) state.passCount = layer.passCount;
     if (patch.cityCount !== undefined) state.cityCount = layer.cityCount;
     if (patch.levelMin !== undefined) state.levelMin = layer.levelMin;
     if (patch.levelMax !== undefined) state.levelMax = layer.levelMax;
   }
   syncStates(project);
+}
+
+export function resetStateSizeToLayer(project, stateId) {
+  const state = project.states.find((s) => s.id === stateId);
+  const layer = project.layers.find((l) => l.id === state?.layerId);
+  if (!state || !layer) return;
+  state.sizeOverride = false;
+  state.size = layer.size;
 }
 
 export function duplicateStateTerrain(project, sourceId, targetLayerId = null) {
@@ -354,12 +385,69 @@ function hslToRgb(h, s, l) {
   return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
 }
 
-function layerFractions(layerCount, layerIndex, kind) {
-  if (kind === "core") return [0, layerCount === 3 ? 0.32 : 0.30];
-  if (layerCount === 3) {
-    return [[0.68, 0.95], [0.37, 0.64]][layerIndex] || [0.68, 0.95];
+function stateSizeWeight(state) {
+  return clamp(int(state?.size, 100, 20, 220) / 100, 0.2, 2.2);
+}
+
+/**
+ * 各层总面积按 Σ 州大小权重分配，再从外向内求环带半径。
+ * 层间保留固定间隔；最内层为核心州时闭合到中心，多核心时保留中央小孔。
+ * k 对所有层相同，因此州均面积近似与州大小权重成正比。
+ */
+export function computeRadialBands(project, worldRadius = 560) {
+  const layers = project.layers || [];
+  const offsetOuter = worldRadius * 0.95;
+  const gap = worldRadius * 0.035;
+  const last = layers[layers.length - 1];
+  const targetInner = worldRadius * 0.035;
+  const weights = layers.map((layer) => {
+    const states = (project.states || []).filter((s) => s.layerId === layer.id);
+    return states.reduce((sum, s) => sum + stateSizeWeight(s), Number(layer.count) || 1);
+  });
+
+  function attempt(k) {
+    let cursor = offsetOuter;
+    const bands = [];
+    for (let i = 0; i < layers.length; i++) {
+      const innerSq = cursor * cursor - (k * weights[i]) / Math.PI;
+      if (innerSq < 0) return null;
+      const inner = Math.sqrt(innerSq);
+      bands.push({ inner, outer: cursor, layerId: layers[i].id });
+      cursor = inner - gap;
+      if (i < layers.length - 1 && cursor <= targetInner) return null;
+    }
+    return { bands, finalInner: bands[bands.length - 1]?.inner ?? targetInner, closedCore: false };
   }
-  return [[0.77, 0.95], [0.56, 0.73], [0.35, 0.52]][layerIndex] || [0.35, 0.52];
+
+  let low = 0;
+  let high = 1;
+  for (let i = 0; i < 60; i++) {
+    const result = attempt(high);
+    if (!result || result.finalInner <= targetInner) break;
+    high *= 2;
+  }
+  for (let i = 0; i < 52; i++) {
+    const mid = (low + high) / 2;
+    const result = attempt(mid);
+    if (result && result.finalInner > targetInner) low = mid;
+    else high = mid;
+  }
+  const solution = attempt(low) || attempt(0);
+  if (solution && last?.kind === "core" && Number(last.count) === 1 && solution.finalInner < worldRadius * 0.075) {
+    const core = solution.bands[solution.bands.length - 1];
+    core.inner = 0;
+    core.closedCore = true;
+  }
+  const byLayer = new Map((solution?.bands || []).map((b) => [b.layerId, b]));
+  return layers.map((layer) => byLayer.get(layer.id) || { layerId: layer.id, inner: targetInner, outer: offsetOuter });
+}
+
+function computeLayerAngles(configs) {
+  const weights = configs.map(stateSizeWeight);
+  const total = weights.reduce((a, b) => a + b, 0) || 1;
+  const angles = [-Math.PI / 2];
+  for (const weight of weights) angles.push(angles[angles.length - 1] + TAU * (weight / total));
+  return angles;
 }
 
 function normAngle(a) {
@@ -442,19 +530,13 @@ function circularNoise(theta, seed, frequency = 2.2, octaves = 3) {
   return sum / weight;
 }
 
-function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, seed) {
-  const [innerFraction, outerFraction] = layerFractions(project.layerCount, layerIndex, layer.kind);
-  let innerBase = worldRadius * innerFraction;
-  let outerBase = worldRadius * outerFraction;
-  if (layer.kind === "core" && layer.count > 1) innerBase = worldRadius * 0.10;
+function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, seed, band) {
+  let innerBase = band.inner;
+  let outerBase = band.outer;
   const configs = project.states
     .filter((s) => s.layerId === layer.id)
     .sort((a, b) => Number(a.id.split("-S")[1]) - Number(b.id.split("-S")[1]));
-  const weights = configs.map((s) => clamp(int(s.size, 100, 40, 140) / 100, 0.55, 1.4));
-  const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
-  const offset = -Math.PI / 2;
-  const angles = [offset];
-  for (const weight of weights) angles.push(angles[angles.length - 1] + TAU * (weight / totalWeight));
+  const angles = computeLayerAngles(configs);
   const count = configs.length;
   const pitch = TAU / Math.max(1, count);
   const roughness = clamp(Number(project.boundaryRoughness ?? 65), 0, 100) / 100;
@@ -719,36 +801,20 @@ function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, w
   };
 }
 
-function makeGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, seed, layout) {
+function makeGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, seed, layout, band, angles) {
   if (project.boundaryStyle === "geometric") {
-    return makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius);
+    return makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, band, angles);
   }
   return makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, layout);
 }
 
-function makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius) {
-  const [innerFraction, outerFraction] = layerFractions(project.layerCount, layerIndex, layer.kind);
-  let innerRadius = worldRadius * innerFraction;
-  let outerRadius = worldRadius * outerFraction;
-  if (layer.kind === "core" && layer.count > 1) innerRadius = worldRadius * 0.10;
-  const pitch = TAU / layer.count;
-  const offset = -Math.PI / 2;
-  const fill = layer.kind === "core" && layer.count === 1
-    ? 1
-    : clamp((int(state.size, 100, 40, 140) / 100) * 0.94, 0.40, 0.96);
-  const startAngle = offset + index * pitch + (pitch * (1 - fill)) / 2;
-  const endAngle = startAngle + pitch * fill;
+function makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, band, angles) {
+  const innerRadius = band.inner;
+  const outerRadius = band.outer;
+  const startAngle = angles[index];
+  const endAngle = angles[index + 1];
   const midAngle = (startAngle + endAngle) / 2;
-  const midRadius = (innerRadius + outerRadius) / 2;
   const fullDisk = innerRadius < 1 && layer.count === 1;
-  if (!fullDisk) {
-    // 大小同时控制扇区宽度与环带厚度；限制膨胀，避免侵入相邻环。
-    const sizeRatio = clamp(int(state.size, 100, 40, 140) / 100, 0.55, 1.12);
-    const depth = (outerRadius - innerRadius) * sizeRatio;
-    innerRadius = Math.max(layer.kind === "core" ? 0 : 8, midRadius - depth / 2);
-    outerRadius = midRadius + depth / 2;
-  }
-  const adjustedMidRadius = (innerRadius + outerRadius) / 2;
   const polygon = [];
   const outerSteps = Math.max(8, Math.ceil(Math.abs(endAngle - startAngle) * 22));
   for (let i = 0; i <= outerSteps; i++) {
@@ -762,7 +828,7 @@ function makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy,
   }
   const anchor = layer.kind === "core" && layer.count === 1
     ? { x: cx, y: cy }
-    : point(cx, cy, adjustedMidRadius, midAngle);
+    : point(cx, cy, (innerRadius + outerRadius) / 2, midAngle);
   const hue = (LAYER_HUES[layerIndex] + index * 4.5) % 360;
   const light = (layer.kind === "core" ? 39 : 34) + (index % 3) * 2;
   const rgb = hslToRgb(hue, layer.kind === "spawn" ? 24 : 20, light);
@@ -774,7 +840,7 @@ function makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy,
     startAngle,
     endAngle,
     midAngle,
-    midRadius,
+    midRadius: (innerRadius + outerRadius) / 2,
     fullDisk,
     polygon,
     color: `hsl(${hue} 24% ${light}%)`,
@@ -907,19 +973,27 @@ export function generateMap(inputProject) {
   const levelByCell = new Uint8Array(worldSize * worldSize);
   const featureByCell = new Uint8Array(worldSize * worldSize); // 0 普通 1 道路 2 河流 3 山体 4 城区 5 关隘
   const states = [];
+  const radialBands = new Map(computeRadialBands(project, worldRadius).map((b) => [b.layerId, b]));
+  const layerAngles = new Map();
+  project.layers.forEach((layer) => {
+    const configs = project.states.filter((s) => s.layerId === layer.id).sort((a, b) => Number(a.id.split("-S")[1]) - Number(b.id.split("-S")[1]));
+    layerAngles.set(layer.id, computeLayerAngles(configs));
+  });
   const naturalLayouts = new Map();
   if (project.boundaryStyle !== "geometric") {
     project.layers.forEach((layer, layerIndex) => {
-      naturalLayouts.set(layer.id, buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, seed + layerIndex * 7919));
+      naturalLayouts.set(layer.id, buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, seed + layerIndex * 7919, radialBands.get(layer.id)));
     });
   }
 
   project.layers.forEach((layer, layerIndex) => {
     const layout = naturalLayouts.get(layer.id);
+    const band = radialBands.get(layer.id);
+    const angles = layerAngles.get(layer.id);
     project.states.filter((s) => s.layerId === layer.id).forEach((config) => {
       const index = Number(config.id.split("-S")[1]) - 1;
       const stateIndex = states.length;
-      const geometry = makeGeometry(project, layer, layerIndex, config, index, cx, cy, worldRadius, seed, layout);
+      const geometry = makeGeometry(project, layer, layerIndex, config, index, cx, cy, worldRadius, seed, layout, band, angles);
       geometry.worldCx = cx;
       geometry.worldCy = cy;
       const state = {
@@ -1198,10 +1272,32 @@ export function generateMap(inputProject) {
   const terrainBytes = new Uint8Array(TERRAIN_LENGTH).fill(97); // 普通 ASCII，非水面
   const decoBytes = new Uint8Array(TERRAIN_LENGTH).fill(97);
   const landCounts = {};
+  const layerAreas = {};
   let waterCells = 0;
   let mountainCells = 0;
   let roadCells = 0;
   let stateCells = 0;
+  for (const state of states) {
+    if (!state.enabled) continue;
+    let cells = 0;
+    for (let y = state.bbox.minY; y <= state.bbox.maxY; y++) {
+      for (let x = state.bbox.minX; x <= state.bbox.maxX; x++) {
+        if (stateByCell[y * worldSize + x] === state.stateIndex) cells++;
+      }
+    }
+    state.areaCells = cells;
+    if (!layerAreas[state.layerId]) layerAreas[state.layerId] = { total: 0, count: 0, average: 0, min: Infinity, max: 0 };
+    const summary = layerAreas[state.layerId];
+    summary.total += cells;
+    summary.count++;
+    summary.min = Math.min(summary.min, cells);
+    summary.max = Math.max(summary.max, cells);
+  }
+  for (const summary of Object.values(layerAreas)) {
+    summary.average = Math.round(summary.total / Math.max(1, summary.count));
+    if (!Number.isFinite(summary.min)) summary.min = 0;
+  }
+
   for (let y = 0; y < worldSize; y++) {
     for (let x = 0; x < worldSize; x++) {
       const idx = y * worldSize + x;
@@ -1296,6 +1392,7 @@ export function generateMap(inputProject) {
     waterCells,
     mountainCells,
     landCounts,
+    layerAreas,
   };
 
   return {
@@ -1401,6 +1498,7 @@ export function buildRegionRows(result) {
       adjacent_region: "",
       anchor_wid: widOf(state.anchor.x, state.anchor.y),
       radius: Math.round(state.outerRadius),
+      areaCells: state.areaCells || null,
       ...box,
       x: state.anchor.x,
       y: state.anchor.y,
@@ -1469,6 +1567,8 @@ export function buildExport(project, result, options = {}) {
       anchor: s.anchor,
       innerRadius: s.innerRadius,
       outerRadius: s.outerRadius,
+      areaCells: s.areaCells || null,
+      sizeOverride: s.sizeOverride === true,
       startAngle: s.startAngle,
       endAngle: s.endAngle,
       boundaryModel: s.boundaryModel || "geometric",
