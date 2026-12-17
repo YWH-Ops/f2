@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>星尘素材工坊 · 2D 拆图与组装</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171d1b'/%3E%3Cpath d='M8 8h7v7H8zm9 9h7v7h-7z' fill='%23e7b85c'/%3E%3Cpath d='M18 8h6v6h-6zM8 18h6v6H8z' fill='%2374c7ad'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div>
+        <strong>星尘素材工坊</strong>
+        <small>SPRITE WORKBENCH</small>
+      </div>
+    </div>
+    <nav class="workflow" aria-label="工作流程">
+      <button class="workflow-step active" data-view="split"><b>01</b> 拆图入库</button>
+      <span class="workflow-line"></span>
+      <button class="workflow-step" data-view="assemble"><b>02</b> 拖拽组装</button>
+    </nav>
+    <div class="top-actions">
+      <span id="saveStatus" class="save-status" title="素材自动保存在当前浏览器">正在载入…</span>
+      <button id="openProjectBtn" class="btn ghost">导入工程</button>
+      <button id="importImageBtn" class="btn ghost">打开整图</button>
+      <button id="exportJsonBtn" class="btn ghost">导出 JSON</button>
+      <button id="exportPngBtn" class="btn primary">导出 PNG</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="library-panel panel">
+      <div class="panel-heading">
+        <div>
+          <h2>素材库</h2>
+          <span id="assetCount" class="muted">0 个素材</span>
+        </div>
+        <button id="newCategoryBtn" class="icon-btn" title="新建分类" aria-label="新建分类">＋</button>
+      </div>
+      <div class="library-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchAssets" type="search" placeholder="搜索素材名称" autocomplete="off">
+      </div>
+      <div class="category-block">
+        <div class="section-label">
+          <span>分类</span>
+          <button id="autoGroupBtn" class="text-btn" title="按颜色、轮廓和宽高比为当前素材自动建立外观相似分组">按相似度分组</button>
+        </div>
+        <div id="categoryList" class="category-list" role="list"></div>
+      </div>
+      <div class="library-toolbar">
+        <span id="libraryHint">全部素材</span>
+        <div>
+          <button id="selectAllBtn" class="text-btn" title="选择当前显示的全部素材">全选</button>
+          <button id="batchExportBtn" class="text-btn" title="将选中素材或当前分类导出为 PNG 压缩包">导出 PNG</button>
+        </div>
+      </div>
+      <div id="assetGrid" class="asset-grid" aria-live="polite"></div>
+      <div id="libraryEmpty" class="library-empty">
+        <div class="empty-pixels" aria-hidden="true">◇ △ ○</div>
+        <p>还没有素材</p>
+        <span>打开整图并分割，或双击画布中的素材快速添加。</span>
+      </div>
+      <div class="library-footer">
+        <span class="dot"></span>
+        拖素材到分类可移动；拖到组装画布可摆放
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div id="splitView" class="view split-view">
+        <div class="stage-toolbar">
+          <div class="tool-group" role="toolbar" aria-label="分割工具">
+            <button class="tool-btn active" data-segment-tool="auto" title="自动识别背景并提取连通域">
+              <span class="tool-icon">▦</span>自动分割
+            </button>
+            <button class="tool-btn" data-segment-tool="rect" title="框选需要单独提取的区域">
+              <span class="tool-icon">▭</span>矩形补选
+            </button>
+            <button class="tool-btn" data-segment-tool="lasso" title="沿目标边缘绘制自由套索，松开后闭合">
+              <span class="tool-icon">∿</span>套索补选
+            </button>
+          </div>
+          <div class="tool-group stage-actions">
+            <button id="undoSelectionBtn" class="tool-btn" disabled>撤销选区</button>
+            <button id="extractManualBtn" class="btn small" disabled>提取选区入库</button>
+            <button id="runSegmentBtn" class="btn small primary">开始识别</button>
+          </div>
+        </div>
+        <div id="sourceStage" class="stage source-stage">
+          <div id="sourceEmpty" class="empty-stage">
+            <div class="hero-illustration" aria-hidden="true">
+              <div class="pixel-sun"></div>
+              <div class="pixel-tree tree-a"></div>
+              <div class="pixel-tree tree-b"></div>
+              <div class="pixel-house"><i></i></div>
+              <div class="pixel-rock"></div>
+            </div>
+            <h1>把整张地图，拆成可用的零件</h1>
+            <p>支持透明 PNG、纯色背景与连通域提取。复杂或粘连区域，可用矩形和套索手动补选。</p>
+            <div class="empty-actions">
+              <button id="emptyUploadBtn" class="btn primary large">选择整图</button>
+              <button id="sampleBtn" class="btn large">试用示例图</button>
+            </div>
+            <span class="privacy-note">图片仅在本机浏览器处理，不会上传到识别服务</span>
+          </div>
+          <div id="sourceCanvasWrap" class="canvas-wrap" hidden>
+            <canvas id="sourceCanvas"></canvas>
+            <canvas id="selectionCanvas"></canvas>
+            <div id="previewBadge" class="preview-badge" hidden></div>
+          </div>
+          <div id="sourceZoom" class="zoom-controls" hidden>
+            <button id="sourceZoomOut" title="缩小">−</button>
+            <span id="sourceZoomLabel">适应</span>
+            <button id="sourceZoomIn" title="放大">＋</button>
+            <button id="sourceZoomFit" title="适应窗口">适应</button>
+          </div>
+        </div>
+        <div id="candidatePanel" class="candidate-panel">
+          <div class="candidate-heading">
+            <div>
+              <strong>识别结果</strong>
+              <span id="candidateSummary">上传图片后调整参数并开始识别</span>
+            </div>
+            <div class="candidate-actions">
+              <button id="selectCandidatesBtn" class="text-btn" disabled>全选结果</button>
+              <button id="importCandidatesBtn" class="btn small accent" disabled>入库所选</button>
+            </div>
+          </div>
+          <div id="candidateStrip" class="candidate-strip">
+            <span class="candidate-placeholder">每个连通区域会显示在这里，点击可排除或保留。</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="assembleView" class="view assemble-view" hidden>
+        <div class="stage-toolbar">
+          <div class="tool-group">
+            <button id="addSelectedToCanvasBtn" class="tool-btn" title="将素材库中选中的素材添加到画布中心">＋ 添加选中素材</button>
+            <span class="toolbar-divider"></span>
+            <button id="undoSceneBtn" class="tool-btn" title="撤销画布操作 Ctrl+Z" disabled>↶ 撤销</button>
+            <button id="duplicateItemBtn" class="tool-btn" title="复制 Ctrl+D">⧉ 复制</button>
+            <button id="deleteItemBtn" class="tool-btn danger" title="删除选中实例 Delete">删除</button>
+          </div>
+          <div class="tool-group stage-actions">
+            <button id="canvasSettingsBtn" class="tool-btn">画布设置</button>
+            <button id="fitCanvasBtn" class="tool-btn">适应窗口</button>
+            <button id="quickExportBtn" class="btn small primary">导出 PNG</button>
+          </div>
+        </div>
+        <div id="assemblyStage" class="stage assembly-stage">
+          <div id="assemblyEmpty" class="assembly-empty">
+            <span>从左侧拖入素材，或双击素材添加</span>
+          </div>
+          <div id="assemblyScroll" class="assembly-scroll">
+            <div id="assemblyCanvasFrame" class="assembly-canvas-frame">
+              <canvas id="assemblyCanvas"></canvas>
+            </div>
+          </div>
+          <div class="zoom-controls assembly-zoom">
+            <button id="canvasZoomOut" title="缩小">−</button>
+            <span id="canvasZoomLabel">100%</span>
+            <button id="canvasZoomIn" title="放大">＋</button>
+            <button id="canvasZoomFit" title="适应窗口">适应</button>
+          </div>
+        </div>
+        <div class="assembly-statusbar">
+          <span id="canvasHint">拖动画布中的素材调整位置；右下角缩放，顶部圆点旋转。</span>
+          <span id="sceneStats">1280 × 720 · 0 个实例</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector panel">
+      <div class="inspector-tabs">
+        <button id="assetInspectorTab" class="active">素材属性</button>
+        <button id="sceneInspectorTab">画布 / 图层</button>
+      </div>
+      <div id="inspectorContent" class="inspector-content"></div>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <div><span id="statusMessage">就绪</span></div>
+    <div class="status-right">
+      <span id="selectionInfo">未选择</span>
+      <span class="status-separator"></span>
+      <span>本地处理 · 外观聚类非语义 AI</span>
+    </div>
+  </footer>
+
+  <input id="imageFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <input id="projectFileInput" type="file" accept="application/json,.json" hidden>
+
+  <dialog id="promptDialog" class="modal">
+    <form method="dialog">
+      <h3 id="promptTitle">新建分类</h3>
+      <p id="promptDescription" class="muted"></p>
+      <input id="promptInput" type="text" maxlength="40" autocomplete="off">
+      <div class="modal-actions">
+        <button value="cancel" class="btn">取消</button>
+        <button id="promptConfirmBtn" value="confirm" class="btn primary">确定</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" class="modal compact">
+    <form method="dialog">
+      <h3 id="confirmTitle">确认操作</h3>
+      <p id="confirmMessage" class="muted"></p>
+      <div class="modal-actions">
+        <button value="cancel" class="btn">取消</button>
+        <button id="confirmOkBtn" value="confirm" class="btn danger-solid">确定</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="loadingOverlay" class="loading-overlay" hidden>
+    <div class="loading-card"><span class="spinner"></span><strong id="loadingTitle">正在处理</strong><span id="loadingDetail">请稍候…</span></div>
+  </div>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
