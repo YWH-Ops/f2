@@ -1,0 +1,224 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  MAP_SCHEMA,
+  TERRAIN_LENGTH,
+  buildExport,
+  buildWorldRows,
+  createDefaultProject,
+  generateMap,
+  resourceCode,
+  setLayerCount,
+  syncStates,
+  updateLayer,
+  validateProject,
+  widOf,
+} from "../core.mjs";
+
+function allPois(result) {
+  return [...result.cities, ...result.gates];
+}
+
+function assertCoordinate(x, y) {
+  assert.ok(Number.isInteger(x) && Number.isInteger(y), `integer coordinate ${x},${y}`);
+  assert.ok(x >= 0 && y >= 0 && x < 1250 && y < 1250, `bounds ${x},${y}`);
+}
+
+test("default project has three layers and independent state configs", () => {
+  const p = createDefaultProject();
+  assert.equal(p.layerCount, 3);
+  assert.deepEqual(p.layers.map((l) => l.count), [8, 4, 1]);
+  assert.equal(p.states.length, 13);
+  assert.equal(new Set(p.states.map((s) => s.id)).size, 13);
+  assert.ok(p.states.every((s) => s.landTypes.length === 4));
+  assert.ok(p.states.every((s) => s.landTypes[0].levels.length === 3));
+});
+
+test("default generation satisfies coordinates, unique city cells and terrain format", () => {
+  const p = createDefaultProject();
+  const r = generateMap(p);
+  assert.equal(r.stats.states, 13);
+  assert.equal(r.stats.cities, 41);
+  assert.equal(r.stats.gates, 24);
+  assert.ok(r.stats.resourceNodes > 1000);
+  assert.ok(r.stats.roads > 50);
+
+  const wids = new Set();
+  for (const item of allPois(r)) {
+    assertCoordinate(item.x, item.y);
+    assert.equal(item.wid, widOf(item.x, item.y));
+    const radius = item.footprint === 5 ? 2 : item.footprint === 3 ? 1 : 0;
+    for (let dy = -radius; dy <= radius; dy++) {
+      for (let dx = -radius; dx <= radius; dx++) {
+        const wid = widOf(item.x + dx, item.y + dy);
+        assert.ok(!wids.has(wid), `duplicate city cell ${wid}`);
+        wids.add(wid);
+      }
+    }
+  }
+
+  for (const road of r.roads) {
+    assert.ok(road.points.length > 1);
+    for (const point of road.points) assertCoordinate(point.x, point.y);
+    assert.ok(road.from && road.to);
+  }
+
+  for (const node of r.resourceNodes) {
+    assertCoordinate(node.x, node.y);
+    const idx = node.y * 1250 + node.x;
+    assert.equal(r.featureByCell[idx], 0); // resource sampling only on ordinary non-road land
+    assert.ok(node.level >= 1 && node.level <= 9);
+    assert.equal(node.resourceCode, resourceCode(node.level, node.resource));
+  }
+
+  assert.equal(r.terrain.resource.length, TERRAIN_LENGTH);
+  assert.equal(r.terrain.terrainAll.length, TERRAIN_LENGTH);
+  assert.equal(r.terrain.terrainDeco.length, TERRAIN_LENGTH);
+  assert.match(r.terrain.resource, /^[a-zA-Z]+$/);
+  assert.match(r.terrain.terrainAll, /^[a-zA-Z]+$/);
+  assert.match(r.terrain.terrainDeco, /^[a-zA-Z]+$/);
+});
+
+test("same seed is deterministic", () => {
+  const p = createDefaultProject();
+  const a = generateMap(p);
+  const b = generateMap({ ...p, name: "another name" });
+  assert.deepEqual(a.cities, b.cities);
+  assert.deepEqual(a.gates, b.gates);
+  assert.deepEqual(a.resourceNodes, b.resourceNodes);
+  assert.equal(a.terrain.resource, b.terrain.resource);
+  assert.equal(a.terrain.terrainAll, b.terrain.terrainAll);
+  assert.equal(a.terrain.terrainDeco, b.terrain.terrainDeco);
+});
+
+test("four layers and per-layer counts are reflected", () => {
+  const p = createDefaultProject();
+  setLayerCount(p, 4);
+  assert.equal(p.layers.length, 4);
+  assert.deepEqual(p.layers.map((l) => l.count), [8, 4, 3, 1]);
+  updateLayer(p, "L1", { count: 6, size: 110, passCount: 3, cityCount: 2 });
+  updateLayer(p, "L2", { count: 3 });
+  syncStates(p);
+  assert.equal(p.states.length, 6 + 3 + 3 + 1);
+  assert.ok(p.states.filter((s) => s.layerId === "L1").every((s) => s.size === 110 && s.passCount === 3 && s.cityCount === 2));
+  const r = generateMap(p);
+  assert.equal(r.stats.states, 13);
+  assert.equal(r.states.filter((s) => s.layerId === "L1").length, 6);
+  assert.ok(r.stats.gates >= 18 + 6 + 6);
+});
+
+test("switching layer count migrates the core state without losing its terrain", () => {
+  const p = createDefaultProject();
+  const core = p.states.find((s) => s.layerId === "L3");
+  core.name = "我的核心";
+  core.firstAsset = "builtin:stone";
+  setLayerCount(p, 4);
+  let moved = p.states.find((s) => s.name === "我的核心");
+  assert.equal(moved.id, "L4-S01");
+  assert.equal(moved.layerId, "L4");
+  assert.equal(moved.firstAsset, "builtin:stone");
+  assert.ok(p.states.some((s) => s.layerId === "L3" && s.kind === "resource" && s.name !== "我的核心"));
+  setLayerCount(p, 3);
+  moved = p.states.find((s) => s.name === "我的核心");
+  assert.equal(moved.id, "L3-S01");
+  assert.equal(moved.layerId, "L3");
+  assert.equal(moved.firstAsset, "builtin:stone");
+});
+
+test("disabled states do not generate cities, gates or resource nodes", () => {
+  const p = createDefaultProject();
+  const disabled = p.states[0];
+  disabled.enabled = false;
+  const r = generateMap(p);
+  assert.ok(!r.cities.some((c) => c.stateId === disabled.id));
+  assert.ok(!r.gates.some((g) => g.stateId === disabled.id));
+  assert.ok(!r.resourceNodes.some((n) => n.stateId === disabled.id));
+  assert.ok(r.states.find((s) => s.id === disabled.id)); // geometry remains selectable/re-enableable
+  assert.equal(r.stats.states, 12);
+});
+
+test("mountain barriers and no-road option affect output", () => {
+  const p = createDefaultProject();
+  for (const s of p.states) s.barrier = "mountain";
+  p.autoRoads = false;
+  const r = generateMap(p);
+  assert.equal(r.roads.length, 0);
+  // 隔离带生成独立于道路开关；核心州默认无隔离带，其余州有山体。
+  assert.ok(r.stats.mountainCells > 0);
+});
+
+test("mountain-only generation has deco Z and rivers have water Z", () => {
+  const p = createDefaultProject();
+  for (const s of p.states) s.barrier = "mountain";
+  const r = generateMap(p);
+  assert.ok(r.stats.mountainCells > 0);
+  assert.ok(r.terrain.terrainDeco.includes("Z"));
+  const q = createDefaultProject();
+  for (const s of q.states) s.barrier = "river";
+  const river = generateMap(q);
+  const zCount = [...river.terrain.terrainAll].filter((c) => c === "Z").length;
+  assert.ok(zCount > 400000); // outer sea plus river
+});
+
+test("world rows expand footprints and preserve center relations", () => {
+  const p = createDefaultProject();
+  const r = generateMap(p);
+  const rows = buildWorldRows(r);
+  const wids = rows.map((row) => row.wid);
+  assert.equal(new Set(wids).size, wids.length);
+  const capital = r.cities.find((c) => c.footprint === 5);
+  const capitalRows = rows.filter((row) => row.generatedCityId === capital.id);
+  assert.equal(capitalRows.length, 25);
+  assert.equal(capitalRows.filter((row) => row.city_type === 8).length, 1);
+  assert.equal(capitalRows.filter((row) => row.city_type === 7 && row.belong_city === capital.wid).length, 24);
+  const regionCity = r.cities.find((c) => c.footprint === 3);
+  assert.equal(rows.filter((row) => row.generatedCityId === regionCity.id).length, 9);
+});
+
+test("export contains reusable project, rows, assets and conversion caveat", () => {
+  const p = createDefaultProject();
+  const r = generateMap(p);
+  const data = buildExport(p, r, { assets: [], embedImages: false });
+  assert.equal(data.schema, MAP_SCHEMA);
+  assert.equal(data.coordinateSystem.wid, "x * 10000 + y");
+  assert.equal(data.suggestedRows.region.length, 13);
+  assert.ok(data.suggestedRows.world_anchor[0].anchor_wid > 0);
+  assert.ok(data.suggestedRows.world_city.length > 100);
+  assert.equal(data.resourceNodes.length, r.resourceNodes.length);
+  assert.equal(data.terrain.length, TERRAIN_LENGTH);
+  assert.equal(data.terrain.stride, 1251);
+  assert.equal(data.conversion.ready, false);
+  assert.ok(data.conversion.reason.includes("尚未"));
+});
+
+test("used uploaded assets can be embedded or omitted from export", () => {
+  const p = createDefaultProject();
+  p.states[0].firstAsset = "upload:test-image";
+  const r = generateMap(p);
+  const assets = [{ id: "upload:test-image", name: "测试地皮", category: "layer1", dataUrl: "data:image/png;base64,AAAA" }];
+  const embedded = buildExport(p, r, { assets, embedImages: true, includeTerrain: false });
+  assert.equal(embedded.assets.length, 1);
+  assert.equal(embedded.assets[0].dataUrl, "data:image/png;base64,AAAA");
+  const bare = buildExport(p, r, { assets, embedImages: false, includeTerrain: false });
+  assert.equal(bare.assets[0].dataUrl, undefined);
+  assert.equal(bare.terrain, null);
+});
+
+test("validation rejects no enabled states and empty land types", () => {
+  const p = createDefaultProject();
+  assert.deepEqual(validateProject(p).errors, []);
+  for (const s of p.states) s.enabled = false;
+  assert.ok(validateProject(p).errors.some((e) => e.includes("至少启用")));
+  p.states[0].enabled = true;
+  p.states[0].landTypes = [];
+  assert.ok(validateProject(p).errors.some((e) => e.includes("至少需要一种土地类型")));
+});
+
+test("resource code follows original level table", () => {
+  assert.equal(resourceCode(1, 1), 11);
+  assert.equal(resourceCode(1, 4), 12);
+  assert.equal(resourceCode(2, 1), 22);
+  assert.equal(resourceCode(2, 4), 25);
+  assert.equal(resourceCode(7, 3), 73);
+  assert.equal(resourceCode(9, 4), 94);
+});

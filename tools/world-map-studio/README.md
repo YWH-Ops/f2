@@ -1,0 +1,151 @@
+# 星尘 · 世界地图生成器
+
+面向 f2《星尘：燃烧之地》的独立 2D 地图配置与生成工具。浏览器本地运行，无 npm 依赖、无后端数据库；不上传地图或素材到外部服务，也不修改 Godot 客户端、Rust 服务端或其他工具。
+
+## 启动
+
+需要 Node.js 18+（开发验证使用 Node 22）。
+
+```bash
+cd tools/world-map-studio
+node server.mjs
+```
+
+访问：**http://127.0.0.1:8765/**
+
+- 端口被占用时会自动尝试后续端口，以终端打印的实际地址为准。
+- 指定端口：`node server.mjs --port=9000`。
+- 如要允许局域网访问：`HOST=0.0.0.0 node server.mjs --port=8765`。这会把本地工具暴露给局域网，请自行确认网络环境。
+- 也可以用任意静态 HTTP 服务托管本目录；不要直接双击 `index.html`，ES 模块在 `file://` 下会受浏览器限制。
+- 停止服务：终端按 `Ctrl+C`。
+
+## 已实现
+
+### 1. 3 / 4 层州与州级参数
+
+- 默认三层：8 个外围出生州、4 个中间资源州、1 个中央核心州。
+- 可切换四层：8 外围、4 中间、3 内层资源、1 核心；可修改每层州数量。
+- 每层可设置州大小、关卡数、城池数、最低/最高城池等级。
+- 州采用同心环带 + 扇区布局；州大小同时影响扇区跨度和环带厚度。
+- 可单独启用/停用某个州、修改州名和参数；停用州保留配置，可随时恢复。
+- 点击地图上的州或使用右侧下拉框选择州。
+- 支持把当前州的三层地形与隔离带配置复制到同层或全部州。
+- 相同随机种子与配置生成相同结果。
+
+### 2. 三层地块素材与分类素材库
+
+每个选中的州可独立配置：
+
+1. **第一层**：单张基础地皮。
+2. **第二层**：多张细节图随机混用，可调出现密度。
+3. **第三层**：创建多种土地类型（木材/石料/铁矿/粮食），每种类型可添加多个等级，并为每个等级单独上传图片。
+
+另有：
+
+- 城池素材：1–10 级分别绑定图片和缩放。
+- 河流素材、山体素材、道路素材。
+- 多文件选择、拖入上传、缩略图预览、重命名、移动分类、删除。
+- 上传图保存在当前浏览器的 IndexedDB；工程参数自动保存在 localStorage。
+- 清除浏览器站点数据会删除本机素材与草稿，请用“导出 JSON”备份。
+- 导出 JSON 时可选择内嵌上传图片 Data URL，之后在另一台电脑“导入工程”可恢复图片。
+
+内置图仅为程序化占位示意，不是 APK 原版美术。要使用已恢复的原版素材，可从 `fanby/khd/assets/ui/atlas/terrain_*.png` 等实际图集裁切后上传；当前仓库未包含完整 `assets/`，工具不会声称已自动读取它们。
+
+### 3. 城池、道路、关卡隔离带
+
+- 每州第一座城为州城，其余城池按数量与等级区间生成。
+- 支持 1 格、3×3、5×5 脚印；导出建议行时展开占格并写入 `belong_city`。
+- 道路根据城池自动生成：州城连接本州城池、关卡，并通过关卡连接更深层州城。
+- 可关闭自动道路、选择道路图和 1–3 格线宽。
+- 关卡沿本州内侧边界生成；隔离带可选河流、山脉或不生成。
+- 河流/山脉在关卡附近预留缺口；宽度会影响导出的水面/山体格。
+- 可占领资源点按州域普通格的百分比抽样（默认 0.5%），避开道路、城池、水面和山体。
+
+### 4. 预览与导出
+
+- 等距菱形视图：沿用 `iso_map.gd` 的 `TW=200`、`TH=100` 投影关系。
+- 平面坐标视图：便于核对州界与 `x/y`。
+- 拖拽平移、滚轮缩放、适应全图；可开关州名、道路、隔离带、城池、地表。
+- 悬停查看 `x/y/wid`、州和格子类型；点击州进行配置。
+- 导出 2400×1600 PNG，或导出当前画布 PNG。
+- 导出完整 JSON：工程、州多边形、城/关/路/资源点、建议表行、地形字符串、素材清单。
+- “导入工程”可恢复 JSON 中的配置与内嵌素材。
+
+## 项目坐标与数据格式
+
+以现有代码为准：
+
+- Godot 世界：`1250 × 1250`，本工具输出 `x,y = 0..1249`。
+- `wid = x * 10000 + y`。
+- 等距投影：`screenX=(x-y)*100*zoom`，`screenY=(x+y)*50*zoom`；与 `iso_map.gd` 的单元格一致。
+- 服务端地形文件：`terrain_all.bin`、`terrain_deco.bin`、`terrain_resource.txt` 长度均为 `1,565,001`。
+- 服务端索引：`(serverX-1)*1251 + (serverY-1)`，其中 `serverX=x+1`、`serverY=y+1`。因此导出串中 Godot `x,y` 的位置是 `x*1251+y`，最后一行/列保留默认字符。
+- 资源等级码与字符映射来自 `fanby/server/src/game/land.rs`：例如 11/12、22/23/24/25、31–34、41–44 直到 91–94。
+- 水面：`terrain_all` 写 `Z`（服务端映射为 TerrainAll 10，`isWater`）。
+- 山体：`terrain_deco` 写 `Z`（映射为 Deco 10，`isMountain`）。
+- 特殊格与城池占格的资源串写 `G`，对应资源码 11；这不等于已生成可占领的 `world_city` 节点。
+
+### JSON 主要字段
+
+```text
+schema                         stardust.world-map/v1
+project                        可重新导入的完整配置
+states[]                       州几何、半径、角度、三层素材与隔离带配置
+cities[] / gates[]             城池/关卡中心、等级、脚印、素材、州归属
+roads[]                        端点、逐格 points、道路素材与宽度
+resourceNodes[]                资源点坐标、等级、resourceCode、landTypeId
+barriers[]                     河流/山脉路径
+suggestedRows.world_city       城池占格展开后的表风格建议行
+suggestedRows.region           州建议行（新 region_id，不是原版 10 州 ID）
+suggestedRows.world_anchor     州中心与半径建议行
+suggestedRows.world_junxian    3×3/5×5 州城的郡城建议行
+suggestedRows.resource_nodes   资源点建议数据；param 暂为 null
+terrain.resource               terrain_resource.txt 的完整 ASCII 内容
+terrain.terrainAll             terrain_all.bin 的 ASCII 字节内容
+terrain.terrainDeco            terrain_deco.bin 的 ASCII 字节内容
+assets[]                       被引用素材；可选内嵌 dataUrl
+conversion.ready               当前固定为 false
+```
+
+`examples/default-3-states.example.json` 是精简交换样例：包含默认布局和建议表行，但不包含完整地形串，资源点只保留前 100 个。
+
+## 尚未闭环的服务端/客户端接入
+
+**请勿直接覆盖现有区服数据或把建议行当成已验证的导入补丁。**
+
+当前导出是“可转换的新地图中间格式”，原因：
+
+1. 新布局是 13/16 个同心环州，不是原版 10 州边界；`region_id` 需要重新分配，语言表、州名、相邻关系和出生州配置需同步。
+2. `world_anchor` 的 `radius/left_down_wid/right_up_wid` 语义来自原版表，当前只写建议值，尚未用服务端区域判定验证。
+3. 城池 `param`、`facade`、`name/description`、耐久和守军仍需按原版/服务端规则转换。尤其：原版 5×5 城池中心是 `city_type=8` 郡城，`city_type=6` 王城在原表中是单格。
+4. 资源点的 `param` 常见为 `71001/72002` 外观/预制组，并不直接等于土地等级；等级主要由 `terrain_resource` 推导。因此 `resourceNodes` 保留等级码，`suggestedRows.resource_nodes.param` 为 `null`，避免伪造映射。
+5. 替换地形后还要处理 `land_overrides.txt`、`characters.txt` 中的领地、AI 建造/出生点、联盟/归属、运行期存档和战争相关数据。
+6. 客户端 `world_city`/`region` 等表、语言表和地图资源需要重新导入；本工具没有修改或验证 Godot 加载流程。
+
+建议转换顺序：备份 → 生成并人工检查 JSON/PNG → 写独立转换脚本 → 在隔离测试服导入新 region/anchor/city 与地形 → 验证寻路、关卡通路、资源等级、占领和存档 → 再考虑正式区服。
+
+## 测试
+
+```bash
+cd tools/world-map-studio
+node --test tests/core.test.mjs
+```
+
+覆盖：默认 3 层、4 层切换、州参数、停用州、确定性、坐标与占格唯一、道路、资源点、山地/河流、地形串长度、城池表行展开、导出结构和校验。
+
+## 目录边界
+
+```text
+tools/world-map-studio/
+  index.html
+  style.css
+  app.mjs          界面状态与素材交互
+  core.mjs         纯生成算法、坐标、资源码、导出
+  preview.mjs      Canvas 等距/平面预览与 PNG
+  storage.mjs      IndexedDB / localStorage
+  server.mjs       零依赖本地静态服务
+  tests/
+  examples/
+```
+
+本目录独立于 `fanby/khd/tools/` 与 `fanby/server/tools/`。未提交 Git。

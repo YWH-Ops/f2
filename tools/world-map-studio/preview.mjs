@@ -1,0 +1,731 @@
+import { WORLD_SIZE, widOf } from "./core.mjs";
+
+const TILE_W = 200;
+const TILE_H = 100;
+const COLORS = {
+  sea: "#0b1118",
+  seaGrid: "#142331",
+  grid: "rgba(235,222,184,.08)",
+  road: "#c4a36c",
+  river: "#4c9cb7",
+  mountain: "#8d887a",
+  text: "#f4efe3",
+};
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+function hash2(x, y, seed = 1) {
+  let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1442695041);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+function assetColor(asset, fallback, index = 0) {
+  return asset?.colors?.[index] || fallback;
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+}
+
+export class MapPreview {
+  constructor(canvas, options = {}) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.result = null;
+    this.assets = new Map();
+    this.images = new Map();
+    this.mode = "iso";
+    this.camera = { x: 0, y: 0, zoom: 1 };
+    this.width = 800;
+    this.height = 600;
+    this.dpr = 1;
+    this.selectedStateId = null;
+    this.hover = null;
+    this.show = { labels: true, roads: true, barriers: true, cities: true, textures: true };
+    this.onSelectState = options.onSelectState || (() => {});
+    this.onHover = options.onHover || (() => {});
+    this.onReady = options.onReady || (() => {});
+    this.drag = null;
+    this.lastPointer = null;
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(canvas.parentElement);
+    this.bindEvents();
+    this.resize();
+  }
+
+  setData(result, assets = []) {
+    this.result = result;
+    this.assets = new Map(assets.map((a) => [a.id, a]));
+    this.loadImages(assets);
+    this.fit();
+    this.draw();
+  }
+
+  setSelectedState(id) {
+    this.selectedStateId = id;
+    this.draw();
+  }
+
+  setShow(key, value) {
+    this.show[key] = value;
+    this.draw();
+  }
+
+  setMode(mode) {
+    this.mode = mode;
+    this.fit();
+  }
+
+  async loadImages(assets) {
+    await Promise.all(assets.filter((a) => a.dataUrl && !this.images.has(a.id)).map(async (a) => {
+      try {
+        const image = new Image();
+        image.src = a.dataUrl;
+        await image.decode();
+        this.images.set(a.id, image);
+      } catch {
+        // 缺失或损坏的图片回退到程序化颜色。
+      }
+    }));
+    this.draw();
+  }
+
+  resize() {
+    const rect = this.canvas.parentElement.getBoundingClientRect();
+    this.width = Math.max(320, rect.width);
+    this.height = Math.max(320, rect.height);
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.canvas.width = Math.round(this.width * this.dpr);
+    this.canvas.height = Math.round(this.height * this.dpr);
+    this.canvas.style.width = `${this.width}px`;
+    this.canvas.style.height = `${this.height}px`;
+    if (!this.initialized && this.result) {
+      this.initialized = true;
+      this.fit();
+    }
+    this.draw();
+  }
+
+  project(x, y, camera = this.camera) {
+    if (this.mode === "flat") {
+      return { x: x * camera.zoom + camera.x, y: y * camera.zoom + camera.y };
+    }
+    return {
+      x: (x - y) * (TILE_W / 2) * camera.zoom + camera.x,
+      y: (x + y) * (TILE_H / 2) * camera.zoom + camera.y,
+    };
+  }
+
+  unproject(screen, camera = this.camera) {
+    const dx = (screen.x - camera.x) / camera.zoom;
+    const dy = (screen.y - camera.y) / camera.zoom;
+    if (this.mode === "flat") return { x: dx, y: dy };
+    const fx = (dy / (TILE_H / 2) + dx / (TILE_W / 2)) * 0.5;
+    const fy = (dy / (TILE_H / 2) - dx / (TILE_W / 2)) * 0.5;
+    return { x: fx, y: fy };
+  }
+
+  mapBounds() {
+    const pts = [];
+    const unitCamera = { x: 0, y: 0, zoom: 1 };
+    // 1250 方块的外接菱形包含大量外海；按实际圆形州域取景，避免环图缩得过小。
+    if (this.mode === "iso") {
+      for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        pts.push(this.project(625 + Math.cos(a) * 575, 625 + Math.sin(a) * 575, unitCamera));
+      }
+    } else {
+      for (const [x, y] of [[35, 35], [1215, 35], [35, 1215], [1215, 1215]]) {
+        pts.push(this.project(x, y, unitCamera));
+      }
+    }
+    return {
+      minX: Math.min(...pts.map((p) => p.x)),
+      maxX: Math.max(...pts.map((p) => p.x)),
+      minY: Math.min(...pts.map((p) => p.y)),
+      maxY: Math.max(...pts.map((p) => p.y)),
+    };
+  }
+
+  fit(padding = 54, size = null) {
+    const width = size?.width || this.width;
+    const height = size?.height || this.height;
+    const b = this.mapBounds();
+    const bw = Math.max(1, b.maxX - b.minX);
+    const bh = Math.max(1, b.maxY - b.minY);
+    const zoom = Math.min((width - padding * 2) / bw, (height - padding * 2 - 24) / bh);
+    this.camera.zoom = Math.max(0.0005, zoom);
+    this.camera.x = width / 2 - ((b.minX + b.maxX) / 2) * zoom;
+    this.camera.y = height / 2 - ((b.minY + b.maxY) / 2) * zoom + 8;
+    this.draw();
+  }
+
+  zoomAt(factor, center = null) {
+    const c = center || { x: this.width / 2, y: this.height / 2 };
+    const before = this.unproject(c);
+    this.camera.zoom = clamp(this.camera.zoom * factor, 0.002, 1.6);
+    const after = this.project(before.x, before.y);
+    this.camera.x += c.x - after.x;
+    this.camera.y += c.y - after.y;
+    this.draw();
+  }
+
+  screenToWorld(screen) {
+    return this.unproject(screen);
+  }
+
+  pick(screen) {
+    if (!this.result) return null;
+    for (const item of [...this.result.cities, ...this.result.gates]) {
+      const p = this.project(item.x, item.y);
+      if (Math.hypot(p.x - screen.x, p.y - screen.y) <= 16) {
+        return { kind: item.kind === "gate" ? "gate" : "city", item, x: item.x, y: item.y };
+      }
+    }
+    const world = this.unproject(screen);
+    const x = Math.floor(world.x);
+    const y = Math.floor(world.y);
+    if (x < 0 || y < 0 || x >= WORLD_SIZE || y >= WORLD_SIZE) return null;
+    const idx = y * WORLD_SIZE + x;
+    const stateIndex = this.result.stateByCell[idx];
+    return {
+      kind: "cell",
+      x,
+      y,
+      wid: widOf(x, y),
+      state: stateIndex >= 0 ? this.result.states[stateIndex] : null,
+      feature: this.result.featureByCell[idx],
+      typeIndex: this.result.typeByCell[idx],
+      level: this.result.levelByCell[idx],
+    };
+  }
+
+  bindEvents() {
+    this.canvas.addEventListener("pointerdown", (event) => {
+      this.canvas.setPointerCapture(event.pointerId);
+      this.drag = { start: { x: event.clientX, y: event.clientY }, camera: { ...this.camera }, moved: 0 };
+    });
+    this.canvas.addEventListener("pointermove", (event) => {
+      const rect = this.canvas.getBoundingClientRect();
+      const screen = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      this.lastPointer = screen;
+      if (this.drag) {
+        const dx = screen.x - (this.drag.start.x - rect.left);
+        const dy = screen.y - (this.drag.start.y - rect.top);
+        this.drag.moved = Math.max(this.drag.moved, Math.abs(dx) + Math.abs(dy));
+        this.camera.x = this.drag.camera.x + dx;
+        this.camera.y = this.drag.camera.y + dy;
+        this.draw();
+      }
+      const picked = this.pick(screen);
+      this.hover = picked;
+      this.onHover(picked);
+      if (!this.drag) this.draw();
+    });
+    this.canvas.addEventListener("pointerup", (event) => {
+      if (this.drag && this.drag.moved < 7) {
+        const rect = this.canvas.getBoundingClientRect();
+        const picked = this.pick({ x: event.clientX - rect.left, y: event.clientY - rect.top });
+        if (picked?.state) this.onSelectState(picked.state.id);
+        if (picked?.kind === "city" || picked?.kind === "gate") this.onSelectState(picked.item.stateId);
+      }
+      this.drag = null;
+    });
+    this.canvas.addEventListener("pointerleave", () => {
+      if (!this.drag) {
+        this.hover = null;
+        this.onHover(null);
+        this.draw();
+      }
+    });
+    this.canvas.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      const rect = this.canvas.getBoundingClientRect();
+      this.zoomAt(event.deltaY < 0 ? 1.16 : 1 / 1.16, { x: event.clientX - rect.left, y: event.clientY - rect.top });
+    }, { passive: false });
+  }
+
+  draw() {
+    if (!this.ctx) return;
+    const ctx = this.ctx;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.renderScene(ctx, this.width, this.height, this.camera, { exportMode: false, pixelRatio: this.dpr });
+  }
+
+  statePath(ctx, state, camera) {
+    if (!state.polygon?.length) return;
+    ctx.beginPath();
+    state.polygon.forEach((p, i) => {
+      const s = this.project(p.x, p.y, camera);
+      if (i === 0) ctx.moveTo(s.x, s.y);
+      else ctx.lineTo(s.x, s.y);
+    });
+    ctx.closePath();
+  }
+
+  cellPath(ctx, x, y, camera) {
+    const p = this.project(x, y, camera);
+    if (this.mode === "flat") {
+      const w = camera.zoom;
+      ctx.rect(p.x, p.y, w + 0.35, w + 0.35);
+      return { x: p.x, y: p.y, w, h: w, bottom: p.y + w };
+    }
+    const hw = TILE_W * 0.5 * camera.zoom;
+    const hh = TILE_H * 0.5 * camera.zoom;
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x + hw, p.y + hh);
+    ctx.lineTo(p.x, p.y + hh * 2);
+    ctx.lineTo(p.x - hw, p.y + hh);
+    ctx.closePath();
+    return { x: p.x - hw, y: p.y, w: hw * 2, h: hh * 2, bottom: p.y + hh * 2, top: p.y };
+  }
+
+  visibleCellBounds(camera, width, height) {
+    const corners = [
+      this.unproject({ x: 0, y: 0 }, camera),
+      this.unproject({ x: width, y: 0 }, camera),
+      this.unproject({ x: 0, y: height }, camera),
+      this.unproject({ x: width, y: height }, camera),
+    ];
+    return {
+      minX: clamp(Math.floor(Math.min(...corners.map((p) => p.x))) - 2, 0, WORLD_SIZE - 1),
+      maxX: clamp(Math.ceil(Math.max(...corners.map((p) => p.x))) + 2, 0, WORLD_SIZE - 1),
+      minY: clamp(Math.floor(Math.min(...corners.map((p) => p.y))) - 2, 0, WORLD_SIZE - 1),
+      maxY: clamp(Math.ceil(Math.max(...corners.map((p) => p.y))) + 2, 0, WORLD_SIZE - 1),
+    };
+  }
+
+  drawSeaAndWorld(ctx, width, height, camera) {
+    ctx.fillStyle = COLORS.sea;
+    ctx.fillRect(0, 0, width, height);
+    const corners = [[0, 0], [WORLD_SIZE, 0], [WORLD_SIZE, WORLD_SIZE], [0, WORLD_SIZE]];
+    ctx.beginPath();
+    corners.forEach(([x, y], i) => {
+      const p = this.project(x, y, camera);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    });
+    ctx.closePath();
+    const gradient = ctx.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, "#17242d");
+    gradient.addColorStop(1, "#0a1118");
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(102,143,157,.25)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    if (camera.zoom > 0.025) {
+      const b = this.visibleCellBounds(camera, width, height);
+      ctx.beginPath();
+      for (let x = Math.floor(b.minX / 25) * 25; x <= b.maxX; x += 25) {
+        const a = this.project(x, b.minY, camera);
+        const c = this.project(x, b.maxY, camera);
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(c.x, c.y);
+      }
+      for (let y = Math.floor(b.minY / 25) * 25; y <= b.maxY; y += 25) {
+        const a = this.project(b.minX, y, camera);
+        const c = this.project(b.maxX, y, camera);
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(c.x, c.y);
+      }
+      ctx.strokeStyle = COLORS.grid;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+
+  drawStates(ctx, camera, exportMode) {
+    const states = this.result.states;
+    for (const state of states) {
+      if (!state.enabled) continue;
+      this.statePath(ctx, state, camera);
+      ctx.fillStyle = state.color;
+      ctx.globalAlpha = state.id === this.selectedStateId ? 1 : 0.88;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = state.id === this.selectedStateId ? "#f2d28b" : "rgba(226,211,172,.30)";
+      ctx.lineWidth = state.id === this.selectedStateId ? 2 : 1;
+      ctx.stroke();
+    }
+
+    // 放大后按地块绘制三层地表；低缩放比使用州域汇总色。
+    if (this.show.textures && camera.zoom >= (this.mode === "iso" ? 0.13 : 0.18)) {
+      this.drawCells(ctx, camera);
+    } else if (this.show.textures && camera.zoom > 0.012) {
+      this.drawStateTextureWash(ctx, states, camera);
+    }
+  }
+
+  drawStateTextureWash(ctx, states, camera) {
+    for (const state of states) {
+      if (!state.enabled) continue;
+      const asset = this.assets.get(state.firstAsset);
+      if (!asset?.dataUrl) continue;
+      const image = this.images.get(state.firstAsset);
+      if (!image) continue;
+      this.statePath(ctx, state, camera);
+      ctx.save();
+      ctx.clip();
+      ctx.globalAlpha = 0.28;
+      const pattern = ctx.createPattern(image, "repeat");
+      if (pattern?.setTransform && typeof DOMMatrix !== "undefined") {
+        pattern.setTransform(new DOMMatrix().scale(Math.max(0.025, camera.zoom * 1.5)));
+      }
+      if (pattern) {
+        ctx.fillStyle = pattern;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  findLevelAsset(state, typeIndex, level) {
+    const type = state.landTypes?.[typeIndex];
+    if (!type?.levels?.length) return null;
+    return type.levels.find((l) => Number(l.level) === Number(level))?.asset
+      || type.levels.reduce((best, l) => Math.abs(l.level - level) < Math.abs(best.level - level) ? l : best, type.levels[0]).asset;
+  }
+
+  drawCells(ctx, camera) {
+    const b = this.visibleCellBounds(camera, this.width, this.height);
+    // 导出时调用方传入的尺寸可能与画布不同；由 renderScene 临时覆盖 width/height。
+    const width = this.renderWidth || this.width;
+    const height = this.renderHeight || this.height;
+    const bounds = this.visibleCellBounds(camera, width, height);
+    Object.assign(b, bounds);
+    const selectedOnly = false;
+    const seed = this.result.seed;
+    for (let y = b.minY; y <= b.maxY; y++) {
+      for (let x = b.minX; x <= b.maxX; x++) {
+        const idx = y * WORLD_SIZE + x;
+        const si = this.result.stateByCell[idx];
+        if (si < 0) continue;
+        const center = this.project(x + 0.5, y + 0.5, camera);
+        if (center.x < -80 || center.x > width + 80 || center.y < -100 || center.y > height + 100) continue;
+        const state = this.result.states[si];
+        if (selectedOnly && state.id !== this.selectedStateId) continue;
+        const typeIndex = this.result.typeByCell[idx];
+        const level = this.result.levelByCell[idx];
+        const type = state.landTypes?.[typeIndex];
+        const levelDef = type?.levels?.find((l) => Number(l.level) === Number(level));
+        const levelRatio = clamp((level - 1) / 8, 0, 1);
+        const variation = hash2(x, y, seed) * 12 - 6;
+        const rgb = state.rgb;
+        const base = `rgb(${clamp(rgb[0] + variation + levelRatio * 13, 0, 255)},${clamp(rgb[1] + variation + levelRatio * 10, 0, 255)},${clamp(rgb[2] + variation, 0, 255)})`;
+        ctx.beginPath();
+        const box = this.cellPath(ctx, x, y, camera);
+        ctx.fillStyle = base;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(30,27,20,.10)";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+
+        const firstImage = this.images.get(state.firstAsset);
+        if (firstImage && box.w > 5) {
+          const w = box.w * 1.08;
+          const h = w * firstImage.height / firstImage.width;
+          ctx.globalAlpha = 0.82;
+          ctx.drawImage(firstImage, box.x + box.w / 2 - w / 2, box.bottom - h, w, h);
+          ctx.globalAlpha = 1;
+        }
+
+        if (camera.zoom > 0.12 && box.w > 14) {
+          const assetId = this.findLevelAsset(state, typeIndex, level);
+          const image = assetId ? this.images.get(assetId) : null;
+          if (image) {
+            const w = box.w * 1.12;
+            const h = w * image.height / image.width;
+            ctx.drawImage(image, box.x + box.w / 2 - w / 2, box.bottom - h, w, h);
+          } else if (type) {
+            const fallback = this.assets.get(levelDef?.asset) || this.assets.get(type.levels?.[0]?.asset);
+            ctx.fillStyle = assetColor(fallback, "rgba(218,196,128,.42)");
+            ctx.globalAlpha = 0.22 + levelRatio * 0.25;
+            ctx.beginPath();
+            ctx.ellipse(box.x + box.w / 2, box.y + box.h * 0.58, box.w * 0.25, box.h * 0.20, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        if (camera.zoom > 0.09 && state.secondAssets?.length) {
+          const chance = hash2(x + 91, y - 37, seed + state.layerIndex * 19);
+          if (chance < (state.secondDensity || 0) / 100 * 0.32) {
+            const assetId = state.secondAssets[Math.floor(hash2(x, y, seed + 71) * state.secondAssets.length)];
+            const image = this.images.get(assetId);
+            if (image) {
+              const w = box.w * 0.9;
+              const h = w * image.height / image.width;
+              ctx.globalAlpha = 0.8;
+              ctx.drawImage(image, box.x + box.w / 2 - w / 2, box.bottom - h, w, h);
+              ctx.globalAlpha = 1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  drawRoads(ctx, camera) {
+    if (!this.show.roads) return;
+    const zoom = camera.zoom;
+    for (const road of this.result.roads) {
+      if (!road.points?.length) continue;
+      ctx.beginPath();
+      road.points.forEach((p, i) => {
+        const s = this.project(p.x + 0.5, p.y + 0.5, camera);
+        if (i === 0) ctx.moveTo(s.x, s.y);
+        else ctx.lineTo(s.x, s.y);
+      });
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const widthScale = road.width === 3 ? 1.7 : road.width === 2 ? 1.3 : 1;
+      ctx.strokeStyle = "rgba(43,34,22,.82)";
+      ctx.lineWidth = clamp(zoom * 13 * widthScale, 1.4, 7 * widthScale);
+      ctx.stroke();
+      ctx.strokeStyle = assetColor(this.assets.get(road.asset), COLORS.road, 0);
+      ctx.lineWidth = clamp(zoom * 6 * widthScale, 0.7, 3.2 * widthScale);
+      ctx.stroke();
+
+      const image = this.images.get(road.asset);
+      if (image && zoom > 0.15) {
+        for (let i = 0; i < road.points.length; i += 3) {
+          const p = road.points[i];
+          const s = this.project(p.x, p.y, camera);
+          const w = clamp(zoom * 180, 12, 50);
+          const h = w * image.height / image.width;
+          ctx.drawImage(image, s.x - w / 2, s.y + zoom * 80 - h, w, h);
+        }
+      }
+    }
+  }
+
+  drawBarriers(ctx, camera) {
+    if (!this.show.barriers) return;
+    for (const state of this.result.states) {
+      if (!state.enabled) continue;
+      for (const barrier of state.barrierPaths || []) {
+        const points = barrier.points || [];
+        if (barrier.kind === "river") {
+          ctx.beginPath();
+          points.forEach((p, i) => {
+            const s = this.project(p.x, p.y, camera);
+            if (!i) ctx.moveTo(s.x, s.y);
+            else ctx.lineTo(s.x, s.y);
+          });
+          ctx.strokeStyle = "rgba(13,39,54,.9)";
+          ctx.lineWidth = clamp(camera.zoom * 42, 3, 14);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.stroke();
+          ctx.strokeStyle = assetColor(this.assets.get(barrier.asset), COLORS.river, 1);
+          ctx.lineWidth = clamp(camera.zoom * 27, 1.5, 8);
+          ctx.stroke();
+        } else {
+          const image = this.images.get(barrier.asset);
+          for (let i = 0; i < points.length; i += Math.max(2, Math.round(1 / Math.max(camera.zoom, 0.004) / 120))) {
+            const p = points[i];
+            const s = this.project(p.x, p.y, camera);
+            const size = clamp(13 + Math.sqrt(camera.zoom) * 55, 13, 52) * (i % 2 ? 0.82 : 1);
+            if (image) {
+              const h = size * image.height / image.width;
+              ctx.drawImage(image, s.x - size / 2, s.y - h * 0.68, size, h);
+            } else {
+              ctx.beginPath();
+              ctx.moveTo(s.x - size * 0.55, s.y + size * 0.22);
+              ctx.lineTo(s.x, s.y - size * 0.55);
+              ctx.lineTo(s.x + size * 0.58, s.y + size * 0.22);
+              ctx.closePath();
+              ctx.fillStyle = assetColor(this.assets.get(barrier.asset), COLORS.mountain, i % 2 ? 0 : 1);
+              ctx.fill();
+              ctx.strokeStyle = "rgba(20,20,18,.5)";
+              ctx.stroke();
+            }
+          }
+        }
+      }
+    }
+  }
+
+  markerSize(camera, city) {
+    const cap = city.footprint === 5 ? 76 : 54;
+    const base = this.mode === "flat"
+      ? 4 + camera.zoom * 48
+      : 4 + Math.pow(camera.zoom, 0.8) * 65;
+    return clamp(base, 4, cap) * (city.scale || 1);
+  }
+
+  drawCities(ctx, camera, exportMode) {
+    if (!this.show.cities) return;
+    const items = [...this.result.cities, ...this.result.gates].sort((a, b) => a.y - b.y);
+    for (const city of items) {
+      const p = this.project(city.x, city.y, camera);
+      if (!exportMode && (p.x < -100 || p.y < -100 || p.x > this.width + 100 || p.y > this.height + 100)) continue;
+      const size = this.markerSize(camera, city);
+      const image = this.images.get(city.asset);
+      const isGate = city.kind === "gate";
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      if (image) {
+        const h = size * image.height / image.width;
+        ctx.drawImage(image, -size / 2, -h + size * 0.32, size, h);
+      } else {
+        ctx.beginPath();
+        if (isGate) {
+          ctx.moveTo(-size * 0.38, size * 0.20);
+          ctx.lineTo(-size * 0.38, -size * 0.20);
+          ctx.lineTo(0, -size * 0.43);
+          ctx.lineTo(size * 0.38, -size * 0.20);
+          ctx.lineTo(size * 0.38, size * 0.20);
+          ctx.closePath();
+        } else {
+          ctx.rect(-size * 0.34, -size * 0.30, size * 0.68, size * 0.50);
+          ctx.rect(-size * 0.46, size * 0.08, size * 0.92, size * 0.16);
+          for (const side of [-1, 1]) {
+            ctx.rect(side * size * 0.38 - size * 0.08, -size * 0.18, size * 0.16, size * 0.42);
+          }
+        }
+        const asset = this.assets.get(city.asset);
+        ctx.fillStyle = assetColor(asset, isGate ? "#8b7654" : "#b7a178", 0);
+        ctx.fill();
+        ctx.strokeStyle = city.isCapital ? "#f4d276" : "rgba(24,20,15,.85)";
+        ctx.lineWidth = city.isCapital ? 2 : 1.2;
+        ctx.stroke();
+        ctx.fillStyle = "rgba(31,27,21,.8)";
+        ctx.fillRect(-size * 0.10, -size * 0.04, size * 0.20, size * 0.24);
+      }
+      if (size >= 22) {
+        const badgeW = city.level >= 10 ? 27 : 21;
+        const badgeH = clamp(9 + size * 0.16, 11, 15);
+        const badgeY = size * 0.24;
+        roundRect(ctx, -badgeW / 2, badgeY, badgeW, badgeH, badgeH / 2);
+        ctx.fillStyle = city.isCapital ? "rgba(112,79,25,.94)" : "rgba(17,20,22,.86)";
+        ctx.fill();
+        ctx.fillStyle = city.isCapital ? "#ffe6a1" : "#e9e3d5";
+        ctx.font = `${clamp(size * 0.19, 8, 10)}px ui-monospace, monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`${isGate ? "关 " : ""}${city.level}`, 0, badgeY + badgeH / 2 + 0.5);
+      }
+      ctx.restore();
+    }
+  }
+
+  drawLabels(ctx, camera, exportMode) {
+    if (!this.show.labels) return;
+    const labels = this.result.states.filter((s) => s.enabled).sort((a, b) => {
+      return Number(b.id === this.selectedStateId) - Number(a.id === this.selectedStateId) || b.layerIndex - a.layerIndex;
+    });
+    const occupied = [];
+    for (const state of labels) {
+      const p = this.project(state.anchor.x, state.anchor.y, camera);
+      const selected = state.id === this.selectedStateId;
+      // 全图也尝试显示州名；下方的标签碰撞检测会自动省略重叠项。
+      if (!exportMode && (p.x < 0 || p.y < 0 || p.x > this.width || p.y > this.height)) continue;
+      ctx.font = `${selected ? 600 : 500} 11px "Noto Sans SC", "Microsoft YaHei", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const text = state.name;
+      const w = ctx.measureText(text).width + 14;
+      const y = p.y - (selected ? 18 : 8);
+      const box = { x: p.x - w / 2 - 3, y: y - 11, w: w + 6, h: 22 };
+      if (!selected && occupied.some((o) => box.x < o.x + o.w && box.x + box.w > o.x && box.y < o.y + o.h && box.y + box.h > o.y)) continue;
+      occupied.push(box);
+      roundRect(ctx, p.x - w / 2, y - 9, w, 18, 9);
+      ctx.fillStyle = selected ? "rgba(74,55,25,.90)" : "rgba(10,15,18,.68)";
+      ctx.fill();
+      ctx.strokeStyle = selected ? "rgba(242,210,139,.8)" : "rgba(235,225,198,.16)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = selected ? "#ffe4a3" : "rgba(244,239,227,.86)";
+      ctx.fillText(text, p.x, y + 0.5);
+    }
+  }
+
+  drawHover(ctx) {
+    if (!this.hover || this.hover.kind !== "cell" || !this.hover.state) return;
+    const { x, y } = this.hover;
+    ctx.beginPath();
+    this.cellPath(ctx, x, y, this.camera);
+    ctx.strokeStyle = "#fff0b8";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+
+  renderScene(ctx, width, height, camera, options = {}) {
+    this.renderWidth = width;
+    this.renderHeight = height;
+    ctx.save();
+    ctx.setTransform(options.pixelRatio || 1, 0, 0, options.pixelRatio || 1, 0, 0);
+    this.drawSeaAndWorld(ctx, width, height, camera);
+    if (!this.result) {
+      ctx.fillStyle = "#a8adac";
+      ctx.font = "14px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("完成左侧配置后，点击「生成地图」", width / 2, height / 2);
+      ctx.restore();
+      return;
+    }
+    this.drawStates(ctx, camera, !!options.exportMode);
+    this.drawBarriers(ctx, camera);
+    this.drawRoads(ctx, camera);
+    this.drawCities(ctx, camera, !!options.exportMode);
+    this.drawLabels(ctx, camera, !!options.exportMode);
+    if (!options.exportMode) this.drawHover(ctx);
+    if (options.exportMode) this.drawExportDecorations(ctx, width, height);
+    ctx.restore();
+  }
+
+  drawExportDecorations(ctx, width, height) {
+    ctx.fillStyle = "rgba(8,12,15,.78)";
+    ctx.fillRect(0, 0, width, 58);
+    ctx.fillStyle = "#f0dfb3";
+    ctx.font = "600 23px 'Noto Serif SC', 'Microsoft YaHei', serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(this.result.project.name || "星尘世界地图", 30, 29);
+    const s = this.result.stats;
+    ctx.fillStyle = "rgba(235,232,220,.65)";
+    ctx.font = "12px ui-sans-serif, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText(`${s.states} 州 · ${s.cities} 城 · ${s.gates} 关 · ${s.resourceNodes} 资源点 · ${s.roads} 道路 · seed ${this.result.seed}`, width - 30, 30);
+  }
+
+  async exportPng() {
+    const width = 2400;
+    const height = 1600;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    const savedMode = this.mode;
+    // 导出使用与屏幕相同的投影，独立计算相机，不改变用户当前视图。
+    const b = this.mapBounds();
+    const bw = Math.max(1, b.maxX - b.minX);
+    const bh = Math.max(1, b.maxY - b.minY);
+    const zoom = Math.min((width - 180) / bw, (height - 170) / bh);
+    const camera = {
+      zoom,
+      x: width / 2 - ((b.minX + b.maxX) / 2) * zoom,
+      y: height / 2 + 34 - ((b.minY + b.maxY) / 2) * zoom,
+    };
+    this.renderScene(ctx, width, height, camera, { exportMode: true });
+    return new Promise((resolve, reject) => canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error("PNG 编码失败"));
+    }, "image/png"));
+  }
+
+  async exportCurrentPng() {
+    return new Promise((resolve, reject) => this.canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error("PNG 编码失败"));
+    }, "image/png"));
+  }
+}

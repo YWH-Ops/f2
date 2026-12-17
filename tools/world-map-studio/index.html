@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>星尘 · 世界地图生成器</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">星</div>
+        <div>
+          <div class="brand-title">世界地图工坊 <span>MAP STUDIO</span></div>
+          <div class="brand-sub">STARDUST · 1250 × 1250 · 本地生成</div>
+        </div>
+      </div>
+      <div class="project-title-wrap">
+        <input id="project-name" class="project-name" value="星尘 · 三层州新世界" aria-label="地图名称" spellcheck="false">
+        <span id="save-status" class="save-status">自动保存已开启</span>
+      </div>
+      <div class="top-actions">
+        <button id="open-assets" class="btn btn-quiet" type="button"><span class="icon">▦</span>素材库 <span id="asset-count" class="count-badge">0</span></button>
+        <button id="import-project" class="btn btn-quiet" type="button">导入工程</button>
+        <button id="export-json" class="btn btn-quiet" type="button">导出 JSON</button>
+        <button id="export-png" class="btn btn-gold" type="button">导出 PNG</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel left-panel">
+        <div class="panel-scroll">
+          <section class="section">
+            <div class="section-heading">
+              <span class="section-index">01</span>
+              <div><h2>世界规则</h2><p>同心环州域，由外至内</p></div>
+            </div>
+            <div class="field-grid two">
+              <label class="field"><span>随机种子</span><input id="seed" type="number" step="1" value="20261217"></label>
+              <label class="field"><span>世界尺寸</span><input type="text" value="1250 × 1250" disabled></label>
+            </div>
+            <div class="field">
+              <span>州层数量</span>
+              <div class="segmented" id="layer-count-segment">
+                <button type="button" data-layers="3" class="active">3 层州</button>
+                <button type="button" data-layers="4">4 层州</button>
+              </div>
+            </div>
+            <label class="field density-field"><span>可占领资源点密度 <b id="resource-density-value">0.5%</b></span><input id="resource-density" type="range" min="0" max="10" step="0.1" value="0.5"></label>
+            <label class="switch-row"><span><b>根据城池生成道路</b><small>州城连接诸城、关卡与内层州城</small></span><input id="auto-roads" type="checkbox" checked><i></i></label>
+            <div class="road-style-row">
+              <div><span class="field-label">道路素材</span><button id="road-asset-picker" class="asset-picker compact-picker" type="button"></button></div>
+              <label class="road-width"><span class="field-label">线宽</span><select id="road-width"><option value="1">1 格</option><option value="2">2 格</option><option value="3">3 格</option></select></label>
+            </div>
+            <label class="switch-row compact"><span><b>导出地形中间串</b><small>资源 / 水面 / 山体，1251 步长</small></span><input id="export-terrain" type="checkbox" checked><i></i></label>
+            <label class="switch-row compact"><span><b>JSON 内嵌上传素材</b><small>工程可独立导入另一台电脑</small></span><input id="embed-assets" type="checkbox" checked><i></i></label>
+          </section>
+
+          <section class="section">
+            <div class="section-heading">
+              <span class="section-index">02</span>
+              <div><h2>州层与数量</h2><p>修改后点击底部「生成地图」</p></div>
+            </div>
+            <div id="layer-list" class="layer-list"></div>
+          </section>
+
+          <section class="section city-section">
+            <div class="section-heading compact-heading">
+              <span class="section-index">03</span>
+              <div><h2>城池等级样式</h2><p>1–10 级分别绑定外观与缩放</p></div>
+            </div>
+            <div id="city-levels" class="city-levels"></div>
+          </section>
+        </div>
+        <div class="generate-bar">
+          <button id="generate" class="btn btn-generate" type="button"><span>生成地图</span><kbd>⌘ ↵</kbd></button>
+          <div class="generate-hint" id="generate-hint">布局、道路与地形将一次性重建</div>
+        </div>
+      </aside>
+
+      <section class="map-stage">
+        <div class="map-toolbar">
+          <div class="segmented small" id="view-segment">
+            <button type="button" data-view="iso" class="active">等距地图</button>
+            <button type="button" data-view="flat">平面坐标</button>
+          </div>
+          <div class="toolbar-divider"></div>
+          <label class="check-tool"><input id="show-labels" type="checkbox" checked><span>州名</span></label>
+          <label class="check-tool"><input id="show-roads" type="checkbox" checked><span>道路</span></label>
+          <label class="check-tool"><input id="show-barriers" type="checkbox" checked><span>隔离带</span></label>
+          <label class="check-tool"><input id="show-cities" type="checkbox" checked><span>城池</span></label>
+          <label class="check-tool"><input id="show-textures" type="checkbox" checked><span>地表</span></label>
+          <div class="toolbar-spacer"></div>
+          <button id="current-png" class="icon-button" type="button" title="导出当前视图 PNG" aria-label="导出当前视图 PNG">▣</button>
+          <button id="zoom-out" class="icon-button" type="button" title="缩小" aria-label="缩小">−</button>
+          <span id="zoom-label" class="zoom-label">100%</span>
+          <button id="zoom-in" class="icon-button" type="button" title="放大" aria-label="放大">＋</button>
+          <button id="fit-map" class="btn btn-small" type="button">适应全图</button>
+        </div>
+        <div id="canvas-host" class="canvas-host">
+          <canvas id="map-canvas" aria-label="生成的世界地图预览"></canvas>
+          <div class="map-summary" id="map-summary">
+            <div class="summary-title"><span class="live-dot"></span><span id="summary-name">尚未生成</span></div>
+            <div class="summary-stats" id="summary-stats">配置完成后生成预览</div>
+          </div>
+          <div class="map-coordinate" id="map-coordinate">x — · y — · wid —</div>
+          <div class="map-legend">
+            <span><i class="legend-city"></i>城池 / 州城</span>
+            <span><i class="legend-gate"></i>关卡</span>
+            <span><i class="legend-road"></i>自动道路</span>
+            <span><i class="legend-river"></i>水域隔离</span>
+            <span><i class="legend-mountain"></i>山体隔离</span>
+          </div>
+          <div id="map-loading" class="map-loading hidden"><div class="spinner"></div><span>正在铺设州域与地形…</span></div>
+        </div>
+        <div class="map-statusbar">
+          <span id="status-message">就绪。选择州后可单独配置三层地表。</span>
+          <span class="coordinate-note">WID = x × 10000 + y · 地形索引步长 1251</span>
+        </div>
+      </section>
+
+      <aside class="panel right-panel">
+        <div class="panel-scroll">
+          <section class="section state-section">
+            <div class="section-heading">
+              <span class="section-index">州</span>
+              <div><h2>选中州配置</h2><p>只影响当前州，不覆盖其他州</p></div>
+            </div>
+            <div class="state-select-row">
+              <button id="prev-state" class="icon-button" type="button" aria-label="上一个州">‹</button>
+              <select id="state-select" aria-label="选择州"></select>
+              <button id="next-state" class="icon-button" type="button" aria-label="下一个州">›</button>
+            </div>
+            <div id="state-editor" class="state-editor"></div>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="asset-dialog" class="asset-dialog">
+    <div class="dialog-head">
+      <div>
+        <h2 id="asset-dialog-title">素材库</h2>
+        <p id="asset-dialog-subtitle">批量上传图片，按分类管理；素材仅保存在当前浏览器。</p>
+      </div>
+      <button class="icon-button dialog-close" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="asset-dialog-body">
+      <nav id="asset-categories" class="asset-categories"></nav>
+      <div class="asset-content">
+        <div id="asset-dropzone" class="asset-dropzone" tabindex="0" role="button">
+          <input id="asset-files" class="asset-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" multiple aria-label="选择要上传的素材图片">
+          <div class="drop-icon">＋</div>
+          <div><b>点击选择或拖入多张素材图</b><span>PNG / JPG / WebP / GIF / SVG · 单张建议小于 8 MB</span></div>
+        </div>
+        <div class="asset-toolbar">
+          <span id="asset-grid-title">全部素材</span>
+          <span id="asset-selection-hint"></span>
+        </div>
+        <div id="asset-grid" class="asset-grid"></div>
+      </div>
+    </div>
+    <div id="asset-picker-footer" class="dialog-footer hidden">
+      <span id="picker-selected-count">未选择</span>
+      <div><button id="picker-cancel" class="btn btn-quiet" type="button">取消</button><button id="picker-confirm" class="btn btn-gold" type="button">使用所选素材</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="import-dialog" class="import-dialog">
+    <div class="dialog-head">
+      <div><h2>导入地图工程</h2><p>导入会替换当前浏览器中的工程参数，已有素材库不会清空。</p></div>
+      <button class="icon-button dialog-close" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="import-dialog-body">
+      <label class="import-dropzone" for="import-file">
+        <input id="import-file" type="file" accept="application/json,.json" aria-label="选择要导入的工程 JSON">
+        <span class="drop-icon">↑</span>
+        <b>选择由本工具导出的世界地图 JSON</b>
+        <span>支持 schema stardust.world-map/v1；内嵌的上传素材会一并恢复。</span>
+      </label>
+      <p>也可以选择 <code>examples/default-3-states.example.json</code> 精简示例。导入后会自动生成一次预览；之后可继续调整参数并重新生成。</p>
+    </div>
+  </dialog>
+
+  <dialog id="export-dialog" class="export-dialog">
+    <div class="dialog-head"><div><h2>导出说明</h2><p>中间格式尚未直接写入服务端。</p></div><button class="icon-button dialog-close" type="button">×</button></div>
+    <div id="export-dialog-body" class="export-info"></div>
+  </dialog>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
