@@ -1,6 +1,6 @@
 {
   "schema": "stardust.world-map/v1",
-  "exportedAt": "2026-12-18T03:54:46.846Z",
+  "exportedAt": "2026-12-18T06:59:18.229Z",
   "generator": "tools/world-map-studio",
   "project": {
     "schema": "stardust.world-map/v1",
@@ -10,7 +10,8 @@
     "layerCount": 3,
     "autoRoads": true,
     "resourceBindings": {
-      "version": 1,
+      "version": 2,
+      "source": "stardust-v52-manifest",
       "byLevel": {
         "1": {
           "1": "builtin:land-wood",
@@ -19,52 +20,52 @@
           "4": "builtin:land-food"
         },
         "2": {
-          "1": "builtin:land-wood",
-          "2": "builtin:land-stone",
-          "3": "builtin:land-iron",
-          "4": "builtin:land-food"
+          "1": "v52:res-22",
+          "2": "v52:res-23",
+          "3": "v52:res-24",
+          "4": "v52:res-25"
         },
         "3": {
-          "1": "builtin:land-wood",
-          "2": "builtin:land-stone",
-          "3": "builtin:land-iron",
-          "4": "builtin:land-food"
+          "1": "v52:res-31",
+          "2": "v52:res-32",
+          "3": "v52:res-33",
+          "4": "v52:res-34"
         },
         "4": {
-          "1": "builtin:land-wood",
-          "2": "builtin:land-stone",
-          "3": "builtin:land-iron",
-          "4": "builtin:land-food"
+          "1": "v52:res-41",
+          "2": "v52:res-42",
+          "3": "v52:res-43",
+          "4": "v52:res-44"
         },
         "5": {
-          "1": "builtin:land-wood",
-          "2": "builtin:land-stone",
-          "3": "builtin:land-iron",
-          "4": "builtin:land-food"
+          "1": "v52:res-51",
+          "2": "v52:res-52",
+          "3": "v52:res-53",
+          "4": "v52:res-54"
         },
         "6": {
-          "1": "builtin:land-wood",
-          "2": "builtin:land-stone",
-          "3": "builtin:land-iron",
-          "4": "builtin:land-food"
+          "1": "v52:res-61",
+          "2": "v52:res-62",
+          "3": "v52:res-63",
+          "4": "v52:res-64"
         },
         "7": {
-          "1": "builtin:land-wood",
-          "2": "builtin:land-stone",
-          "3": "builtin:land-iron",
-          "4": "builtin:land-food"
+          "1": "v52:res-71",
+          "2": "v52:res-72",
+          "3": "v52:res-73",
+          "4": "v52:res-74"
         },
         "8": {
-          "1": "builtin:land-wood",
-          "2": "builtin:land-stone",
-          "3": "builtin:land-iron",
-          "4": "builtin:land-food"
+          "1": "v52:res-81",
+          "2": "v52:res-82",
+          "3": "v52:res-83",
+          "4": "v52:res-84"
         },
         "9": {
-          "1": "builtin:land-wood",
-          "2": "builtin:land-stone",
-          "3": "builtin:land-iron",
-          "4": "builtin:land-food"
+          "1": "v52:res-91",
+          "2": "v52:res-92",
+          "3": "v52:res-93",
+          "4": "v52:res-94"
         }
       }
     },
@@ -140,11 +141,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-22"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               }
             ]
           },
@@ -160,11 +161,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-23"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               }
             ]
           },
@@ -180,11 +181,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-24"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               }
             ]
           },
@@ -200,11 +201,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-25"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               }
             ]
           }
@@ -245,11 +246,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-22"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               }
             ]
           },
@@ -265,11 +266,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-23"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               }
             ]
           },
@@ -285,11 +286,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-24"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               }
             ]
           },
@@ -305,11 +306,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-25"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               }
             ]
           }
@@ -350,11 +351,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-22"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               }
             ]
           },
@@ -370,11 +371,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-23"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               }
             ]
           },
@@ -390,11 +391,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-24"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               }
             ]
           },
@@ -410,11 +411,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-25"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               }
             ]
           }
@@ -455,11 +456,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-22"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               }
             ]
           },
@@ -475,11 +476,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-23"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               }
             ]
           },
@@ -495,11 +496,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-24"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               }
             ]
           },
@@ -515,11 +516,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-25"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               }
             ]
           }
@@ -560,11 +561,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-22"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               }
             ]
           },
@@ -580,11 +581,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-23"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               }
             ]
           },
@@ -600,11 +601,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-24"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               }
             ]
           },
@@ -620,11 +621,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-25"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               }
             ]
           }
@@ -665,11 +666,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-22"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               }
             ]
           },
@@ -685,11 +686,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-23"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               }
             ]
           },
@@ -705,11 +706,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-24"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               }
             ]
           },
@@ -725,11 +726,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-25"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               }
             ]
           }
@@ -770,11 +771,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-22"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               }
             ]
           },
@@ -790,11 +791,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-23"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               }
             ]
           },
@@ -810,11 +811,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-24"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               }
             ]
           },
@@ -830,11 +831,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-25"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               }
             ]
           }
@@ -875,11 +876,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-22"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               }
             ]
           },
@@ -895,11 +896,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-23"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               }
             ]
           },
@@ -915,11 +916,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-24"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               }
             ]
           },
@@ -935,11 +936,11 @@
               },
               {
                 "level": 2,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-25"
               },
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               }
             ]
           }
@@ -976,15 +977,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-41"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-51"
               }
             ]
           },
@@ -996,15 +997,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-42"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-52"
               }
             ]
           },
@@ -1016,15 +1017,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-43"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-53"
               }
             ]
           },
@@ -1036,15 +1037,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-44"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-54"
               }
             ]
           }
@@ -1081,15 +1082,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-41"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-51"
               }
             ]
           },
@@ -1101,15 +1102,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-42"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-52"
               }
             ]
           },
@@ -1121,15 +1122,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-43"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-53"
               }
             ]
           },
@@ -1141,15 +1142,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-44"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-54"
               }
             ]
           }
@@ -1186,15 +1187,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-41"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-51"
               }
             ]
           },
@@ -1206,15 +1207,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-42"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-52"
               }
             ]
           },
@@ -1226,15 +1227,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-43"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-53"
               }
             ]
           },
@@ -1246,15 +1247,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-44"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-54"
               }
             ]
           }
@@ -1291,15 +1292,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-31"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-41"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-51"
               }
             ]
           },
@@ -1311,15 +1312,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-32"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-42"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-52"
               }
             ]
           },
@@ -1331,15 +1332,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-33"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-43"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-53"
               }
             ]
           },
@@ -1351,15 +1352,15 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-34"
               },
               {
                 "level": 4,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-44"
               },
               {
                 "level": 5,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-54"
               }
             ]
           }
@@ -1396,15 +1397,15 @@
             "levels": [
               {
                 "level": 7,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-71"
               },
               {
                 "level": 8,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-81"
               },
               {
                 "level": 9,
-                "asset": "builtin:land-wood"
+                "asset": "v52:res-91"
               }
             ]
           },
@@ -1416,15 +1417,15 @@
             "levels": [
               {
                 "level": 7,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-72"
               },
               {
                 "level": 8,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-82"
               },
               {
                 "level": 9,
-                "asset": "builtin:land-stone"
+                "asset": "v52:res-92"
               }
             ]
           },
@@ -1436,15 +1437,15 @@
             "levels": [
               {
                 "level": 7,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-73"
               },
               {
                 "level": 8,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-83"
               },
               {
                 "level": 9,
-                "asset": "builtin:land-iron"
+                "asset": "v52:res-93"
               }
             ]
           },
@@ -1456,15 +1457,15 @@
             "levels": [
               {
                 "level": 7,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-74"
               },
               {
                 "level": 8,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-84"
               },
               {
                 "level": 9,
-                "asset": "builtin:land-food"
+                "asset": "v52:res-94"
               }
             ]
           }
@@ -6038,11 +6039,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-22"
             },
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             }
           ]
         },
@@ -6058,11 +6059,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-23"
             },
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             }
           ]
         },
@@ -6078,11 +6079,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-24"
             },
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             }
           ]
         },
@@ -6098,11 +6099,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-25"
             },
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             }
           ]
         }
@@ -10567,11 +10568,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-22"
             },
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             }
           ]
         },
@@ -10587,11 +10588,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-23"
             },
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             }
           ]
         },
@@ -10607,11 +10608,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-24"
             },
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             }
           ]
         },
@@ -10627,11 +10628,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-25"
             },
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             }
           ]
         }
@@ -15606,11 +15607,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-22"
             },
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             }
           ]
         },
@@ -15626,11 +15627,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-23"
             },
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             }
           ]
         },
@@ -15646,11 +15647,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-24"
             },
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             }
           ]
         },
@@ -15666,11 +15667,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-25"
             },
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             }
           ]
         }
@@ -20781,11 +20782,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-22"
             },
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             }
           ]
         },
@@ -20801,11 +20802,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-23"
             },
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             }
           ]
         },
@@ -20821,11 +20822,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-24"
             },
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             }
           ]
         },
@@ -20841,11 +20842,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-25"
             },
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             }
           ]
         }
@@ -24698,11 +24699,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-22"
             },
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             }
           ]
         },
@@ -24718,11 +24719,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-23"
             },
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             }
           ]
         },
@@ -24738,11 +24739,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-24"
             },
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             }
           ]
         },
@@ -24758,11 +24759,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-25"
             },
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             }
           ]
         }
@@ -29686,11 +29687,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-22"
             },
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             }
           ]
         },
@@ -29706,11 +29707,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-23"
             },
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             }
           ]
         },
@@ -29726,11 +29727,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-24"
             },
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             }
           ]
         },
@@ -29746,11 +29747,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-25"
             },
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             }
           ]
         }
@@ -33943,11 +33944,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-22"
             },
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             }
           ]
         },
@@ -33963,11 +33964,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-23"
             },
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             }
           ]
         },
@@ -33983,11 +33984,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-24"
             },
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             }
           ]
         },
@@ -34003,11 +34004,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-25"
             },
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             }
           ]
         }
@@ -38353,11 +38354,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-22"
             },
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             }
           ]
         },
@@ -38373,11 +38374,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-23"
             },
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             }
           ]
         },
@@ -38393,11 +38394,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-24"
             },
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             }
           ]
         },
@@ -38413,11 +38414,11 @@
             },
             {
               "level": 2,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-25"
             },
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             }
           ]
         }
@@ -47009,15 +47010,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             },
             {
               "level": 4,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-41"
             },
             {
               "level": 5,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-51"
             }
           ]
         },
@@ -47029,15 +47030,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             },
             {
               "level": 4,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-42"
             },
             {
               "level": 5,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-52"
             }
           ]
         },
@@ -47049,15 +47050,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             },
             {
               "level": 4,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-43"
             },
             {
               "level": 5,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-53"
             }
           ]
         },
@@ -47069,15 +47070,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             },
             {
               "level": 4,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-44"
             },
             {
               "level": 5,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-54"
             }
           ]
         }
@@ -53955,15 +53956,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             },
             {
               "level": 4,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-41"
             },
             {
               "level": 5,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-51"
             }
           ]
         },
@@ -53975,15 +53976,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             },
             {
               "level": 4,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-42"
             },
             {
               "level": 5,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-52"
             }
           ]
         },
@@ -53995,15 +53996,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             },
             {
               "level": 4,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-43"
             },
             {
               "level": 5,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-53"
             }
           ]
         },
@@ -54015,15 +54016,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             },
             {
               "level": 4,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-44"
             },
             {
               "level": 5,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-54"
             }
           ]
         }
@@ -63354,15 +63355,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             },
             {
               "level": 4,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-41"
             },
             {
               "level": 5,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-51"
             }
           ]
         },
@@ -63374,15 +63375,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             },
             {
               "level": 4,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-42"
             },
             {
               "level": 5,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-52"
             }
           ]
         },
@@ -63394,15 +63395,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             },
             {
               "level": 4,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-43"
             },
             {
               "level": 5,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-53"
             }
           ]
         },
@@ -63414,15 +63415,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             },
             {
               "level": 4,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-44"
             },
             {
               "level": 5,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-54"
             }
           ]
         }
@@ -72957,15 +72958,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-31"
             },
             {
               "level": 4,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-41"
             },
             {
               "level": 5,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-51"
             }
           ]
         },
@@ -72977,15 +72978,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-32"
             },
             {
               "level": 4,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-42"
             },
             {
               "level": 5,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-52"
             }
           ]
         },
@@ -72997,15 +72998,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-33"
             },
             {
               "level": 4,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-43"
             },
             {
               "level": 5,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-53"
             }
           ]
         },
@@ -73017,15 +73018,15 @@
           "levels": [
             {
               "level": 3,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-34"
             },
             {
               "level": 4,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-44"
             },
             {
               "level": 5,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-54"
             }
           ]
         }
@@ -88535,15 +88536,15 @@
           "levels": [
             {
               "level": 7,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-71"
             },
             {
               "level": 8,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-81"
             },
             {
               "level": 9,
-              "asset": "builtin:land-wood"
+              "asset": "v52:res-91"
             }
           ]
         },
@@ -88555,15 +88556,15 @@
           "levels": [
             {
               "level": 7,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-72"
             },
             {
               "level": 8,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-82"
             },
             {
               "level": 9,
-              "asset": "builtin:land-stone"
+              "asset": "v52:res-92"
             }
           ]
         },
@@ -88575,15 +88576,15 @@
           "levels": [
             {
               "level": 7,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-73"
             },
             {
               "level": 8,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-83"
             },
             {
               "level": 9,
-              "asset": "builtin:land-iron"
+              "asset": "v52:res-93"
             }
           ]
         },
@@ -88595,15 +88596,15 @@
           "levels": [
             {
               "level": 7,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-74"
             },
             {
               "level": 8,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-84"
             },
             {
               "level": 9,
-              "asset": "builtin:land-food"
+              "asset": "v52:res-94"
             }
           ]
         }
@@ -89728,7 +89729,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S08-3",
@@ -89746,7 +89747,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-wood"
+      "asset": "v52:res-22"
     },
     {
       "id": "N-L1-S08-4",
@@ -89782,7 +89783,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-wood"
+      "asset": "v52:res-22"
     },
     {
       "id": "N-L1-S08-6",
@@ -89818,7 +89819,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S08-8",
@@ -89836,7 +89837,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-9",
@@ -89872,7 +89873,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S01-11",
@@ -89962,7 +89963,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S02-16",
@@ -89980,7 +89981,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-17",
@@ -89998,7 +89999,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-18",
@@ -90016,7 +90017,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S08-19",
@@ -90034,7 +90035,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S08-20",
@@ -90070,7 +90071,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-food"
+      "asset": "v52:res-25"
     },
     {
       "id": "N-L1-S01-22",
@@ -90106,7 +90107,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S01-24",
@@ -90124,7 +90125,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S08-25",
@@ -90196,7 +90197,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S01-29",
@@ -90214,7 +90215,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S01-30",
@@ -90232,7 +90233,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S01-31",
@@ -90286,7 +90287,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S01-34",
@@ -90340,7 +90341,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S07-37",
@@ -90358,7 +90359,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S07-38",
@@ -90376,7 +90377,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-39",
@@ -90412,7 +90413,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-41",
@@ -90484,7 +90485,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S01-45",
@@ -90538,7 +90539,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-wood"
+      "asset": "v52:res-22"
     },
     {
       "id": "N-L1-S01-48",
@@ -90556,7 +90557,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-food"
+      "asset": "v52:res-25"
     },
     {
       "id": "N-L1-S01-49",
@@ -90646,7 +90647,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S07-54",
@@ -90664,7 +90665,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-55",
@@ -90682,7 +90683,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-56",
@@ -90700,7 +90701,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S01-57",
@@ -90736,7 +90737,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S01-59",
@@ -90754,7 +90755,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S01-60",
@@ -90772,7 +90773,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S02-61",
@@ -90862,7 +90863,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S08-66",
@@ -90880,7 +90881,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-food"
+      "asset": "v52:res-25"
     },
     {
       "id": "N-L1-S08-67",
@@ -90916,7 +90917,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-69",
@@ -90934,7 +90935,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-70",
@@ -90988,7 +90989,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S08-73",
@@ -91006,7 +91007,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S01-74",
@@ -91042,7 +91043,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-76",
@@ -91132,7 +91133,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S07-81",
@@ -91150,7 +91151,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-82",
@@ -91168,7 +91169,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-83",
@@ -91204,7 +91205,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S01-85",
@@ -91240,7 +91241,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S08-87",
@@ -91258,7 +91259,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-88",
@@ -91276,7 +91277,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-89",
@@ -91312,7 +91313,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-91",
@@ -91384,7 +91385,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     },
     {
       "id": "N-L1-S01-95",
@@ -91456,7 +91457,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": "v52:res-23"
     },
     {
       "id": "N-L1-S08-99",
@@ -91492,7 +91493,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": "v52:res-24"
     }
   ],
   "roads": [
@@ -141743,7 +141744,939 @@
     ]
   },
   "terrain": null,
-  "assets": [],
+  "assets": [
+    {
+      "id": "v52:res-22",
+      "name": "v52 res_22 · Lv2 · 混合产出",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_22.png",
+      "resType": 22,
+      "level": 2,
+      "appearance": 2,
+      "resourceIds": [
+        1,
+        4
+      ],
+      "resourceType": "mixed",
+      "mixed": true,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        0,
+        25,
+        374,
+        148
+      ],
+      "sha256": "de1c5d38c215b2f4aef1675fb12cbd6b1a59e819b00da591fa396cf535289baa",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-23",
+      "name": "v52 res_23 · Lv2 · 混合产出",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_23.png",
+      "resType": 23,
+      "level": 2,
+      "appearance": 3,
+      "resourceIds": [
+        2,
+        4
+      ],
+      "resourceType": "mixed",
+      "mixed": true,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        48,
+        3,
+        352,
+        188
+      ],
+      "sha256": "b7e293f9ec6b7a406ee97598131582ae7b2d26ed72d19a294f230f7e3813387f",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-24",
+      "name": "v52 res_24 · Lv2 · 混合产出",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_24.png",
+      "resType": 24,
+      "level": 2,
+      "appearance": 4,
+      "resourceIds": [
+        3,
+        4
+      ],
+      "resourceType": "mixed",
+      "mixed": true,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        12,
+        5,
+        388,
+        188
+      ],
+      "sha256": "5800fa00cc9efc9405f4c13faaed1617d0046786cba62df017720d622ec4cc12",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-25",
+      "name": "v52 res_25 · Lv2 · 食物",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_25.png",
+      "resType": 25,
+      "level": 2,
+      "appearance": 5,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        24,
+        5,
+        376,
+        194
+      ],
+      "sha256": "8c3bf0fe8469b7389ac0d8aa0f58c2054952354ecf2ae2157128b7e3e74b6f55",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-31",
+      "name": "v52 res_31 · Lv3 · 木材",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_31.png",
+      "resType": 31,
+      "level": 3,
+      "appearance": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        32,
+        20,
+        330,
+        162
+      ],
+      "sha256": "dcd8fd062ae16f23213801229f29efd1a684ba7163dc4198ff5ff817c5f8a093",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-32",
+      "name": "v52 res_32 · Lv3 · 石料",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_32.png",
+      "resType": 32,
+      "level": 3,
+      "appearance": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        24,
+        12,
+        326,
+        188
+      ],
+      "sha256": "688c8d16cad5d6c63dd1d853a6fd3f9730dd5e9940e37b400f32f80d944bd25a",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-33",
+      "name": "v52 res_33 · Lv3 · 金属",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_33.png",
+      "resType": 33,
+      "level": 3,
+      "appearance": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        28,
+        0,
+        344,
+        188
+      ],
+      "sha256": "962eeaaf0ee5e02850bf6eeac62378a1fcd289d19ff4c1297d73829ed14446d6",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-34",
+      "name": "v52 res_34 · Lv3 · 食物",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_34.png",
+      "resType": 34,
+      "level": 3,
+      "appearance": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        8,
+        8,
+        392,
+        192
+      ],
+      "sha256": "06eab190b30088724b100cd30d36041023f80523faa2bef127abea79a6b029a1",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-41",
+      "name": "v52 res_41 · Lv4 · 木材",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_41.png",
+      "resType": 41,
+      "level": 4,
+      "appearance": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        8,
+        0,
+        384,
+        200
+      ],
+      "sha256": "c4d835c6d1002bb6901f5911602b7c7feb60d4a471cce31c3e44a0bf9b44bde2",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-42",
+      "name": "v52 res_42 · Lv4 · 石料",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_42.png",
+      "resType": 42,
+      "level": 4,
+      "appearance": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        1,
+        14,
+        392,
+        186
+      ],
+      "sha256": "d44800f6b9cd0cca78e829ec4b22f605908b2cea2f3cd82b60ce8702a0a1c9be",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-43",
+      "name": "v52 res_43 · Lv4 · 金属",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_43.png",
+      "resType": 43,
+      "level": 4,
+      "appearance": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        0,
+        0,
+        396,
+        196
+      ],
+      "sha256": "110f12b78f6f33b569d2ed1d73500e5799370c13221c0d2664ce7fbf498d5dbc",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-44",
+      "name": "v52 res_44 · Lv4 · 食物",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_44.png",
+      "resType": 44,
+      "level": 4,
+      "appearance": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        6,
+        0,
+        390,
+        196
+      ],
+      "sha256": "9a7272c2187b92243ec5dda696f40124b421751406e36e82ed5306ef9ada128d",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-51",
+      "name": "v52 res_51 · Lv5 · 木材",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_51.png",
+      "resType": 51,
+      "level": 5,
+      "appearance": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        24,
+        1,
+        352,
+        186
+      ],
+      "sha256": "95e21f49813a591065403736c21aad236b0a08e5cdbc3fd3d1a2c8320388b324",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-52",
+      "name": "v52 res_52 · Lv5 · 石料",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_52.png",
+      "resType": 52,
+      "level": 5,
+      "appearance": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        10,
+        0,
+        390,
+        200
+      ],
+      "sha256": "d243fee8fcab509efe80597e3e67e2b67f3268f386b343c5e7e90a450537eb32",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-53",
+      "name": "v52 res_53 · Lv5 · 金属",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_53.png",
+      "resType": 53,
+      "level": 5,
+      "appearance": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        6,
+        10,
+        394,
+        184
+      ],
+      "sha256": "f87afb581b29aceab55be1c4110b3f91aadd51d57f38a62a5ff4b76fa8e3245a",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-54",
+      "name": "v52 res_54 · Lv5 · 食物",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_54.png",
+      "resType": 54,
+      "level": 5,
+      "appearance": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        6,
+        0,
+        390,
+        192
+      ],
+      "sha256": "c3e27707a13a773e465b25ef4a9af528a860b6281603820a38b76d8e1ca016bb",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-61",
+      "name": "v52 res_61 · Lv6 · 木材",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_61.png",
+      "resType": 61,
+      "level": 6,
+      "appearance": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        17,
+        1,
+        366,
+        184
+      ],
+      "sha256": "b848368691804c8fe2add10050307ab419b7c1169c0fc26c0372166ad875d8a2",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-62",
+      "name": "v52 res_62 · Lv6 · 石料",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_62.png",
+      "resType": 62,
+      "level": 6,
+      "appearance": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        26,
+        0,
+        370,
+        200
+      ],
+      "sha256": "a871dce92f39c0f8d81a55532343d034afe65caa3cf19cbb853c5df1f30c3564",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-63",
+      "name": "v52 res_63 · Lv6 · 金属",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_63.png",
+      "resType": 63,
+      "level": 6,
+      "appearance": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        9,
+        0,
+        378,
+        200
+      ],
+      "sha256": "8b4284f3782bf578eb51c823e148f21aa9eead8108d10454ec229e5617ddc780",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-64",
+      "name": "v52 res_64 · Lv6 · 食物",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_64.png",
+      "resType": 64,
+      "level": 6,
+      "appearance": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        16,
+        2,
+        362,
+        192
+      ],
+      "sha256": "5dc173ba15b6e9f0ea73bfdba2a8e388d2e21cd6e04c45035eebfeeac33029bb",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-71",
+      "name": "v52 res_71 · Lv7 · 木材",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_71.png",
+      "resType": 71,
+      "level": 7,
+      "appearance": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        28,
+        4,
+        348,
+        184
+      ],
+      "sha256": "a0219269061e5dfb052befbb8b3b3d86911352aba417453db15907e0ad990017",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-72",
+      "name": "v52 res_72 · Lv7 · 石料",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_72.png",
+      "resType": 72,
+      "level": 7,
+      "appearance": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        0,
+        0,
+        390,
+        200
+      ],
+      "sha256": "752822d35640ec5628c71587b2208b6c05e26b5ebb14ac46d1c564f8a565bb7a",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-73",
+      "name": "v52 res_73 · Lv7 · 金属",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_73.png",
+      "resType": 73,
+      "level": 7,
+      "appearance": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        6,
+        14,
+        394,
+        186
+      ],
+      "sha256": "d7122ccf0925fa600c9fe7c2ac02e2bd8afd9d3996ea8b3bcf9f1d6698ab9c1f",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-74",
+      "name": "v52 res_74 · Lv7 · 食物",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_74.png",
+      "resType": 74,
+      "level": 7,
+      "appearance": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        17,
+        0,
+        360,
+        200
+      ],
+      "sha256": "793174548d360555ee8914dcc11160485419333a1b40e91bb787daccec3139c1",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-81",
+      "name": "v52 res_81 · Lv8 · 木材",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_81.png",
+      "resType": 81,
+      "level": 8,
+      "appearance": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        2,
+        0,
+        376,
+        200
+      ],
+      "sha256": "23a785586a84d8d7e4f0b31b186144be3548f52f2998b4a839e8e39ec8643d3d",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-82",
+      "name": "v52 res_82 · Lv8 · 石料",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_82.png",
+      "resType": 82,
+      "level": 8,
+      "appearance": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        7,
+        0,
+        376,
+        200
+      ],
+      "sha256": "46775f60f135de75ca4846fa21479f00c031fbbbe1b1e061503f29fd21fe21f7",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-83",
+      "name": "v52 res_83 · Lv8 · 金属",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_83.png",
+      "resType": 83,
+      "level": 8,
+      "appearance": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "sha256": "79e1f6d216052b3ac414a8d32f7bd0d46c65e9d388d50e2882acb4a4df4f0b4f",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-84",
+      "name": "v52 res_84 · Lv8 · 食物",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_84.png",
+      "resType": 84,
+      "level": 8,
+      "appearance": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        5,
+        0,
+        390,
+        200
+      ],
+      "sha256": "11d16b03cb9a601570f00e5e368456208f455fc54a8c133e3bf27db39069a81a",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-91",
+      "name": "v52 res_91 · Lv9 · 木材",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_91.png",
+      "resType": 91,
+      "level": 9,
+      "appearance": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        8,
+        4,
+        380,
+        194
+      ],
+      "sha256": "5a981582792c99cbdcc053782d4beee212985cf80bdeef170dbac18311bc6f29",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-92",
+      "name": "v52 res_92 · Lv9 · 石料",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_92.png",
+      "resType": 92,
+      "level": 9,
+      "appearance": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        24,
+        0,
+        368,
+        184
+      ],
+      "sha256": "eb2a2c4c10dcb1fd5c92975a1eb8357b3ee4438feeac9408bed9564adf4d6e43",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-93",
+      "name": "v52 res_93 · Lv9 · 金属",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_93.png",
+      "resType": 93,
+      "level": 9,
+      "appearance": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        6,
+        8,
+        382,
+        192
+      ],
+      "sha256": "cb705449c3a069130d2703582b20310361a235ffb20459018d1deabb29f3b926",
+      "source": "stardust-v52"
+    },
+    {
+      "id": "v52:res-94",
+      "name": "v52 res_94 · Lv9 · 食物",
+      "category": "land",
+      "width": 400,
+      "height": 200,
+      "src": "assets/v52/world_resources/res_94.png",
+      "resType": 94,
+      "level": 9,
+      "appearance": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        10,
+        0,
+        376,
+        200
+      ],
+      "sha256": "b222814b9c1f73e66dd4c7546cbcb5c95c8ebbf89f6cf92539ed8984119e1502",
+      "source": "stardust-v52"
+    }
+  ],
   "conversion": {
     "ready": false,
     "reason": "尚未写入或验证服务端 world_city/region 表、语言表、land_overrides 与运行期存档；仅生成可转换中间格式。",
@@ -141753,6 +142686,5 @@
       "terrain_deco.bin": "terrain.terrainDeco (ASCII bytes)"
     },
     "caution": "替换地形前备份原文件，并重新生成/核对 region、world_anchor、world_city、归属与运行期存档。"
-  },
-  "description": "默认三层州示例：固定菱形外框、独立不规则内层、外大-中次-内小面积梯度。资源地按 resourceBindings.byLevel 的“资源类型 × 等级”绑定素材；未上传时使用工具内置占位图。精简样例不含完整地形串，资源点仅保留前 100 个。"
+  }
 }

@@ -8,6 +8,7 @@ import {
   createResourceBindings,
   duplicateStateTerrain,
   generateMap,
+  migrateResourceBindings,
   resourceAssetId,
   setResourceAssetBinding,
   resetStateSizeToLayer,
@@ -35,6 +36,7 @@ let project = createDefaultProject();
 let generated = null;
 let selectedStateId = project.states[0]?.id || null;
 let uploadAssets = [];
+let v52Assets = [];
 let assetDialogMode = "manage";
 let assetDialogCategory = "all";
 let pickerContext = null;
@@ -49,7 +51,20 @@ const preview = new MapPreview($("#map-canvas"), {
 });
 
 function allAssets() {
-  return [...BUILTIN_ASSETS, ...uploadAssets];
+  return [...BUILTIN_ASSETS, ...v52Assets, ...uploadAssets];
+}
+
+async function loadV52Assets() {
+  try {
+    const response = await fetch("./assets/v52/resource-assets.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    v52Assets = (data.assets || []).map((asset) => ({ ...asset, dataUrl: asset.dataUrl || asset.src }));
+  } catch (error) {
+    console.warn("v52 默认资源图加载失败", error);
+    v52Assets = [];
+    toast("v52 资源索引加载失败，缺失等级暂用占位图", "error");
+  }
 }
 
 function assetById(id) {
@@ -109,7 +124,7 @@ function assetThumb(asset, className = "") {
     return `<span class="asset-thumb placeholder ${className}" style="--c1:#554b39;--c2:#25231d"><span>?</span></span>`;
   }
   if (asset.dataUrl) {
-    return `<span class="asset-thumb ${className}"><img src="${esc(asset.dataUrl)}" alt=""></span>`;
+    return `<span class="asset-thumb ${className} ${asset.id?.startsWith("v52:") ? "has-alpha" : ""}"><img src="${esc(asset.dataUrl)}" alt="" loading="lazy"></span>`;
   }
   const [c1, c2] = asset.colors || ["#806b49", "#3f3a2e"];
   return `<span class="asset-thumb placeholder ${className}" style="--c1:${c1};--c2:${c2}"></span>`;
@@ -152,7 +167,7 @@ function renderResourceBindings() {
   if (!project.resourceBindings?.byLevel) project.resourceBindings = createResourceBindings();
   const host = $("#resource-bindings");
   host.innerHTML = `<div class="resource-matrix-scroll"><div class="resource-matrix">
-    <div class="resource-corner">资源 / 等级</div>
+    <div class="resource-corner">v52 / 等级</div>
     ${Array.from({ length: 9 }, (_, i) => `<div class="resource-level-head">${i + 1}</div>`).join("")}
     ${Object.entries(RESOURCE_TYPES).map(([resource, name]) => `
       <button type="button" class="resource-name resource-${resource}" data-bind-all-resource="${resource}" title="选择一张图片应用到${esc(name)}全部 1–9 级"><b>${RESOURCE_SHORT[resource]}</b><span>${esc(name)}·全</span></button>
@@ -160,16 +175,22 @@ function renderResourceBindings() {
         const level = i + 1;
         const assetId = resourceAssetId(project, Number(resource), level);
         const asset = assetById(assetId);
-        return `<button type="button" class="resource-binding-cell resource-${resource} ${asset?.dataUrl ? "has-image" : "is-placeholder"}" data-bind-resource="${resource}" data-bind-level="${level}" title="${esc(name)} Lv.${level} · ${esc(asset?.name || "未上传，使用占位图")}" aria-label="绑定${name} ${level}级图片">
-          ${asset?.dataUrl ? `<img src="${esc(asset.dataUrl)}" alt="">` : `<span class="resource-placeholder-icon">${RESOURCE_SHORT[resource]}</span>`}
-          <small>${level}</small>
+        const isV52 = assetId.startsWith("v52:");
+        const missing = level === 1 && assetId.startsWith("builtin:");
+        const title = missing
+          ? `${name} Lv.1 · v52 缺少对应世界资源帧，使用占位图（可手动上传）`
+          : `${name} Lv.${level} · ${asset?.name || "自定义图片"}${asset?.mixed ? " · 混合产出，仅按 manifest 主资源映射" : ""}`;
+        return `<button type="button" class="resource-binding-cell resource-${resource} ${asset?.dataUrl ? "has-image" : "is-placeholder"} ${missing ? "is-missing-v52" : ""}" data-bind-resource="${resource}" data-bind-level="${level}" title="${esc(title)}" aria-label="绑定${name} ${level}级图片">
+          ${asset?.dataUrl ? `<img src="${esc(asset.dataUrl)}" alt="" loading="lazy">` : `<span class="resource-placeholder-icon">${RESOURCE_SHORT[resource]}</span>`}
+          <small>${isV52 && asset?.resType ? asset.resType : level}</small>
+          ${missing ? `<i class="resource-missing-dot" title="v52 缺图">缺</i>` : ""}
         </button>`;
       }).join("")}
     `).join("")}
   </div></div>
   <div class="resource-binding-actions">
-    <button class="text-button" id="reset-resource-bindings" type="button">全部恢复内置占位</button>
-    <span>点击方格选图 / 上传</span>
+    <button class="text-button" id="reset-resource-bindings" type="button">恢复 v52 默认映射</button>
+    <span>数字为 res_type；1 级缺图占位</span>
   </div>`;
 
   $$('[data-bind-all-resource]', host).forEach((button) => button.addEventListener("click", () => {
@@ -203,7 +224,7 @@ function renderResourceBindings() {
     renderResourceBindings();
     renderStateEditor();
     syncResourceAssetsToResult();
-    markDirty("已恢复资源占位");
+    markDirty("已恢复 v52 默认映射；1 级保留缺图占位");
   });
 }
 
@@ -691,7 +712,7 @@ function showExportInfo(data, bytes) {
       <li>${data.cities.length} 座城、${data.gates.length} 座关、${data.roads.length} 条道路及坐标。</li>
       <li><code>suggestedRows.world_city</code> / <code>region</code> / <code>world_anchor</code> 建议表行。</li>
       <li>${data.terrain ? "三份 1,565,001 字符的地形 ASCII 中间串。" : "未包含地形串（导出前已关闭）。"}</li>
-      <li>${data.assets.length} 个被使用的素材${$("#embed-assets").checked ? "，上传图以 Data URL 内嵌" : "，仅保留 ID 清单"}。文件约 ${(bytes / 1024 / 1024).toFixed(2)} MB。</li>
+      <li>${data.assets.length} 个被使用的素材${$("#embed-assets").checked ? "，自定义上传图以 Data URL 内嵌" : "，仅保留 ID/来源清单"}；v52 默认图保留工具内相对路径和锚点元数据。文件约 ${(bytes / 1024 / 1024).toFixed(2)} MB。</li>
     </ul>
     <h3>与 f2 项目的边界</h3>
     <p class="warning">这是可转换的新地图中间格式，不是已验证可直接覆盖运行的服务端存档。请勿直接替换 <code>terrain_all.bin</code>、<code>terrain_deco.bin</code>、<code>terrain_resource.txt</code> 或现有区服数据。</p>
@@ -719,7 +740,7 @@ async function downloadPng(currentOnly = false) {
 }
 
 function renderAssetCategories() {
-  const counts = (category) => uploadAssets.filter((a) => category === "all" || a.category === category).length;
+  const counts = (category) => [...uploadAssets, ...v52Assets].filter((a) => category === "all" || a.category === category).length;
   $("#asset-categories").innerHTML = `
     <button class="asset-category ${assetDialogCategory === "all" ? "active" : ""}" data-asset-category="all"><span>全部素材</span><span class="cat-count">${allAssets().length}</span></button>
     ${ASSET_CATEGORIES.map((c) => `<button class="asset-category ${assetDialogCategory === c.id ? "active" : ""}" data-asset-category="${c.id}"><span>${esc(c.name.split(" · ")[0])}</span><span class="cat-count">${counts(c.id) + BUILTIN_ASSETS.filter((a) => a.category === c.id).length}</span></button>`).join("")}`;
@@ -732,16 +753,16 @@ function renderAssetCategories() {
 function assetCard(asset) {
   const selected = pickerSelection.includes(asset.id);
   return `<article class="asset-card ${selected ? "selected" : ""}" data-asset-id="${esc(asset.id)}">
-    <div class="asset-card-preview" data-asset-select="${esc(asset.id)}">
+    <div class="asset-card-preview ${asset.id?.startsWith("v52:") ? "has-alpha" : ""}" data-asset-select="${esc(asset.id)}">
       <input class="asset-card-check" type="checkbox" ${selected ? "checked" : ""} tabindex="-1">
       ${asset.dataUrl ? `<img src="${esc(asset.dataUrl)}" alt="${esc(asset.name)}" loading="lazy">` : `<div class="builtin-art" style="background:linear-gradient(145deg,${asset.colors?.[0]},${asset.colors?.[1]});display:grid;place-items:center;color:rgba(255,255,255,.72);font-size:10px">${esc(asset.name)}</div>`}
     </div>
     <div class="asset-card-name" title="${esc(asset.name)}">${esc(asset.name)}</div>
-    <div class="asset-card-meta">${asset.width ? `${asset.width}×${asset.height}` : "内置示例"} · ${asset.category === "land" && asset.resource ? `资源 ${asset.resource}` : esc(categoryName(asset.category).split(" · ")[0])}</div>
+    <div class="asset-card-meta">${asset.width ? `${asset.width}×${asset.height}` : "内置示例"} · ${asset.resType ? `res_type ${asset.resType} · Lv${asset.level}${asset.mixed ? " · 混合产出" : ""}` : asset.category === "land" && asset.resource ? `资源 ${asset.resource}` : esc(categoryName(asset.category).split(" · ")[0])}</div>
     <div class="asset-card-actions">
-      <button data-asset-rename="${esc(asset.id)}" ${asset.id.startsWith("builtin:") ? "disabled" : ""}>重命名</button>
-      <button data-asset-move="${esc(asset.id)}" ${asset.id.startsWith("builtin:") ? "disabled" : ""}>移动</button>
-      <button class="danger" data-asset-delete="${esc(asset.id)}" ${asset.id.startsWith("builtin:") ? "disabled" : ""}>删除</button>
+      <button data-asset-rename="${esc(asset.id)}" ${asset.id.startsWith("builtin:") || asset.id.startsWith("v52:") ? "disabled" : ""}>重命名</button>
+      <button data-asset-move="${esc(asset.id)}" ${asset.id.startsWith("builtin:") || asset.id.startsWith("v52:") ? "disabled" : ""}>移动</button>
+      <button class="danger" data-asset-delete="${esc(asset.id)}" ${asset.id.startsWith("builtin:") || asset.id.startsWith("v52:") ? "disabled" : ""}>删除</button>
     </div>
   </article>`;
 }
@@ -816,7 +837,7 @@ function renderAssetDialog() {
   $("#asset-dialog-title").textContent = assetDialogMode === "pick" ? "选择地图素材" : "素材库";
   $("#asset-dialog-subtitle").textContent = assetDialogMode === "pick"
     ? `${categoryName(pickerContext?.category)} · 可上传新图后直接选择`
-    : "批量上传、重命名、移动分类；素材保存在当前浏览器 IndexedDB。";
+    : "上传素材保存在当前浏览器 IndexedDB；v52 默认图随工具提供，不可改名、移动或删除。";
 }
 
 function openAssetLibrary(category = "all") {
@@ -923,10 +944,17 @@ async function importProjectFile(file) {
     project.layerCount = [3, 4].includes(Number(project.layerCount)) ? Number(project.layerCount) : project.layers.length;
     project.worldSize = 1250;
     project.cityLevels = Array.isArray(project.cityLevels) && project.cityLevels.length === 10 ? project.cityLevels : createDefaultProject().cityLevels;
+    migrateResourceBindings(project);
     syncStates(project);
     selectedStateId = project.states.find((s) => s.enabled !== false)?.id || project.states[0]?.id;
 
-    // 导出时内嵌的图片仅作为工程素材恢复，不重复写入已有 ID。
+    // v52 默认图从工具静态库加载；只合并工程中保存的锚点等元数据。
+    for (const asset of data.assets || []) {
+      if (!asset.id?.startsWith("v52:")) continue;
+      const index = v52Assets.findIndex((a) => a.id === asset.id);
+      if (index >= 0) v52Assets[index] = { ...v52Assets[index], ...asset, dataUrl: v52Assets[index].dataUrl };
+    }
+    // 导出时内嵌的自定义图片仅作为工程素材恢复，不重复写入已有 ID。
     let restored = 0;
     for (const asset of data.assets || []) {
       if (!asset.id?.startsWith("upload:") || !asset.dataUrl || uploadAssets.some((a) => a.id === asset.id)) continue;
@@ -1096,17 +1124,21 @@ function stepState(direction) {
 }
 
 async function init() {
+  await loadV52Assets();
   const saved = loadProject();
   if (saved) {
     try {
       project = saved;
       if (![3, 4].includes(Number(project.layerCount)) || !Array.isArray(project.layers) || !Array.isArray(project.states)) throw new Error("bad project");
-      syncStates(project);
-      selectedStateId = project.states.find((s) => s.enabled !== false)?.id || project.states[0]?.id;
     } catch {
       project = createDefaultProject();
     }
   }
+  // 必须先替换旧 demo ID，再由 syncStates 识别真正的用户自定义覆盖。
+  const migrated = migrateResourceBindings(project);
+  syncStates(project);
+  selectedStateId = project.states.find((s) => s.enabled !== false)?.id || project.states[0]?.id;
+  if (migrated) saveProject(project);
   try {
     uploadAssets = await getAllAssets();
   } catch (error) {

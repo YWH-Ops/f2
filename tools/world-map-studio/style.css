@@ -401,32 +401,58 @@ select {
 .resource-bindings { margin-top: 10px; }
 .resource-matrix-scroll { overflow-x: auto; padding-bottom: 3px; }
 .resource-matrix {
-  min-width: 330px; display: grid; grid-template-columns: 58px repeat(9, 1fr);
+  min-width: 260px; display: grid; grid-template-columns: 50px repeat(9, minmax(0, 1fr));
   gap: 3px; align-items: center;
 }
 .resource-corner { color: var(--muted-2); font-size: 8px; white-space: nowrap; }
 .resource-level-head { text-align: center; color: var(--muted); font: 8px var(--mono); }
-.resource-name { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.resource-name { display: flex; align-items: center; gap: 3px; min-width: 0; }
 .resource-name b {
-  width: 19px; height: 19px; display: grid; place-items: center; border-radius: 3px;
-  font-size: 10px; color: #f5eedc; background: #3c443f; flex: 0 0 19px;
+  width: 17px; height: 17px; display: grid; place-items: center; border-radius: 3px;
+  font-size: 9px; color: #f5eedc; background: #3c443f; flex: 0 0 17px;
 }
-.resource-name span { font-size: 8px; color: var(--muted); white-space: nowrap; }
+.resource-name span { font-size: 7px; color: var(--muted); white-space: nowrap; }
 .resource-name.resource-1 b { background: #405f35; }
 .resource-name.resource-2 b { background: #68645b; }
 .resource-name.resource-3 b { background: #704f43; }
 .resource-name.resource-4 b { background: #7a672d; }
 .resource-binding-cell {
-  position: relative; height: 30px; min-width: 25px; padding: 0; overflow: hidden;
+  position: relative; width: 100%; height: 28px; min-width: 0; padding: 0; overflow: hidden;
   border: 1px solid #3a4244; border-radius: 3px; background: #151a1c;
 }
+.resource-binding-cell.has-image {
+  background-color: #111719;
+  background-image:
+    linear-gradient(45deg, #1b2225 25%, transparent 25%),
+    linear-gradient(-45deg, #1b2225 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1b2225 75%),
+    linear-gradient(-45deg, transparent 75%, #1b2225 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
 .resource-binding-cell:hover { border-color: var(--gold); transform: translateY(-1px); }
-.resource-binding-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.resource-binding-cell img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 0 0 6px; }
 .resource-binding-cell small {
-  position: absolute; right: 1px; bottom: 0; padding: 0 2px; border-radius: 2px 0 0 0;
-  background: rgba(8,11,12,.82); color: #f4d58c; font: 7px/10px var(--mono);
+  position: absolute; right: 0; bottom: 0; padding: 0 1px; border-radius: 2px 0 0 0;
+  background: rgba(8,11,12,.82); color: #f4d58c; font: 6px/9px var(--mono);
 }
 .resource-placeholder-icon { color: rgba(255,248,224,.82); font-size: 11px; }
+.resource-binding-cell.is-missing-v52 { border-style: dashed; border-color: #6d5b38; }
+.resource-binding-cell.is-missing-v52 .resource-placeholder-icon { opacity: .72; }
+.resource-missing-dot {
+  position: absolute; left: 1px; top: 0; padding: 0 2px; border-radius: 0 0 2px 0;
+  background: rgba(40,31,17,.92); color: #d8b96f; font: normal 6px/9px var(--mono);
+}
+.asset-thumb.has-alpha, .asset-card-preview.has-alpha {
+  background-color: #101619;
+  background-image:
+    linear-gradient(45deg, #1d2427 25%, transparent 25%),
+    linear-gradient(-45deg, #1d2427 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1d2427 75%),
+    linear-gradient(-45deg, transparent 75%, #1d2427 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
 .resource-binding-cell.is-placeholder.resource-1 { background: linear-gradient(145deg, #49663a, #26352a); }
 .resource-binding-cell.is-placeholder.resource-2 { background: linear-gradient(145deg, #777165, #343634); }
 .resource-binding-cell.is-placeholder.resource-3 { background: linear-gradient(145deg, #815d4d, #382d2a); }

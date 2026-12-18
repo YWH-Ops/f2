@@ -261,6 +261,54 @@ export class MapPreview {
     return RESOURCE_STYLE[resource] || RESOURCE_STYLE[1];
   }
 
+  assetForId(assetId) {
+    return this.assets.get(assetId) || null;
+  }
+
+  drawWorldResource(ctx, asset, image, box, camera, alpha = 1) {
+    const meta = asset || {};
+    const sourceW = meta.width || image.width || 400;
+    const sourceH = meta.height || image.height || 200;
+    const anchorX = meta.anchorCocos?.[0] ?? 0.5;
+    const anchorY = meta.anchorCocos?.[1] ?? 0;
+    // 原版 world_scale=0.5：400×200 画布缩放到 200×100，与一格的世界投影包围盒一致。
+    const scale = (box.w / TILE_W) * (meta.worldScale ?? 0.5);
+    const w = sourceW * scale;
+    const h = sourceH * scale;
+    const x = box.x + box.w / 2 - w * anchorX;
+    const y = box.bottom - h * (1 - anchorY);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(image, x, y, w, h);
+    ctx.restore();
+  }
+
+  atlasTileFor(asset, image, resource, level) {
+    const key = `${asset?.id || `builtin:${resource}`}:${level}`;
+    if (this.atlasPending.has(key)) return this.placeholderImages.get(`${resource}:${level}`);
+    if (this.resourceAtlas.has(`tile:${key}`)) return this.resourceAtlas.get(`tile:${key}`);
+    const size = 128;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (asset?.id?.startsWith("v52:") && image) {
+      const rect = asset.sourceColorRect;
+      if (rect?.length === 4) {
+        const [x, y, w, h] = rect;
+        const scale = Math.min(size / w, size / h);
+        ctx.drawImage(image, x, y, w, h, (size - w * scale) / 2, (size - h * scale) / 2, w * scale, h * scale);
+      } else {
+        const scale = Math.min(size / image.width, size / image.height);
+        ctx.drawImage(image, (size - image.width * scale) / 2, (size - image.height * scale) / 2, image.width * scale, image.height * scale);
+      }
+    } else {
+      return this.imageFor(asset?.id, resource, level);
+    }
+    this.resourceAtlas.set(`tile:${key}`, canvas);
+    return canvas;
+  }
+
   resize() {
     const rect = this.canvas.parentElement.getBoundingClientRect();
     this.width = Math.max(320, rect.width);
@@ -603,12 +651,14 @@ export class MapPreview {
         const type = state.landTypes?.[typeIndex];
         const resource = Number(type?.resource) || 1;
         const assetId = this.findLevelAsset(state, typeIndex, level);
+        const asset = this.assetForId(assetId);
         const image = this.imageFor(assetId, resource, level);
+        const tile = this.atlasTileFor(asset, image, resource, level);
         const u = (x - minX) * size / spanX;
         const v = (y - minY) * size / spanY;
         ctx.globalAlpha = 0.94;
         try {
-          ctx.drawImage(image, u, v, cellW, cellH);
+          ctx.drawImage(tile, u - cellW * 0.25, v - cellH * 0.55, cellW * 1.5, cellH * 1.8);
         } catch {
           ctx.fillStyle = this.resourceStyle(resource).c1;
           ctx.fillRect(u, v, cellW, cellH);
@@ -702,14 +752,18 @@ export class MapPreview {
           const resource = Number(type?.resource) || 1;
           const image = this.imageFor(assetId, resource, level);
           if (uploaded || this.resourceFocus) {
-            ctx.save();
-            ctx.beginPath();
-            this.cellPath(ctx, x, y, camera);
-            ctx.clip();
-            ctx.globalAlpha = uploaded ? (this.resourceFocus ? 1 : 0.94) : 0.92;
-            ctx.drawImage(image, box.x - box.w * 0.06, box.y - box.h * 0.18, box.w * 1.12, box.h * 1.36);
-            ctx.restore();
-            if (!uploaded && box.w > 26) {
+            if (assetId?.startsWith("v52:")) {
+              this.drawWorldResource(ctx, this.assetForId(assetId), image, box, camera, this.resourceFocus ? 1 : 0.9);
+            } else {
+              ctx.save();
+              ctx.beginPath();
+              this.cellPath(ctx, x, y, camera);
+              ctx.clip();
+              ctx.globalAlpha = uploaded ? (this.resourceFocus ? 1 : 0.94) : 0.92;
+              ctx.drawImage(image, box.x - box.w * 0.06, box.y - box.h * 0.18, box.w * 1.12, box.h * 1.36);
+              ctx.restore();
+            }
+            if (!uploaded && !assetId?.startsWith("v52:") && box.w > 26) {
               drawResourceIcon(ctx, this.resourceStyle(resource).icon, box.x + box.w / 2, box.y + box.h * 0.46, box.w * 0.28, "rgba(255,248,220,.9)");
             }
           }

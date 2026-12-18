@@ -62,26 +62,95 @@ export const ASSET_CATEGORIES = [
   { id: "mountain", name: "山体", multiple: true },
 ];
 
-export const RESOURCE_ASSET_DEFAULTS = {
+export const RESOURCE_PLACEHOLDER_DEFAULTS = {
   1: "builtin:land-wood",
   2: "builtin:land-stone",
   3: "builtin:land-iron",
   4: "builtin:land-food",
 };
 
+// 唯一依据：assets/v52/resource-assets.json 与原始 manifest.json。
+// 1 级没有对应 world_resource 帧；2 级按产出表使用同等级的混合图，
+// 不跨等级借用，也不把混合产出图标成纯资源图。
+export const V52_RESOURCE_LEVEL_MAP = {
+  2: { 1: "v52:res-22", 2: "v52:res-23", 3: "v52:res-24", 4: "v52:res-25" },
+  3: { 1: "v52:res-31", 2: "v52:res-32", 3: "v52:res-33", 4: "v52:res-34" },
+  4: { 1: "v52:res-41", 2: "v52:res-42", 3: "v52:res-43", 4: "v52:res-44" },
+  5: { 1: "v52:res-51", 2: "v52:res-52", 3: "v52:res-53", 4: "v52:res-54" },
+  6: { 1: "v52:res-61", 2: "v52:res-62", 3: "v52:res-63", 4: "v52:res-64" },
+  7: { 1: "v52:res-71", 2: "v52:res-72", 3: "v52:res-73", 4: "v52:res-74" },
+  8: { 1: "v52:res-81", 2: "v52:res-82", 3: "v52:res-83", 4: "v52:res-84" },
+  9: { 1: "v52:res-91", 2: "v52:res-92", 3: "v52:res-93", 4: "v52:res-94" },
+};
+
+export const RESOURCE_ASSET_DEFAULTS = RESOURCE_PLACEHOLDER_DEFAULTS;
+export const LEGACY_DEMO_ASSET_PREFIX = "upload:demo-";
+
+export function defaultResourceAssetId(resource, level) {
+  const res = int(resource, 1, 1, 4);
+  const lv = int(level, 1, 1, 9);
+  return V52_RESOURCE_LEVEL_MAP[lv]?.[res] || RESOURCE_PLACEHOLDER_DEFAULTS[res];
+}
+
 export function createResourceBindings() {
   const byLevel = {};
   for (let level = 1; level <= 9; level++) {
-    byLevel[level] = { ...RESOURCE_ASSET_DEFAULTS };
+    byLevel[level] = {};
+    for (const resource of [1, 2, 3, 4]) byLevel[level][resource] = defaultResourceAssetId(resource, level);
   }
-  return { version: 1, byLevel };
+  return { version: 2, source: "stardust-v52-manifest", byLevel };
+}
+
+export function migrateResourceBindings(project) {
+  const bindings = project.resourceBindings?.byLevel;
+  let changed = false;
+  if (bindings) {
+    for (let level = 1; level <= 9; level++) {
+      for (let resource = 1; resource <= 4; resource++) {
+        const oldAssetId = bindings[level]?.[resource];
+        if (!oldAssetId?.startsWith(LEGACY_DEMO_ASSET_PREFIX)) continue;
+        const nextAssetId = defaultResourceAssetId(resource, level);
+        bindings[level][resource] = nextAssetId;
+        for (const state of project.states || []) {
+          for (const type of state.landTypes || []) {
+            if (Number(type.resource) !== resource) continue;
+            for (const levelDef of type.levels || []) {
+              if (Number(levelDef.level) === level && levelDef.asset === oldAssetId) {
+                levelDef.asset = nextAssetId;
+                if (levelDef.assetOverride === true) levelDef.assetOverride = false;
+              }
+            }
+          }
+        }
+        changed = true;
+      }
+    }
+    if (changed) {
+      project.resourceBindings.version = 2;
+      project.resourceBindings.source = "stardust-v52-manifest";
+    }
+  } else {
+    // 更早的工程还没有矩阵：先替换已知的演示 ID，再由 syncStates 把真正的
+    // 用户自定义图识别为州级覆盖，避免把演示图误当成用户素材保留。
+    for (const state of project.states || []) {
+      for (const type of state.landTypes || []) {
+        for (const levelDef of type.levels || []) {
+          if (!levelDef.asset?.startsWith(LEGACY_DEMO_ASSET_PREFIX)) continue;
+          levelDef.asset = defaultResourceAssetId(type.resource, levelDef.level);
+          if (levelDef.assetOverride === true) levelDef.assetOverride = false;
+          changed = true;
+        }
+      }
+    }
+  }
+  return changed;
 }
 
 export function resourceAssetId(project, resource, level) {
   const res = int(resource, 1, 1, 4);
   const lv = int(level, 1, 1, 9);
   return project?.resourceBindings?.byLevel?.[lv]?.[res]
-    || RESOURCE_ASSET_DEFAULTS[res];
+    || defaultResourceAssetId(res, lv);
 }
 
 /**
@@ -331,7 +400,9 @@ export function syncStates(project) {
     for (const state of project.states || []) {
       for (const type of state.landTypes || []) {
         for (const level of type.levels || []) {
-          if (level.asset && level.asset !== RESOURCE_ASSET_DEFAULTS[type.resource]) level.assetOverride = true;
+          const defaultAssetId = defaultResourceAssetId(type.resource, level.level);
+          const isKnownDefault = level.asset === RESOURCE_PLACEHOLDER_DEFAULTS[type.resource] || level.asset === defaultAssetId;
+          if (level.asset && !isKnownDefault && !level.asset.startsWith(LEGACY_DEMO_ASSET_PREFIX)) level.assetOverride = true;
         }
       }
     }
@@ -1855,7 +1926,7 @@ export function buildRegionRows(result) {
 
 export function usedAssetIds(value, found = new Set()) {
   if (typeof value === "string") {
-    if (value.startsWith("builtin:") || value.startsWith("upload:")) found.add(value);
+    if (value.startsWith("builtin:") || value.startsWith("upload:") || value.startsWith("v52:")) found.add(value);
   } else if (Array.isArray(value)) {
     for (const item of value) usedAssetIds(item, found);
   } else if (value && typeof value === "object") {
@@ -1874,7 +1945,22 @@ export function buildExport(project, result, options = {}) {
     category: a.category,
     width: a.width || null,
     height: a.height || null,
-    ...(embedImages && a.dataUrl ? { dataUrl: a.dataUrl } : {}),
+    ...(a.src ? { src: a.src } : {}),
+    ...(a.resType ? {
+      resType: a.resType,
+      level: a.level,
+      appearance: a.appearance,
+      resourceIds: a.resourceIds,
+      resourceType: a.resourceType,
+      mixed: a.mixed === true,
+      anchorCocos: a.anchorCocos,
+      worldScale: a.worldScale,
+      sourceColorRect: a.sourceColorRect,
+      sha256: a.sha256,
+      source: "stardust-v52",
+    } : {}),
+    ...(embedImages && a.dataUrl && !a.src ? { dataUrl: a.dataUrl } : {}),
+    ...(embedImages && a.dataUrl?.startsWith?.("data:") ? { dataUrl: a.dataUrl } : {}),
   }));
   const regions = buildRegionRows(result);
   const regionByState = new Map(regions.map((r) => [r.stateId, r.region_id]));

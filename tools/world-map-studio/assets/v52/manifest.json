@@ -1,0 +1,4288 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-18T06:30:13.548014+00:00",
+  "source": {
+    "apk": "stardust_v52_signed.apk",
+    "apk_sha256": "f85c57b6ed333433234b312b0e2185917e223975ff36257c7a609eab1aa9abbb",
+    "client_version": 52,
+    "decryption": "EF FE FF RC4+zlib / EF FE 80 partial RC4; APK basename key",
+    "frame_reconstruction": "TexturePacker format 2: unrotate crop and restore sourceColorRect into sourceSize",
+    "resource_table": "fanby/khd/data/tables/res_output.tbl",
+    "output_units": "amount_per_hour",
+    "resource_ids": {
+      "1": "木材",
+      "2": "石料",
+      "3": "金属",
+      "4": "食物"
+    }
+  },
+  "coordinate_convention": {
+    "source_size_is_full_canvas": true,
+    "cocos_anchor_resource": [
+      0.5,
+      0.0
+    ],
+    "world_scale": 0.5,
+    "base_tile_source_size": [
+      200,
+      100
+    ],
+    "note": "PNG retains transparent padding. width/height are full source canvas, not cropped opaque bounds."
+  },
+  "summary": {
+    "png_files": 95,
+    "by_category": {
+      "city_component": 1,
+      "expansion_marker": 3,
+      "icon": 10,
+      "main_city": 4,
+      "minimap_icon": 10,
+      "ownership_tint": 19,
+      "player_build_ground": 9,
+      "resource_building": 2,
+      "selection": 3,
+      "stronghold": 1,
+      "wharf_or_city": 1,
+      "world_resource": 32
+    },
+    "res_output_types": 36,
+    "world_resource_frames": 32,
+    "missing_count": 4,
+    "missing_resource_types": [
+      11,
+      12,
+      21,
+      35
+    ],
+    "skipped_non_resource_frames": []
+  },
+  "files": [
+    {
+      "file": "world_resources/res_22.png",
+      "category": "world_resource",
+      "resource_type": "mixed",
+      "res_type": 22,
+      "level": 2,
+      "appearance": 2,
+      "resource_ids": [
+        1,
+        4
+      ],
+      "resource_key": null,
+      "resource_name": "混合产出",
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 90
+        },
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 115
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_22.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "混合资源(木材/食物)；res_type=22，等级 2，外观编号 2；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "de1c5d38c215b2f4aef1675fb12cbd6b1a59e819b00da591fa396cf535289baa",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        25,
+        374,
+        148
+      ],
+      "texture_frame": [
+        766,
+        1202,
+        374,
+        148
+      ],
+      "rotated": true
+    },
+    {
+      "file": "world_resources/res_23.png",
+      "category": "world_resource",
+      "resource_type": "mixed",
+      "res_type": 23,
+      "level": 2,
+      "appearance": 3,
+      "resource_ids": [
+        2,
+        4
+      ],
+      "resource_key": null,
+      "resource_name": "混合产出",
+      "outputs_per_hour": [
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 115
+        },
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 115
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_23.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "混合资源(石料/食物)；res_type=23，等级 2，外观编号 3；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "b7e293f9ec6b7a406ee97598131582ae7b2d26ed72d19a294f230f7e3813387f",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        48,
+        3,
+        352,
+        188
+      ],
+      "texture_frame": [
+        1572,
+        604,
+        352,
+        188
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_24.png",
+      "category": "world_resource",
+      "resource_type": "mixed",
+      "res_type": 24,
+      "level": 2,
+      "appearance": 4,
+      "resource_ids": [
+        3,
+        4
+      ],
+      "resource_key": null,
+      "resource_name": "混合产出",
+      "outputs_per_hour": [
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 90
+        },
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 115
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_24.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "混合资源(金属/食物)；res_type=24，等级 2，外观编号 4；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "5800fa00cc9efc9405f4c13faaed1617d0046786cba62df017720d622ec4cc12",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        12,
+        5,
+        388,
+        188
+      ],
+      "texture_frame": [
+        792,
+        810,
+        388,
+        188
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_25.png",
+      "category": "world_resource",
+      "resource_type": "food",
+      "res_type": 25,
+      "level": 2,
+      "appearance": 5,
+      "resource_ids": [
+        4
+      ],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 270
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_25.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "食物；res_type=25，等级 2，外观编号 5；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "8c3bf0fe8469b7389ac0d8aa0f58c2054952354ecf2ae2157128b7e3e74b6f55",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        24,
+        5,
+        376,
+        194
+      ],
+      "texture_frame": [
+        400,
+        1004,
+        376,
+        194
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_31.png",
+      "category": "world_resource",
+      "resource_type": "wood",
+      "res_type": 31,
+      "level": 3,
+      "appearance": 1,
+      "resource_ids": [
+        1
+      ],
+      "resource_key": "wood",
+      "resource_name": "木材",
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 240
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_31.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "木材；res_type=31，等级 3，外观编号 1；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "dcd8fd062ae16f23213801229f29efd1a684ba7163dc4198ff5ff817c5f8a093",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        32,
+        20,
+        330,
+        162
+      ],
+      "texture_frame": [
+        2,
+        1598,
+        330,
+        162
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_32.png",
+      "category": "world_resource",
+      "resource_type": "stone",
+      "res_type": 32,
+      "level": 3,
+      "appearance": 2,
+      "resource_ids": [
+        2
+      ],
+      "resource_key": "stone",
+      "resource_name": "石料",
+      "outputs_per_hour": [
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 280
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_32.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "石料；res_type=32，等级 3，外观编号 2；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "688c8d16cad5d6c63dd1d853a6fd3f9730dd5e9940e37b400f32f80d944bd25a",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        24,
+        12,
+        326,
+        188
+      ],
+      "texture_frame": [
+        1494,
+        1168,
+        326,
+        188
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_33.png",
+      "category": "world_resource",
+      "resource_type": "iron",
+      "res_type": 33,
+      "level": 3,
+      "appearance": 3,
+      "resource_ids": [
+        3
+      ],
+      "resource_key": "iron",
+      "resource_name": "金属",
+      "outputs_per_hour": [
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 240
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_33.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "金属；res_type=33，等级 3，外观编号 3；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "962eeaaf0ee5e02850bf6eeac62378a1fcd289d19ff4c1297d73829ed14446d6",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        28,
+        0,
+        344,
+        188
+      ],
+      "texture_frame": [
+        1304,
+        1168,
+        344,
+        188
+      ],
+      "rotated": true
+    },
+    {
+      "file": "world_resources/res_34.png",
+      "category": "world_resource",
+      "resource_type": "food",
+      "res_type": 34,
+      "level": 3,
+      "appearance": 4,
+      "resource_ids": [
+        4
+      ],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 350
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_34.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "食物；res_type=34，等级 3，外观编号 4；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "06eab190b30088724b100cd30d36041023f80523faa2bef127abea79a6b029a1",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        8,
+        8,
+        392,
+        192
+      ],
+      "texture_frame": [
+        2,
+        1008,
+        392,
+        192
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_41.png",
+      "category": "world_resource",
+      "resource_type": "wood",
+      "res_type": 41,
+      "level": 4,
+      "appearance": 1,
+      "resource_ids": [
+        1
+      ],
+      "resource_key": "wood",
+      "resource_name": "木材",
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 420
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_41.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "木材；res_type=41，等级 4，外观编号 1；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "c4d835c6d1002bb6901f5911602b7c7feb60d4a471cce31c3e44a0bf9b44bde2",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        8,
+        0,
+        384,
+        200
+      ],
+      "texture_frame": [
+        796,
+        608,
+        384,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_42.png",
+      "category": "world_resource",
+      "resource_type": "stone",
+      "res_type": 42,
+      "level": 4,
+      "appearance": 2,
+      "resource_ids": [
+        2
+      ],
+      "resource_key": "stone",
+      "resource_name": "石料",
+      "outputs_per_hour": [
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 450
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_42.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "石料；res_type=42，等级 4，外观编号 2；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "d44800f6b9cd0cca78e829ec4b22f605908b2cea2f3cd82b60ce8702a0a1c9be",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        1,
+        14,
+        392,
+        186
+      ],
+      "texture_frame": [
+        190,
+        1202,
+        392,
+        186
+      ],
+      "rotated": true
+    },
+    {
+      "file": "world_resources/res_43.png",
+      "category": "world_resource",
+      "resource_type": "iron",
+      "res_type": 43,
+      "level": 4,
+      "appearance": 3,
+      "resource_ids": [
+        3
+      ],
+      "resource_key": "iron",
+      "resource_name": "金属",
+      "outputs_per_hour": [
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 420
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_43.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "金属；res_type=43，等级 4，外观编号 3；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "110f12b78f6f33b569d2ed1d73500e5799370c13221c0d2664ce7fbf498d5dbc",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        396,
+        196
+      ],
+      "texture_frame": [
+        2,
+        810,
+        396,
+        196
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_44.png",
+      "category": "world_resource",
+      "resource_type": "food",
+      "res_type": 44,
+      "level": 4,
+      "appearance": 4,
+      "resource_ids": [
+        4
+      ],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 580
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_44.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "食物；res_type=44，等级 4，外观编号 4；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "9a7272c2187b92243ec5dda696f40124b421751406e36e82ed5306ef9ada128d",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        6,
+        0,
+        390,
+        196
+      ],
+      "texture_frame": [
+        1610,
+        2,
+        390,
+        196
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_51.png",
+      "category": "world_resource",
+      "resource_type": "wood",
+      "res_type": 51,
+      "level": 5,
+      "appearance": 1,
+      "resource_ids": [
+        1
+      ],
+      "resource_key": "wood",
+      "resource_name": "木材",
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 1200
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_51.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "木材；res_type=51，等级 5，外观编号 1；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "95e21f49813a591065403736c21aad236b0a08e5cdbc3fd3d1a2c8320388b324",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        24,
+        1,
+        352,
+        186
+      ],
+      "texture_frame": [
+        1572,
+        794,
+        352,
+        186
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_52.png",
+      "category": "world_resource",
+      "resource_type": "stone",
+      "res_type": 52,
+      "level": 5,
+      "appearance": 2,
+      "resource_ids": [
+        2
+      ],
+      "resource_key": "stone",
+      "resource_name": "石料",
+      "outputs_per_hour": [
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 1200
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_52.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "石料；res_type=52，等级 5，外观编号 2；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "d243fee8fcab509efe80597e3e67e2b67f3268f386b343c5e7e90a450537eb32",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        10,
+        0,
+        390,
+        200
+      ],
+      "texture_frame": [
+        1208,
+        202,
+        390,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_53.png",
+      "category": "world_resource",
+      "resource_type": "iron",
+      "res_type": 53,
+      "level": 5,
+      "appearance": 3,
+      "resource_ids": [
+        3
+      ],
+      "resource_key": "iron",
+      "resource_name": "金属",
+      "outputs_per_hour": [
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 1200
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_53.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "金属；res_type=53，等级 5，外观编号 3；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "f87afb581b29aceab55be1c4110b3f91aadd51d57f38a62a5ff4b76fa8e3245a",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        6,
+        10,
+        394,
+        184
+      ],
+      "texture_frame": [
+        378,
+        1202,
+        394,
+        184
+      ],
+      "rotated": true
+    },
+    {
+      "file": "world_resources/res_54.png",
+      "category": "world_resource",
+      "resource_type": "food",
+      "res_type": 54,
+      "level": 5,
+      "appearance": 4,
+      "resource_ids": [
+        4
+      ],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 1350
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_54.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "食物；res_type=54，等级 5，外观编号 4；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "c3e27707a13a773e465b25ef4a9af528a860b6281603820a38b76d8e1ca016bb",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        6,
+        0,
+        390,
+        192
+      ],
+      "texture_frame": [
+        400,
+        810,
+        390,
+        192
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_61.png",
+      "category": "world_resource",
+      "resource_type": "wood",
+      "res_type": 61,
+      "level": 6,
+      "appearance": 1,
+      "resource_ids": [
+        1
+      ],
+      "resource_key": "wood",
+      "resource_name": "木材",
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 1400
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_61.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "木材；res_type=61，等级 6，外观编号 1；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "b848368691804c8fe2add10050307ab419b7c1169c0fc26c0372166ad875d8a2",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        17,
+        1,
+        366,
+        184
+      ],
+      "texture_frame": [
+        1118,
+        1202,
+        366,
+        184
+      ],
+      "rotated": true
+    },
+    {
+      "file": "world_resources/res_62.png",
+      "category": "world_resource",
+      "resource_type": "stone",
+      "res_type": 62,
+      "level": 6,
+      "appearance": 2,
+      "resource_ids": [
+        2
+      ],
+      "resource_key": "stone",
+      "resource_name": "石料",
+      "outputs_per_hour": [
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 1400
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_62.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "石料；res_type=62，等级 6，外观编号 2；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "a871dce92f39c0f8d81a55532343d034afe65caa3cf19cbb853c5df1f30c3564",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        26,
+        0,
+        370,
+        200
+      ],
+      "texture_frame": [
+        1198,
+        406,
+        370,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_63.png",
+      "category": "world_resource",
+      "resource_type": "iron",
+      "res_type": 63,
+      "level": 6,
+      "appearance": 3,
+      "resource_ids": [
+        3
+      ],
+      "resource_key": "iron",
+      "resource_name": "金属",
+      "outputs_per_hour": [
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 1400
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_63.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "金属；res_type=63，等级 6，外观编号 3；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "8b4284f3782bf578eb51c823e148f21aa9eead8108d10454ec229e5617ddc780",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        9,
+        0,
+        378,
+        200
+      ],
+      "texture_frame": [
+        792,
+        1000,
+        378,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_64.png",
+      "category": "world_resource",
+      "resource_type": "food",
+      "res_type": 64,
+      "level": 6,
+      "appearance": 4,
+      "resource_ids": [
+        4
+      ],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 1550
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_64.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "食物；res_type=64，等级 6，外观编号 4；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "5dc173ba15b6e9f0ea73bfdba2a8e388d2e21cd6e04c45035eebfeeac33029bb",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        16,
+        2,
+        362,
+        192
+      ],
+      "texture_frame": [
+        934,
+        1570,
+        362,
+        192
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_71.png",
+      "category": "world_resource",
+      "resource_type": "wood",
+      "res_type": 71,
+      "level": 7,
+      "appearance": 1,
+      "resource_ids": [
+        1
+      ],
+      "resource_key": "wood",
+      "resource_name": "木材",
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 1600
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_71.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "木材；res_type=71，等级 7，外观编号 1；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "a0219269061e5dfb052befbb8b3b3d86911352aba417453db15907e0ad990017",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        28,
+        4,
+        348,
+        184
+      ],
+      "texture_frame": [
+        1572,
+        982,
+        348,
+        184
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_72.png",
+      "category": "world_resource",
+      "resource_type": "stone",
+      "res_type": 72,
+      "level": 7,
+      "appearance": 2,
+      "resource_ids": [
+        2
+      ],
+      "resource_key": "stone",
+      "resource_name": "石料",
+      "outputs_per_hour": [
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 1600
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_72.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "石料；res_type=72，等级 7，外观编号 2；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "752822d35640ec5628c71587b2208b6c05e26b5ebb14ac46d1c564f8a565bb7a",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        390,
+        200
+      ],
+      "texture_frame": [
+        806,
+        406,
+        390,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_73.png",
+      "category": "world_resource",
+      "resource_type": "iron",
+      "res_type": 73,
+      "level": 7,
+      "appearance": 3,
+      "resource_ids": [
+        3
+      ],
+      "resource_key": "iron",
+      "resource_name": "金属",
+      "outputs_per_hour": [
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 1600
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_73.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "金属；res_type=73，等级 7，外观编号 3；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "d7122ccf0925fa600c9fe7c2ac02e2bd8afd9d3996ea8b3bcf9f1d6698ab9c1f",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        6,
+        14,
+        394,
+        186
+      ],
+      "texture_frame": [
+        2,
+        1202,
+        394,
+        186
+      ],
+      "rotated": true
+    },
+    {
+      "file": "world_resources/res_74.png",
+      "category": "world_resource",
+      "resource_type": "food",
+      "res_type": 74,
+      "level": 7,
+      "appearance": 4,
+      "resource_ids": [
+        4
+      ],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 1750
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_74.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "食物；res_type=74，等级 7，外观编号 4；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "793174548d360555ee8914dcc11160485419333a1b40e91bb787daccec3139c1",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        17,
+        0,
+        360,
+        200
+      ],
+      "texture_frame": [
+        916,
+        1202,
+        360,
+        200
+      ],
+      "rotated": true
+    },
+    {
+      "file": "world_resources/res_81.png",
+      "category": "world_resource",
+      "resource_type": "wood",
+      "res_type": 81,
+      "level": 8,
+      "appearance": 1,
+      "resource_ids": [
+        1
+      ],
+      "resource_key": "wood",
+      "resource_name": "木材",
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 1800
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_81.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "木材；res_type=81，等级 8，外观编号 1；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "23a785586a84d8d7e4f0b31b186144be3548f52f2998b4a839e8e39ec8643d3d",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        2,
+        0,
+        376,
+        200
+      ],
+      "texture_frame": [
+        1600,
+        402,
+        376,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_82.png",
+      "category": "world_resource",
+      "resource_type": "stone",
+      "res_type": 82,
+      "level": 8,
+      "appearance": 2,
+      "resource_ids": [
+        2
+      ],
+      "resource_key": "stone",
+      "resource_name": "石料",
+      "outputs_per_hour": [
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 1800
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_82.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "石料；res_type=82，等级 8，外观编号 2；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "46775f60f135de75ca4846fa21479f00c031fbbbe1b1e061503f29fd21fe21f7",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        7,
+        0,
+        376,
+        200
+      ],
+      "texture_frame": [
+        1610,
+        200,
+        376,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_83.png",
+      "category": "world_resource",
+      "resource_type": "iron",
+      "res_type": 83,
+      "level": 8,
+      "appearance": 3,
+      "resource_ids": [
+        3
+      ],
+      "resource_key": "iron",
+      "resource_name": "金属",
+      "outputs_per_hour": [
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 1800
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_83.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "金属；res_type=83，等级 8，外观编号 3；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "79e1f6d216052b3ac414a8d32f7bd0d46c65e9d388d50e2882acb4a4df4f0b4f",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "texture_frame": [
+        2,
+        2,
+        400,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_84.png",
+      "category": "world_resource",
+      "resource_type": "food",
+      "res_type": 84,
+      "level": 8,
+      "appearance": 4,
+      "resource_ids": [
+        4
+      ],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 1900
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_84.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "食物；res_type=84，等级 8，外观编号 4；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "11d16b03cb9a601570f00e5e368456208f455fc54a8c133e3bf27db39069a81a",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        5,
+        0,
+        390,
+        200
+      ],
+      "texture_frame": [
+        404,
+        608,
+        390,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_91.png",
+      "category": "world_resource",
+      "resource_type": "wood",
+      "res_type": 91,
+      "level": 9,
+      "appearance": 1,
+      "resource_ids": [
+        1
+      ],
+      "resource_key": "wood",
+      "resource_name": "木材",
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 2000
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_91.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "木材；res_type=91，等级 9，外观编号 1；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "5a981582792c99cbdcc053782d4beee212985cf80bdeef170dbac18311bc6f29",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        8,
+        4,
+        380,
+        194
+      ],
+      "texture_frame": [
+        1376,
+        608,
+        380,
+        194
+      ],
+      "rotated": true
+    },
+    {
+      "file": "world_resources/res_92.png",
+      "category": "world_resource",
+      "resource_type": "stone",
+      "res_type": 92,
+      "level": 9,
+      "appearance": 2,
+      "resource_ids": [
+        2
+      ],
+      "resource_key": "stone",
+      "resource_name": "石料",
+      "outputs_per_hour": [
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 2000
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_92.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "石料；res_type=92，等级 9，外观编号 2；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "eb2a2c4c10dcb1fd5c92975a1eb8357b3ee4438feeac9408bed9564adf4d6e43",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        24,
+        0,
+        368,
+        184
+      ],
+      "texture_frame": [
+        564,
+        1578,
+        368,
+        184
+      ],
+      "rotated": false
+    },
+    {
+      "file": "world_resources/res_93.png",
+      "category": "world_resource",
+      "resource_type": "iron",
+      "res_type": 93,
+      "level": 9,
+      "appearance": 3,
+      "resource_ids": [
+        3
+      ],
+      "resource_key": "iron",
+      "resource_name": "金属",
+      "outputs_per_hour": [
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 2000
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_93.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "金属；res_type=93，等级 9，外观编号 3；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "cb705449c3a069130d2703582b20310361a235ffb20459018d1deabb29f3b926",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        6,
+        8,
+        382,
+        192
+      ],
+      "texture_frame": [
+        1182,
+        608,
+        382,
+        192
+      ],
+      "rotated": true
+    },
+    {
+      "file": "world_resources/res_94.png",
+      "category": "world_resource",
+      "resource_type": "food",
+      "res_type": 94,
+      "level": 9,
+      "appearance": 4,
+      "resource_ids": [
+        4
+      ],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 2000
+        }
+      ],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "res_94.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "食物；res_type=94，等级 9，外观编号 4；用于世界地图资源地块。",
+      "anchor_cocos": [
+        0.5,
+        0.0
+      ],
+      "world_scale": 0.5,
+      "sha256": "b222814b9c1f73e66dd4c7546cbcb5c95c8ebbf89f6cf92539ed8984119e1502",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        10,
+        0,
+        376,
+        200
+      ],
+      "texture_frame": [
+        564,
+        1200,
+        376,
+        200
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/blue_1.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "blue_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "8d40b26987eb620b7622448c58f51f68984fffbd19325216c1d70fd065067685",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1610,
+        1562,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/blue_2.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "blue_2.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "d0d13b4d77c3a90a2d1a396fc303a293b2a08bc29c60722a575ce74004d59d09",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        62
+      ],
+      "texture_frame": [
+        1776,
+        1678,
+        200,
+        62
+      ],
+      "rotated": false
+    },
+    {
+      "file": "land_grounds/build_ground_1.png",
+      "category": "player_build_ground",
+      "resource_type": "player_build_ground",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "build_ground_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "玩家城市/建筑工地的地面层级 1；不是野外资源点，不能按 res_XX 使用。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "c2e6e96090024fdb26e4991007ab308c4d19ea99b492390a7ba304bab12302e0",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "texture_frame": [
+        806,
+        204,
+        400,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "land_grounds/build_ground_2.png",
+      "category": "player_build_ground",
+      "resource_type": "player_build_ground",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "build_ground_2.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "玩家城市/建筑工地的地面层级 2；不是野外资源点，不能按 res_XX 使用。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "e6987dfcd17c680176001c8896b9f16a55b4346f2f4ce6d165a7fb945512ff81",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "texture_frame": [
+        404,
+        406,
+        400,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "land_grounds/build_ground_3.png",
+      "category": "player_build_ground",
+      "resource_type": "player_build_ground",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "build_ground_3.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "玩家城市/建筑工地的地面层级 3；不是野外资源点，不能按 res_XX 使用。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "ca73c03c3b2fc165888a54600bd5c85121f5c3204cec5e495329ccae9352e980",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        2,
+        400,
+        198
+      ],
+      "texture_frame": [
+        1208,
+        2,
+        400,
+        198
+      ],
+      "rotated": false
+    },
+    {
+      "file": "land_grounds/build_ground_4.png",
+      "category": "player_build_ground",
+      "resource_type": "player_build_ground",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "build_ground_4.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "玩家城市/建筑工地的地面层级 4；不是野外资源点，不能按 res_XX 使用。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "4afdd1bde2aa1707b2c401e956bcf3f6fae07d0154459c98ebe11e9f3d126cd3",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "texture_frame": [
+        2,
+        608,
+        400,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "land_grounds/build_ground_5.png",
+      "category": "player_build_ground",
+      "resource_type": "player_build_ground",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "build_ground_5.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "玩家城市/建筑工地的地面层级 5；不是野外资源点，不能按 res_XX 使用。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "c6772aa7a3b580f755acbd10f76e2caa9fd0ab657092c87a91610e3958821844",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "texture_frame": [
+        806,
+        2,
+        400,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "land_grounds/build_ground_6.png",
+      "category": "player_build_ground",
+      "resource_type": "player_build_ground",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "build_ground_6.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "玩家城市/建筑工地的地面层级 6；不是野外资源点，不能按 res_XX 使用。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "424d2653affc7abd2a12870e6450e68c1a1edbd51b3c34f72b8dac0eadd1f0b2",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "texture_frame": [
+        404,
+        204,
+        400,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "land_grounds/build_ground_7.png",
+      "category": "player_build_ground",
+      "resource_type": "player_build_ground",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "build_ground_7.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "玩家城市/建筑工地的地面层级 7；不是野外资源点，不能按 res_XX 使用。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "8016acb754c27745ea1706ecfc198d48ab0f77c7faf99dd83500d5b5a8596eb3",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "texture_frame": [
+        2,
+        406,
+        400,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "land_grounds/build_ground_8.png",
+      "category": "player_build_ground",
+      "resource_type": "player_build_ground",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "build_ground_8.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "玩家城市/建筑工地的地面层级 8；不是野外资源点，不能按 res_XX 使用。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "bcd2f0dba8d7eed001aaea172bd06e6041f5c233b4d01b5c410aab3340141f14",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "texture_frame": [
+        404,
+        2,
+        400,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "land_grounds/build_ground_9.png",
+      "category": "player_build_ground",
+      "resource_type": "player_build_ground",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Res",
+      "source_frame": "build_ground_9.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "玩家城市/建筑工地的地面层级 9；不是野外资源点，不能按 res_XX 使用。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "afa9b3bd23ce2188e177367fdaead98f324911647ba3b519f3b9a3e8dbed7a10",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "texture_frame": [
+        2,
+        204,
+        400,
+        200
+      ],
+      "rotated": false
+    },
+    {
+      "file": "ownership_tints/dark_red_1.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "dark_red_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "3b783f2e9da076900e6d6d52d33a3b94edbfb523649353549631fb5991fd9042",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1508,
+        1562,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/dark_red_2.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "dark_red_2.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "22baad11ca2add4c11dc9d17ab80193982049fda251f9edd5bdd08979ffca2f7",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1406,
+        1562,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/dark_red_2_gray.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "dark_red_2_gray.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "59512d88f13be8d911a37e15b033c2bd2b79e181e7dc41637f129e194eeca7ed",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1304,
+        1514,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "expansion_markers/expansion_of_tips_1.png",
+      "category": "expansion_marker",
+      "resource_type": "expansion_marker",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "expansion_of_tips_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "扩张提示/地块范围标记；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "b34d9ad46dde120d123a48a7ac69397326bfd429a3723d267d4f340d860defbc",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1274,
+        992,
+        200,
+        100
+      ],
+      "rotated": false
+    },
+    {
+      "file": "expansion_markers/expansion_of_tips_2.png",
+      "category": "expansion_marker",
+      "resource_type": "expansion_marker",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "expansion_of_tips_2.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "扩张提示/地块范围标记；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "5aa534e5115b7c211d5f350c8d851e653d5739444fafa7dd514470abcdd4734f",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1900,
+        1412,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "expansion_markers/expansion_of_tips_3.png",
+      "category": "expansion_marker",
+      "resource_type": "expansion_marker",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "expansion_of_tips_3.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "扩张提示/地块范围标记；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "e593c3192555f46e73207d99177b88197f81640cf9d75ff3f6268bcc04180b20",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1924,
+        1210,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/green_1.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "green_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "10bad75ea8515e8af3a716f2cda130a96e4ac9522fbe075ed324d128a0e72674",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1924,
+        1008,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/green_2.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "green_2.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "598a8c2e2f60e0159abe11800eb5b5b33040da1c52e94d849fe7b45af4735345",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        64
+      ],
+      "texture_frame": [
+        1274,
+        1094,
+        200,
+        64
+      ],
+      "rotated": false
+    },
+    {
+      "file": "ownership_tints/green_2_gray_1.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "green_2_gray_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "64a961d33f0a7dffb327a5bee6af7fb4a41392fbba835d3e3efd62a33c68de25",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        62
+      ],
+      "texture_frame": [
+        1776,
+        1614,
+        200,
+        62
+      ],
+      "rotated": false
+    },
+    {
+      "file": "ownership_tints/orange_1.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "orange_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "bcebc515946745bc184a651a7902d504e96bca638786593e0517c452313c5f89",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1798,
+        1370,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/orange_2.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "orange_2.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "dc10683e891546408f08584f66e9ebe3434690ea2a52088a01e72676329ded27",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        64
+      ],
+      "texture_frame": [
+        1926,
+        806,
+        200,
+        64
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/orange_2_gray.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "orange_2_gray.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "01cc154e8cdf117a4d6cc2a33f9558bb4c4cf14b445e2182a9195c8b545c2851",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        64
+      ],
+      "texture_frame": [
+        1926,
+        604,
+        200,
+        64
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/purple_1.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "purple_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "f295fb232a25d270079754844fbd0ec92ea3337e6dae5f849d69729f736b817a",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1696,
+        1358,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/purple_2.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "purple_2.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "3cbd3d3934b452e5d47f0e5aa931f5932a71cd872b522a11356352f6685e7dca",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        62
+      ],
+      "texture_frame": [
+        1712,
+        1560,
+        200,
+        62
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/red_1.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "red_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "8fbaf0caf829e255dfc393c2a814ecf1626016550a630045991bac0b62550256",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1494,
+        1460,
+        200,
+        100
+      ],
+      "rotated": false
+    },
+    {
+      "file": "ownership_tints/red_2.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "red_2.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "3a9dd3e1cff4d61e047b799f65ac68d26481706bc60ce4e323bf74f66381ff84",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        334,
+        1598,
+        200,
+        100
+      ],
+      "rotated": false
+    },
+    {
+      "file": "ownership_tints/yellow_1.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "yellow_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "0e4e2c66ffa9a0edad07d8a6137ead274927c6e235a12c4d1d0427889424a14b",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1822,
+        1168,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "ownership_tints/yellow_2.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "yellow_2.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "fc3a9d4a8cb6b18a5826019e895f985dea3aa7a6bcc85280c405e2417fc43791",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        62
+      ],
+      "texture_frame": [
+        334,
+        1700,
+        200,
+        62
+      ],
+      "rotated": false
+    },
+    {
+      "file": "ownership_tints/zise_1.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "zise_1.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "3fd7920c68faf662c3b1a62f9a1b6056c658422198596641e4944eb459338ff5",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1494,
+        1358,
+        200,
+        100
+      ],
+      "rotated": false
+    },
+    {
+      "file": "ownership_tints/zise_2.png",
+      "category": "ownership_tint",
+      "resource_type": "ownership_tint",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Res",
+      "source_frame": "zise_2.png",
+      "source_plist": "633365qYAh1T1788Vc991d3R94J895S896v11mh88z50.plist",
+      "source_texture": "Res.png",
+      "usage": "领地/关系色框或灰色状态资源；不是资源点贴图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "ba809d14fcb1fa6e929bcb1b6ee031c10d00e724fb42b79e872690a83c909426",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        1172,
+        1000,
+        200,
+        100
+      ],
+      "rotated": true
+    },
+    {
+      "file": "city_part_51.png",
+      "category": "city_component",
+      "resource_type": "city_component",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 150,
+      "source_atlas": "CityPart",
+      "source_frame": "part_51.png",
+      "source_plist": "9348096g0277528154B13531306u321a7129v01335Y9.plist",
+      "source_texture": "CityPart.png",
+      "usage": "facade 常见中心/建筑部件，2008 facade 字符 '3' 对应 ASCII 51；不是 res_51 资源码。",
+      "anchor_cocos": null,
+      "world_scale": 0.5,
+      "sha256": "7ea7fcc63d4f7e4f106e459b65a68ccc9671370de2dfc9d3edcf35eacf459cb2",
+      "source_size": [
+        200,
+        150
+      ],
+      "source_color_rect": [
+        0,
+        22,
+        200,
+        128
+      ],
+      "texture_frame": [
+        204,
+        1024,
+        200,
+        128
+      ],
+      "rotated": false
+    },
+    {
+      "file": "icons/icon_food.png",
+      "category": "icon",
+      "resource_type": "icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [],
+      "width": 24,
+      "height": 28,
+      "source_atlas": "Main_UI_Icons",
+      "source_frame": "icon_food.png",
+      "source_plist": "0628330g8494707b67000063qb0o010717Z35239495U.plist",
+      "source_texture": "Main_UI_Icons.png",
+      "usage": "食物小图标。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "f584fa387dffb1b930e755d07cc7d956f993f8aff96198ed22ef42ab7d07751d",
+      "source_size": [
+        24,
+        28
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        24,
+        28
+      ],
+      "texture_frame": [
+        1339,
+        2,
+        24,
+        28
+      ],
+      "rotated": false,
+      "resource_id": 4
+    },
+    {
+      "file": "icons/icon_iron.png",
+      "category": "icon",
+      "resource_type": "icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "iron",
+      "resource_name": "金属",
+      "outputs_per_hour": [],
+      "width": 26,
+      "height": 25,
+      "source_atlas": "Main_UI_Icons",
+      "source_frame": "icon_iron.png",
+      "source_plist": "0628330g8494707b67000063qb0o010717Z35239495U.plist",
+      "source_texture": "Main_UI_Icons.png",
+      "usage": "金属小图标。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "4435b999ea1e80723b68d70335dfff3c38b0e941a422b6887b9c3669291ad7dc",
+      "source_size": [
+        26,
+        25
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        26,
+        25
+      ],
+      "texture_frame": [
+        911,
+        2,
+        26,
+        25
+      ],
+      "rotated": false,
+      "resource_id": 3
+    },
+    {
+      "file": "icons/icon_stone.png",
+      "category": "icon",
+      "resource_type": "icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "stone",
+      "resource_name": "石料",
+      "outputs_per_hour": [],
+      "width": 24,
+      "height": 26,
+      "source_atlas": "Main_UI_Icons",
+      "source_frame": "icon_stone.png",
+      "source_plist": "0628330g8494707b67000063qb0o010717Z35239495U.plist",
+      "source_texture": "Main_UI_Icons.png",
+      "usage": "石料小图标。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "3e43b097d0fb8cbb90e8c4b723a21f24b518c64847b25e64ac87651b08ca28a7",
+      "source_size": [
+        24,
+        26
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        24,
+        26
+      ],
+      "texture_frame": [
+        965,
+        2,
+        24,
+        26
+      ],
+      "rotated": false,
+      "resource_id": 2
+    },
+    {
+      "file": "icons/icon_wood.png",
+      "category": "icon",
+      "resource_type": "icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "wood",
+      "resource_name": "木材",
+      "outputs_per_hour": [],
+      "width": 26,
+      "height": 30,
+      "source_atlas": "Main_UI_Icons",
+      "source_frame": "icon_wood.png",
+      "source_plist": "0628330g8494707b67000063qb0o010717Z35239495U.plist",
+      "source_texture": "Main_UI_Icons.png",
+      "usage": "木材小图标。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "cea7e1a30dd0258c1629bba3c94b662a3e2db7496c5270d2306662698a3d0946",
+      "source_size": [
+        26,
+        30
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        26,
+        30
+      ],
+      "texture_frame": [
+        308,
+        34,
+        26,
+        30
+      ],
+      "rotated": false,
+      "resource_id": 1
+    },
+    {
+      "file": "icons/res_icon_food.png",
+      "category": "icon",
+      "resource_type": "icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [],
+      "width": 74,
+      "height": 74,
+      "source_atlas": "Main_UI_Icons",
+      "source_frame": "res_icon_food.png",
+      "source_plist": "0628330g8494707b67000063qb0o010717Z35239495U.plist",
+      "source_texture": "Main_UI_Icons.png",
+      "usage": "食物74x74 UI 图标。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "140cdd52fdbae22ff16c71794feb97be98db1aa3e30e6651c2aeaf8bd57ae807",
+      "source_size": [
+        74,
+        74
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        74,
+        74
+      ],
+      "texture_frame": [
+        1496,
+        198,
+        74,
+        74
+      ],
+      "rotated": false,
+      "resource_id": 4
+    },
+    {
+      "file": "icons/res_icon_iron.png",
+      "category": "icon",
+      "resource_type": "icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "iron",
+      "resource_name": "金属",
+      "outputs_per_hour": [],
+      "width": 74,
+      "height": 74,
+      "source_atlas": "Main_UI_Icons",
+      "source_frame": "res_icon_iron.png",
+      "source_plist": "0628330g8494707b67000063qb0o010717Z35239495U.plist",
+      "source_texture": "Main_UI_Icons.png",
+      "usage": "金属74x74 UI 图标。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "e4dcdc998e7c0ad3d21932076631ddad7638679abf22b7f81d247b9299b010f0",
+      "source_size": [
+        74,
+        74
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        74,
+        74
+      ],
+      "texture_frame": [
+        888,
+        198,
+        74,
+        74
+      ],
+      "rotated": false,
+      "resource_id": 3
+    },
+    {
+      "file": "icons/res_icon_iron_valley.png",
+      "category": "icon",
+      "resource_type": "icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "iron",
+      "resource_name": "金属",
+      "outputs_per_hour": [],
+      "width": 74,
+      "height": 74,
+      "source_atlas": "Main_UI_Icons",
+      "source_frame": "res_icon_iron_valley.png",
+      "source_plist": "0628330g8494707b67000063qb0o010717Z35239495U.plist",
+      "source_texture": "Main_UI_Icons.png",
+      "usage": "铁矿/金属谷 UI 图标；不是地图资源地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "033ecbd97debbfceb664a9c383cd42c879aa353ce3e9c419e7dac76189977961",
+      "source_size": [
+        74,
+        74
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        74,
+        74
+      ],
+      "texture_frame": [
+        356,
+        198,
+        74,
+        74
+      ],
+      "rotated": false,
+      "resource_id": 3
+    },
+    {
+      "file": "icons/res_icon_stone.png",
+      "category": "icon",
+      "resource_type": "icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "stone",
+      "resource_name": "石料",
+      "outputs_per_hour": [],
+      "width": 74,
+      "height": 74,
+      "source_atlas": "Main_UI_Icons",
+      "source_frame": "res_icon_stone.png",
+      "source_plist": "0628330g8494707b67000063qb0o010717Z35239495U.plist",
+      "source_texture": "Main_UI_Icons.png",
+      "usage": "石料74x74 UI 图标。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "9b09e5ea1b773f07d107703666adcb30cd3eacf3e10079c9e7cd9bd371a90549",
+      "source_size": [
+        74,
+        74
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        74,
+        74
+      ],
+      "texture_frame": [
+        812,
+        198,
+        74,
+        74
+      ],
+      "rotated": false,
+      "resource_id": 2
+    },
+    {
+      "file": "icons/res_icon_wood.png",
+      "category": "icon",
+      "resource_type": "icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "wood",
+      "resource_name": "木材",
+      "outputs_per_hour": [],
+      "width": 74,
+      "height": 74,
+      "source_atlas": "Main_UI_Icons",
+      "source_frame": "res_icon_wood.png",
+      "source_plist": "0628330g8494707b67000063qb0o010717Z35239495U.plist",
+      "source_texture": "Main_UI_Icons.png",
+      "usage": "木材74x74 UI 图标。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "969e79a024b639dc8e3d124b8e8df858a4ee62aa9526089587f4fbce8740c872",
+      "source_size": [
+        74,
+        74
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        74,
+        74
+      ],
+      "texture_frame": [
+        584,
+        198,
+        74,
+        74
+      ],
+      "rotated": false,
+      "resource_id": 1
+    },
+    {
+      "file": "ui/img_build_stronghold.png",
+      "category": "icon",
+      "resource_type": "icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 118,
+      "height": 118,
+      "source_atlas": "Main_UI_LandSelect",
+      "source_frame": "img_build_stronghold.png",
+      "source_plist": "76800083135142430T20300467e465503e23v1711976.plist",
+      "source_texture": "Main_UI_LandSelect.png",
+      "usage": "要塞建造/详情 UI 图标，不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "1ddd6c77e42aed328bb319a51445c3b8bb46ff5758a732038a7a89fc38d1947a",
+      "source_size": [
+        118,
+        118
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        118,
+        118
+      ],
+      "texture_frame": [
+        375,
+        206,
+        118,
+        118
+      ],
+      "rotated": false
+    },
+    {
+      "file": "selection/selectground.png",
+      "category": "selection",
+      "resource_type": "selection",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Main_UI_LandSelect",
+      "source_frame": "selectground.png",
+      "source_plist": "76800083135142430T20300467e465503e23v1711976.plist",
+      "source_texture": "Main_UI_LandSelect.png",
+      "usage": "100x50 逻辑格对应的原版选中框（源画布 200x100）。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "a6b343a61c1c34199fe744b79d88760276b7a2fbc48ca8ad841d9f14dc2f2877",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        282,
+        104,
+        200,
+        100
+      ],
+      "rotated": false
+    },
+    {
+      "file": "selection/selectground_marchable.png",
+      "category": "selection",
+      "resource_type": "selection",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Main_UI_LandSelect",
+      "source_frame": "selectground_marchable.png",
+      "source_plist": "76800083135142430T20300467e465503e23v1711976.plist",
+      "source_texture": "Main_UI_LandSelect.png",
+      "usage": "可出征地块选中框。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "081a57ed4c7aa8f9954334b52b816ab158a5f8bc9ef7eff035381b8ddaec4f4b",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        80,
+        104,
+        200,
+        100
+      ],
+      "rotated": false
+    },
+    {
+      "file": "selection/selectground_notconnect.png",
+      "category": "selection",
+      "resource_type": "selection",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 200,
+      "height": 100,
+      "source_atlas": "Main_UI_LandSelect",
+      "source_frame": "selectground_notconnect.png",
+      "source_plist": "76800083135142430T20300467e465503e23v1711976.plist",
+      "source_texture": "Main_UI_LandSelect.png",
+      "usage": "不连通/不可达地块选中框。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "e52e933eaafb1f670de14b335b7f59b3e2a9f3171a748378420e1cac9d76eb56",
+      "source_size": [
+        200,
+        100
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        200,
+        100
+      ],
+      "texture_frame": [
+        0,
+        206,
+        200,
+        100
+      ],
+      "rotated": false
+    },
+    {
+      "file": "city_part_119.png",
+      "category": "main_city",
+      "resource_type": "main_city",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 250,
+      "source_atlas": "OtherCityPart",
+      "source_frame": "part_119.png",
+      "source_plist": "40412561856x0235141628z5Q60958m686637625157O.plist",
+      "source_texture": "OtherCityPart.png",
+      "usage": "NPC 主城大型建筑部件。",
+      "anchor_cocos": null,
+      "world_scale": 0.5,
+      "sha256": "2399a5b2a6a0970e0856596ec8f409a0a100bd6c97537b39c505283343983806",
+      "source_size": [
+        400,
+        250
+      ],
+      "source_color_rect": [
+        51,
+        47,
+        260,
+        156
+      ],
+      "texture_frame": [
+        1048,
+        2,
+        260,
+        156
+      ],
+      "rotated": false
+    },
+    {
+      "file": "city_part_120.png",
+      "category": "main_city",
+      "resource_type": "main_city",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 250,
+      "source_atlas": "OtherCityPart",
+      "source_frame": "part_120.png",
+      "source_plist": "40412561856x0235141628z5Q60958m686637625157O.plist",
+      "source_texture": "OtherCityPart.png",
+      "usage": "NPC 主城大型建筑部件。",
+      "anchor_cocos": null,
+      "world_scale": 0.5,
+      "sha256": "1bf5bcf5a9b1abb073095c22fe363427a51b52a9e49f0fce1ef46f47db73dd8d",
+      "source_size": [
+        400,
+        250
+      ],
+      "source_color_rect": [
+        49,
+        27,
+        260,
+        176
+      ],
+      "texture_frame": [
+        282,
+        2,
+        260,
+        176
+      ],
+      "rotated": false
+    },
+    {
+      "file": "city_part_121.png",
+      "category": "wharf_or_city",
+      "resource_type": "wharf_or_city",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 250,
+      "source_atlas": "OtherCityPart",
+      "source_frame": "part_121.png",
+      "source_plist": "40412561856x0235141628z5Q60958m686637625157O.plist",
+      "source_texture": "OtherCityPart.png",
+      "usage": "码头/主城大型建筑部件，按 facade 使用。",
+      "anchor_cocos": null,
+      "world_scale": 0.5,
+      "sha256": "3608c6f3d68f32fe4303fecdbff9ae160c80d79c53b9bdc66fba8663ae3e6cfa",
+      "source_size": [
+        400,
+        250
+      ],
+      "source_color_rect": [
+        37,
+        0,
+        278,
+        206
+      ],
+      "texture_frame": [
+        2,
+        2,
+        278,
+        206
+      ],
+      "rotated": false
+    },
+    {
+      "file": "stronghold_part_130.png",
+      "category": "stronghold",
+      "resource_type": "stronghold",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 250,
+      "source_atlas": "OtherCityPart",
+      "source_frame": "part_130.png",
+      "source_plist": "40412561856x0235141628z5Q60958m686637625157O.plist",
+      "source_texture": "OtherCityPart.png",
+      "usage": "NPC 要塞/资源据点实际使用的大型地块建筑帧；addBuilding 对 city_type=9 强制使用。",
+      "anchor_cocos": null,
+      "world_scale": 0.5,
+      "sha256": "1bf5bcf5a9b1abb073095c22fe363427a51b52a9e49f0fce1ef46f47db73dd8d",
+      "source_size": [
+        400,
+        250
+      ],
+      "source_color_rect": [
+        49,
+        27,
+        260,
+        176
+      ],
+      "texture_frame": [
+        282,
+        2,
+        260,
+        176
+      ],
+      "rotated": false
+    },
+    {
+      "file": "city_part_56.png",
+      "category": "main_city",
+      "resource_type": "main_city",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 220,
+      "source_atlas": "OtherCityPart",
+      "source_frame": "part_56.png",
+      "source_plist": "40412561856x0235141628z5Q60958m686637625157O.plist",
+      "source_texture": "OtherCityPart.png",
+      "usage": "大型城区/关隘部件，按 facade 与城市类型使用。",
+      "anchor_cocos": null,
+      "world_scale": 0.5,
+      "sha256": "81b310241ca9f53558ccc15af6d0f32613af4f4039645a234732b1c7edc0fe3e",
+      "source_size": [
+        400,
+        220
+      ],
+      "source_color_rect": [
+        85,
+        3,
+        250,
+        176
+      ],
+      "texture_frame": [
+        796,
+        2,
+        250,
+        176
+      ],
+      "rotated": false
+    },
+    {
+      "file": "city_part_57.png",
+      "category": "main_city",
+      "resource_type": "main_city",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 220,
+      "source_atlas": "OtherCityPart",
+      "source_frame": "part_57.png",
+      "source_plist": "40412561856x0235141628z5Q60958m686637625157O.plist",
+      "source_texture": "OtherCityPart.png",
+      "usage": "大型城区/关隘部件，按 facade 与城市类型使用。",
+      "anchor_cocos": null,
+      "world_scale": 0.5,
+      "sha256": "8ad6796f6c644559e746558a2f3cd752c7ed880d1dc56bd197c1a7a01e1c1a5e",
+      "source_size": [
+        400,
+        220
+      ],
+      "source_color_rect": [
+        65,
+        3,
+        250,
+        176
+      ],
+      "texture_frame": [
+        544,
+        2,
+        250,
+        176
+      ],
+      "rotated": false
+    },
+    {
+      "file": "resource_buildings/farming_around.png",
+      "category": "resource_building",
+      "resource_type": "resource_building",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Residence",
+      "source_frame": "farming_around.png",
+      "source_plist": "42q18440020M15316827521529L144443W61902v5675.plist",
+      "source_texture": "Residence.png",
+      "usage": "农田周围建筑/装饰帧；不是野外资源点底图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "d3320f54738bea7e3d474978f0432ee4ce2eeebf1548dcdbcd7857b78741e900",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        47,
+        16,
+        320,
+        170
+      ],
+      "texture_frame": [
+        562,
+        520,
+        320,
+        170
+      ],
+      "rotated": false,
+      "resource_id": 4
+    },
+    {
+      "file": "resource_buildings/farming_center.png",
+      "category": "resource_building",
+      "resource_type": "resource_building",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": "food",
+      "resource_name": "食物",
+      "outputs_per_hour": [],
+      "width": 400,
+      "height": 200,
+      "source_atlas": "Residence",
+      "source_frame": "farming_center.png",
+      "source_plist": "42q18440020M15316827521529L144443W61902v5675.plist",
+      "source_texture": "Residence.png",
+      "usage": "农田中心建筑/装饰帧；不是野外资源点底图。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "d3320f54738bea7e3d474978f0432ee4ce2eeebf1548dcdbcd7857b78741e900",
+      "source_size": [
+        400,
+        200
+      ],
+      "source_color_rect": [
+        47,
+        16,
+        320,
+        170
+      ],
+      "texture_frame": [
+        562,
+        520,
+        320,
+        170
+      ],
+      "rotated": false,
+      "resource_id": 4
+    },
+    {
+      "file": "minimap/city_main.png",
+      "category": "minimap_icon",
+      "resource_type": "minimap_icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 22,
+      "height": 21,
+      "source_atlas": "Main_UI_MiniMap",
+      "source_frame": "city_main.png",
+      "source_plist": "73P0EN4WEM37703146778130N6r1718X3t59375s4518.plist",
+      "source_texture": "Main_UI_MiniMap.png",
+      "usage": "小地图城市/码头/关隘标记；不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "5ecc06ad1938f2e9d3ed3c543eed2c82945c98395d715ae6c582c541d380a412",
+      "source_size": [
+        22,
+        21
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        22,
+        21
+      ],
+      "texture_frame": [
+        2,
+        61,
+        22,
+        21
+      ],
+      "rotated": false
+    },
+    {
+      "file": "minimap/city_state.png",
+      "category": "minimap_icon",
+      "resource_type": "minimap_icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 24,
+      "height": 23,
+      "source_atlas": "Main_UI_MiniMap",
+      "source_frame": "city_state.png",
+      "source_plist": "73P0EN4WEM37703146778130N6r1718X3t59375s4518.plist",
+      "source_texture": "Main_UI_MiniMap.png",
+      "usage": "小地图城市/码头/关隘标记；不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "ffc8074d00ea086a0279518a1b1547ed78e2a2b822710bbca63a61e5d4ed46f6",
+      "source_size": [
+        24,
+        23
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        24,
+        23
+      ],
+      "texture_frame": [
+        48,
+        53,
+        24,
+        23
+      ],
+      "rotated": false
+    },
+    {
+      "file": "minimap/city_county.png",
+      "category": "minimap_icon",
+      "resource_type": "minimap_icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 20,
+      "height": 18,
+      "source_atlas": "Main_UI_MiniMap",
+      "source_frame": "city_county.png",
+      "source_plist": "73P0EN4WEM37703146778130N6r1718X3t59375s4518.plist",
+      "source_texture": "Main_UI_MiniMap.png",
+      "usage": "小地图城市/码头/关隘标记；不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "1e0107bd512f969e99600485fd5f03cd51222eb21a57dddf6a7566363c5fea53",
+      "source_size": [
+        20,
+        18
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        20,
+        18
+      ],
+      "texture_frame": [
+        28,
+        60,
+        20,
+        18
+      ],
+      "rotated": true
+    },
+    {
+      "file": "minimap/city_small.png",
+      "category": "minimap_icon",
+      "resource_type": "minimap_icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 12,
+      "height": 12,
+      "source_atlas": "Main_UI_MiniMap",
+      "source_frame": "city_small.png",
+      "source_plist": "73P0EN4WEM37703146778130N6r1718X3t59375s4518.plist",
+      "source_texture": "Main_UI_MiniMap.png",
+      "usage": "小地图城市/码头/关隘标记；不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "91f342b6641cfd5c2b1d523114b7c404e0fc3cf7b455a5c522148daac5a073b6",
+      "source_size": [
+        12,
+        12
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        12,
+        12
+      ],
+      "texture_frame": [
+        72,
+        78,
+        12,
+        12
+      ],
+      "rotated": false
+    },
+    {
+      "file": "minimap/city_dot.png",
+      "category": "minimap_icon",
+      "resource_type": "minimap_icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 4,
+      "height": 4,
+      "source_atlas": "Main_UI_MiniMap",
+      "source_frame": "city_dot.png",
+      "source_plist": "73P0EN4WEM37703146778130N6r1718X3t59375s4518.plist",
+      "source_texture": "Main_UI_MiniMap.png",
+      "usage": "小地图城市/码头/关隘标记；不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "b8e14c76b26cbdfc7a014d37ff3742620dc48954a5253b02e49deed40ffea19f",
+      "source_size": [
+        4,
+        4
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "texture_frame": [
+        89,
+        30,
+        4,
+        4
+      ],
+      "rotated": false
+    },
+    {
+      "file": "minimap/city_branch.png",
+      "category": "minimap_icon",
+      "resource_type": "minimap_icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 22,
+      "height": 18,
+      "source_atlas": "Main_UI_MiniMap",
+      "source_frame": "city_branch.png",
+      "source_plist": "73P0EN4WEM37703146778130N6r1718X3t59375s4518.plist",
+      "source_texture": "Main_UI_MiniMap.png",
+      "usage": "小地图城市/码头/关隘标记；不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "82ecc2e72f768f42879211d9a42b13eb4f8fcf281ad5ff5fd73a584b337b519c",
+      "source_size": [
+        22,
+        18
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        22,
+        18
+      ],
+      "texture_frame": [
+        28,
+        36,
+        22,
+        18
+      ],
+      "rotated": true
+    },
+    {
+      "file": "minimap/city_fort.png",
+      "category": "minimap_icon",
+      "resource_type": "minimap_icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 22,
+      "height": 14,
+      "source_atlas": "Main_UI_MiniMap",
+      "source_frame": "city_fort.png",
+      "source_plist": "73P0EN4WEM37703146778130N6r1718X3t59375s4518.plist",
+      "source_texture": "Main_UI_MiniMap.png",
+      "usage": "小地图城市/码头/关隘标记；不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "099324733e3a1a4593a25bcbe2844873be0a34160e2789bc7000443c7046b2da",
+      "source_size": [
+        22,
+        14
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        22,
+        14
+      ],
+      "texture_frame": [
+        48,
+        78,
+        22,
+        14
+      ],
+      "rotated": false
+    },
+    {
+      "file": "minimap/city_fort_small.png",
+      "category": "minimap_icon",
+      "resource_type": "minimap_icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 9,
+      "height": 9,
+      "source_atlas": "Main_UI_MiniMap",
+      "source_frame": "city_fort_small.png",
+      "source_plist": "73P0EN4WEM37703146778130N6r1718X3t59375s4518.plist",
+      "source_texture": "Main_UI_MiniMap.png",
+      "usage": "小地图城市/码头/关隘标记；不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "4ad776912537b691eb7eefc59b032e545118ebc3f336a4bc4ad500239bacf28a",
+      "source_size": [
+        9,
+        9
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        9,
+        9
+      ],
+      "texture_frame": [
+        2,
+        84,
+        9,
+        9
+      ],
+      "rotated": false
+    },
+    {
+      "file": "minimap/city_wharf.png",
+      "category": "minimap_icon",
+      "resource_type": "minimap_icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 24,
+      "height": 23,
+      "source_atlas": "Main_UI_MiniMap",
+      "source_frame": "city_wharf.png",
+      "source_plist": "73P0EN4WEM37703146778130N6r1718X3t59375s4518.plist",
+      "source_texture": "Main_UI_MiniMap.png",
+      "usage": "小地图城市/码头/关隘标记；不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "622e65532c0b700768e6b93146ee8c461bc010256da42586868a9ace401c4155",
+      "source_size": [
+        24,
+        23
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        24,
+        23
+      ],
+      "texture_frame": [
+        2,
+        36,
+        24,
+        23
+      ],
+      "rotated": false
+    },
+    {
+      "file": "minimap/pass_gate.png",
+      "category": "minimap_icon",
+      "resource_type": "minimap_icon",
+      "res_type": null,
+      "level": null,
+      "appearance": null,
+      "resource_ids": [],
+      "resource_key": null,
+      "resource_name": null,
+      "outputs_per_hour": [],
+      "width": 29,
+      "height": 21,
+      "source_atlas": "Main_UI_MiniMap",
+      "source_frame": "pass_gate.png",
+      "source_plist": "73P0EN4WEM37703146778130N6r1718X3t59375s4518.plist",
+      "source_texture": "Main_UI_MiniMap.png",
+      "usage": "小地图城市/码头/关隘标记；不是世界地图地块。",
+      "anchor_cocos": null,
+      "world_scale": 1.0,
+      "sha256": "fc561543975c00d20a931f2e105a0ac54726ee09f3293ae5b5167c06adc4b9a8",
+      "source_size": [
+        29,
+        21
+      ],
+      "source_color_rect": [
+        0,
+        0,
+        29,
+        21
+      ],
+      "texture_frame": [
+        50,
+        30,
+        29,
+        21
+      ],
+      "rotated": false
+    }
+  ],
+  "missing": [
+    {
+      "res_type": 11,
+      "level": 1,
+      "appearance": 1,
+      "frame": "res_11.png",
+      "reason": "not_present_in_v52_all_atlases",
+      "locations": [],
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 45
+        },
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 45
+        },
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 45
+        }
+      ],
+      "usage": "产出表存在该类型，但 v52 没有对应世界资源帧；客户端应保留缺图状态，勿用其他等级冒充。"
+    },
+    {
+      "res_type": 12,
+      "level": 1,
+      "appearance": 2,
+      "frame": "res_12.png",
+      "reason": "not_present_in_v52_all_atlases",
+      "locations": [],
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 35
+        },
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 35
+        },
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 35
+        }
+      ],
+      "usage": "产出表存在该类型，但 v52 没有对应世界资源帧；客户端应保留缺图状态，勿用其他等级冒充。"
+    },
+    {
+      "res_type": 21,
+      "level": 2,
+      "appearance": 1,
+      "frame": "res_21.png",
+      "reason": "not_present_in_v52_all_atlases",
+      "locations": [],
+      "outputs_per_hour": [
+        {
+          "resource_id": 1,
+          "resource_key": "wood",
+          "resource_name": "木材",
+          "amount_per_hour": 75
+        },
+        {
+          "resource_id": 3,
+          "resource_key": "iron",
+          "resource_name": "金属",
+          "amount_per_hour": 75
+        },
+        {
+          "resource_id": 2,
+          "resource_key": "stone",
+          "resource_name": "石料",
+          "amount_per_hour": 75
+        }
+      ],
+      "usage": "产出表存在该类型，但 v52 没有对应世界资源帧；客户端应保留缺图状态，勿用其他等级冒充。"
+    },
+    {
+      "res_type": 35,
+      "level": 3,
+      "appearance": 5,
+      "frame": "res_35.png",
+      "reason": "not_present_in_v52_all_atlases",
+      "locations": [],
+      "outputs_per_hour": [
+        {
+          "resource_id": 4,
+          "resource_key": "food",
+          "resource_name": "食物",
+          "amount_per_hour": 350
+        }
+      ],
+      "usage": "产出表存在该类型，但 v52 没有对应世界资源帧；客户端应保留缺图状态，勿用其他等级冒充。"
+    }
+  ]
+}

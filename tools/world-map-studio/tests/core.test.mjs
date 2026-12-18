@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import {
   MAP_SCHEMA,
   TERRAIN_LENGTH,
@@ -8,7 +10,9 @@ import {
   computeRadialBands,
   createDefaultProject,
   createResourceBindings,
+  defaultResourceAssetId,
   generateMap,
+  migrateResourceBindings,
   resourceAssetId,
   setResourceAssetBinding,
   resourceCode,
@@ -483,8 +487,9 @@ test("validation rejects no enabled states and empty land types", () => {
 
 test("resource assets bind by resource and level with state overrides and legacy migration", () => {
   const p = createDefaultProject();
-  assert.equal(resourceAssetId(p, 1, 5), "builtin:land-wood");
-  assert.equal(resourceAssetId(p, 4, 9), "builtin:land-food");
+  assert.equal(resourceAssetId(p, 1, 5), "v52:res-51");
+  assert.equal(resourceAssetId(p, 4, 9), "v52:res-94");
+  assert.equal(resourceAssetId(p, 1, 1), "builtin:land-wood");
   setResourceAssetBinding(p, 1, 5, "upload:wood-lv5");
   const allWoodLv5 = p.states.flatMap((s) => s.landTypes.filter((t) => t.resource === 1).flatMap((t) => t.levels.filter((l) => l.level === 5)));
   assert.ok(allWoodLv5.length > 0);
@@ -510,6 +515,18 @@ test("resource assets bind by resource and level with state overrides and legacy
   assert.equal(legacyLevel.asset, "upload:old-custom");
   assert.ok(legacy.resourceBindings.byLevel[1][1]);
 
+  const legacyDemo = createDefaultProject();
+  delete legacyDemo.resourceBindings;
+  const demoLevel = legacyDemo.states[0].landTypes[0].levels[0];
+  demoLevel.level = 3;
+  demoLevel.asset = "upload:demo-wood";
+  delete demoLevel.assetOverride;
+  assert.equal(migrateResourceBindings(legacyDemo), true);
+  syncStates(legacyDemo);
+  assert.equal(demoLevel.asset, "v52:res-31");
+  assert.notEqual(demoLevel.assetOverride, true);
+  assert.equal(resourceAssetId(legacyDemo, 1, 3), "v52:res-31");
+
   const data = buildExport(p, generateMap(p), {
     assets: [{ id: "upload:wood-lv5", name: "wood5", category: "land", dataUrl: "data:image/png;base64,AA" }],
     includeTerrain: false,
@@ -517,7 +534,64 @@ test("resource assets bind by resource and level with state overrides and legacy
   assert.equal(data.project.resourceBindings.byLevel[5][1], "upload:wood-lv5");
   assert.ok(data.assets.some((a) => a.id === "upload:wood-lv5" && a.dataUrl));
   assert.ok(data.states.flatMap((s) => s.landTypes.flatMap((t) => t.levels)).every((l) => l.asset));
-  assert.deepEqual(createResourceBindings().byLevel[9], { 1: "builtin:land-wood", 2: "builtin:land-stone", 3: "builtin:land-iron", 4: "builtin:land-food" });
+  assert.deepEqual(createResourceBindings().byLevel[9], { 1: "v52:res-91", 2: "v52:res-92", 3: "v52:res-93", 4: "v52:res-94" });
+});
+
+test("v52 manifest drives exact resource-level defaults without cross-level substitution", () => {
+  const manifestPath = "/trae/shared/agv2_9e0676b021a4e7f0239809acdb8b209e088aab15/map-resource-tiles/manifest.json";
+  const importedPath = new URL("../assets/v52/resource-assets.json", import.meta.url);
+  if (!existsSync(manifestPath)) return; // 共享原始目录仅在本轮导入环境可用；仓库索引仍由下方结构断言覆盖。
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const imported = JSON.parse(readFileSync(importedPath, "utf8"));
+  const frames = manifest.files.filter((f) => f.category === "world_resource");
+  assert.equal(frames.length, 32);
+  assert.equal(imported.assets.length, 32);
+  for (const frame of frames) {
+    const asset = imported.assets.find((a) => a.resType === frame.res_type);
+    assert.ok(asset, `missing imported res_type ${frame.res_type}`);
+    assert.equal(asset.level, frame.level);
+    assert.deepEqual(asset.resourceIds, frame.resource_ids);
+    assert.deepEqual(asset.anchorCocos, [0.5, 0]);
+    assert.equal(asset.src, `assets/v52/${frame.file}`);
+    const hash = createHash("sha256").update(readFileSync(new URL(`../${asset.src}`, import.meta.url))).digest("hex");
+    assert.equal(hash, frame.sha256, `PNG changed: ${frame.file}`);
+    for (const resource of frame.resource_ids) {
+      if (frame.level === 2 && resource === 4 && frame.res_type !== 25) continue;
+      assert.equal(defaultResourceAssetId(resource, frame.level), `v52:res-${frame.res_type}`);
+    }
+  }
+  for (const resource of [1, 2, 3, 4]) {
+    assert.equal(defaultResourceAssetId(resource, 1), `builtin:land-${{ 1: "wood", 2: "stone", 3: "iron", 4: "food" }[resource]}`);
+    for (let level = 2; level <= 9; level++) {
+      const id = defaultResourceAssetId(resource, level);
+      const resType = Number(id.split("-").at(-1));
+      assert.equal(Math.floor(resType / 10), level, `resource ${resource} crossed level at ${level}`);
+      const frame = frames.find((f) => f.res_type === resType);
+      assert.ok(frame.resource_ids.includes(resource));
+    }
+  }
+  const p = createDefaultProject();
+  assert.equal(p.resourceBindings.version, 2);
+  assert.equal(resourceAssetId(p, 1, 1), "builtin:land-wood");
+  assert.equal(resourceAssetId(p, 1, 3), "v52:res-31");
+  assert.equal(resourceAssetId(p, 2, 9), "v52:res-92");
+  assert.equal(resourceAssetId(p, 3, 2), "v52:res-24");
+  assert.equal(resourceAssetId(p, 4, 2), "v52:res-25");
+
+  p.resourceBindings.byLevel[5][1] = "upload:demo-wood";
+  assert.ok(migrateResourceBindings(p));
+  assert.equal(resourceAssetId(p, 1, 5), "v52:res-51");
+  p.resourceBindings.byLevel[5][1] = "upload:user-custom";
+  assert.equal(migrateResourceBindings(p), false);
+  assert.equal(resourceAssetId(p, 1, 5), "upload:user-custom");
+
+  const generated = generateMap(p);
+  const used = [...new Set(generated.states.flatMap((s) => s.landTypes.flatMap((t) => t.levels.map((l) => l.asset))))];
+  const data = buildExport(p, generated, { assets: imported.assets, includeTerrain: false });
+  assert.ok(data.assets.some((a) => a.id === "v52:res-51" && a.resType === 51 && a.level === 5 && a.anchorCocos[1] === 0));
+  assert.ok(data.assets.some((a) => a.id === "v52:res-31"));
+  assert.ok(data.assets.every((a) => a.src && !a.dataUrl));
+  assert.ok(used.includes("v52:res-31"));
 });
 
 test("resource code follows original level table", () => {

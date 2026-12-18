@@ -1,0 +1,1028 @@
+{
+  "schema": "stardust.v52-resource-assets/v1",
+  "source": {
+    "apk": "stardust_v52_signed.apk",
+    "apk_sha256": "f85c57b6ed333433234b312b0e2185917e223975ff36257c7a609eab1aa9abbb",
+    "client_version": 52,
+    "decryption": "EF FE FF RC4+zlib / EF FE 80 partial RC4; APK basename key",
+    "frame_reconstruction": "TexturePacker format 2: unrotate crop and restore sourceColorRect into sourceSize",
+    "resource_table": "fanby/khd/data/tables/res_output.tbl",
+    "output_units": "amount_per_hour",
+    "resource_ids": {
+      "1": "木材",
+      "2": "石料",
+      "3": "金属",
+      "4": "食物"
+    }
+  },
+  "coordinateConvention": {
+    "source_size_is_full_canvas": true,
+    "cocos_anchor_resource": [
+      0.5,
+      0
+    ],
+    "world_scale": 0.5,
+    "base_tile_source_size": [
+      200,
+      100
+    ],
+    "note": "PNG retains transparent padding. width/height are full source canvas, not cropped opaque bounds."
+  },
+  "assets": [
+    {
+      "id": "v52:res-22",
+      "category": "land",
+      "name": "v52 res_22 · Lv2 · 混合产出",
+      "resource": 1,
+      "resourceIds": [
+        1,
+        4
+      ],
+      "resourceType": "mixed",
+      "mixed": true,
+      "resType": 22,
+      "level": 2,
+      "appearance": 2,
+      "src": "assets/v52/world_resources/res_22.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        0,
+        25,
+        374,
+        148
+      ],
+      "sha256": "de1c5d38c215b2f4aef1675fb12cbd6b1a59e819b00da591fa396cf535289baa",
+      "source": "v52",
+      "usage": "混合资源(木材/食物)；res_type=22，等级 2，外观编号 2；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-23",
+      "category": "land",
+      "name": "v52 res_23 · Lv2 · 混合产出",
+      "resource": 2,
+      "resourceIds": [
+        2,
+        4
+      ],
+      "resourceType": "mixed",
+      "mixed": true,
+      "resType": 23,
+      "level": 2,
+      "appearance": 3,
+      "src": "assets/v52/world_resources/res_23.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        48,
+        3,
+        352,
+        188
+      ],
+      "sha256": "b7e293f9ec6b7a406ee97598131582ae7b2d26ed72d19a294f230f7e3813387f",
+      "source": "v52",
+      "usage": "混合资源(石料/食物)；res_type=23，等级 2，外观编号 3；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-24",
+      "category": "land",
+      "name": "v52 res_24 · Lv2 · 混合产出",
+      "resource": 3,
+      "resourceIds": [
+        3,
+        4
+      ],
+      "resourceType": "mixed",
+      "mixed": true,
+      "resType": 24,
+      "level": 2,
+      "appearance": 4,
+      "src": "assets/v52/world_resources/res_24.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        12,
+        5,
+        388,
+        188
+      ],
+      "sha256": "5800fa00cc9efc9405f4c13faaed1617d0046786cba62df017720d622ec4cc12",
+      "source": "v52",
+      "usage": "混合资源(金属/食物)；res_type=24，等级 2，外观编号 4；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-25",
+      "category": "land",
+      "name": "v52 res_25 · Lv2 · 食物",
+      "resource": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "resType": 25,
+      "level": 2,
+      "appearance": 5,
+      "src": "assets/v52/world_resources/res_25.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        24,
+        5,
+        376,
+        194
+      ],
+      "sha256": "8c3bf0fe8469b7389ac0d8aa0f58c2054952354ecf2ae2157128b7e3e74b6f55",
+      "source": "v52",
+      "usage": "食物；res_type=25，等级 2，外观编号 5；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-31",
+      "category": "land",
+      "name": "v52 res_31 · Lv3 · 木材",
+      "resource": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "resType": 31,
+      "level": 3,
+      "appearance": 1,
+      "src": "assets/v52/world_resources/res_31.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        32,
+        20,
+        330,
+        162
+      ],
+      "sha256": "dcd8fd062ae16f23213801229f29efd1a684ba7163dc4198ff5ff817c5f8a093",
+      "source": "v52",
+      "usage": "木材；res_type=31，等级 3，外观编号 1；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-32",
+      "category": "land",
+      "name": "v52 res_32 · Lv3 · 石料",
+      "resource": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "resType": 32,
+      "level": 3,
+      "appearance": 2,
+      "src": "assets/v52/world_resources/res_32.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        24,
+        12,
+        326,
+        188
+      ],
+      "sha256": "688c8d16cad5d6c63dd1d853a6fd3f9730dd5e9940e37b400f32f80d944bd25a",
+      "source": "v52",
+      "usage": "石料；res_type=32，等级 3，外观编号 2；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-33",
+      "category": "land",
+      "name": "v52 res_33 · Lv3 · 金属",
+      "resource": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "resType": 33,
+      "level": 3,
+      "appearance": 3,
+      "src": "assets/v52/world_resources/res_33.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        28,
+        0,
+        344,
+        188
+      ],
+      "sha256": "962eeaaf0ee5e02850bf6eeac62378a1fcd289d19ff4c1297d73829ed14446d6",
+      "source": "v52",
+      "usage": "金属；res_type=33，等级 3，外观编号 3；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-34",
+      "category": "land",
+      "name": "v52 res_34 · Lv3 · 食物",
+      "resource": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "resType": 34,
+      "level": 3,
+      "appearance": 4,
+      "src": "assets/v52/world_resources/res_34.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        8,
+        8,
+        392,
+        192
+      ],
+      "sha256": "06eab190b30088724b100cd30d36041023f80523faa2bef127abea79a6b029a1",
+      "source": "v52",
+      "usage": "食物；res_type=34，等级 3，外观编号 4；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-41",
+      "category": "land",
+      "name": "v52 res_41 · Lv4 · 木材",
+      "resource": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "resType": 41,
+      "level": 4,
+      "appearance": 1,
+      "src": "assets/v52/world_resources/res_41.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        8,
+        0,
+        384,
+        200
+      ],
+      "sha256": "c4d835c6d1002bb6901f5911602b7c7feb60d4a471cce31c3e44a0bf9b44bde2",
+      "source": "v52",
+      "usage": "木材；res_type=41，等级 4，外观编号 1；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-42",
+      "category": "land",
+      "name": "v52 res_42 · Lv4 · 石料",
+      "resource": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "resType": 42,
+      "level": 4,
+      "appearance": 2,
+      "src": "assets/v52/world_resources/res_42.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        1,
+        14,
+        392,
+        186
+      ],
+      "sha256": "d44800f6b9cd0cca78e829ec4b22f605908b2cea2f3cd82b60ce8702a0a1c9be",
+      "source": "v52",
+      "usage": "石料；res_type=42，等级 4，外观编号 2；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-43",
+      "category": "land",
+      "name": "v52 res_43 · Lv4 · 金属",
+      "resource": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "resType": 43,
+      "level": 4,
+      "appearance": 3,
+      "src": "assets/v52/world_resources/res_43.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        0,
+        0,
+        396,
+        196
+      ],
+      "sha256": "110f12b78f6f33b569d2ed1d73500e5799370c13221c0d2664ce7fbf498d5dbc",
+      "source": "v52",
+      "usage": "金属；res_type=43，等级 4，外观编号 3；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-44",
+      "category": "land",
+      "name": "v52 res_44 · Lv4 · 食物",
+      "resource": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "resType": 44,
+      "level": 4,
+      "appearance": 4,
+      "src": "assets/v52/world_resources/res_44.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        6,
+        0,
+        390,
+        196
+      ],
+      "sha256": "9a7272c2187b92243ec5dda696f40124b421751406e36e82ed5306ef9ada128d",
+      "source": "v52",
+      "usage": "食物；res_type=44，等级 4，外观编号 4；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-51",
+      "category": "land",
+      "name": "v52 res_51 · Lv5 · 木材",
+      "resource": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "resType": 51,
+      "level": 5,
+      "appearance": 1,
+      "src": "assets/v52/world_resources/res_51.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        24,
+        1,
+        352,
+        186
+      ],
+      "sha256": "95e21f49813a591065403736c21aad236b0a08e5cdbc3fd3d1a2c8320388b324",
+      "source": "v52",
+      "usage": "木材；res_type=51，等级 5，外观编号 1；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-52",
+      "category": "land",
+      "name": "v52 res_52 · Lv5 · 石料",
+      "resource": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "resType": 52,
+      "level": 5,
+      "appearance": 2,
+      "src": "assets/v52/world_resources/res_52.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        10,
+        0,
+        390,
+        200
+      ],
+      "sha256": "d243fee8fcab509efe80597e3e67e2b67f3268f386b343c5e7e90a450537eb32",
+      "source": "v52",
+      "usage": "石料；res_type=52，等级 5，外观编号 2；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-53",
+      "category": "land",
+      "name": "v52 res_53 · Lv5 · 金属",
+      "resource": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "resType": 53,
+      "level": 5,
+      "appearance": 3,
+      "src": "assets/v52/world_resources/res_53.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        6,
+        10,
+        394,
+        184
+      ],
+      "sha256": "f87afb581b29aceab55be1c4110b3f91aadd51d57f38a62a5ff4b76fa8e3245a",
+      "source": "v52",
+      "usage": "金属；res_type=53，等级 5，外观编号 3；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-54",
+      "category": "land",
+      "name": "v52 res_54 · Lv5 · 食物",
+      "resource": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "resType": 54,
+      "level": 5,
+      "appearance": 4,
+      "src": "assets/v52/world_resources/res_54.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        6,
+        0,
+        390,
+        192
+      ],
+      "sha256": "c3e27707a13a773e465b25ef4a9af528a860b6281603820a38b76d8e1ca016bb",
+      "source": "v52",
+      "usage": "食物；res_type=54，等级 5，外观编号 4；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-61",
+      "category": "land",
+      "name": "v52 res_61 · Lv6 · 木材",
+      "resource": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "resType": 61,
+      "level": 6,
+      "appearance": 1,
+      "src": "assets/v52/world_resources/res_61.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        17,
+        1,
+        366,
+        184
+      ],
+      "sha256": "b848368691804c8fe2add10050307ab419b7c1169c0fc26c0372166ad875d8a2",
+      "source": "v52",
+      "usage": "木材；res_type=61，等级 6，外观编号 1；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-62",
+      "category": "land",
+      "name": "v52 res_62 · Lv6 · 石料",
+      "resource": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "resType": 62,
+      "level": 6,
+      "appearance": 2,
+      "src": "assets/v52/world_resources/res_62.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        26,
+        0,
+        370,
+        200
+      ],
+      "sha256": "a871dce92f39c0f8d81a55532343d034afe65caa3cf19cbb853c5df1f30c3564",
+      "source": "v52",
+      "usage": "石料；res_type=62，等级 6，外观编号 2；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-63",
+      "category": "land",
+      "name": "v52 res_63 · Lv6 · 金属",
+      "resource": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "resType": 63,
+      "level": 6,
+      "appearance": 3,
+      "src": "assets/v52/world_resources/res_63.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        9,
+        0,
+        378,
+        200
+      ],
+      "sha256": "8b4284f3782bf578eb51c823e148f21aa9eead8108d10454ec229e5617ddc780",
+      "source": "v52",
+      "usage": "金属；res_type=63，等级 6，外观编号 3；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-64",
+      "category": "land",
+      "name": "v52 res_64 · Lv6 · 食物",
+      "resource": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "resType": 64,
+      "level": 6,
+      "appearance": 4,
+      "src": "assets/v52/world_resources/res_64.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        16,
+        2,
+        362,
+        192
+      ],
+      "sha256": "5dc173ba15b6e9f0ea73bfdba2a8e388d2e21cd6e04c45035eebfeeac33029bb",
+      "source": "v52",
+      "usage": "食物；res_type=64，等级 6，外观编号 4；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-71",
+      "category": "land",
+      "name": "v52 res_71 · Lv7 · 木材",
+      "resource": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "resType": 71,
+      "level": 7,
+      "appearance": 1,
+      "src": "assets/v52/world_resources/res_71.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        28,
+        4,
+        348,
+        184
+      ],
+      "sha256": "a0219269061e5dfb052befbb8b3b3d86911352aba417453db15907e0ad990017",
+      "source": "v52",
+      "usage": "木材；res_type=71，等级 7，外观编号 1；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-72",
+      "category": "land",
+      "name": "v52 res_72 · Lv7 · 石料",
+      "resource": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "resType": 72,
+      "level": 7,
+      "appearance": 2,
+      "src": "assets/v52/world_resources/res_72.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        0,
+        0,
+        390,
+        200
+      ],
+      "sha256": "752822d35640ec5628c71587b2208b6c05e26b5ebb14ac46d1c564f8a565bb7a",
+      "source": "v52",
+      "usage": "石料；res_type=72，等级 7，外观编号 2；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-73",
+      "category": "land",
+      "name": "v52 res_73 · Lv7 · 金属",
+      "resource": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "resType": 73,
+      "level": 7,
+      "appearance": 3,
+      "src": "assets/v52/world_resources/res_73.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        6,
+        14,
+        394,
+        186
+      ],
+      "sha256": "d7122ccf0925fa600c9fe7c2ac02e2bd8afd9d3996ea8b3bcf9f1d6698ab9c1f",
+      "source": "v52",
+      "usage": "金属；res_type=73，等级 7，外观编号 3；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-74",
+      "category": "land",
+      "name": "v52 res_74 · Lv7 · 食物",
+      "resource": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "resType": 74,
+      "level": 7,
+      "appearance": 4,
+      "src": "assets/v52/world_resources/res_74.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        17,
+        0,
+        360,
+        200
+      ],
+      "sha256": "793174548d360555ee8914dcc11160485419333a1b40e91bb787daccec3139c1",
+      "source": "v52",
+      "usage": "食物；res_type=74，等级 7，外观编号 4；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-81",
+      "category": "land",
+      "name": "v52 res_81 · Lv8 · 木材",
+      "resource": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "resType": 81,
+      "level": 8,
+      "appearance": 1,
+      "src": "assets/v52/world_resources/res_81.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        2,
+        0,
+        376,
+        200
+      ],
+      "sha256": "23a785586a84d8d7e4f0b31b186144be3548f52f2998b4a839e8e39ec8643d3d",
+      "source": "v52",
+      "usage": "木材；res_type=81，等级 8，外观编号 1；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-82",
+      "category": "land",
+      "name": "v52 res_82 · Lv8 · 石料",
+      "resource": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "resType": 82,
+      "level": 8,
+      "appearance": 2,
+      "src": "assets/v52/world_resources/res_82.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        7,
+        0,
+        376,
+        200
+      ],
+      "sha256": "46775f60f135de75ca4846fa21479f00c031fbbbe1b1e061503f29fd21fe21f7",
+      "source": "v52",
+      "usage": "石料；res_type=82，等级 8，外观编号 2；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-83",
+      "category": "land",
+      "name": "v52 res_83 · Lv8 · 金属",
+      "resource": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "resType": 83,
+      "level": 8,
+      "appearance": 3,
+      "src": "assets/v52/world_resources/res_83.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        0,
+        0,
+        400,
+        200
+      ],
+      "sha256": "79e1f6d216052b3ac414a8d32f7bd0d46c65e9d388d50e2882acb4a4df4f0b4f",
+      "source": "v52",
+      "usage": "金属；res_type=83，等级 8，外观编号 3；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-84",
+      "category": "land",
+      "name": "v52 res_84 · Lv8 · 食物",
+      "resource": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "resType": 84,
+      "level": 8,
+      "appearance": 4,
+      "src": "assets/v52/world_resources/res_84.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        5,
+        0,
+        390,
+        200
+      ],
+      "sha256": "11d16b03cb9a601570f00e5e368456208f455fc54a8c133e3bf27db39069a81a",
+      "source": "v52",
+      "usage": "食物；res_type=84，等级 8，外观编号 4；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-91",
+      "category": "land",
+      "name": "v52 res_91 · Lv9 · 木材",
+      "resource": 1,
+      "resourceIds": [
+        1
+      ],
+      "resourceType": "wood",
+      "mixed": false,
+      "resType": 91,
+      "level": 9,
+      "appearance": 1,
+      "src": "assets/v52/world_resources/res_91.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        8,
+        4,
+        380,
+        194
+      ],
+      "sha256": "5a981582792c99cbdcc053782d4beee212985cf80bdeef170dbac18311bc6f29",
+      "source": "v52",
+      "usage": "木材；res_type=91，等级 9，外观编号 1；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-92",
+      "category": "land",
+      "name": "v52 res_92 · Lv9 · 石料",
+      "resource": 2,
+      "resourceIds": [
+        2
+      ],
+      "resourceType": "stone",
+      "mixed": false,
+      "resType": 92,
+      "level": 9,
+      "appearance": 2,
+      "src": "assets/v52/world_resources/res_92.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        24,
+        0,
+        368,
+        184
+      ],
+      "sha256": "eb2a2c4c10dcb1fd5c92975a1eb8357b3ee4438feeac9408bed9564adf4d6e43",
+      "source": "v52",
+      "usage": "石料；res_type=92，等级 9，外观编号 2；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-93",
+      "category": "land",
+      "name": "v52 res_93 · Lv9 · 金属",
+      "resource": 3,
+      "resourceIds": [
+        3
+      ],
+      "resourceType": "iron",
+      "mixed": false,
+      "resType": 93,
+      "level": 9,
+      "appearance": 3,
+      "src": "assets/v52/world_resources/res_93.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        6,
+        8,
+        382,
+        192
+      ],
+      "sha256": "cb705449c3a069130d2703582b20310361a235ffb20459018d1deabb29f3b926",
+      "source": "v52",
+      "usage": "金属；res_type=93，等级 9，外观编号 3；用于世界地图资源地块。"
+    },
+    {
+      "id": "v52:res-94",
+      "category": "land",
+      "name": "v52 res_94 · Lv9 · 食物",
+      "resource": 4,
+      "resourceIds": [
+        4
+      ],
+      "resourceType": "food",
+      "mixed": false,
+      "resType": 94,
+      "level": 9,
+      "appearance": 4,
+      "src": "assets/v52/world_resources/res_94.png",
+      "width": 400,
+      "height": 200,
+      "anchorCocos": [
+        0.5,
+        0
+      ],
+      "worldScale": 0.5,
+      "sourceColorRect": [
+        10,
+        0,
+        376,
+        200
+      ],
+      "sha256": "b222814b9c1f73e66dd4c7546cbcb5c95c8ebbf89f6cf92539ed8984119e1502",
+      "source": "v52",
+      "usage": "食物；res_type=94，等级 9，外观编号 4；用于世界地图资源地块。"
+    }
+  ]
+}
