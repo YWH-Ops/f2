@@ -108,6 +108,7 @@ function structureKey(sourceProject) {
   delete copy.resourceBindings;
   delete copy.exportTerrainStrings;
   delete copy.embedAssets;
+  delete copy.showDiamondBorders;
   for (const state of copy.states || []) {
     delete state.firstAsset;
     delete state.secondAssets;
@@ -306,6 +307,8 @@ function renderTop() {
   $("#resource-density-value").textContent = `${project.resourceNodeDensity ?? 0.5}%`;
   $("#export-terrain").checked = project.exportTerrainStrings !== false;
   $("#embed-assets").checked = project.embedAssets !== false;
+  $("#show-diamond-borders").checked = project.showDiamondBorders !== false;
+  preview.setShow("diamondBorders", project.showDiamondBorders !== false);
   $("#road-width").value = String(project.roadWidth || 1);
   $$("#layer-count-segment button").forEach((b) => b.classList.toggle("active", Number(b.dataset.layers) === project.layerCount));
   $("#asset-count").textContent = uploadAssets.length;
@@ -531,8 +534,8 @@ function renderStateEditor() {
       <div class="group-title"><h3>三级图集 · 州界山脉 / 河流</h3><span>替换州界视觉</span></div>
       <label class="enabled-toggle"><input id="border-enabled" type="checkbox" ${state.borderEnabled !== false ? "checked" : ""}>沿州间边界绘制（不影响关卡隔离带）</label>
       ${renderMultiAssets(state, "borderAssets", "border", "三级州界")}
-      <label class="range-field"><span class="field-label" style="margin:0">边界覆盖密度</span><input id="border-density" type="range" min="0" max="100" value="${state.borderDensity ?? 38}"><output>${state.borderDensity ?? 38}%</output></label>
-      <p class="inline-note">绘制在二级杂色之后、四级资源之前；只处理州与州的分界，不画世界外轮廓。原边界细线保留为选中提示，关卡山口/渡口仍使用下方独立配置。</p>
+      <label class="range-field"><span class="field-label" style="margin:0">峰体 / 水纹疏密</span><input id="border-density" type="range" min="0" max="100" value="${state.borderDensity ?? 38}"><output>${state.borderDensity ?? 38}%</output></label>
+      <p class="inline-note">共享边界会拼成连续折线，山脊与河床全程无缝覆盖；此比例只调整峰体、水纹疏密，不是边界出现概率。工具栏“菱形分界线”可单独隐藏细线，关卡山口/渡口仍使用下方独立配置。</p>
     </section>
 
     <section class="state-group">
@@ -634,7 +637,7 @@ function bindStateEditor() {
     for (const target of targetStates()) target.borderDensity = value;
     e.target.nextElementSibling.textContent = `${value}%`;
     syncResourceAssetsToResult();
-    markDirty(`三级州界密度已应用到 ${targetStates().length} 个选中州；重新生成可重算分布`);
+    markDirty(`三级峰体 / 水纹间距已应用到 ${targetStates().length} 个选中州；连续基底始终覆盖完整边界`);
   });
   on("#border-enabled", "change", (e) => {
     for (const target of targetStates()) target.borderEnabled = e.target.checked;
@@ -1264,6 +1267,12 @@ function bindGlobal() {
   showMap("#show-barriers", "barriers");
   showMap("#show-cities", "cities");
   showMap("#show-textures", "textures");
+  $("#show-diamond-borders").addEventListener("change", (e) => {
+    project.showDiamondBorders = e.target.checked;
+    preview.setShow("diamondBorders", e.target.checked);
+    saveProject(project);
+    toast(e.target.checked ? "已显示菱形分界线；三级山河不受影响" : "已隐藏菱形分界线；三级连续山河保留", "info", 2600);
+  });
 
   $("#state-select").addEventListener("change", (e) => selectState(e.target.value));
   $("#prev-state").addEventListener("click", () => stepState(-1));

@@ -217,7 +217,7 @@ export class MapPreview {
     this.selectedStateId = null;
     this.selectedStateIds = new Set();
     this.hover = null;
-    this.show = { labels: true, roads: true, barriers: true, cities: true, textures: true };
+    this.show = { labels: true, roads: true, barriers: true, cities: true, textures: true, diamondBorders: true };
     this.onSelectState = options.onSelectState || (() => {});
     this.onHover = options.onHover || (() => {});
     this.onReady = options.onReady || (() => {});
@@ -646,14 +646,17 @@ export class MapPreview {
       ctx.globalAlpha = 1;
       const selected = state.id === this.selectedStateId || this.selectedStateIds?.has(state.id);
       const hasBorderArt = state.borderEnabled !== false && state.borderAssets?.length && this.show.textures;
-      ctx.strokeStyle = selected
-        ? "#f2d28b"
-        : hasBorderArt
-          ? "rgba(226,211,172,.12)"
-          : state.boundaryModel === "natural" ? "rgba(226,211,172,.38)" : "rgba(226,211,172,.30)";
-      ctx.lineWidth = selected ? 2 : hasBorderArt ? 0.7 : state.boundaryModel === "natural" ? 1.15 : 1;
-      ctx.lineJoin = state.boundaryModel === "natural" ? "round" : "miter";
-      ctx.stroke();
+      if (this.show.diamondBorders) {
+        // 包括选中州高亮在内的菱形细线统一由开关控制；三级山河是独立路径。
+        ctx.strokeStyle = selected
+          ? "#f2d28b"
+          : hasBorderArt
+            ? "rgba(226,211,172,.12)"
+            : state.boundaryModel === "natural" ? "rgba(226,211,172,.38)" : "rgba(226,211,172,.30)";
+        ctx.lineWidth = selected ? 2 : hasBorderArt ? 0.7 : state.boundaryModel === "natural" ? 1.15 : 1;
+        ctx.lineJoin = state.boundaryModel === "natural" ? "round" : "miter";
+        ctx.stroke();
+      }
     }
 
     // 地格屏幕宽度足够时逐格绘制；全图/缩略图使用州域资源混合纹理，避免只画底色。
@@ -930,9 +933,100 @@ export class MapPreview {
     for (const cell of cells) this.drawFourthResources(ctx, cell, camera);
   }
 
+  borderAssetKind(assetId) {
+    const asset = this.assetForId(assetId);
+    return asset?.category === "river" || String(assetId).startsWith("builtin:river") || asset?.category === "water"
+      ? "river"
+      : "mountain";
+  }
+
+  borderChainPath(ctx, points, camera, offsetY = 0) {
+    ctx.beginPath();
+    let started = false;
+    for (const point of points || []) {
+      if (!point) continue;
+      const p = this.project(point.x, point.y, camera);
+      if (!started) {
+        ctx.moveTo(p.x, p.y + offsetY);
+        started = true;
+      } else {
+        ctx.lineTo(p.x, p.y + offsetY);
+      }
+    }
+    return started;
+  }
+
+  drawContinuousMountainRidge(ctx, state, item, camera, assetId) {
+    if (!assetId || this.borderAssetKind(assetId) !== "mountain") return;
+    const density = clamp(Number(state.borderDensity ?? 38), 0, 100);
+    const tiny = TILE_W * camera.zoom < 7;
+    const unit = Math.max(0.35, TILE_W * camera.zoom);
+    const spacing = tiny ? 3.2 + (1 - density / 100) * 2.8 : Math.max(0.22, 0.52 - density / 100 * 0.26);
+    const samples = [];
+    let distance = 0;
+    let next = 0;
+    const points = item.points || [];
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1];
+      const b = points[i];
+      const length = Math.hypot(b.x - a.x, b.y - a.y);
+      if (!length) continue;
+      while (next <= distance + length) {
+        const t = (next - distance) / length;
+        samples.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, d: next });
+        next += spacing;
+      }
+      distance += length;
+    }
+    const last = points[points.length - 1];
+    if (last && (!samples.length || Math.hypot(samples[samples.length - 1].x - last.x, samples[samples.length - 1].y - last.y) > 0.001)) {
+      samples.push({ x: last.x, y: last.y, d: distance });
+    }
+    if (samples.length < 2) return;
+    const screen = samples.map((sample) => ({ ...this.project(sample.x, sample.y, camera), d: sample.d }));
+    const upper = [];
+    const lower = [];
+    const thickness = unit * (tiny ? 0.22 : 0.34);
+    for (let i = 0; i < screen.length; i++) {
+      const p = screen[i];
+      const before = screen[Math.max(0, i - 1)];
+      const after = screen[Math.min(screen.length - 1, i + 1)];
+      const dx = after.x - before.x;
+      const dy = after.y - before.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+      const peak = 0.76 + 0.24 * Math.sin(p.d * 3.7 + i * 1.83);
+      const height = Math.max(tiny ? 1.8 : 6, unit * (tiny ? 0.3 : 0.72) * peak);
+      upper.push({ x: p.x + nx * thickness * 0.25, y: p.y + ny * thickness * 0.25 - height });
+      lower.push({ x: p.x - nx * thickness * 0.45, y: p.y - ny * thickness * 0.45 + unit * 0.06 });
+    }
+    ctx.beginPath();
+    upper.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+    for (let i = lower.length - 1; i >= 0; i--) ctx.lineTo(lower[i].x, lower[i].y);
+    ctx.closePath();
+    const asset = this.assetForId(assetId);
+    ctx.fillStyle = assetColor(asset, COLORS.mountain, 0);
+    ctx.strokeStyle = "rgba(28,26,20,.72)";
+    ctx.lineWidth = Math.max(0.7, unit * 0.035);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    upper.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+    ctx.strokeStyle = "rgba(218,211,183,.3)";
+    ctx.lineWidth = Math.max(0.55, unit * 0.025);
+    ctx.stroke();
+  }
+
   drawBorderDecor(ctx, camera) {
-    // 三级州界山河属于地表层；原“隔离带”开关只控制关卡山口/渡口。
+    // 三级州界山河属于地表层；“菱形分界线”和“隔离带”均不控制它。
     if (!this.show.textures) return;
+    const viewW = this.renderWidth || this.width;
+    const zoom = camera.zoom;
+    const tiny = TILE_W * zoom < 7;
+    const unit = Math.max(0.35, TILE_W * zoom);
+    const visible = [];
+
     for (const state of this.result.states) {
       if (!state.enabled || state.borderEnabled === false || !state.borderAssets?.length) continue;
       for (const item of state.borderDecor || []) {
@@ -942,56 +1036,131 @@ export class MapPreview {
           stateAvailable: true,
           neighborAvailable,
         })) continue;
-        const asset = this.assetForId(item.asset);
-        const image = this.images.get(item.asset);
-        if (!asset && !image) continue;
-        const p = this.project(item.x, item.y, camera);
-        const viewW = this.renderWidth || this.width;
-        const viewH = this.renderHeight || this.height;
-        if (p.x < -180 || p.x > viewW + 180 || p.y < -180 || p.y > viewH + 180) continue;
-        const tiny = TILE_W * camera.zoom < 7;
-        const isRiver = asset?.category === "river" || item.asset?.startsWith("builtin:river");
-        const outputScale = viewW / (this.width || viewW);
-        const zoomScale = clamp(camera.zoom / 0.52, tiny ? 0.055 : 0.3, 1.25) * outputScale;
-        const w = (isRiver ? 128 : 108) * zoomScale * (item.scale || 1);
-        if (w < 1.5) continue;
-        const h = w * ((image?.height || (isRiver ? 100 : 90)) / (image?.width || (isRiver ? 200 : 140)));
-        const q = this.project(item.x + Math.cos(item.angle), item.y + Math.sin(item.angle), camera);
-        const screenAngle = Math.atan2(q.y - p.y, q.x - p.x);
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        if (isRiver) ctx.rotate(screenAngle);
-        if (image) {
-          // 所有素材保持原始上方为屏幕上方；仅河流沿边界方向旋转。
-          ctx.drawImage(image, -w / 2, -h * 0.78, w, h);
-        } else {
-          ctx.globalAlpha = 0.92;
-          ctx.fillStyle = assetColor(asset, asset?.category === "river" ? COLORS.river : COLORS.mountain, item.scale > 1 ? 0 : 1);
-          if (asset?.category === "river" || item.asset?.startsWith("builtin:river")) {
-            ctx.strokeStyle = ctx.fillStyle;
-            ctx.lineWidth = clamp(w * 0.09, 1.2, 8);
-            ctx.lineCap = "round";
-            ctx.beginPath();
-            ctx.moveTo(-w / 2, 0);
-            ctx.bezierCurveTo(-w * 0.18, -h * 0.18, w * 0.16, h * 0.16, w / 2, 0);
-            ctx.stroke();
-          } else {
-            ctx.beginPath();
-            ctx.moveTo(-w * 0.5, h * 0.18);
-            ctx.lineTo(-w * 0.08, -h * 0.62);
-            ctx.lineTo(w * 0.18, -h * 0.18);
-            ctx.lineTo(w * 0.34, -h * 0.4);
-            ctx.lineTo(w * 0.54, h * 0.18);
-            ctx.closePath();
-            ctx.fill();
-            ctx.strokeStyle = "rgba(24,23,18,.45)";
-            ctx.lineWidth = 0.8;
+        if (!item.points?.length) continue;
+        visible.push({ state, item });
+      }
+    }
+
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    // 第一遍：每条边界都有连续基脊/河床，不依赖随机节点，也不存在孤立山块。
+    for (const { state, item } of visible) {
+      const kinds = new Set((state.borderAssets || []).map((id) => this.borderAssetKind(id)));
+      const hasRiver = kinds.has("river");
+      const mountainId = (state.borderAssets || []).find((id) => this.borderAssetKind(id) === "mountain");
+      const hasMountain = !!mountainId;
+      if (hasMountain) {
+        if (this.borderChainPath(ctx, item.points, camera)) {
+          ctx.strokeStyle = "rgba(39,37,30,.92)";
+          ctx.lineWidth = Math.max(tiny ? 1.1 : 2.2, unit * (tiny ? 0.26 : 0.48));
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(111,105,87,.88)";
+          ctx.lineWidth = Math.max(tiny ? 0.65 : 1.2, unit * (tiny ? 0.13 : 0.22));
+          ctx.stroke();
+          this.drawContinuousMountainRidge(ctx, state, item, camera, mountainId);
+        }
+      }
+      if (hasRiver) {
+        const riverOffset = hasMountain ? Math.max(1.2, unit * 0.16) : 0;
+        if (this.borderChainPath(ctx, item.points, camera, riverOffset)) {
+          ctx.strokeStyle = "rgba(16,42,51,.96)";
+          ctx.lineWidth = Math.max(tiny ? 1.4 : 3, unit * (tiny ? 0.4 : 0.64));
+          ctx.stroke();
+          ctx.strokeStyle = assetColor(this.assets.get(state.borderAssets.find((id) => this.borderAssetKind(id) === "river")), COLORS.river, 1);
+          ctx.lineWidth = Math.max(tiny ? 0.8 : 1.7, unit * (tiny ? 0.22 : 0.34));
+          ctx.stroke();
+          if (!tiny) {
+            ctx.strokeStyle = "rgba(151,218,225,.48)";
+            ctx.lineWidth = Math.max(0.6, unit * 0.075);
             ctx.stroke();
           }
         }
-        ctx.restore();
       }
     }
+
+    // 第二遍：沿同一折线连续放置重叠峰体/水纹；密度只控制细节间距。
+    for (const { state, item } of visible) {
+      const density = clamp(Number(state.borderDensity ?? 38), 0, 100);
+      for (const assetId of state.borderAssets || []) {
+        const kind = this.borderAssetKind(assetId);
+        if (kind === "river") continue; // 河流已连续描边，河图仅在近景提供波纹。
+        const image = this.images.get(assetId);
+        if (!image) continue; // 内置山形由连续山体带绘制，不再放置孤立三角峰。
+        // 自定义山图仅作外观；连续基脊已经负责无缝拼接。
+        // 近景使用小于峰体宽度的世界坐标间距，让相邻山峰互相重叠。
+        const spacing = tiny
+          ? 4.5 + (1 - density / 100) * 3.5
+          : Math.max(0.22, 0.48 - density / 100 * 0.25);
+        let distance = 0;
+        let nextPeak = 0;
+        for (let i = 1; i < item.points.length; i++) {
+          const a = item.points[i - 1];
+          const b = item.points[i];
+          const edgeLength = Math.hypot(b.x - a.x, b.y - a.y);
+          if (!edgeLength) continue;
+          while (nextPeak <= distance + edgeLength) {
+            const t = (nextPeak - distance) / edgeLength;
+            const x = a.x + (b.x - a.x) * t;
+            const y = a.y + (b.y - a.y) * t;
+            const p = this.project(x, y, camera);
+            if (p.x > -160 && p.x < viewW + 160 && p.y > -180 && p.y < (this.renderHeight || this.height) + 180) {
+              const w = Math.max(tiny ? 2.2 : 8, unit * (tiny ? 0.55 : 1.18) * (item.scale || 1));
+              ctx.save();
+              ctx.translate(p.x, p.y + unit * 0.1);
+              if (zoom >= 0.09) {
+                // 山图保持正向；宽度大于步距，确保相邻峰体相互重叠。
+                const drawW = Math.max(w * 1.45, unit * 0.9);
+                const drawH = drawW * image.height / image.width;
+                ctx.drawImage(image, -drawW / 2, -drawH * 0.82, drawW, drawH);
+              }
+              ctx.restore();
+            }
+            nextPeak += spacing;
+          }
+          distance += edgeLength;
+        }
+      }
+
+      if (zoom >= 0.09) {
+        // 近景水纹沿路径连续分布，但不再用独立河图决定河道是否存在。
+        const riverIds = (state.borderAssets || []).filter((id) => this.borderAssetKind(id) === "river");
+        if (riverIds.length) {
+          const density = clamp(Number(state.borderDensity ?? 38), 0, 100);
+          const spacing = Math.max(0.55, 1.5 - density / 100);
+          let distance = 0;
+          let nextRipple = 0;
+          for (let i = 1; i < item.points.length; i++) {
+            const a = item.points[i - 1];
+            const b = item.points[i];
+            const edgeLength = Math.hypot(b.x - a.x, b.y - a.y);
+            while (nextRipple <= distance + edgeLength) {
+              const t = (nextRipple - distance) / edgeLength;
+              const x = a.x + (b.x - a.x) * t;
+              const y = a.y + (b.y - a.y) * t;
+              const p = this.project(x, y, camera);
+              const q = this.project(x + (b.x - a.x) / edgeLength, y + (b.y - a.y) / edgeLength, camera);
+              const angle = Math.atan2(q.y - p.y, q.x - p.x);
+              const w = Math.max(8, unit * 0.9);
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(angle);
+              ctx.strokeStyle = "rgba(184,235,238,.55)";
+              ctx.lineWidth = Math.max(0.8, unit * 0.055);
+              ctx.beginPath();
+              ctx.moveTo(-w * 0.4, 0);
+              ctx.quadraticCurveTo(0, -w * 0.12, w * 0.4, 0);
+              ctx.stroke();
+              ctx.restore();
+              nextRipple += spacing;
+            }
+            distance += edgeLength;
+          }
+        }
+      }
+    }
+    ctx.restore();
   }
 
   drawRoads(ctx, camera) {

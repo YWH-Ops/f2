@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
   MAP_SCHEMA,
+  buildBorderChains,
   layoutStateBorderDecor,
   TERRAIN_LENGTH,
   buildExport,
@@ -656,24 +657,41 @@ test("state border decor follows shared boundaries and keeps layer export config
   p.resourceNodeDensity = 0.1;
   const r = generateMap(p);
   let total = 0;
+  let totalSegments = 0;
+  let coveredEdges = 0;
   for (const s of r.states) {
     assert.ok(Array.isArray(s.borderSegments));
     assert.ok(Array.isArray(s.borderDecor));
     assert.ok(Array.isArray(s.borderAssets));
     total += s.borderDecor.length;
+    totalSegments += s.borderSegments.length;
     for (const d of s.borderDecor) {
       assert.ok(d.asset);
       assert.ok(d.neighborStateId);
       assert.notEqual(d.neighborStateId, s.id);
+      assert.equal(d.continuous, true);
+      assert.equal(d.length, d.points.length - 1);
+      coveredEdges += d.length;
+      for (let i = 1; i < d.points.length; i++) {
+        const a = d.points[i - 1];
+        const b = d.points[i];
+        assert.equal(Math.abs(a.x - b.x) + Math.abs(a.y - b.y), 1, "chain has no jump between unit edges");
+      }
     }
+    assert.equal(coveredEdges, totalSegments, "every shared edge is covered exactly once");
+    coveredEdges = 0;
+    totalSegments = 0;
   }
   assert.ok(total > 0);
 
   const a = r.states[0];
-  const before = a.borderDecor.length;
+  const edgeCount = a.borderSegments.length;
+  a.borderDensity = 0;
+  layoutStateBorderDecor(a, p.seed);
+  assert.equal(a.borderDecor.reduce((n, d) => n + d.length, 0), edgeCount, "zero density keeps continuous paths");
   a.borderDensity = 100;
   layoutStateBorderDecor(a, p.seed);
-  assert.ok(a.borderDecor.length >= before);
+  assert.equal(a.borderDecor.reduce((n, d) => n + d.length, 0), edgeCount);
   a.borderEnabled = false;
   assert.deepEqual(layoutStateBorderDecor(a, p.seed), []);
 
@@ -685,9 +703,25 @@ test("state border decor follows shared boundaries and keeps layer export config
   assert.equal(shouldDrawStateBorderDecor("A", "B", null, []), true);
   assert.equal(shouldDrawStateBorderDecor("B", "A", null, []), false);
 
+  const squareSegments = [
+    [{ x: 0, y: 0 }, { x: 1, y: 0 }],
+    [{ x: 1, y: 0 }, { x: 1, y: 1 }],
+    [{ x: 1, y: 1 }, { x: 0, y: 1 }],
+    [{ x: 0, y: 1 }, { x: 0, y: 0 }],
+  ].map((points) => ({ points, neighborStateId: "B" }));
+  const squareChains = buildBorderChains(squareSegments);
+  assert.equal(squareChains.length, 1);
+  assert.equal(squareChains[0].length, 4);
+  assert.deepEqual(squareChains[0].points[0], squareChains[0].points.at(-1));
+
+  p.showDiamondBorders = false;
+  syncStates(p);
   const data = buildExport(p, r, { assets: [], includeTerrain: false });
+  assert.equal(data.project.showDiamondBorders, false);
+  assert.equal(data.renderLayers.diamondBorders.includes("showDiamondBorders"), true);
   assert.deepEqual(data.renderLayers.order, ["base-ground", "detail-noise", "state-border-mountain-river", "resource-levels-2-9", "cities-roads-labels"]);
   assert.ok(data.states.every((s) => Array.isArray(s.borderDecor)));
+  assert.equal(createDefaultProject().showDiamondBorders, true);
 });
 
 test("canvas cells draw base, detail, border and resources in fixed order", async () => {

@@ -377,6 +377,7 @@ export function createDefaultProject() {
     roadAsset: "builtin:road-dirt",
     roadWidth: 1,
     resourceNodeDensity: 0.5,
+    showDiamondBorders: true,
     exportTerrainStrings: true,
   };
   syncStates(project);
@@ -428,6 +429,7 @@ export function syncStates(project) {
       }
     }
   }
+  project.showDiamondBorders = project.showDiamondBorders !== false;
   if (!project.resourceBindings?.byLevel) {
     project.resourceBindings = createResourceBindings();
     for (const state of project.states || []) {
@@ -1373,26 +1375,121 @@ function asciiBytes(bytes) {
   return chunks.join("");
 }
 
+function borderPointKey(p) {
+  return `${p.x},${p.y}`;
+}
+
+/**
+ * 将散乱的单位格边拼成连续折线。每条输入边恰好进入一条链；
+ * 三路/四路州界节点允许拆成多条链，渲染时圆头端点仍会无缝相接。
+ */
+export function buildBorderChains(segments = []) {
+  const incident = new Map();
+  segments.forEach((segment, index) => {
+    for (const point of segment.points.slice(0, 2)) {
+      const key = borderPointKey(point);
+      if (!incident.has(key)) incident.set(key, []);
+      incident.get(key).push(index);
+    }
+  });
+  const used = new Uint8Array(segments.length);
+  const chains = [];
+
+  function otherPoint(segment, point) {
+    const [a, b] = segment.points;
+    return borderPointKey(a) === borderPointKey(point) ? b : a;
+  }
+
+  function nextUnused(point, direction) {
+    const candidates = incident.get(borderPointKey(point)) || [];
+    let best = -1;
+    let bestScore = -Infinity;
+    for (const index of candidates) {
+      if (used[index]) continue;
+      const segment = segments[index];
+      const next = otherPoint(segment, point);
+      const dx = next.x - point.x;
+      const dy = next.y - point.y;
+      // 单位格边只需比较方向点积；优先直行，避免在节点处突然折返。
+      const score = dx * direction.x + dy * direction.y + hash2(point.x, point.y, index + 31) * 0.001;
+      if (score > bestScore) {
+        bestScore = score;
+        best = index;
+      }
+    }
+    return best;
+  }
+
+  for (let index = 0; index < segments.length; index++) {
+    if (used[index]) continue;
+    const first = segments[index];
+    used[index] = 1;
+    const points = [first.points[0], first.points[1]];
+
+    let end = points[points.length - 1];
+    let endDirection = { x: end.x - points[points.length - 2].x, y: end.y - points[points.length - 2].y };
+    for (let guard = 0; guard <= segments.length; guard++) {
+      const nextIndex = nextUnused(end, endDirection);
+      if (nextIndex < 0) break;
+      used[nextIndex] = 1;
+      const next = otherPoint(segments[nextIndex], end);
+      endDirection = { x: next.x - end.x, y: next.y - end.y };
+      points.push(next);
+      end = next;
+    }
+
+    let start = points[0];
+    let startDirection = { x: start.x - points[1].x, y: start.y - points[1].y };
+    for (let guard = 0; guard <= segments.length; guard++) {
+      const nextIndex = nextUnused(start, startDirection);
+      if (nextIndex < 0) break;
+      used[nextIndex] = 1;
+      const next = otherPoint(segments[nextIndex], start);
+      startDirection = { x: next.x - start.x, y: next.y - start.y };
+      points.unshift(next);
+      start = next;
+    }
+
+    chains.push({
+      points,
+      length: points.length - 1,
+      neighborStateId: first.neighborStateId,
+    });
+  }
+  return chains;
+}
+
 export function layoutStateBorderDecor(state, seed = 20261217) {
   state.borderDecor = [];
-  if (state.enabled === false || state.borderEnabled === false || !state.borderAssets?.length || !state.borderDensity) return state.borderDecor;
+  if (state.enabled === false || state.borderEnabled === false || !state.borderAssets?.length) return state.borderDecor;
+
+  const groups = new Map();
+  for (const segment of state.borderSegments || []) {
+    const neighbor = segment.neighborStateId;
+    if (!groups.has(neighbor)) groups.set(neighbor, []);
+    groups.get(neighbor).push(segment);
+  }
+
   let serial = 0;
-  const spacing = clamp(Math.round(15 - state.borderDensity * 0.11), 4, 12);
-  for (let i = 0; i < (state.borderSegments || []).length; i += spacing) {
-    const segment = state.borderSegments[i];
-    const p = segment.points[0];
-    const q = segment.points[1];
-    const roll = hash2(p.x * 3 + q.x, p.y * 5 + q.y, seed + 17011 + (state.stateIndex || 0) * 97);
-    if (roll > state.borderDensity / 100 * 1.7) continue;
-    state.borderDecor.push({
-      x: (p.x + q.x) / 2,
-      y: (p.y + q.y) / 2,
-      angle: Math.atan2(q.y - p.y, q.x - p.x),
-      asset: state.borderAssets[Math.floor(hash2(p.x, p.y, seed + 811 + serial) * state.borderAssets.length)],
-      scale: 0.82 + hash2(p.x, p.y, seed + 919) * 0.36,
-      neighborStateId: segment.neighborStateId,
-    });
-    serial++;
+  for (const [neighbor, segments] of groups) {
+    const chains = buildBorderChains(segments);
+    for (const chain of chains) {
+      const middle = chain.points[Math.floor(chain.points.length / 2)] || chain.points[0];
+      const before = chain.points[Math.max(0, Math.floor(chain.points.length / 2) - 1)];
+      const asset = state.borderAssets[Math.floor(hash2(middle.x, middle.y, seed + 811 + serial) * state.borderAssets.length)];
+      state.borderDecor.push({
+        x: middle.x,
+        y: middle.y,
+        angle: Math.atan2(middle.y - before.y, middle.x - before.x),
+        asset,
+        scale: 0.9 + hash2(middle.x, middle.y, seed + 919 + serial) * 0.2,
+        neighborStateId: neighbor,
+        points: chain.points,
+        length: chain.length,
+        continuous: true,
+      });
+      serial++;
+    }
   }
   return state.borderDecor;
 }
@@ -2092,7 +2189,8 @@ export function buildExport(project, result, options = {}) {
       order: ["base-ground", "detail-noise", "state-border-mountain-river", "resource-levels-2-9", "cities-roads-labels"],
       baseGround: "state.firstAsset；铺满州内全部格，可按选中州批量设置",
       detailNoise: "state.secondAssets + secondDensity；非等级随机散布",
-      border: "state.borderAssets + borderDensity；沿州间边界，不替代关卡隔离带",
+      border: "state.borderAssets + borderDensity；共享边合并为连续折线，基底无缝覆盖；密度只控制峰体/水纹细节；不替代关卡隔离带",
+      diamondBorders: "project.showDiamondBorders；只控制州界菱形细线，选中高亮和三级山河不受影响",
       resources: "resourceBindings.byLevel[2..9]；仅实际资源点绘制完整物件",
       orientation: "v52 PNG 正向绘制；anchorPixel=[中心X,底边Y]，禁止再次 Y 翻转",
     },
