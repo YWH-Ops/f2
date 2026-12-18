@@ -217,6 +217,95 @@ export function setResourceAssetBinding(project, resource, level, assetId) {
   return project;
 }
 
+export const CELL_TRANSFORM_SCHEMA = "stardust.cell-transforms/v1";
+export const CELL_TRANSFORM_ACTIONS = ["rotate-cw", "rotate-ccw", "flip-x", "flip-y", "reset"];
+
+export function normalizeCellRect(rect, worldSize = 1250) {
+  if (!rect) return null;
+  const x0 = clamp(Math.floor(Number(rect.x0 ?? rect.minX)), 0, worldSize - 1);
+  const y0 = clamp(Math.floor(Number(rect.y0 ?? rect.minY)), 0, worldSize - 1);
+  const x1 = clamp(Math.floor(Number(rect.x1 ?? rect.maxX)), 0, worldSize - 1);
+  const y1 = clamp(Math.floor(Number(rect.y1 ?? rect.maxY)), 0, worldSize - 1);
+  if (![x0, y0, x1, y1].every(Number.isFinite)) return null;
+  return { x0: Math.min(x0, x1), y0: Math.min(y0, y1), x1: Math.max(x0, x1), y1: Math.max(y0, y1) };
+}
+
+export function createCellTransform(project, action, rect, options = {}) {
+  if (!CELL_TRANSFORM_ACTIONS.includes(action)) throw new Error(`不支持的地块方向操作：${action}`);
+  const bounds = normalizeCellRect(rect, options.worldSize || project.worldSize || 1250);
+  if (!bounds) throw new Error("地块范围无效");
+  const entry = {
+    id: options.id || `ct-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    action,
+    ...bounds,
+    layers: Array.isArray(options.layers) && options.layers.length ? [...new Set(options.layers)] : ["base", "detail", "resource"],
+    stateIds: Array.isArray(options.stateIds) && options.stateIds.length ? [...new Set(options.stateIds)] : undefined,
+    createdAt: options.createdAt || new Date().toISOString(),
+  };
+  if (!entry.stateIds?.length) delete entry.stateIds;
+  return entry;
+}
+
+export function appendCellTransform(project, entry) {
+  if (!project.cellTransforms || typeof project.cellTransforms !== "object" || Array.isArray(project.cellTransforms)) {
+    project.cellTransforms = { schema: CELL_TRANSFORM_SCHEMA, operations: [] };
+  }
+  if (!Array.isArray(project.cellTransforms.operations)) project.cellTransforms.operations = [];
+  project.cellTransforms.schema = CELL_TRANSFORM_SCHEMA;
+  project.cellTransforms.operations.push(entry);
+  return entry;
+}
+
+/**
+ * 返回单格的累计仿射变换。矩阵作用于以格中心为原点的归一化正方形坐标：
+ * x 向右、y 向下；旋转为屏幕顺时针。操作按记录顺序合成。
+ */
+export function cellTransformAt(project, x, y, stateId = null, layer = null) {
+  const operations = project?.cellTransforms?.operations || project?.operations || [];
+  let a = 1, b = 0, c = 0, d = 1;
+  let found = false;
+  for (const op of operations) {
+    if (!op || x < op.x0 || x > op.x1 || y < op.y0 || y > op.y1) continue;
+    if (layer && op.layers?.length && !op.layers.includes(layer)) continue;
+    if (op.stateIds?.length && (!stateId || !op.stateIds.includes(stateId))) continue;
+    if (op.action === "reset") {
+      a = 1; b = 0; c = 0; d = 1;
+      found = true;
+      continue;
+    }
+    let na = a, nb = b, nc = c, nd = d;
+    if (op.action === "rotate-cw") {
+      // 新点 = 旧矩阵 × 顺时针 90°：(x,y) -> (-y,x)。
+      na = c; nb = d; nc = -a; nd = -b;
+    } else if (op.action === "rotate-ccw") {
+      na = -c; nb = -d; nc = a; nd = b;
+    } else if (op.action === "flip-x") {
+      na = -a; nb = -b;
+    } else if (op.action === "flip-y") {
+      nc = -c; nd = -d;
+    } else continue;
+    a = na; b = nb; c = nc; d = nd;
+    found = true;
+  }
+  const clean = (n) => Object.is(n, -0) ? 0 : n;
+  a = clean(a); b = clean(b); c = clean(c); d = clean(d);
+  return found ? { a, b, c, d, identity: a === 1 && b === 0 && c === 0 && d === 1 } : null;
+}
+
+export function cellTransformStats(project) {
+  const operations = project?.cellTransforms?.operations || [];
+  return {
+    operations: operations.length,
+    active: operations.filter((op) => op.action !== "reset").length,
+    bounds: operations.length ? normalizeCellRect({
+      x0: Math.min(...operations.map((op) => op.x0)),
+      y0: Math.min(...operations.map((op) => op.y0)),
+      x1: Math.max(...operations.map((op) => op.x1)),
+      y1: Math.max(...operations.map((op) => op.y1)),
+    }) : null,
+  };
+}
+
 const LAYER_BASE = [
   { id: "L1", name: "外围出生州", kind: "spawn", count: 8, size: 140, passCount: 2, cityCount: 3, levelMin: 1, levelMax: 4 },
   { id: "L2", name: "中间资源州", kind: "resource", count: 4, size: 110, passCount: 2, cityCount: 4, levelMin: 4, levelMax: 7 },
@@ -378,6 +467,7 @@ export function createDefaultProject() {
     roadWidth: 1,
     resourceNodeDensity: 0.5,
     showDiamondBorders: true,
+    cellTransforms: { schema: CELL_TRANSFORM_SCHEMA, operations: [] },
     exportTerrainStrings: true,
   };
   syncStates(project);
@@ -430,6 +520,11 @@ export function syncStates(project) {
     }
   }
   project.showDiamondBorders = project.showDiamondBorders !== false;
+  if (!project.cellTransforms || typeof project.cellTransforms !== "object" || Array.isArray(project.cellTransforms)) {
+    project.cellTransforms = { schema: CELL_TRANSFORM_SCHEMA, operations: [] };
+  }
+  if (!Array.isArray(project.cellTransforms.operations)) project.cellTransforms.operations = [];
+  project.cellTransforms.schema = CELL_TRANSFORM_SCHEMA;
   if (!project.resourceBindings?.byLevel) {
     project.resourceBindings = createResourceBindings();
     for (const state of project.states || []) {
@@ -2192,7 +2287,8 @@ export function buildExport(project, result, options = {}) {
       border: "state.borderAssets + borderDensity；共享边合并为连续折线，基底无缝覆盖；密度只控制峰体/水纹细节；不替代关卡隔离带",
       diamondBorders: "project.showDiamondBorders；只控制州界菱形细线，选中高亮和三级山河不受影响",
       resources: "resourceBindings.byLevel[2..9]；仅实际资源点绘制完整物件",
-      orientation: "v52 PNG 正向绘制；anchorPixel=[中心X,底边Y]，禁止再次 Y 翻转",
+      orientation: "v52 PNG 默认正向绘制；anchorPixel=[中心X,底边Y]，禁止额外 Y 翻转；project.cellTransforms 仅对指定格/区域的一级、二级、四级素材施加 90° 旋转或翻转，不改地形码/归属，三级连续边界不逐格变换",
+      cellTransforms: project.cellTransforms,
     },
     worldBounds: result.worldBounds,
     stats: result.stats,

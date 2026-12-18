@@ -4,6 +4,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
   MAP_SCHEMA,
+  appendCellTransform,
+  cellTransformAt,
+  createCellTransform,
   buildBorderChains,
   layoutStateBorderDecor,
   TERRAIN_LENGTH,
@@ -747,6 +750,70 @@ test("canvas cells draw base, detail, border and resources in fixed order", asyn
   preview.drawFourthResources = () => calls.push("resources");
   preview.drawCells({}, preview.camera);
   assert.deepEqual(calls, ["base", "detail", "border", "resources"]);
+});
+
+test("canvas cell transform uses sparse operations and respects state/layer", async () => {
+  const { MapPreview } = await import("../preview.mjs");
+  const p = createDefaultProject();
+  appendCellTransform(p, createCellTransform(p, "rotate-cw", { x0: 2, y0: 3, x1: 2, y1: 3 }, { id: "one" }));
+  appendCellTransform(p, createCellTransform(p, "flip-x", { x0: 0, y0: 0, x1: 9, y1: 9 }, { id: "state", stateIds: ["A"], layers: ["resource"] }));
+  const preview = Object.create(MapPreview.prototype);
+  preview.cellTransforms = p.cellTransforms;
+  preview.transformCache = new Map();
+  const inside = { x: 2, y: 3, state: { id: "B" } };
+  const outside = { x: 4, y: 3, state: { id: "B" } };
+  assert.equal(preview.transformForCell(inside, "base").b, 1);
+  assert.equal(preview.transformForCell(outside, "base"), null);
+  assert.equal(preview.transformForCell({ x: 1, y: 1, state: { id: "A" } }, "resource").a, -1);
+  assert.equal(preview.transformForCell({ x: 1, y: 1, state: { id: "B" } }, "resource"), null);
+  assert.equal(preview.transformForCell({ x: 1, y: 1, state: { id: "A" } }, "base"), null);
+
+  const transforms = [];
+  const ctx = {
+    translate: () => {},
+    transform: (a, b, c, d) => transforms.push([a, b, c, d]),
+  };
+  preview.applyTransformAround(ctx, 10, 20, preview.transformForCell(inside, "base"));
+  assert.deepEqual(transforms, [[0, 1, -1, 0]]);
+  preview.applyTransformAround(ctx, 10, 20, null);
+  assert.equal(transforms.length, 1);
+});
+
+test("cell orientation supports sparse regions, layer/state filters, rotation and reset", () => {
+  const p = createDefaultProject();
+  assert.deepEqual(p.cellTransforms.operations, []);
+  assert.equal(cellTransformAt(p, 5, 5), null);
+  const rect = { x0: 4, y0: 6, x1: 8, y1: 9 };
+  appendCellTransform(p, createCellTransform(p, "rotate-cw", rect, { id: "cw", createdAt: "test" }));
+  assert.deepEqual(cellTransformAt(p, 5, 7), { a: 0, b: 1, c: -1, d: 0, identity: false });
+  assert.equal(cellTransformAt(p, 3, 7), null);
+  assert.equal(cellTransformAt(p, 5, 7, null, "base").b, 1);
+  assert.equal(cellTransformAt(p, 5, 7, null, "resource").b, 1);
+
+  appendCellTransform(p, createCellTransform(p, "rotate-cw", rect, { id: "cw2" }));
+  assert.deepEqual(cellTransformAt(p, 5, 7), { a: -1, b: 0, c: 0, d: -1, identity: false });
+  appendCellTransform(p, createCellTransform(p, "rotate-cw", rect, { id: "cw3" }));
+  assert.deepEqual(cellTransformAt(p, 5, 7), { a: 0, b: -1, c: 1, d: 0, identity: false });
+  appendCellTransform(p, createCellTransform(p, "rotate-cw", rect, { id: "cw4" }));
+  assert.equal(cellTransformAt(p, 5, 7).identity, true);
+
+  appendCellTransform(p, createCellTransform(p, "flip-x", rect, { id: "fx", layers: ["resource"] }));
+  assert.equal(cellTransformAt(p, 5, 7, null, "resource").a, -1);
+  assert.equal(cellTransformAt(p, 5, 7, null, "base").a, 1);
+  appendCellTransform(p, createCellTransform(p, "flip-y", rect, { id: "fy", stateIds: ["L1-S01"] }));
+  assert.equal(cellTransformAt(p, 5, 7, "L1-S01", "base").d, -1);
+  assert.equal(cellTransformAt(p, 5, 7, "L1-S02", "base").d, 1);
+  appendCellTransform(p, createCellTransform(p, "reset", rect, { id: "reset" }));
+  assert.equal(cellTransformAt(p, 5, 7, "L1-S01", "base").identity, true);
+
+  const old = createDefaultProject();
+  delete old.cellTransforms;
+  syncStates(old);
+  assert.ok(Array.isArray(old.cellTransforms.operations));
+  const r = generateMap({ ...old, resourceNodeDensity: 0.1 });
+  const data = buildExport(old, r, { assets: [], includeTerrain: false });
+  assert.equal(data.project.cellTransforms.schema, "stardust.cell-transforms/v1");
+  assert.ok(Array.isArray(data.renderLayers.cellTransforms.operations));
 });
 
 test("resource code follows original level table", () => {

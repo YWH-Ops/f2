@@ -1,6 +1,6 @@
 {
   "schema": "stardust.world-map/v1",
-  "exportedAt": "2026-12-18T09:37:42.417Z",
+  "exportedAt": "2026-12-18T11:26:58.110Z",
   "generator": "tools/world-map-studio",
   "project": {
     "schema": "stardust.world-map/v1",
@@ -1656,7 +1656,11 @@
     "roadWidth": 1,
     "resourceNodeDensity": 0.5,
     "exportTerrainStrings": true,
-    "showDiamondBorders": true
+    "showDiamondBorders": true,
+    "cellTransforms": {
+      "schema": "stardust.cell-transforms/v1",
+      "operations": []
+    }
   },
   "coordinateSystem": {
     "tile": "Godot/iso_map.gd, x/y = 0..1249",
@@ -1687,7 +1691,11 @@
     "border": "state.borderAssets + borderDensity；共享边合并为连续折线，基底无缝覆盖；密度只控制峰体/水纹细节；不替代关卡隔离带",
     "diamondBorders": "project.showDiamondBorders；只控制州界菱形细线，选中高亮和三级山河不受影响",
     "resources": "resourceBindings.byLevel[2..9]；仅实际资源点绘制完整物件",
-    "orientation": "v52 PNG 正向绘制；anchorPixel=[中心X,底边Y]，禁止再次 Y 翻转"
+    "orientation": "v52 PNG 默认正向绘制；anchorPixel=[中心X,底边Y]，禁止额外 Y 翻转；project.cellTransforms 仅对指定格/区域的一级、二级、四级素材施加 90° 旋转或翻转，不改地形码/归属，三级连续边界不逐格变换",
+    "cellTransforms": {
+      "schema": "stardust.cell-transforms/v1",
+      "operations": []
+    }
   },
   "worldBounds": {
     "minX": 0,

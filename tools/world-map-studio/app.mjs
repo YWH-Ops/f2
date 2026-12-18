@@ -3,7 +3,10 @@ import {
   BUILTIN_ASSETS,
   MAP_SCHEMA,
   RESOURCE_TYPES,
+  appendCellTransform,
   buildExport,
+  cellTransformStats,
+  createCellTransform,
   createDefaultProject,
   createResourceBindings,
   duplicateStateTerrain,
@@ -48,8 +51,20 @@ let dirty = false;
 let generatedStructureKey = "";
 let saveTimer = null;
 
+let pickedCell = null;
+let mapTool = "pan";
+let regionRect = null;
+let orientationScope = "cell";
+let orientationLayer = "all";
+
 const preview = new MapPreview($("#map-canvas"), {
-  onSelectState: (id) => selectState(id),
+  onSelectState: (id, options = {}) => selectState(id, options),
+  onSelectCell: (picked) => locatePickedCell(picked),
+  onRegionSelected: (rect) => {
+    regionRect = rect;
+    orientationScope = "region";
+    updateOrientationPanel();
+  },
   onHover: (picked) => updateCoordinate(picked),
 });
 
@@ -109,6 +124,7 @@ function structureKey(sourceProject) {
   delete copy.exportTerrainStrings;
   delete copy.embedAssets;
   delete copy.showDiamondBorders;
+  delete copy.cellTransforms;
   for (const state of copy.states || []) {
     delete state.firstAsset;
     delete state.secondAssets;
@@ -238,7 +254,7 @@ function renderResourceBindings() {
         const asset = assetById(assetId);
         const isV52 = assetId?.startsWith("v52:");
         const title = `${name} Lv.${level} · ${asset?.name || "自定义图片"}${asset?.mixed ? " · 混合产出，仅按 manifest 主资源映射" : ""}`;
-        return `<button type="button" class="resource-binding-cell resource-${resource} ${asset?.dataUrl ? "has-image" : "is-placeholder"}" data-bind-resource="${resource}" data-bind-level="${level}" title="${esc(title)}" aria-label="绑定${name} ${level}级图片">
+        return `<button type="button" class="resource-binding-cell resource-${resource} ${asset?.dataUrl ? "has-image" : "is-placeholder"} ${pickedCell && Number(pickedCell.level) === Number(level) && Number(pickedCell.resource) === Number(resource) ? "is-located" : ""}" data-bind-resource="${resource}" data-bind-level="${level}" title="${esc(title)}" aria-label="绑定${name} ${level}级图片">
           ${asset?.dataUrl ? `<img src="${esc(asset.dataUrl)}" alt="" loading="lazy">` : `<span class="resource-placeholder-icon">${RESOURCE_SHORT[resource]}</span>`}
           <small>${isV52 && asset?.resType ? asset.resType : level}</small>
         </button>`;
@@ -322,7 +338,7 @@ function renderRoadPicker() {
 
 function renderLayers() {
   $("#layer-list").innerHTML = project.layers.map((layer, index) => `
-    <article class="layer-card" style="--layer-color:${LAYER_COLORS[index % LAYER_COLORS.length]}">
+    <article class="layer-card ${pickedCell?.layerId === layer.id ? "is-located-layer" : ""}" data-layer-card="${esc(layer.id)}" id="layer-card-${esc(layer.id)}" style="--layer-color:${LAYER_COLORS[index % LAYER_COLORS.length]}">
       <div class="layer-card-head">
         <i class="layer-swatch"></i>
         <div class="layer-card-title"><b>${esc(layer.name)}</b><small>${layer.kind === "spawn" ? "出生州" : layer.kind === "resource" ? "资源州" : "核心州"} · 内层边界布关</small></div>
@@ -454,13 +470,22 @@ function renderMultiAssets(state, field = "secondAssets", category = "layer2", l
   </div>`;
 }
 
+function locatedLevelForType(state, type) {
+  if (!pickedCell || pickedCell.stateId !== state.id || Number(pickedCell.level) === 1) return null;
+  if (pickedCell.typeId !== type.id && pickedCell.typeIndex !== state.landTypes.indexOf(type)) return null;
+  const levels = type.levels.filter((l) => Number(l.level) >= 2);
+  if (levels.some((l) => Number(l.level) === Number(pickedCell.level))) return Number(pickedCell.level);
+  return levels.sort((a, b) => Math.abs(Number(a.level) - pickedCell.level) - Math.abs(Number(b.level) - pickedCell.level))[0]?.level ?? null;
+}
+
 function renderLandTypes(state) {
   return state.landTypes.map((type) => {
+    const locatedLevel = locatedLevelForType(state, type);
     const visibleLevels = type.levels
       .map((level, levelIndex) => ({ level, levelIndex }))
       .filter(({ level }) => Number(level.level) >= 2 && Number(level.level) <= 9);
     return `
-    <article class="land-type-card" data-land-type="${esc(type.id)}">
+    <article class="land-type-card ${locatedLevel ? "is-located-type" : ""}" data-land-type="${esc(type.id)}" id="land-type-${esc(type.id)}">
       <div class="land-type-head">
         <input data-land-name="${esc(type.id)}" value="${esc(type.name)}" aria-label="土地类型名称">
         <select data-land-resource="${esc(type.id)}" aria-label="主资源">${RESOURCE_OPTIONS.replace(`value="${type.resource}"`, `value="${type.resource}" selected`)}</select>
@@ -468,7 +493,7 @@ function renderLandTypes(state) {
       </div>
       <div class="land-levels">
         ${visibleLevels.map(({ level, levelIndex }) => `
-          <div class="land-level-row" data-level-index="${levelIndex}">
+          <div class="land-level-row ${locatedLevel === Number(level.level) ? "is-located" : ""}" data-level-index="${levelIndex}" data-type-id="${esc(type.id)}" data-level="${Number(level.level)}" id="land-row-${esc(type.id)}-${Number(level.level)}">
             <select class="level-number-select" data-land-level-number="${esc(type.id)}" data-level-index="${levelIndex}" aria-label="土地等级">
               ${[2,3,4,5,6,7,8,9].map((lv) => `<option value="${lv}" ${lv === level.level ? "selected" : ""}>Lv.${lv}</option>`).join("")}
             </select>
@@ -517,15 +542,44 @@ function renderStateEditor() {
       </div>
     </section>
 
+    <section class="state-group orientation-panel" id="orientation-panel">
+      <div class="group-title"><h3>地图定位与方向调整</h3><span id="orientation-op-count">0 次操作</span></div>
+      <div id="picked-cell-info" class="picked-cell-info">尚未点击地块。点击地图后自动定位州、层级、资源、等级和素材。</div>
+      <div class="orientation-scope-row" role="group" aria-label="方向调整范围">
+        <button type="button" data-orientation-scope="cell" class="${orientationScope === "cell" ? "active" : ""}">当前格</button>
+        <button type="button" data-orientation-scope="region" class="${orientationScope === "region" ? "active" : ""}">框选区域</button>
+        <button type="button" data-orientation-scope="states" class="${orientationScope === "states" ? "active" : ""}">所选州</button>
+      </div>
+      <div class="orientation-scope-row" role="group" aria-label="方向调整图层">
+        <button type="button" data-orientation-layer="all" class="${orientationLayer === "all" ? "active" : ""}">一+二+四级</button>
+        <button type="button" data-orientation-layer="base" class="${orientationLayer === "base" ? "active" : ""}">一级</button>
+        <button type="button" data-orientation-layer="detail" class="${orientationLayer === "detail" ? "active" : ""}">二级</button>
+        <button type="button" data-orientation-layer="resource" class="${orientationLayer === "resource" ? "active" : ""}">四级</button>
+      </div>
+      <div class="orientation-actions">
+        <button class="btn" type="button" data-transform="rotate-ccw" title="逆时针旋转 90°">↺ 90°</button>
+        <button class="btn" type="button" data-transform="rotate-cw" title="顺时针旋转 90°">↻ 90°</button>
+        <button class="btn" type="button" data-transform="flip-x" title="左右翻转">↔ 左右</button>
+        <button class="btn" type="button" data-transform="flip-y" title="上下翻转">↕ 上下</button>
+        <button class="btn" type="button" data-transform="reset">还原</button>
+        <button class="btn" type="button" id="undo-cell-transform">撤销上次</button>
+      </div>
+      <div class="orientation-actions secondary">
+        <button class="text-button" type="button" id="clear-cell-transforms">清空全部方向调整</button>
+        <span id="orientation-range">范围：当前点击格</span>
+      </div>
+      <p class="inline-note">方向只改变一/二/四级素材外观，不改州界、资源归属、资源点、道路、城池或地形码；三级连续山河不逐格旋转。先点“框选区域”，再在地图拖框；州范围会按实际州域裁剪。</p>
+    </section>
+
     <section class="state-group">
       <div class="group-title"><h3>一级底图 · 基础地面</h3><span>${targetStates().length} 州应用</span></div>
-      ${singlePicker("firstAsset", "layer1", "选择一级基础底图")}
+      <div id="layer-base-field" class="map-locate-target ${pickedCell?.stateId === state.id && Number(pickedCell.level) === 1 ? "is-located" : ""}">${singlePicker("firstAsset", "layer1", "选择一级基础底图")}</div>
       <p class="inline-note">最先绘制的背景，铺满所选州的全部格；它不是 2–9 级资源图。多选州后在此换图会批量应用。</p>
     </section>
 
     <section class="state-group">
       <div class="group-title"><h3>二级底图 · 杂色 / 阴影</h3><span>非等级 · 随机散布</span></div>
-      ${renderMultiAssets(state)}
+      <div id="layer-detail-field" class="map-locate-target">${renderMultiAssets(state)}</div>
       <label class="range-field"><span class="field-label" style="margin:0">出现比例（所选州同步）</span><input id="second-density" type="range" min="0" max="100" value="${state.secondDensity}"><output>${state.secondDensity}%</output></label>
       <p class="inline-note">在一级底图之后、三级山河之前绘制；不按土地等级，不铺满整州。可选择多种凹凸、阴影、杂色地块。</p>
     </section>
@@ -533,7 +587,7 @@ function renderStateEditor() {
     <section class="state-group">
       <div class="group-title"><h3>三级图集 · 州界山脉 / 河流</h3><span>替换州界视觉</span></div>
       <label class="enabled-toggle"><input id="border-enabled" type="checkbox" ${state.borderEnabled !== false ? "checked" : ""}>沿州间边界绘制（不影响关卡隔离带）</label>
-      ${renderMultiAssets(state, "borderAssets", "border", "三级州界")}
+      <div id="layer-border-field" class="map-locate-target">${renderMultiAssets(state, "borderAssets", "border", "三级州界")}</div>
       <label class="range-field"><span class="field-label" style="margin:0">峰体 / 水纹疏密</span><input id="border-density" type="range" min="0" max="100" value="${state.borderDensity ?? 38}"><output>${state.borderDensity ?? 38}%</output></label>
       <p class="inline-note">共享边界会拼成连续折线，山脊与河床全程无缝覆盖；此比例只调整峰体、水纹疏密，不是边界出现概率。工具栏“菱形分界线”可单独隐藏细线，关卡山口/渡口仍使用下方独立配置。</p>
     </section>
@@ -573,6 +627,7 @@ function renderStateEditor() {
 function bindStateEditor() {
   const state = project.states.find((s) => s.id === selectedStateId);
   if (!state) return;
+  bindOrientationControls();
   const on = (id, event, fn) => $(id)?.addEventListener(event, fn);
   $$('[data-scope-state]').forEach((checkbox) => checkbox.addEventListener("change", () => {
     const id = checkbox.dataset.scopeState;
@@ -799,17 +854,164 @@ function bindStateEditor() {
   }));
 }
 
-function selectState(id) {
+function selectState(id, options = {}) {
   if (!project.states.some((s) => s.id === id)) return;
-  selectOnlyState(id);
+  selectedStateId = id;
+  if (options.preserveCell) selectedStateIds.add(id);
+  else selectedStateIds = new Set([id]);
+  preview?.setSelectedState?.(id);
+  preview?.setSelectedStates?.([...selectedStateIds]);
+  if (!options.preserveCell) {
+    pickedCell = null;
+    preview.setSelectedCell(null);
+    renderLayers();
+    renderResourceBindings();
+  }
   renderStateOptions();
   renderStateEditor();
-  $(".right-panel .panel-scroll").scrollTop = 0;
+  if (!options.preserveCell) {
+    $(".right-panel .panel-scroll").scrollTop = 0;
+  }
   const state = currentState();
   if (state) {
     $("#status-message").textContent = `${state.name} · 城池 ${state.cityCount} · 关卡 ${state.passCount} · ${state.landTypes.length} 类土地`;
     // 选中州不自动移动相机，避免打断浏览。
   }
+}
+
+function updateOrientationPanel() {
+  const info = $("#picked-cell-info");
+  if (info) {
+    info.innerHTML = pickedCell
+      ? `<b>x ${pickedCell.x} · y ${pickedCell.y}</b><span>wid ${pickedCell.wid} · ${esc(pickedCell.state?.name || pickedCell.stateId)}</span><span>${pickedCell.layerId || "—"} 州层 · ${pickedCell.level === 1 ? "一级基础地" : `四级 · ${esc(pickedCell.landName || "土地")} · ${RESOURCE_TYPES[pickedCell.resource] || "资源"} Lv.${pickedCell.level}`}</span><small>${esc(assetById(pickedCell.assetId)?.name || pickedCell.assetId || "默认素材")}</small>`
+      : "尚未点击地块。点击地图后自动定位州、层级、资源、等级和素材。";
+  }
+  $$('[data-orientation-scope]').forEach((b) => b.classList.toggle("active", b.dataset.orientationScope === orientationScope));
+  $$('[data-orientation-layer]').forEach((b) => b.classList.toggle("active", b.dataset.orientationLayer === orientationLayer));
+  const stats = cellTransformStats(project);
+  const count = $("#orientation-op-count");
+  if (count) count.textContent = stats.operations ? `${stats.operations} 次记录` : "未调整";
+  const range = $("#orientation-range");
+  if (range) {
+    range.textContent = orientationScope === "cell"
+      ? pickedCell ? `范围：当前格 ${pickedCell.x},${pickedCell.y}` : "范围：未选择当前格"
+      : orientationScope === "region"
+        ? regionRect ? `范围：X ${regionRect.x0}–${regionRect.x1} · Y ${regionRect.y0}–${regionRect.y1}` : "范围：请在地图拖框"
+        : `范围：已选 ${targetStates().length} 州（按州域裁剪）`;
+  }
+  const tool = $("#region-select-tool");
+  if (tool) {
+    tool.classList.toggle("active", mapTool === "region");
+    tool.setAttribute("aria-pressed", String(mapTool === "region"));
+  }
+}
+
+function locatePickedCell(picked) {
+  if (!picked?.state) return;
+  pickedCell = picked;
+  if (selectedStateId !== picked.stateId) {
+    selectedStateId = picked.stateId;
+    selectedStateIds.add(picked.stateId);
+    preview.setSelectedStates([...selectedStateIds]);
+    renderStateOptions();
+  }
+  renderStateEditor();
+  renderLayers();
+  renderResourceBindings();
+  updateOrientationPanel();
+  requestAnimationFrame(() => {
+    const state = project.states.find((s) => s.id === picked.stateId);
+    const type = state?.landTypes?.find((t) => t.id === picked.typeId) || state?.landTypes?.[picked.typeIndex];
+    let targetLevel = Number(picked.level);
+    if (targetLevel > 1 && type && !type.levels.some((l) => Number(l.level) === targetLevel)) {
+      targetLevel = type.levels
+        .filter((l) => Number(l.level) >= 2)
+        .sort((a, b) => Math.abs(Number(a.level) - picked.level) - Math.abs(Number(b.level) - picked.level))[0]?.level || targetLevel;
+    }
+    const panel = $(".right-panel .panel-scroll");
+    const target = picked.level === 1 ? $("#layer-base-field") : $(`#land-row-${CSS.escape(picked.typeId)}-${targetLevel}`);
+    if (target && panel) {
+      const top = target.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 110;
+      panel.scrollTop = Math.max(0, top);
+      // 图片/字体布局完成后再校正一次，避免首次计算因懒加载高度变化而偏离。
+      requestAnimationFrame(() => {
+        if (!target.isConnected) return;
+        const corrected = target.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 110;
+        panel.scrollTop = Math.max(0, corrected);
+      });
+    }
+    const boundNote = targetLevel !== Number(picked.level) ? `，该等级未单独配置，使用最近的 Lv.${targetLevel} 绑定` : "";
+    $("#status-message").textContent = `已定位 ${picked.state.name} · ${picked.layerId} 州层 · ${picked.level === 1 ? "一级底图" : `${picked.landName} / ${RESOURCE_TYPES[picked.resource]} Lv.${picked.level}`} · ${assetById(picked.assetId)?.name || "默认素材"}${boundNote}`;
+  });
+}
+
+function orientationTargetRect() {
+  if (orientationScope === "cell") {
+    if (!pickedCell) {
+      toast("请先在地图上点击一个地块", "error");
+      return null;
+    }
+    return { rect: { x0: pickedCell.x, y0: pickedCell.y, x1: pickedCell.x, y1: pickedCell.y }, stateIds: null };
+  }
+  if (orientationScope === "region") {
+    if (!regionRect) {
+      toast("请先点击“框选地块”，再在地图上拖出矩形区域", "error");
+      return null;
+    }
+    return { rect: regionRect, stateIds: null };
+  }
+  return {
+    rect: { x0: 0, y0: 0, x1: 1249, y1: 1249 },
+    stateIds: targetStates().map((s) => s.id),
+  };
+}
+
+function applyOrientationAction(action) {
+  const target = orientationTargetRect();
+  if (!target) return;
+  const layers = orientationLayer === "all" ? ["base", "detail", "resource"] : [orientationLayer];
+  const entry = createCellTransform(project, action, target.rect, {
+    stateIds: target.stateIds,
+    layers,
+    worldSize: project.worldSize || 1250,
+  });
+  appendCellTransform(project, entry);
+  preview.setCellTransforms(project.cellTransforms);
+  preview.setSelectedCell(pickedCell);
+  markDirty("方向调整只影响素材外观，已直接应用到当前地图并可导出");
+  updateOrientationPanel();
+  const label = { "rotate-cw": "顺时针 90°", "rotate-ccw": "逆时针 90°", "flip-x": "左右翻转", "flip-y": "上下翻转", reset: "还原" }[action];
+  toast(`${label}：${orientationScope === "cell" ? "当前格" : orientationScope === "region" ? "框选区域" : `所选 ${target.stateIds.length} 州`}`, "success", 2400);
+}
+
+function bindOrientationControls() {
+  updateOrientationPanel();
+  $$('[data-orientation-scope]').forEach((button) => button.addEventListener("click", () => {
+    orientationScope = button.dataset.orientationScope;
+    mapTool = orientationScope === "region" ? "region" : "pan";
+    preview.setToolMode(mapTool);
+    updateOrientationPanel();
+  }));
+  $$('[data-orientation-layer]').forEach((button) => button.addEventListener("click", () => {
+    orientationLayer = button.dataset.orientationLayer;
+    updateOrientationPanel();
+  }));
+  $$('[data-transform]').forEach((button) => button.addEventListener("click", () => applyOrientationAction(button.dataset.transform)));
+  $("#undo-cell-transform")?.addEventListener("click", () => {
+    const ops = project.cellTransforms?.operations || [];
+    if (!ops.length) return toast("没有可撤销的方向操作", "info");
+    ops.pop();
+    preview.setCellTransforms(project.cellTransforms);
+    markDirty("已撤销上一次方向调整");
+    updateOrientationPanel();
+  });
+  $("#clear-cell-transforms")?.addEventListener("click", () => {
+    if (!(project.cellTransforms?.operations || []).length) return toast("当前没有方向调整", "info");
+    project.cellTransforms.operations = [];
+    preview.setCellTransforms(project.cellTransforms);
+    markDirty("已清空全部方向调整，恢复默认正向素材");
+    updateOrientationPanel();
+  });
 }
 
 function updateCoordinate(picked) {
@@ -844,6 +1046,8 @@ async function generate({ notify = true } = {}) {
     generated = generateMap(project);
     generatedStructureKey = structureKey(project);
     preview.setData(generated, allAssets());
+    preview.setCellTransforms(project.cellTransforms);
+    preview.setSelectedCell(pickedCell);
     preview.setSelectedState(selectedStateId);
     renderLayers();
     renderResourceBindings();
@@ -1140,6 +1344,11 @@ async function importProjectFile(file) {
     if (data.schema && data.schema !== MAP_SCHEMA) throw new Error(`不支持的 schema：${data.schema}`);
     $("#import-dialog").close();
     project = imported;
+    pickedCell = null;
+    regionRect = null;
+    orientationScope = "cell";
+    mapTool = "pan";
+    preview.setToolMode("pan");
     project.layerCount = [3, 4].includes(Number(project.layerCount)) ? Number(project.layerCount) : project.layers.length;
     project.worldSize = 1250;
     project.cityLevels = Array.isArray(project.cityLevels) && project.cityLevels.length === 10 ? project.cityLevels : createDefaultProject().cityLevels;
@@ -1239,6 +1448,21 @@ function bindGlobal() {
         $(selector).checked = true;
         preview.setShow(key, true);
       }
+    }
+  });
+  $("#region-select-tool").addEventListener("click", () => {
+    mapTool = mapTool === "region" ? "pan" : "region";
+    orientationScope = mapTool === "region" ? "region" : "cell";
+    preview.setToolMode(mapTool);
+    updateOrientationPanel();
+    if (mapTool === "region") toast("在地图上按住左键拖出矩形；松开后可对该范围旋转或翻转", "info", 3200);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mapTool === "region" && !$("dialog[open]")) {
+      mapTool = "pan";
+      orientationScope = "cell";
+      preview.setToolMode("pan");
+      updateOrientationPanel();
     }
   });
   $("#focus-resource").addEventListener("click", () => {

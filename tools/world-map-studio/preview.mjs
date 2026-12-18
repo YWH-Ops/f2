@@ -1,4 +1,4 @@
-import { WORLD_SIZE, RESOURCE_TYPES, widOf } from "./core.mjs";
+import { WORLD_SIZE, RESOURCE_TYPES, widOf, cellTransformAt } from "./core.mjs";
 
 export const TILE_W = 200;
 export const TILE_H = 100;
@@ -219,6 +219,14 @@ export class MapPreview {
     this.hover = null;
     this.show = { labels: true, roads: true, barriers: true, cities: true, textures: true, diamondBorders: true };
     this.onSelectState = options.onSelectState || (() => {});
+    this.onSelectCell = options.onSelectCell || (() => {});
+    this.lastPickedCell = null;
+    this.onRegionSelected = options.onRegionSelected || (() => {});
+    this.selectedCell = null;
+    this.selectionRect = null;
+    this.toolMode = "pan";
+    this.regionDrag = null;
+    this.cellTransforms = null;
     this.onHover = options.onHover || (() => {});
     this.onReady = options.onReady || (() => {});
     this.drag = null;
@@ -231,6 +239,9 @@ export class MapPreview {
 
   setData(result, assets = []) {
     this.result = result;
+    this.cellTransforms = result?.project?.cellTransforms || this.cellTransforms;
+    this.selectedCell = null;
+    this.selectionRect = null;
     this.resourceCellKeys = Array.isArray(result?.resourceNodes)
       ? new Set(result.resourceNodes.map((n) => n.y * WORLD_SIZE + n.x))
       : null;
@@ -263,6 +274,55 @@ export class MapPreview {
   setShow(key, value) {
     this.show[key] = value;
     this.draw();
+  }
+
+  setCellTransforms(transforms) {
+    this.cellTransforms = transforms;
+    this.transformCache = new Map();
+    this.resourceAtlas.clear();
+    this.draw();
+  }
+
+  setToolMode(mode) {
+    this.toolMode = mode === "region" ? "region" : "pan";
+    this.canvas.classList.toggle("region-selecting", this.toolMode === "region");
+    this.canvas.style.cursor = this.toolMode === "region" ? "crosshair" : "";
+    if (this.toolMode === "pan") this.selectionRect = null;
+    this.draw();
+  }
+
+  setSelectedCell(cell) {
+    this.selectedCell = cell ? { x: cell.x, y: cell.y, stateId: cell.state?.id } : null;
+    this.draw();
+  }
+
+  setSelectionRect(rect) {
+    this.selectionRect = rect;
+    this.draw();
+  }
+
+  transformForCell(cell, layer) {
+    const cacheKey = `${layer}:${cell.x}:${cell.y}:${cell.state?.id || ""}`;
+    if (!this.transformCache) this.transformCache = new Map();
+    if (this.transformCache.has(cacheKey)) return this.transformCache.get(cacheKey);
+    const source = this.cellTransforms || this.result?.project?.cellTransforms;
+    const transform = cellTransformAt(source, cell.x, cell.y, cell.state?.id, layer);
+    this.transformCache.set(cacheKey, transform);
+    return transform;
+  }
+
+  applyCellTransform(ctx, box, transform) {
+    if (!transform || transform.identity) return;
+    const cx = box.x + box.w / 2;
+    const cy = box.y + box.h / 2;
+    this.applyTransformAround(ctx, cx, cy, transform);
+  }
+
+  applyTransformAround(ctx, originX, originY, transform) {
+    if (!transform || transform.identity) return;
+    ctx.translate(originX, originY);
+    ctx.transform(transform.a, transform.b, transform.c, transform.d, 0, 0);
+    ctx.translate(-originX, -originY);
   }
 
   setMode(mode) {
@@ -315,11 +375,16 @@ export class MapPreview {
     return this.assets.get(assetId) || null;
   }
 
-  drawWorldResource(ctx, asset, image, box, camera, alpha = 1) {
-    const rect = resourceDrawRect(box, { ...asset, width: asset?.width || image.width, height: asset?.height || image.height });
+  drawWorldResource(ctx, asset, image, box, camera, alpha = 1, transform = null) {
+    const meta = { ...asset, width: asset?.width || image.width, height: asset?.height || image.height };
+    const rect = resourceDrawRect(box, meta);
+    const scale = (box.w / TILE_W) * (meta.worldScale ?? 0.5);
+    const ax = Array.isArray(meta.anchorPixel) ? meta.anchorPixel[0] : meta.width * (meta.anchorCocos?.[0] ?? 0.5);
+    const ay = Array.isArray(meta.anchorPixel) ? meta.anchorPixel[1] : meta.height * (1 - (meta.anchorCocos?.[1] ?? 0));
     ctx.save();
     ctx.globalAlpha = alpha;
-    // 不旋转、不镜像、不做 scale(1,-1)，保持 PNG 原始上方为屏幕上方。
+    // 默认保持 PNG 正向；只有用户对该格/区域显式设置时才围绕真实锚点旋转或翻转。
+    this.applyTransformAround(ctx, rect.x + ax * scale, rect.y + ay * scale, transform);
     ctx.drawImage(image, rect.x, rect.y, rect.w, rect.h);
     ctx.restore();
   }
@@ -469,13 +534,15 @@ export class MapPreview {
     for (const item of [...this.result.cities, ...this.result.gates]) {
       const p = this.project(item.x, item.y);
       if (Math.hypot(p.x - screen.x, p.y - screen.y) <= 16) {
-        return { kind: item.kind === "gate" ? "gate" : "city", item, x: item.x, y: item.y };
+        return { ...this.pickCellAt(item.x, item.y), kind: item.kind === "gate" ? "gate" : "city", item, x: item.x, y: item.y, stateId: item.stateId };
       }
     }
     const world = this.unproject(screen);
-    const x = Math.floor(world.x);
-    const y = Math.floor(world.y);
-    if (x < 0 || y < 0 || x >= WORLD_SIZE || y >= WORLD_SIZE) return null;
+    return this.pickCellAt(Math.floor(world.x), Math.floor(world.y));
+  }
+
+  pickCellAt(x, y) {
+    if (!this.result || x < 0 || y < 0 || x >= WORLD_SIZE || y >= WORLD_SIZE) return null;
     const idx = y * WORLD_SIZE + x;
     const stateIndex = this.result.stateByCell[idx];
     const state = stateIndex >= 0 ? this.result.states[stateIndex] : null;
@@ -488,24 +555,48 @@ export class MapPreview {
       y,
       wid: widOf(x, y),
       state,
+      stateId: state?.id || null,
+      layerId: state?.layerId || null,
       feature: this.result.featureByCell[idx],
       typeIndex,
+      typeId: type?.id || null,
       level,
       resource: Number(type?.resource) || null,
       landName: type?.name || null,
       assetId: state ? this.findLevelAsset(state, typeIndex, level) : null,
+      propertyLayer: Number(level) === 1 ? "base" : "resource",
     };
   }
 
   bindEvents() {
     this.canvas.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
       this.canvas.setPointerCapture(event.pointerId);
-      this.drag = { start: { x: event.clientX, y: event.clientY }, camera: { ...this.camera }, moved: 0 };
+      const rect = this.canvas.getBoundingClientRect();
+      const screen = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      if (this.toolMode === "region") {
+        const world = this.unproject(screen);
+        this.regionDrag = { start: world, current: world };
+        this.drag = null;
+      } else {
+        this.drag = { start: { x: event.clientX, y: event.clientY }, camera: { ...this.camera }, moved: 0 };
+      }
     });
     this.canvas.addEventListener("pointermove", (event) => {
       const rect = this.canvas.getBoundingClientRect();
       const screen = { x: event.clientX - rect.left, y: event.clientY - rect.top };
       this.lastPointer = screen;
+      if (this.regionDrag) {
+        this.regionDrag.current = this.unproject(screen);
+        const a = this.regionDrag.start;
+        const b = this.regionDrag.current;
+        this.selectionRect = {
+          x0: Math.min(a.x, b.x), y0: Math.min(a.y, b.y),
+          x1: Math.max(a.x, b.x), y1: Math.max(a.y, b.y),
+        };
+        this.draw();
+        return;
+      }
       if (this.drag) {
         const dx = screen.x - (this.drag.start.x - rect.left);
         const dy = screen.y - (this.drag.start.y - rect.top);
@@ -520,11 +611,31 @@ export class MapPreview {
       if (!this.drag) this.draw();
     });
     this.canvas.addEventListener("pointerup", (event) => {
+      const rect = this.canvas.getBoundingClientRect();
+      const screen = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      if (this.regionDrag) {
+        const a = this.regionDrag.start;
+        const b = this.unproject(screen);
+        const x0 = Math.max(0, Math.min(WORLD_SIZE - 1, Math.floor(Math.min(a.x, b.x))));
+        const y0 = Math.max(0, Math.min(WORLD_SIZE - 1, Math.floor(Math.min(a.y, b.y))));
+        const x1 = Math.max(0, Math.min(WORLD_SIZE - 1, Math.floor(Math.max(a.x, b.x))));
+        const y1 = Math.max(0, Math.min(WORLD_SIZE - 1, Math.floor(Math.max(a.y, b.y))));
+        this.regionDrag = null;
+        this.selectionRect = { x0, y0, x1, y1 };
+        if (x0 === x1 && y0 === y1) this.onSelectCell(this.pick(screen));
+        this.onRegionSelected(this.selectionRect);
+        this.draw();
+        return;
+      }
       if (this.drag && this.drag.moved < 7) {
-        const rect = this.canvas.getBoundingClientRect();
-        const picked = this.pick({ x: event.clientX - rect.left, y: event.clientY - rect.top });
-        if (picked?.state) this.onSelectState(picked.state.id);
-        if (picked?.kind === "city" || picked?.kind === "gate") this.onSelectState(picked.item.stateId);
+        const picked = this.pick(screen);
+        if (picked?.state) {
+          this.selectedCell = { x: picked.x, y: picked.y, stateId: picked.state?.id || picked.stateId };
+          if (picked.kind === "city" || picked.kind === "gate") this.onSelectState(picked.item.stateId, { preserveCell: true });
+          else this.onSelectState(picked.state.id, { preserveCell: true });
+          this.onSelectCell(picked);
+        }
+        this.draw();
       }
       this.drag = null;
     });
@@ -633,7 +744,7 @@ export class MapPreview {
     }
   }
 
-  drawStates(ctx, camera, exportMode) {
+  drawStates(ctx, camera, exportMode, showEditing = true) {
     const states = this.result.states;
     for (const state of states) {
       if (!state.enabled) continue;
@@ -665,6 +776,7 @@ export class MapPreview {
       this.drawCells(ctx, camera);
     } else if (this.show.textures && camera.zoom > 0.0005) {
       this.drawStateTextureWash(ctx, states, camera);
+      this.drawOrientationOverlays(ctx, camera, !!exportMode, showEditing);
     }
     if (this.show.textures && cellScreenWidth < 7) this.drawBorderDecor(ctx, camera);
   }
@@ -748,6 +860,94 @@ export class MapPreview {
     }
   }
 
+  drawOrientationOverlays(ctx, camera, exportMode = false, showEditing = true) {
+    const operations = this.cellTransforms?.operations || this.result?.project?.cellTransforms?.operations || [];
+    if (!operations.length) return;
+    const viewW = this.renderWidth || this.width;
+    const viewH = this.renderHeight || this.height;
+    const bounds = this.visibleCellBounds(camera, viewW, viewH);
+    const cells = new Map();
+    const largeOps = [];
+    const MAX_INTERACTIVE_CELLS = 4096;
+
+    for (const op of operations) {
+      const x0 = Math.max(bounds.minX, op.x0);
+      const x1 = Math.min(bounds.maxX, op.x1);
+      const y0 = Math.max(bounds.minY, op.y0);
+      const y1 = Math.min(bounds.maxY, op.y1);
+      if (x0 > x1 || y0 > y1) continue;
+      const area = (x1 - x0 + 1) * (y1 - y0 + 1);
+      if (area > MAX_INTERACTIVE_CELLS && !exportMode && showEditing) {
+        largeOps.push({ op, bounds: { x0, y0, x1, y1 } });
+        continue;
+      }
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          const idx = y * WORLD_SIZE + x;
+          const stateIndex = this.result.stateByCell[idx];
+          const state = stateIndex >= 0 ? this.result.states[stateIndex] : null;
+          if (!state?.enabled) continue;
+          if (op.stateIds?.length && !op.stateIds.includes(state.id)) continue;
+          if (!cells.has(idx)) cells.set(idx, { x, y, state, typeIndex: this.result.typeByCell[idx], level: this.result.levelByCell[idx] });
+        }
+      }
+    }
+
+    // 同一格只处理一次；各层使用按完整操作序列合成后的矩阵。
+    for (const cell of cells.values()) {
+      const base = this.transformForCell(cell, "base");
+      const detail = this.transformForCell(cell, "detail");
+      const resource = this.transformForCell(cell, "resource");
+      if ((!base || base.identity) && (!detail || detail.identity) && (!resource || resource.identity)) continue;
+      if (base) this.drawBaseGround(ctx, cell, camera);
+      if (detail) this.drawSecondDetail(ctx, cell, camera);
+      if (resource && camera.zoom > 0.09) this.drawFourthResources(ctx, cell, camera);
+      if (!exportMode && showEditing) {
+        const p = this.project(cell.x + 0.5, cell.y + 0.5, camera);
+        ctx.save();
+        ctx.strokeStyle = "rgba(112,241,232,.9)";
+        ctx.lineWidth = 1;
+        const s = Math.max(2.5, Math.min(7, TILE_W * camera.zoom * 0.55));
+        ctx.beginPath();
+        ctx.moveTo(p.x - s, p.y);
+        ctx.lineTo(p.x, p.y - s * 0.5);
+        ctx.lineTo(p.x + s, p.y);
+        ctx.lineTo(p.x, p.y + s * 0.5);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 交互预览中的大范围不逐格重绘；显示青色作用轮廓。导出不走此分支，确保 PNG 实际应用变换。
+    for (const { op, bounds: r } of largeOps) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(112,241,232,.62)";
+      ctx.fillStyle = "rgba(74,211,201,.045)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([7, 5]);
+      if (op.stateIds?.length) {
+        for (const state of this.result.states) {
+          if (!op.stateIds.includes(state.id) || !state.enabled) continue;
+          this.statePath(ctx, state, camera);
+          ctx.fill();
+          ctx.stroke();
+        }
+      } else {
+        const corners = [[r.x0, r.y0], [r.x1 + 1, r.y0], [r.x1 + 1, r.y1 + 1], [r.x0, r.y1 + 1]];
+        ctx.beginPath();
+        corners.forEach(([x, y], i) => {
+          const p = this.project(x, y, camera);
+          if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
   findLevelAsset(state, typeIndex, level) {
     // Lv1 只使用第一层基础地，绝不回退到 2–9 级资源图。
     if (Number(level) === 1) return state?.firstAsset || "builtin:base-ground";
@@ -774,6 +974,8 @@ export class MapPreview {
     ctx.clip();
     const asset = this.assetForId(state.firstAsset);
     const image = this.images.get(state.firstAsset);
+    const transform = this.transformForCell(cell, "base");
+    this.applyCellTransform(ctx, box, transform);
     if (image) {
       ctx.globalAlpha = 0.9;
       ctx.drawImage(image, box.x - 1, box.y - 1, box.w + 2, box.h + 2);
@@ -806,6 +1008,7 @@ export class MapPreview {
     ctx.beginPath();
     const box = this.cellPath(ctx, x, y, camera);
     ctx.clip();
+    this.applyCellTransform(ctx, box, this.transformForCell(cell, "detail"));
     if (image) {
       const w = box.w * 0.9;
       const h = w * image.height / image.width;
@@ -858,13 +1061,14 @@ export class MapPreview {
       const image = this.imageFor(assetId, resource, level);
       if (uploaded || this.resourceFocus) {
         if (assetId?.startsWith("v52:")) {
-          this.drawWorldResource(ctx, this.assetForId(assetId), image, box, camera, this.resourceFocus ? 1 : 0.9);
+          this.drawWorldResource(ctx, this.assetForId(assetId), image, box, camera, this.resourceFocus ? 1 : 0.9, this.transformForCell(cell, "resource"));
         } else if (uploaded) {
           ctx.save();
           ctx.beginPath();
           this.cellPath(ctx, x, y, camera);
           ctx.clip();
           ctx.globalAlpha = this.resourceFocus ? 1 : 0.94;
+          this.applyCellTransform(ctx, box, this.transformForCell(cell, "resource"));
           ctx.drawImage(image, box.x - box.w * 0.06, box.y - box.h * 0.18, box.w * 1.12, box.h * 1.36);
           ctx.restore();
         } else if (box.w > 26) {
@@ -1341,12 +1545,29 @@ export class MapPreview {
   }
 
   drawHover(ctx) {
-    if (!this.hover || this.hover.kind !== "cell" || !this.hover.state) return;
-    const { x, y } = this.hover;
+    if (this.selectionRect) {
+      const r = this.selectionRect;
+      const corners = [[r.x0, r.y0], [r.x1 + 1, r.y0], [r.x1 + 1, r.y1 + 1], [r.x0, r.y1 + 1]];
+      ctx.beginPath();
+      corners.forEach(([x, y], i) => {
+        const p = this.project(x, y, this.camera);
+        if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(83,208,220,.08)";
+      ctx.fill();
+      ctx.strokeStyle = "#75e2e7";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([7, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    const cell = this.selectedCell || (this.hover?.kind === "cell" && this.hover.state ? this.hover : null);
+    if (!cell || cell.x == null) return;
     ctx.beginPath();
-    this.cellPath(ctx, x, y, this.camera);
-    ctx.strokeStyle = "#fff0b8";
-    ctx.lineWidth = 1.6;
+    this.cellPath(ctx, cell.x, cell.y, this.camera);
+    ctx.strokeStyle = this.selectedCell ? "#7df5ef" : "#fff0b8";
+    ctx.lineWidth = this.selectedCell ? 2.2 : 1.6;
     ctx.stroke();
   }
 
@@ -1364,12 +1585,12 @@ export class MapPreview {
       ctx.restore();
       return;
     }
-    this.drawStates(ctx, camera, !!options.exportMode);
+    this.drawStates(ctx, camera, !!options.exportMode, options.showEditing !== false);
     this.drawBarriers(ctx, camera);
     this.drawRoads(ctx, camera);
     this.drawCities(ctx, camera, !!options.exportMode);
     this.drawLabels(ctx, camera, !!options.exportMode);
-    if (!options.exportMode) this.drawHover(ctx);
+    if (!options.exportMode && options.showEditing !== false) this.drawHover(ctx);
     if (options.exportMode) this.drawExportDecorations(ctx, width, height);
     ctx.restore();
   }
@@ -1418,8 +1639,19 @@ export class MapPreview {
 
   async exportCurrentPng() {
     await this.waitForImages();
-    this.draw();
-    return new Promise((resolve, reject) => this.canvas.toBlob((blob) => {
+    const width = this.width;
+    const height = this.height;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(width * this.dpr);
+    canvas.height = Math.round(height * this.dpr);
+    const ctx = canvas.getContext("2d");
+    // 保留当前相机、尺寸和显示开关，但不把当前格/框选/方向标记写入图片。
+    this.renderScene(ctx, width, height, this.camera, {
+      exportMode: false,
+      showEditing: false,
+      pixelRatio: this.dpr,
+    });
+    return new Promise((resolve, reject) => canvas.toBlob((blob) => {
       if (blob) resolve(blob);
       else reject(new Error("PNG 编码失败"));
     }, "image/png"));
