@@ -205,6 +205,7 @@ export function createDefaultProject() {
     autoRoads: true,
     boundaryStyle: "natural",
     boundaryRoughness: 65,
+    innerIrregularity: 72,
     boundaryAffinity: 70,
     sizeLayoutVersion: SIZE_LAYOUT_VERSION,
     layers,
@@ -303,6 +304,7 @@ export function syncStates(project) {
     }
   });
   project.states = next;
+  project.innerIrregularity = int(project.innerIrregularity ?? 72, 72, 0, 100);
   project.sizeLayoutVersion = SIZE_LAYOUT_VERSION;
   return project;
 }
@@ -390,9 +392,9 @@ function stateSizeWeight(state) {
 }
 
 /**
- * 同心方形环：inner/outer 是中心到方形四边的半边长（Godot 单位），
- * 不是外接圆半径。方形环面积为 4*(outer²-inner²)，因此直接按
- * Σ 州大小权重分配面积；相邻层共用边界，最内层闭合到世界中心。
+ * 层带目标面积分配。inner/outer 是面积等效尺度：
+ * 最外层 outer=625（固定菱形半边长）；内层由 OrganicBoundarySet
+ * 按围合面积校准，不再使用同心方形环。
  */
 export function computeRadialBands(project, worldHalf = WORLD_SIZE / 2) {
   const layers = project.layers || [];
@@ -412,32 +414,13 @@ export function computeRadialBands(project, worldHalf = WORLD_SIZE / 2) {
       outer,
       innerT: inner / worldHalf,
       outerT: outer / worldHalf,
-      shape: "square",
+      shape: i === 0 ? "diamond" : "organic",
+      targetArea: WORLD_SIZE * WORLD_SIZE * weights[i] / total,
+      cumulativeArea: WORLD_SIZE * WORLD_SIZE * remaining / total,
     };
     outer = inner;
     return band;
   });
-}
-
-/** 方形边界上的归一化周长位置（0..1，从上边中点顺时针）转为展开角。 */
-function squarePerimeterAngle(fraction) {
-  const position = clamp(fraction, 0, 1) * 8;
-  const segment = Math.min(7, Math.floor(position));
-  const t = position - segment;
-  let x = 0, y = -1;
-  switch (segment) {
-    case 0: x = t; y = -1; break;            // 上边中点 -> 右上角
-    case 1: x = 1; y = -1 + t; break;        // 右上角 -> 右边中点
-    case 2: x = 1; y = t; break;             // 右边中点 -> 右下角
-    case 3: x = 1 - t; y = 1; break;         // 右下角 -> 下边中点
-    case 4: x = -t; y = 1; break;             // 下边中点 -> 左下角
-    case 5: x = -1; y = 1 - t; break;        // 左下角 -> 左边中点
-    case 6: x = -1; y = -t; break;           // 左边中点 -> 左上角
-    default: x = -1 + t; y = -1; break;      // 左上角 -> 上边中点
-  }
-  let angle = Math.atan2(y, x);
-  while (angle < -Math.PI / 2 - 1e-10) angle += TAU;
-  return angle;
 }
 
 const SQUARE_CORNER_ANGLES = [-Math.PI / 4, Math.PI / 4, Math.PI * 0.75, Math.PI * 1.25];
@@ -452,34 +435,17 @@ function squarePointAtAngle(cx, cy, half, angle) {
   return { x: cx + (dx / scale) * half, y: cy + (dy / scale) * half };
 }
 
-function anglesWithSquareCorners(start, end, steps) {
-  const angles = Array.from({ length: steps + 1 }, (_, i) => start + ((end - start) * i) / steps);
-  for (const corner of SQUARE_CORNER_ANGLES) {
-    let a = corner;
-    while (a < start - 1e-10) a += TAU;
-    while (a > start + TAU) a -= TAU;
-    if (a > start + 1e-8 && a < end - 1e-8) angles.push(a);
-  }
-  angles.sort((a, b) => a - b);
-  return angles.filter((a, i) => i === 0 || Math.abs(a - angles[i - 1]) > 1e-7);
-}
-
-function computeLayerAngles(configs) {
+function computeLayerAngles(configs, boundarySet) {
   const weights = configs.map(stateSizeWeight);
   const total = weights.reduce((a, b) => a + b, 0) || 1;
   let cursor = 0;
-  const angles = [squarePerimeterAngle(0)];
+  const fractions = [0];
   for (const weight of weights) {
     cursor += weight / total;
-    angles.push(squarePerimeterAngle(cursor));
+    fractions.push(cursor);
   }
-  angles[angles.length - 1] = Math.PI * 1.5;
-  return angles;
-}
-
-function normAngle(a) {
-  a %= TAU;
-  return a < 0 ? a + TAU : a;
+  fractions[fractions.length - 1] = 1;
+  return boundarySet.anglesForAreaFractions(fractions);
 }
 
 function pointInPolygon(x, y, polygon) {
@@ -597,33 +563,225 @@ function circularNoise(theta, seed, frequency = 2.2, octaves = 3) {
   return sum / weight;
 }
 
-function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldHalf, seed, band, sharedOuter = null) {
-  const innerBase = band.inner;
-  const outerBase = band.outer;
-  const outerFixed = band.outerT >= 0.999999;
+const BOUNDARY_START = -Math.PI / 2;
+const BOUNDARY_END = Math.PI * 1.5;
+const BOUNDARY_SAMPLES = 960;
+
+function normalizeBoundaryAngle(theta) {
+  let a = theta;
+  while (a < BOUNDARY_START) a += TAU;
+  while (a > BOUNDARY_END) a -= TAU;
+  return clamp(a, BOUNDARY_START, BOUNDARY_END);
+}
+
+function signedPathArea(cx, cy, points) {
+  let twice = 0;
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i];
+    const b = points[(i + 1) % points.length];
+    twice += (a.x - cx) * (b.y - cy) - (a.y - cy) * (b.x - cx);
+  }
+  return twice / 2;
+}
+
+/**
+ * 一条以世界中心为星型原点的闭合边界。angles 是绕中心的展开角，
+ * cumulative 是从 BOUNDARY_START 到该顶点的扇形有向面积。
+ */
+function makeBoundaryShape(cx, cy, scale, radialFunction, options = {}) {
+  const angles = [];
+  if (options.fixedDiamond) {
+    for (let i = 0; i <= BOUNDARY_SAMPLES; i++) {
+      angles.push(BOUNDARY_START + (TAU * i) / BOUNDARY_SAMPLES);
+    }
+    for (const corner of SQUARE_CORNER_ANGLES) {
+      let a = corner;
+      while (a < BOUNDARY_START) a += TAU;
+      if (a > BOUNDARY_START && a < BOUNDARY_END) angles.push(a);
+    }
+    angles.sort((a, b) => a - b);
+  } else {
+    for (let i = 0; i <= BOUNDARY_SAMPLES; i++) angles.push(BOUNDARY_START + (TAU * i) / BOUNDARY_SAMPLES);
+  }
+  const dedupedAngles = angles.filter((a, i) => i === 0 || Math.abs(a - angles[i - 1]) > 1e-8);
+  const points = dedupedAngles.map((theta) => {
+    const r = Math.max(1, radialFunction(theta));
+    return { x: cx + Math.cos(theta) * r, y: cy + Math.sin(theta) * r };
+  });
+  const cumulative = [0];
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1];
+    const b = points[i];
+    const cross = (a.x - cx) * (b.y - cy) - (a.y - cy) * (b.x - cx);
+    cumulative.push(cumulative[i - 1] + cross / 2);
+  }
+  const area = Math.abs(signedPathArea(cx, cy, points));
+
+  function segmentAt(theta) {
+    const a = normalizeBoundaryAngle(theta);
+    if (a <= dedupedAngles[0]) return { index: 0, t: 0, angle: dedupedAngles[0] };
+    const last = dedupedAngles.length - 1;
+    if (a >= dedupedAngles[last]) return { index: last - 1, t: 1, angle: BOUNDARY_END };
+    let low = 0;
+    let high = last;
+    while (high - low > 1) {
+      const mid = (low + high) >> 1;
+      if (dedupedAngles[mid] <= a) low = mid;
+      else high = mid;
+    }
+    const span = dedupedAngles[low + 1] - dedupedAngles[low];
+    return { index: low, t: span > 1e-10 ? (a - dedupedAngles[low]) / span : 0, angle: a };
+  }
+
+  function pointAt(theta) {
+    const { index, t } = segmentAt(theta);
+    const a = points[index];
+    const b = points[index + 1];
+    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+  }
+
+  function radiusAt(theta) {
+    const p = pointAt(theta);
+    return Math.hypot(p.x - cx, p.y - cy);
+  }
+
+  function areaAt(theta) {
+    const { index, t } = segmentAt(theta);
+    const a = points[index];
+    const b = points[index + 1];
+    const p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    const cross = (a.x - cx) * (p.y - cy) - (a.y - cy) * (p.x - cx);
+    return cumulative[index] + cross / 2;
+  }
+
+  function sampleSector(start, end, minimumSteps = 24) {
+    const from = normalizeBoundaryAngle(start);
+    const to = Math.max(from + 1e-8, normalizeBoundaryAngle(end) + (end > BOUNDARY_END ? TAU : 0));
+    const count = Math.max(minimumSteps, Math.ceil((to - from) * 150));
+    const sampleAngles = Array.from({ length: count + 1 }, (_, i) => from + ((to - from) * i) / count);
+    for (const a of dedupedAngles) if (a > from + 1e-8 && a < to - 1e-8) sampleAngles.push(a);
+    sampleAngles.sort((a, b) => a - b);
+    const filtered = sampleAngles.filter((a, i) => i === 0 || Math.abs(a - sampleAngles[i - 1]) > 1e-7);
+    return { angles: filtered, points: filtered.map(pointAt) };
+  }
+
+  let maxRadius = 0;
+  for (const p of points) maxRadius = Math.max(maxRadius, Math.hypot(p.x - cx, p.y - cy));
+  return {
+    cx, cy, scale, points, angles: dedupedAngles, cumulative, area, maxRadius,
+    fixedDiamond: options.fixedDiamond === true,
+    radialFunction, pointAt, radiusAt, areaAt, sampleSector,
+  };
+}
+
+/**
+ * 创建固定菱形外边界 + 每层独立有机内边界。
+ * 每条有机边界先确定归一化形状，再按目标围合面积反解 scale；
+ * 因而不规则轮廓不会破坏层面积权重。
+ */
+function createBoundarySet(project, cx, cy, seed, bands) {
+  const irregularity = clamp(Number(project.innerIrregularity ?? 72), 0, 100) / 100;
+  const shapes = [];
+  const squareUnit = (theta) => 1 / Math.max(Math.abs(Math.cos(theta)), Math.abs(Math.sin(theta)), 1e-9);
+  const outer = makeBoundaryShape(cx, cy, WORLD_SIZE / 2, (theta) => (WORLD_SIZE / 2) * squareUnit(theta), { fixedDiamond: true });
+  shapes.push(outer);
+
+  for (let layerIndex = 1; layerIndex < bands.length; layerIndex++) {
+    const desiredArea = Math.max(1, bands[layerIndex - 1].cumulativeArea);
+    const phase = hash2(layerIndex * 17 + 3, 11, seed) * TAU;
+    const frequency = 1.15 + hash2(layerIndex, 29, seed) * 0.65;
+    const ownUnit = (theta) => {
+      const broad = circularNoise(theta + phase, seed + layerIndex * 1733, frequency, 3) - 0.5;
+      const asymmetric = Math.sin(theta + phase * 0.7) * 0.55;
+      const lobe = Math.sin(theta * 2 + phase) * 0.42 + Math.sin(theta * 3 - phase * 0.63) * 0.27;
+      const detail = Math.sin(theta * 5 + phase * 1.7) * 0.10;
+      const amplitude = 0.018 + irregularity * 0.205;
+      return Math.max(0.68, 1 + amplitude * (broad * 1.45 + asymmetric * 0.55 + lobe + detail));
+    };
+    let shape = null;
+    const blends = [0, 0.22, 0.45, 0.68, 0.84, 1];
+    for (let attempt = 0; attempt < blends.length; attempt++) {
+      const blend = blends[attempt];
+      const parent = shapes[layerIndex - 1];
+      const candidateUnit = (theta) => {
+        const own = ownUnit(theta);
+        if (!blend) return own;
+        const parentUnit = parent.radialFunction(theta) / parent.scale;
+        return own * (1 - blend) + parentUnit * blend;
+      };
+      const unitArea = Math.abs(signedPathArea(cx, cy, makeBoundaryShape(cx, cy, 1, candidateUnit).points));
+      const scale = Math.sqrt(desiredArea / Math.max(1e-6, unitArea));
+      const candidate = makeBoundaryShape(cx, cy, scale, (theta) => scale * candidateUnit(theta));
+      let nested = true;
+      const checkCount = 360;
+      for (let i = 0; i < checkCount; i++) {
+        const theta = BOUNDARY_START + (TAU * i) / checkCount;
+        const margin = blend >= 1 ? 1e-7 : 0.8;
+        if (candidate.radiusAt(theta) >= parent.radiusAt(theta) - margin) {
+          nested = false;
+          break;
+        }
+      }
+      shape = candidate;
+      if (nested) break;
+    }
+    shapes.push(shape);
+  }
+
+  function layer(layerIndex) {
+    const outerShape = shapes[layerIndex];
+    const innerShape = shapes[layerIndex + 1] || null;
+    return {
+      outer: outerShape,
+      inner: innerShape,
+      anglesForAreaFractions(fractions) {
+        const total = outerShape.area - (innerShape?.area || 0);
+        const areaAt = (theta) => outerShape.areaAt(theta) - (innerShape?.areaAt(theta) || 0);
+        return fractions.map((fraction, index) => {
+          if (index === 0) return BOUNDARY_START;
+          if (index === fractions.length - 1) return BOUNDARY_END;
+          const target = total * clamp(fraction, 0, 1);
+          let low = BOUNDARY_START;
+          let high = BOUNDARY_END;
+          for (let i = 0; i < 34; i++) {
+            const mid = (low + high) / 2;
+            if (areaAt(mid) < target) low = mid;
+            else high = mid;
+          }
+          return (low + high) / 2;
+        });
+      },
+    };
+  }
+
+  return { shapes, layer, irregularity };
+}
+
+function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldHalf, seed, band, sharedOuter, boundaryGeometry) {
+  const innerShape = boundaryGeometry.inner;
+  const outerShape = boundaryGeometry.outer;
+  const innerBase = innerShape?.scale || 0;
+  const outerBase = outerShape.scale;
+  const outerFixed = layerIndex === 0;
   const configs = project.states
     .filter((s) => s.layerId === layer.id)
     .sort((a, b) => Number(a.id.split("-S")[1]) - Number(b.id.split("-S")[1]));
-  const angles = computeLayerAngles(configs);
+  const angles = computeLayerAngles(configs, boundaryGeometry);
   const count = configs.length;
   const pitch = TAU / Math.max(1, count);
   const roughness = clamp(Number(project.boundaryRoughness ?? 65), 0, 100) / 100;
-  const warpAmount = 24 * roughness * (layer.kind === "core" ? 0.7 : 1);
-  const sideSteps = 20;
+  const simpleSides = project.boundaryStyle === "geometric";
+  const sideSteps = simpleSides ? 2 : 20;
   const innerSectors = [];
 
-  function baseRadius(which) {
-    return which === "inner" ? innerBase : outerBase;
+  function ringRadius(which, theta) {
+    if (which === "inner") return innerShape?.radiusAt(theta) || 0;
+    return outerShape.radiusAt(theta);
   }
 
-  function ringRadius(which, theta) {
-    const base = baseRadius(which);
-    if (base < 1) return 0;
-    if (which === "outer" && outerFixed) return base;
-    const broad = circularNoise(theta + (which === "inner" ? 0.17 : -0.11), seed + (which === "inner" ? 317 : 619) + layerIndex * 97, 2.0, 3);
-    const fine = circularNoise(theta + 0.41, seed + (which === "inner" ? 911 : 127) + layerIndex * 131, 5.4, 2);
-    const amplitude = (4 + 11 * roughness) * (which === "inner" ? 1 : 0.82);
-    return Math.max(1, base + (broad - 0.5) * 2 * amplitude + (fine - 0.5) * 6 * roughness);
+  function ringPoint(which, theta) {
+    if (which === "inner" && !innerShape) return { x: cx, y: cy };
+    return which === "inner" ? innerShape.pointAt(theta) : outerShape.pointAt(theta);
   }
 
   function sharedOuterSector(theta) {
@@ -631,12 +789,6 @@ function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldHalf, seed,
     let sector = sharedOuter.innerSectors.find((s) => theta >= s.startAngle - 1e-8 && theta <= s.endAngle + 1e-8);
     if (!sector) sector = sharedOuter.innerSectors[sharedOuter.innerSectors.length - 1];
     return sector;
-  }
-
-  function ringPoint(which, theta) {
-    const r = ringRadius(which, theta);
-    if (r < 1) return { x: cx, y: cy };
-    return squarePointAtAngle(cx, cy, r, theta);
   }
 
   function sidePoint(index, t) {
@@ -650,34 +802,27 @@ function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldHalf, seed,
       const shared = parent ? pathPointAtAngle(parent.points, parent.angles, theta) : null;
       return shared || outer;
     }
-    const baseR = innerBase + (outerBase - innerBase) * t;
+    const base = {
+      x: inner.x + (outer.x - inner.x) * t,
+      y: inner.y + (outer.y - inner.y) * t,
+    };
+    if (simpleSides) return base;
+    const dx = outer.x - inner.x;
+    const dy = outer.y - inner.y;
+    const length = Math.hypot(dx, dy) || 1;
+    const nx = -dy / length;
+    const ny = dx / length;
     const envelope = Math.sin(Math.PI * t);
     const domain = valueNoise(Math.cos(theta) * 2.7 + t * 1.4, Math.sin(theta) * 2.7 - t * 0.9, seed + layerIndex * 173 + 17);
-    // 沿圆周采样的噪声必须周期化，否则最后一条闭合边会与第 0 州起始边不一致。
     const meander = circularNoise(theta + t * 0.72, seed + 401, 1.7, 3);
     const fine = circularNoise(theta - t * 0.38, seed + 887, 4.2, 2);
-    const angleOffset = envelope * (
-      (domain - 0.5) * 2 * Math.min(0.095, pitch * 0.28) * roughness
-      + (meander - 0.5) * 2 * Math.min(0.065, pitch * 0.19) * roughness
-      + (fine - 0.5) * Math.min(0.012, pitch * 0.04) * roughness
+    const maxOffset = Math.min(54, length * 0.22) * roughness;
+    const offset = envelope * maxOffset * (
+      (domain - 0.5) * 1.55
+      + (meander - 0.5) * 1.15
+      + (fine - 0.5) * 0.32
     );
-    const wx = (circularNoise(theta + t * 0.46, seed + 121, 1.35, 3) - 0.5) * 2 * warpAmount * envelope;
-    const wy = (circularNoise(theta - t * 0.39, seed + 257, 1.55, 3) - 0.5) * 2 * warpAmount * envelope;
-    const angle = theta + angleOffset + wx / Math.max(80, baseR);
-    const r = baseR + wy + (fine - 0.5) * 10 * roughness * envelope;
-    const warped = r > 0 ? squarePointAtAngle(cx, cy, r, angle) : { x: cx, y: cy };
-    // 共享外边界可能有地貌偏移；仅在端点附近收敛到该路径，保证相邻层完全贴合。
-    if (sharedOuter && t > 0.82) {
-      const blend = (t - 0.82) / 0.18;
-      const target = pathPointAt(outer, t);
-      if (target) {
-        return {
-          x: warped.x * (1 - blend) + target.x * blend,
-          y: warped.y * (1 - blend) + target.y * blend,
-        };
-      }
-    }
-    return warped;
+    return { x: base.x + nx * offset, y: base.y + ny * offset };
   }
 
   const sides = [];
@@ -689,10 +834,9 @@ function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldHalf, seed,
       ? previous.barrier
       : "either";
     const base = Array.from({ length: sideSteps + 1 }, (_, step) => sidePoint(i, step / sideSteps));
-    sides[i] = affinityAmount > 0 && roughness > 0
+    sides[i] = !simpleSides && affinityAmount > 0 && roughness > 0
       ? snapSideToLandform(base, seed + layerIndex * 173 + (i % count) * 31, affinityAmount, preferredKind, roughness)
       : base;
-    // snap 的首尾不移动；再次强制锁定，避免浮点误差破坏共享边或世界四角。
     sides[i][0] = ringPoint("inner", angles[i]);
     sides[i][sideSteps] = ringPoint("outer", angles[i]);
   }
@@ -705,9 +849,12 @@ function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldHalf, seed,
     pitch,
     innerBase,
     outerBase,
+    innerShape,
+    outerShape,
     outerFixed,
     sharedOuter,
     roughness,
+    simpleSides,
     ringRadius,
     ringPoint,
     sides,
@@ -779,11 +926,11 @@ function optimizeInnerBoundaries(project, layout, configs, layerIndex, seed) {
     const state = configs[index];
     const startAngle = layout.angles[index];
     const endAngle = layout.angles[index + 1];
-    const count = Math.max(20, Math.ceil(Math.abs(endAngle - startAngle) * 46));
-    const angles = layout.innerBase < 1 && configs.length === 1
-      ? [startAngle, endAngle]
-      : anglesWithSquareCorners(startAngle, endAngle, count);
-    const base = angles.map((a) => layout.ringPoint("inner", a));
+    const sampled = layout.innerShape
+      ? layout.innerShape.sampleSector(startAngle, endAngle, Math.max(20, Math.ceil(Math.abs(endAngle - startAngle) * 46)))
+      : { angles: [startAngle, endAngle], points: [{ x: layout.cx, y: layout.cy }, { x: layout.cx, y: layout.cy }] };
+    const angles = sampled.angles;
+    const base = sampled.points;
     const kind = state.barrier;
     const affinityAmount = kind === "none" ? 0 : clamp(Number(project.boundaryAffinity ?? 70), 0, 100) / 100;
     let points = base;
@@ -795,12 +942,16 @@ function optimizeInnerBoundaries(project, layout, configs, layerIndex, seed) {
       const m = offsets.length;
       const costs = Array.from({ length: n }, () => new Array(m).fill(Infinity));
       const previous = Array.from({ length: n }, () => new Array(m).fill(-1));
-      const affinity = base.map((p, i) => offsets.map((offset) => {
-        const a = angles[i];
-        const r = layout.ringRadius("inner", a) + offset;
-        const q = squarePointAtAngle(layout.cx, layout.cy, r, a);
-        return geomorphPotential(q.x, q.y, seed + layerIndex * 37, kind);
-      }));
+      const affinity = base.map((p, i) => {
+        const before = base[Math.max(0, i - 1)];
+        const after = base[Math.min(base.length - 1, i + 1)];
+        const tx = after.x - before.x;
+        const ty = after.y - before.y;
+        const len = Math.hypot(tx, ty) || 1;
+        const nx = -ty / len;
+        const ny = tx / len;
+        return offsets.map((offset) => geomorphPotential(p.x + nx * offset, p.y + ny * offset, seed + layerIndex * 37, kind));
+      });
 
       for (let j = 0; j < m; j++) costs[0][j] = j === 2 ? 0 : Infinity;
       for (let i = 1; i < n; i++) {
@@ -824,9 +975,13 @@ function optimizeInnerBoundaries(project, layout, configs, layerIndex, seed) {
       for (let i = n - 1; i > 0; i--) chosen[i - 1] = previous[i][chosen[i]];
       points = base.map((p, i) => {
         if (i === 0 || i === n - 1) return p;
-        const a = angles[i];
-        const r = Math.max(1, layout.ringRadius("inner", a) + offsets[chosen[i]]);
-        return squarePointAtAngle(layout.cx, layout.cy, r, a);
+        const before = base[i - 1];
+        const after = base[i + 1];
+        const tx = after.x - before.x;
+        const ty = after.y - before.y;
+        const len = Math.hypot(tx, ty) || 1;
+        const offset = offsets[chosen[i]];
+        return { x: p.x + (-ty / len) * offset, y: p.y + (tx / len) * offset };
       });
       scores = points.map((p) => geomorphPotential(p.x, p.y, seed + layerIndex * 37, kind));
     }
@@ -860,9 +1015,9 @@ function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, w
     outer = sharedPath.points;
     outerAngles = sharedPath.angles;
   } else {
-    const outerSteps = Math.max(22, Math.ceil((endAngle - startAngle) * 48));
-    outerAngles = anglesWithSquareCorners(startAngle, endAngle, outerSteps);
-    outer = outerAngles.map((a) => layout.ringPoint("outer", a));
+    const sampled = layout.outerShape.sampleSector(startAngle, endAngle, Math.max(22, Math.ceil((endAngle - startAngle) * 48)));
+    outer = sampled.points;
+    outerAngles = sampled.angles;
   }
   const startSide = layout.sides[index];
   const endSide = layout.sides[index + 1];
@@ -882,10 +1037,10 @@ function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, w
   function sample(u, t) {
     const angle = startAngle + (endAngle - startAngle) * u;
     if (fullDisk) {
-      const r = layout.outerBase * (0.25 + t * 0.65);
-      return squarePointAtAngle(cx, cy, r, angle);
+      const edge = layout.outerShape.pointAt(angle);
+      return { x: cx + (edge.x - cx) * (0.25 + t * 0.65), y: cy + (edge.y - cy) * (0.25 + t * 0.65) };
     }
-    // 先按角度取内外环，再沿径向插值；直接连接两侧边在宽扇区会形成内切弦。
+    // 先按展开角取内外边界，再在两点之间插值；支持不规则凹向与层中心漂移。
     const innerPoint = pathPointAtAngle(inner, innerAngles, angle);
     const outerPoint = pathPointAtAngle(outer, outerAngles, angle);
     if (innerPoint && outerPoint) {
@@ -894,8 +1049,7 @@ function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, w
         y: innerPoint.y + (outerPoint.y - innerPoint.y) * t,
       };
     }
-    const r = layout.ringRadius("inner", angle) + (layout.ringRadius("outer", angle) - layout.ringRadius("inner", angle)) * t;
-    return squarePointAtAngle(cx, cy, r, angle);
+    return { x: cx, y: cy };
   }
 
   const anchor = fullDisk ? { x: cx, y: cy } : sample(0.5, 0.48);
@@ -909,8 +1063,13 @@ function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, w
     outerRadius: layout.outerBase,
     innerHalfExtent: layout.innerBase,
     outerHalfExtent: layout.outerBase,
-    outerCircumradius: layout.outerBase * Math.SQRT2,
-    ringShape: "square",
+    outerCircumradius: layout.outerShape.maxRadius,
+    innerCircumradius: layout.innerShape?.maxRadius || 0,
+    innerArea: layout.innerShape?.area || 0,
+    outerArea: layout.outerShape.area,
+    ringShape: layerIndex === 0 ? "diamond-outer/organic-inner" : "organic",
+    outerShape: layerIndex === 0 ? "diamond" : "organic",
+    innerShape: fullDisk ? "none" : "organic",
     startAngle,
     endAngle,
     midAngle,
@@ -927,75 +1086,11 @@ function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, w
 }
 
 function makeGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, seed, layout, band, angles) {
-  if (project.boundaryStyle === "geometric") {
-    return makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, band, angles);
-  }
   return makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, layout);
 }
 
-function makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, band, angles) {
-  const innerRadius = band.inner;
-  const outerRadius = band.outer;
-  const startAngle = angles[index];
-  const endAngle = angles[index + 1];
-  const midAngle = (startAngle + endAngle) / 2;
-  const fullDisk = innerRadius < 1 && layer.count === 1;
-  const polygon = [];
-  const outerSteps = Math.max(8, Math.ceil(Math.abs(endAngle - startAngle) * 22));
-  const outerAngles = anglesWithSquareCorners(startAngle, endAngle, outerSteps);
-  for (const angle of outerAngles) polygon.push(squarePointAtAngle(cx, cy, outerRadius, angle));
-  if (!fullDisk) {
-    const innerSteps = Math.max(5, Math.ceil(Math.abs(endAngle - startAngle) * 18));
-    const innerAngles = anglesWithSquareCorners(startAngle, endAngle, innerSteps);
-    for (let i = innerAngles.length - 1; i >= 0; i--) {
-      polygon.push(squarePointAtAngle(cx, cy, innerRadius, innerAngles[i]));
-    }
-  }
-  const anchor = layer.kind === "core" && layer.count === 1
-    ? { x: cx, y: cy }
-    : squarePointAtAngle(cx, cy, (innerRadius + outerRadius) / 2, midAngle);
-  const hue = (LAYER_HUES[layerIndex] + index * 4.5) % 360;
-  const light = (layer.kind === "core" ? 39 : 34) + (index % 3) * 2;
-  const rgb = hslToRgb(hue, layer.kind === "spawn" ? 24 : 20, light);
-  return {
-    anchor,
-    centroid: anchor,
-    innerRadius,
-    outerRadius,
-    innerHalfExtent: innerRadius,
-    outerHalfExtent: outerRadius,
-    outerCircumradius: outerRadius * Math.SQRT2,
-    ringShape: "square",
-    startAngle,
-    endAngle,
-    midAngle,
-    midRadius: (innerRadius + outerRadius) / 2,
-    fullDisk,
-    polygon,
-    color: `hsl(${hue} 24% ${light}%)`,
-    rgb,
-  };
-}
-
-function angleInState(angle, geometry) {
-  if (geometry.fullDisk) return true;
-  if (Math.abs(geometry.endAngle - geometry.startAngle) >= TAU - 1e-7) return true;
-  const a = normAngle(angle);
-  const start = normAngle(geometry.startAngle);
-  const end = normAngle(geometry.endAngle);
-  if (start <= end) return a >= start && a <= end;
-  return a >= start || a <= end;
-}
-
 export function stateContains(state, x, y, cx, cy) {
-  if (state.boundaryModel === "natural") {
-    return state.scanlines ? insideScanlines(state, x, y) : pointInPolygon(x, y, state.polygon);
-  }
-  const dx = x - cx;
-  const dy = y - cy;
-  const squareDepth = Math.max(Math.abs(dx), Math.abs(dy));
-  if (squareDepth < state.innerRadius - 0.75 || squareDepth > state.outerRadius + 0.75) return false;
-  return angleInState(Math.atan2(dy, dx), state);
+  return state.scanlines ? insideScanlines(state, x, y) : pointInPolygon(x, y, state.polygon);
 }
 
 function polygonBounds(polygon, worldSize) {
@@ -1105,27 +1200,26 @@ export function generateMap(inputProject) {
   const featureByCell = new Uint8Array(worldSize * worldSize); // 0 普通 1 道路 2 河流 3 山体 4 城区 5 关隘
   const states = [];
   const radialBands = new Map(computeRadialBands(project, worldRadius).map((b) => [b.layerId, b]));
+  const boundarySet = createBoundarySet(project, cx, cy, seed, project.layers.map((layer) => radialBands.get(layer.id)));
   const layerAngles = new Map();
-  project.layers.forEach((layer) => {
+  project.layers.forEach((layer, layerIndex) => {
     const configs = project.states.filter((s) => s.layerId === layer.id).sort((a, b) => Number(a.id.split("-S")[1]) - Number(b.id.split("-S")[1]));
-    layerAngles.set(layer.id, computeLayerAngles(configs));
+    layerAngles.set(layer.id, computeLayerAngles(configs, boundarySet.layer(layerIndex)));
   });
   const naturalLayouts = new Map();
-  if (project.boundaryStyle !== "geometric") {
-    let previousLayout = null;
-    project.layers.forEach((layer, layerIndex) => {
-      const configs = project.states
-        .filter((s) => s.layerId === layer.id)
-        .sort((a, b) => Number(a.id.split("-S")[1]) - Number(b.id.split("-S")[1]));
-      const layout = buildNaturalLayout(
-        project, layer, layerIndex, cx, cy, worldHalf,
-        seed + layerIndex * 7919, radialBands.get(layer.id), previousLayout,
-      );
-      optimizeInnerBoundaries(project, layout, configs, layerIndex, layout.seed);
-      naturalLayouts.set(layer.id, layout);
-      previousLayout = layout;
-    });
-  }
+  let previousLayout = null;
+  project.layers.forEach((layer, layerIndex) => {
+    const configs = project.states
+      .filter((s) => s.layerId === layer.id)
+      .sort((a, b) => Number(a.id.split("-S")[1]) - Number(b.id.split("-S")[1]));
+    const layout = buildNaturalLayout(
+      project, layer, layerIndex, cx, cy, worldHalf,
+      seed + layerIndex * 7919, radialBands.get(layer.id), previousLayout, boundarySet.layer(layerIndex),
+    );
+    optimizeInnerBoundaries(project, layout, configs, layerIndex, layout.seed);
+    naturalLayouts.set(layer.id, layout);
+    previousLayout = layout;
+  });
 
   project.layers.forEach((layer, layerIndex) => {
     const layout = naturalLayouts.get(layer.id);
@@ -1148,7 +1242,8 @@ export function generateMap(inputProject) {
         gateIds: [],
         barrierPaths: [],
       };
-      if (state.boundaryModel === "natural") state.scanlines = buildScanlines(state.polygon, state.bbox);
+      state.boundaryModel = project.boundaryStyle === "geometric" ? "geometric" : "natural";
+      state.scanlines = buildScanlines(state.polygon, state.bbox);
       states.push(state);
       if (!state.enabled) return;
       for (let y = state.bbox.minY; y <= state.bbox.maxY; y++) {
@@ -1262,7 +1357,7 @@ export function generateMap(inputProject) {
     const pathLength = Math.max(32, Math.ceil(Math.abs(span) * 46));
     let boundaryPath;
     let boundaryScores;
-    if (state.boundaryModel === "natural" && state.boundaries?.inner?.length > 2) {
+    if (state.boundaries?.inner?.length > 2) {
       boundaryPath = state.boundaries.inner;
       boundaryScores = state.boundaries.innerScores || boundaryPath.map(() => 0.5);
     } else {
@@ -1670,7 +1765,9 @@ export function buildRegionRows(result) {
       radius: Math.round(state.outerRadius),
       outerCircumradius: Math.round(state.outerCircumradius ?? state.outerRadius * Math.SQRT2),
       halfExtent: Math.round(state.outerHalfExtent ?? state.outerRadius),
-      ringShape: "square",
+      ringShape: state.ringShape || "organic",
+      outerShape: state.outerShape,
+      innerShape: state.innerShape,
       areaCells: state.areaCells || null,
       ...box,
       x: state.anchor.x,
@@ -1720,7 +1817,7 @@ export function buildExport(project, result, options = {}) {
       projection: "screenX=(x-y)*zoom; screenY=(x+y)*zoom/2",
       worldShape: "square-iso-diamond",
       outerBounds: result.worldBounds,
-      note: "1250×1250 方形全部归属州域，等距投影为完整菱形；radius 保留为环带半边长建议值，不是外接圆半径。这是新布局，不是原版 10 州边界。",
+      note: "1250×1250 方形全部归属州域，等距投影为完整菱形；仅最外层是固定菱形，内层为不规则闭合边界。radius/halfExtent 保留为面积等效尺度，outerCircumradius 为实际最大外接半径。",
     },
     worldShape: "square-iso-diamond",
     worldBounds: result.worldBounds,
@@ -1728,11 +1825,13 @@ export function buildExport(project, result, options = {}) {
     boundary: {
       style: project.boundaryStyle || "natural",
       roughness: project.boundaryRoughness ?? 65,
+      innerIrregularity: project.innerIrregularity ?? 72,
       affinity: project.boundaryAffinity ?? 70,
-      model: "concentric square rings + shared seeded domain-warped radial polylines + geomorph dynamic programming",
+      model: "fixed diamond outer frame + area-calibrated independent organic inner boundaries + area-weighted state partitions + shared noisy sides + geomorph dynamic programming",
       outerShape: "fixed 1250x1250 square; explicit corners; unprojected iso outline is a diamond",
+      innerShape: "independent low-frequency seeded organic contours, never concentric squares",
       gateSelection: "lowest local ridge relief for mountain passes / low flow potential for river crossings",
-      note: "相邻州共享径向边界，相邻层复用同一内环；最外圈锁定世界四边，内层边界保留自然噪声与地貌贴合。",
+      note: "仅最外圈锁定世界四边；内层轮廓独立不规则并按累计面积校准，相邻州/层共享边界。",
     },
     states: result.states.filter((s) => s.enabled).map((s) => ({
       id: s.id,
@@ -1748,7 +1847,10 @@ export function buildExport(project, result, options = {}) {
       innerHalfExtent: s.innerHalfExtent,
       outerHalfExtent: s.outerHalfExtent,
       outerCircumradius: s.outerCircumradius,
-      ringShape: s.ringShape || "square",
+      innerCircumradius: s.innerCircumradius,
+      ringShape: s.ringShape || "organic",
+      outerShape: s.outerShape,
+      innerShape: s.innerShape,
       areaCells: s.areaCells || null,
       sizeOverride: s.sizeOverride === true,
       startAngle: s.startAngle,
@@ -1786,6 +1888,8 @@ export function buildExport(project, result, options = {}) {
         halfExtent: r.halfExtent,
         outerCircumradius: r.outerCircumradius,
         ringShape: r.ringShape,
+        outerShape: r.outerShape,
+        innerShape: r.innerShape,
         left_down_wid: r.left_down_wid,
         right_up_wid: r.right_up_wid,
         x: r.x,

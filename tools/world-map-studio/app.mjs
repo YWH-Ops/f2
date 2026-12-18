@@ -127,9 +127,11 @@ function renderTop() {
   $("#auto-roads").checked = project.autoRoads !== false;
   const boundaryStyle = project.boundaryStyle || "natural";
   $$("#boundary-style-segment button").forEach((b) => b.classList.toggle("active", b.dataset.boundary === boundaryStyle));
-  $("#boundary-style-label").textContent = boundaryStyle === "natural" ? "自然噪声曲线" : "规则弧边 / 直线";
+  $("#boundary-style-label").textContent = boundaryStyle === "natural" ? "自然噪声曲线" : "直径向边对照";
   $("#boundary-roughness").value = String(project.boundaryRoughness ?? 65);
   $("#boundary-roughness-value").textContent = `${project.boundaryRoughness ?? 65}%`;
+  $("#inner-irregularity").value = String(project.innerIrregularity ?? 72);
+  $("#inner-irregularity-value").textContent = `${project.innerIrregularity ?? 72}%`;
   $("#boundary-affinity").value = String(project.boundaryAffinity ?? 70);
   $("#boundary-affinity-value").textContent = `${project.boundaryAffinity ?? 70}%`;
   $("#resource-density").value = String(project.resourceNodeDensity ?? 0.5);
@@ -849,6 +851,11 @@ function bindGlobal() {
   $("#boundary-roughness").addEventListener("input", (e) => {
     project.boundaryRoughness = Number(e.target.value);
     $("#boundary-roughness-value").textContent = `${project.boundaryRoughness}%`;
+    markDirty();
+  });
+  $("#inner-irregularity").addEventListener("input", (e) => {
+    project.innerIrregularity = Number(e.target.value);
+    $("#inner-irregularity-value").textContent = `${project.innerIrregularity}%`;
     markDirty();
   });
   $("#boundary-affinity").addEventListener("input", (e) => {

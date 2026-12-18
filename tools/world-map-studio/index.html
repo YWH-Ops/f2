@@ -35,7 +35,7 @@
           <section class="section">
             <div class="section-heading">
               <span class="section-index">01</span>
-              <div><h2>世界规则</h2><p>同心方形环 · 等距完整菱形</p></div>
+              <div><h2>世界规则</h2><p>外层菱形 · 内层自然不规则</p></div>
             </div>
             <div class="field-grid two">
               <label class="field"><span>随机种子</span><input id="seed" type="number" step="1" value="20261217"></label>
@@ -55,9 +55,10 @@
                 <button type="button" data-boundary="geometric">规则几何（对比）</button>
               </div>
             </div>
-            <label class="field density-field"><span>边界曲折度 <b id="boundary-roughness-value">65%</b></span><input id="boundary-roughness" type="range" min="0" max="100" step="1" value="65"></label>
+            <label class="field density-field"><span>径向州界曲折度 <b id="boundary-roughness-value">65%</b></span><input id="boundary-roughness" type="range" min="0" max="100" step="1" value="65"></label>
+            <label class="field density-field"><span>内层轮廓不规则度 <b id="inner-irregularity-value">72%</b></span><input id="inner-irregularity" type="range" min="0" max="100" step="1" value="72"></label>
             <label class="field density-field"><span>山脊 / 河道贴合 <b id="boundary-affinity-value">70%</b></span><input id="boundary-affinity" type="range" min="0" max="100" step="1" value="70"></label>
-            <p class="inline-note boundary-note">相邻州共享噪声边界；关卡优先落在低脊线山口或低水流渡口，隔离带沿同一界线延伸。</p>
+            <p class="inline-note boundary-note">仅最外层锁定完整菱形；内层州使用独立不规则闭合边界。相邻州/层共享边界，关卡、渡口和隔离带沿同一界线生成。</p>
             <label class="field density-field"><span>可占领资源点密度 <b id="resource-density-value">0.5%</b></span><input id="resource-density" type="range" min="0" max="10" step="0.1" value="0.5"></label>
             <label class="switch-row"><span><b>根据城池生成道路</b><small>州城连接诸城、关卡与内层州城</small></span><input id="auto-roads" type="checkbox" checked><i></i></label>
             <div class="road-style-row">

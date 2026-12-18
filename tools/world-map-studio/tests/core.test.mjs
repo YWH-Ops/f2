@@ -77,11 +77,48 @@ test("world corners, all outer edges and every grid cell belong to states", () =
       }
     }
     const outer = r.states.filter((s) => s.layerId === "L1");
-    assert.ok(outer.every((s) => s.outerHalfExtent === 625));
+    assert.ok(outer.every((s) => s.outerHalfExtent === 625 && s.outerShape === "diamond"));
+    assert.ok(r.states.filter((s) => s.layerIndex > 0).every((s) => s.outerShape === "organic"));
     assert.ok(outer.some((s) => s.bbox.minX === 0 && s.bbox.minY === 0));
     assert.ok(outer.some((s) => s.bbox.maxX === 1249 && s.bbox.minY === 0));
     assert.ok(outer.some((s) => s.bbox.minX === 0 && s.bbox.maxY === 1249));
     assert.ok(outer.some((s) => s.bbox.maxX === 1249 && s.bbox.maxY === 1249));
+  }
+});
+
+test("inner contours are independent irregular shapes and irregularity changes them", () => {
+  const p = createDefaultProject();
+  const r = generateMap(p);
+  const middle = r.states.find((s) => s.id === "L2-S01");
+  const core = r.states.find((s) => s.id === "L3-S01");
+  const outer = r.states.find((s) => s.id === "L1-S01");
+  const deviationFromCircle = (points, cx = 625, cy = 625) => {
+    const radii = points.map((q) => Math.hypot(q.x - cx, q.y - cy));
+    const mean = radii.reduce((a, b) => a + b, 0) / radii.length;
+    return Math.sqrt(radii.reduce((sum, radius) => sum + (radius - mean) ** 2, 0) / radii.length);
+  };
+  const middleOuter = middle.boundaries.outer;
+  assert.ok(deviationFromCircle(middleOuter) > 18, "middle outer contour should not be a circle/square");
+  assert.ok(deviationFromCircle(core.boundaries.outer) > 12, "core contour should be irregular");
+  assert.ok(deviationFromCircle(outer.boundaries.inner) > 12, "outer layer inner contour should be irregular");
+  assert.notDeepEqual(middle.boundaries.outer, core.boundaries.outer);
+  assert.ok(middle.outerCircumradius > middle.outerRadius * 1.04);
+
+  const lowProject = createDefaultProject();
+  lowProject.innerIrregularity = 0;
+  const low = generateMap(lowProject);
+  const highProject = createDefaultProject();
+  highProject.innerIrregularity = 100;
+  const high = generateMap(highProject);
+  const lowShape = low.states.find((s) => s.id === "L2-S01").boundaries.outer;
+  const highShape = high.states.find((s) => s.id === "L2-S01").boundaries.outer;
+  assert.notDeepEqual(lowShape, highShape);
+  assert.ok(deviationFromCircle(highShape) > deviationFromCircle(lowShape) * 1.35,
+    `irregularity should increase contour variation: ${deviationFromCircle(lowShape)} -> ${deviationFromCircle(highShape)}`);
+  for (const result of [low, high]) {
+    assert.equal(result.stats.stateCells, 1562500);
+    const areas = layerAreaSummaries(result);
+    for (let i = 0; i < areas.length - 1; i++) assert.ok(areas[i].average > areas[i + 1].average * 1.08);
   }
 });
 
@@ -91,12 +128,19 @@ test("adjacent layers reuse the same natural inner/outer boundary", () => {
   for (let i = 0; i < r.project.layers.length - 1; i++) {
     const outerStates = r.states.filter((s) => s.layerIndex === i);
     const innerStates = r.states.filter((s) => s.layerIndex === i + 1);
+    const parentSegments = outerStates.flatMap((s) => s.boundaries.inner.slice(1).map((b, index) => [s.boundaries.inner[index], b]));
     for (const inner of innerStates) {
       for (let k = 0; k < inner.boundaries.outer.length; k++) {
         const p = inner.boundaries.outer[k];
-        const candidates = outerStates.flatMap((s) => s.boundaries.inner);
-        assert.ok(candidates.some((q) => Math.abs(q.x - p.x) < 1e-7 && Math.abs(q.y - p.y) < 1e-7),
-          `${inner.id} outer ${k} is not shared with layer ${i}`);
+        const onSharedSegment = parentSegments.some(([a, b]) => {
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const lenSq = dx * dx + dy * dy;
+          const t = lenSq ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / lenSq : 0;
+          if (t < -1e-7 || t > 1 + 1e-7) return false;
+          const x = a.x + dx * t, y = a.y + dy * t;
+          return Math.hypot(p.x - x, p.y - y) < 1e-6;
+        });
+        assert.ok(onSharedSegment, `${inner.id} outer ${k} is not on shared boundary with layer ${i}`);
       }
     }
   }
@@ -270,14 +314,24 @@ test("legacy projects without boundary settings default to natural", () => {
   assert.equal(r.states.length, 13);
 });
 
-test("geometric comparison mode preserves straight radial sides", () => {
+test("geometric comparison mode preserves straight radial sides but organic layer contours", () => {
   const p = createDefaultProject();
   p.boundaryStyle = "geometric";
   const r = generateMap(p);
   assert.ok(r.states.every((s) => s.boundaryModel !== "natural"));
-  const side = r.states[0].polygon;
-  assert.ok(side.length < 50);
+  for (const state of r.states) {
+    assert.equal(state.boundaries.start.length, 3);
+    assert.equal(state.boundaries.end.length, 3);
+    for (const side of [state.boundaries.start, state.boundaries.end]) {
+      const [a, mid, b] = side;
+      const cross = (mid.x - a.x) * (b.y - a.y) - (mid.y - a.y) * (b.x - a.x);
+      assert.ok(Math.abs(cross) < 1e-6, "radial side midpoint should be straight");
+    }
+    assert.ok(state.boundaries.outer.length > 20);
+    if (state.layerIndex > 0) assert.equal(state.outerShape, "organic");
+  }
   assert.equal(r.stats.cities, 41);
+  assert.equal(r.stats.stateCells, 1562500);
 });
 
 test("same seed is deterministic", () => {
@@ -389,7 +443,8 @@ test("export contains reusable project, rows, assets and conversion caveat", () 
   assert.equal(data.worldShape, "square-iso-diamond");
   assert.equal(data.worldBounds.maxX, 1249);
   assert.equal(data.worldBounds.halfExtent, 625);
-  assert.ok(data.states.every((s) => s.ringShape === "square" && s.outerHalfExtent === 625 || s.layerId !== "L1"));
+  assert.ok(data.states.filter((s) => s.layerId === "L1").every((s) => s.outerShape === "diamond" && s.outerHalfExtent === 625));
+  assert.ok(data.states.filter((s) => s.layerId !== "L1").every((s) => s.outerShape === "organic"));
   assert.equal(data.suggestedRows.region.length, 13);
   assert.ok(data.suggestedRows.world_anchor[0].anchor_wid > 0);
   assert.ok(data.suggestedRows.world_city.length > 100);
