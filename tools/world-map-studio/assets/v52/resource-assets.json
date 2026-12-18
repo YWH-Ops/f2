@@ -26,6 +26,9 @@
       200,
       100
     ],
+    "cocos_anchor_note": "manifest 的 [0.5,0] 是 Cocos 节点默认锚点，不等于原版地图实际对齐点。",
+    "pixel_anchor_note": "anchorPixel=[ax,ay] 来自 Godot tileset_apk.tbl 的非透明包围盒：ax 为中心 X，ay 为底边 Y（左上角原点）；绘制时优先使用它。",
+    "orientation": "PNG 已按 TexturePacker rotated 标记还原为正向；Canvas 直接绘制，禁止再次上下翻转。",
     "note": "PNG retains transparent padding. width/height are full source canvas, not cropped opaque bounds."
   },
   "assets": [
@@ -59,7 +62,12 @@
       ],
       "sha256": "de1c5d38c215b2f4aef1675fb12cbd6b1a59e819b00da591fa396cf535289baa",
       "source": "v52",
-      "usage": "混合资源(木材/食物)；res_type=22，等级 2，外观编号 2；用于世界地图资源地块。"
+      "usage": "混合资源(木材/食物)；res_type=22，等级 2，外观编号 2；用于世界地图资源地块。",
+      "anchorPixel": [
+        205,
+        154
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-23",
@@ -91,7 +99,12 @@
       ],
       "sha256": "b7e293f9ec6b7a406ee97598131582ae7b2d26ed72d19a294f230f7e3813387f",
       "source": "v52",
-      "usage": "混合资源(石料/食物)；res_type=23，等级 2，外观编号 3；用于世界地图资源地块。"
+      "usage": "混合资源(石料/食物)；res_type=23，等级 2，外观编号 3；用于世界地图资源地块。",
+      "anchorPixel": [
+        252,
+        179
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-24",
@@ -123,7 +136,12 @@
       ],
       "sha256": "5800fa00cc9efc9405f4c13faaed1617d0046786cba62df017720d622ec4cc12",
       "source": "v52",
-      "usage": "混合资源(金属/食物)；res_type=24，等级 2，外观编号 4；用于世界地图资源地块。"
+      "usage": "混合资源(金属/食物)；res_type=24，等级 2，外观编号 4；用于世界地图资源地块。",
+      "anchorPixel": [
+        201,
+        167
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-25",
@@ -154,7 +172,12 @@
       ],
       "sha256": "8c3bf0fe8469b7389ac0d8aa0f58c2054952354ecf2ae2157128b7e3e74b6f55",
       "source": "v52",
-      "usage": "食物；res_type=25，等级 2，外观编号 5；用于世界地图资源地块。"
+      "usage": "食物；res_type=25，等级 2，外观编号 5；用于世界地图资源地块。",
+      "anchorPixel": [
+        180,
+        185
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-31",
@@ -185,7 +208,12 @@
       ],
       "sha256": "dcd8fd062ae16f23213801229f29efd1a684ba7163dc4198ff5ff817c5f8a093",
       "source": "v52",
-      "usage": "木材；res_type=31，等级 3，外观编号 1；用于世界地图资源地块。"
+      "usage": "木材；res_type=31，等级 3，外观编号 1；用于世界地图资源地块。",
+      "anchorPixel": [
+        196,
+        175
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-32",
@@ -216,7 +244,12 @@
       ],
       "sha256": "688c8d16cad5d6c63dd1d853a6fd3f9730dd5e9940e37b400f32f80d944bd25a",
       "source": "v52",
-      "usage": "石料；res_type=32，等级 3，外观编号 2；用于世界地图资源地块。"
+      "usage": "石料；res_type=32，等级 3，外观编号 2；用于世界地图资源地块。",
+      "anchorPixel": [
+        188,
+        175
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-33",
@@ -247,7 +280,12 @@
       ],
       "sha256": "962eeaaf0ee5e02850bf6eeac62378a1fcd289d19ff4c1297d73829ed14446d6",
       "source": "v52",
-      "usage": "金属；res_type=33，等级 3，外观编号 3；用于世界地图资源地块。"
+      "usage": "金属；res_type=33，等级 3，外观编号 3；用于世界地图资源地块。",
+      "anchorPixel": [
+        210,
+        178
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-34",
@@ -278,7 +316,12 @@
       ],
       "sha256": "06eab190b30088724b100cd30d36041023f80523faa2bef127abea79a6b029a1",
       "source": "v52",
-      "usage": "食物；res_type=34，等级 3，外观编号 4；用于世界地图资源地块。"
+      "usage": "食物；res_type=34，等级 3，外观编号 4；用于世界地图资源地块。",
+      "anchorPixel": [
+        200,
+        188
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-41",
@@ -309,7 +352,12 @@
       ],
       "sha256": "c4d835c6d1002bb6901f5911602b7c7feb60d4a471cce31c3e44a0bf9b44bde2",
       "source": "v52",
-      "usage": "木材；res_type=41，等级 4，外观编号 1；用于世界地图资源地块。"
+      "usage": "木材；res_type=41，等级 4，外观编号 1；用于世界地图资源地块。",
+      "anchorPixel": [
+        197,
+        186
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-42",
@@ -340,7 +388,12 @@
       ],
       "sha256": "d44800f6b9cd0cca78e829ec4b22f605908b2cea2f3cd82b60ce8702a0a1c9be",
       "source": "v52",
-      "usage": "石料；res_type=42，等级 4，外观编号 2；用于世界地图资源地块。"
+      "usage": "石料；res_type=42，等级 4，外观编号 2；用于世界地图资源地块。",
+      "anchorPixel": [
+        203,
+        196
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-43",
@@ -371,7 +424,12 @@
       ],
       "sha256": "110f12b78f6f33b569d2ed1d73500e5799370c13221c0d2664ce7fbf498d5dbc",
       "source": "v52",
-      "usage": "金属；res_type=43，等级 4，外观编号 3；用于世界地图资源地块。"
+      "usage": "金属；res_type=43，等级 4，外观编号 3；用于世界地图资源地块。",
+      "anchorPixel": [
+        179,
+        193
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-44",
@@ -402,7 +460,12 @@
       ],
       "sha256": "9a7272c2187b92243ec5dda696f40124b421751406e36e82ed5306ef9ada128d",
       "source": "v52",
-      "usage": "食物；res_type=44，等级 4，外观编号 4；用于世界地图资源地块。"
+      "usage": "食物；res_type=44，等级 4，外观编号 4；用于世界地图资源地块。",
+      "anchorPixel": [
+        198,
+        195
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-51",
@@ -433,7 +496,12 @@
       ],
       "sha256": "95e21f49813a591065403736c21aad236b0a08e5cdbc3fd3d1a2c8320388b324",
       "source": "v52",
-      "usage": "木材；res_type=51，等级 5，外观编号 1；用于世界地图资源地块。"
+      "usage": "木材；res_type=51，等级 5，外观编号 1；用于世界地图资源地块。",
+      "anchorPixel": [
+        201,
+        182
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-52",
@@ -464,7 +532,12 @@
       ],
       "sha256": "d243fee8fcab509efe80597e3e67e2b67f3268f386b343c5e7e90a450537eb32",
       "source": "v52",
-      "usage": "石料；res_type=52，等级 5，外观编号 2；用于世界地图资源地块。"
+      "usage": "石料；res_type=52，等级 5，外观编号 2；用于世界地图资源地块。",
+      "anchorPixel": [
+        197,
+        193
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-53",
@@ -495,7 +568,12 @@
       ],
       "sha256": "f87afb581b29aceab55be1c4110b3f91aadd51d57f38a62a5ff4b76fa8e3245a",
       "source": "v52",
-      "usage": "金属；res_type=53，等级 5，外观编号 3；用于世界地图资源地块。"
+      "usage": "金属；res_type=53，等级 5，外观编号 3；用于世界地图资源地块。",
+      "anchorPixel": [
+        196,
+        181
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-54",
@@ -526,7 +604,12 @@
       ],
       "sha256": "c3e27707a13a773e465b25ef4a9af528a860b6281603820a38b76d8e1ca016bb",
       "source": "v52",
-      "usage": "食物；res_type=54，等级 5，外观编号 4；用于世界地图资源地块。"
+      "usage": "食物；res_type=54，等级 5，外观编号 4；用于世界地图资源地块。",
+      "anchorPixel": [
+        198,
+        187
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-61",
@@ -557,7 +640,12 @@
       ],
       "sha256": "b848368691804c8fe2add10050307ab419b7c1169c0fc26c0372166ad875d8a2",
       "source": "v52",
-      "usage": "木材；res_type=61，等级 6，外观编号 1；用于世界地图资源地块。"
+      "usage": "木材；res_type=61，等级 6，外观编号 1；用于世界地图资源地块。",
+      "anchorPixel": [
+        199,
+        168
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-62",
@@ -588,7 +676,12 @@
       ],
       "sha256": "a871dce92f39c0f8d81a55532343d034afe65caa3cf19cbb853c5df1f30c3564",
       "source": "v52",
-      "usage": "石料；res_type=62，等级 6，外观编号 2；用于世界地图资源地块。"
+      "usage": "石料；res_type=62，等级 6，外观编号 2；用于世界地图资源地块。",
+      "anchorPixel": [
+        207,
+        189
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-63",
@@ -619,7 +712,12 @@
       ],
       "sha256": "8b4284f3782bf578eb51c823e148f21aa9eead8108d10454ec229e5617ddc780",
       "source": "v52",
-      "usage": "金属；res_type=63，等级 6，外观编号 3；用于世界地图资源地块。"
+      "usage": "金属；res_type=63，等级 6，外观编号 3；用于世界地图资源地块。",
+      "anchorPixel": [
+        198,
+        199
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-64",
@@ -650,7 +748,12 @@
       ],
       "sha256": "5dc173ba15b6e9f0ea73bfdba2a8e388d2e21cd6e04c45035eebfeeac33029bb",
       "source": "v52",
-      "usage": "食物；res_type=64，等级 6，外观编号 4；用于世界地图资源地块。"
+      "usage": "食物；res_type=64，等级 6，外观编号 4；用于世界地图资源地块。",
+      "anchorPixel": [
+        193,
+        186
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-71",
@@ -681,7 +784,12 @@
       ],
       "sha256": "a0219269061e5dfb052befbb8b3b3d86911352aba417453db15907e0ad990017",
       "source": "v52",
-      "usage": "木材；res_type=71，等级 7，外观编号 1；用于世界地图资源地块。"
+      "usage": "木材；res_type=71，等级 7，外观编号 1；用于世界地图资源地块。",
+      "anchorPixel": [
+        202,
+        181
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-72",
@@ -712,7 +820,12 @@
       ],
       "sha256": "752822d35640ec5628c71587b2208b6c05e26b5ebb14ac46d1c564f8a565bb7a",
       "source": "v52",
-      "usage": "石料；res_type=72，等级 7，外观编号 2；用于世界地图资源地块。"
+      "usage": "石料；res_type=72，等级 7，外观编号 2；用于世界地图资源地块。",
+      "anchorPixel": [
+        196,
+        194
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-73",
@@ -743,7 +856,12 @@
       ],
       "sha256": "d7122ccf0925fa600c9fe7c2ac02e2bd8afd9d3996ea8b3bcf9f1d6698ab9c1f",
       "source": "v52",
-      "usage": "金属；res_type=73，等级 7，外观编号 3；用于世界地图资源地块。"
+      "usage": "金属；res_type=73，等级 7，外观编号 3；用于世界地图资源地块。",
+      "anchorPixel": [
+        197,
+        195
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-74",
@@ -774,7 +892,12 @@
       ],
       "sha256": "793174548d360555ee8914dcc11160485419333a1b40e91bb787daccec3139c1",
       "source": "v52",
-      "usage": "食物；res_type=74，等级 7，外观编号 4；用于世界地图资源地块。"
+      "usage": "食物；res_type=74，等级 7，外观编号 4；用于世界地图资源地块。",
+      "anchorPixel": [
+        195,
+        196
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-81",
@@ -805,7 +928,12 @@
       ],
       "sha256": "23a785586a84d8d7e4f0b31b186144be3548f52f2998b4a839e8e39ec8643d3d",
       "source": "v52",
-      "usage": "木材；res_type=81，等级 8，外观编号 1；用于世界地图资源地块。"
+      "usage": "木材；res_type=81，等级 8，外观编号 1；用于世界地图资源地块。",
+      "anchorPixel": [
+        194,
+        194
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-82",
@@ -836,7 +964,12 @@
       ],
       "sha256": "46775f60f135de75ca4846fa21479f00c031fbbbe1b1e061503f29fd21fe21f7",
       "source": "v52",
-      "usage": "石料；res_type=82，等级 8，外观编号 2；用于世界地图资源地块。"
+      "usage": "石料；res_type=82，等级 8，外观编号 2；用于世界地图资源地块。",
+      "anchorPixel": [
+        191,
+        197
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-83",
@@ -867,7 +1000,12 @@
       ],
       "sha256": "79e1f6d216052b3ac414a8d32f7bd0d46c65e9d388d50e2882acb4a4df4f0b4f",
       "source": "v52",
-      "usage": "金属；res_type=83，等级 8，外观编号 3；用于世界地图资源地块。"
+      "usage": "金属；res_type=83，等级 8，外观编号 3；用于世界地图资源地块。",
+      "anchorPixel": [
+        197,
+        196
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-84",
@@ -898,7 +1036,12 @@
       ],
       "sha256": "11d16b03cb9a601570f00e5e368456208f455fc54a8c133e3bf27db39069a81a",
       "source": "v52",
-      "usage": "食物；res_type=84，等级 8，外观编号 4；用于世界地图资源地块。"
+      "usage": "食物；res_type=84，等级 8，外观编号 4；用于世界地图资源地块。",
+      "anchorPixel": [
+        200,
+        199
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-91",
@@ -929,7 +1072,12 @@
       ],
       "sha256": "5a981582792c99cbdcc053782d4beee212985cf80bdeef170dbac18311bc6f29",
       "source": "v52",
-      "usage": "木材；res_type=91，等级 9，外观编号 1；用于世界地图资源地块。"
+      "usage": "木材；res_type=91，等级 9，外观编号 1；用于世界地图资源地块。",
+      "anchorPixel": [
+        197,
+        191
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-92",
@@ -960,7 +1108,12 @@
       ],
       "sha256": "eb2a2c4c10dcb1fd5c92975a1eb8357b3ee4438feeac9408bed9564adf4d6e43",
       "source": "v52",
-      "usage": "石料；res_type=92，等级 9，外观编号 2；用于世界地图资源地块。"
+      "usage": "石料；res_type=92，等级 9，外观编号 2；用于世界地图资源地块。",
+      "anchorPixel": [
+        192,
+        174
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-93",
@@ -991,7 +1144,12 @@
       ],
       "sha256": "cb705449c3a069130d2703582b20310361a235ffb20459018d1deabb29f3b926",
       "source": "v52",
-      "usage": "金属；res_type=93，等级 9，外观编号 3；用于世界地图资源地块。"
+      "usage": "金属；res_type=93，等级 9，外观编号 3；用于世界地图资源地块。",
+      "anchorPixel": [
+        194,
+        193
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     },
     {
       "id": "v52:res-94",
@@ -1022,7 +1180,12 @@
       ],
       "sha256": "b222814b9c1f73e66dd4c7546cbcb5c95c8ebbf89f6cf92539ed8984119e1502",
       "source": "v52",
-      "usage": "食物；res_type=94，等级 9，外观编号 4；用于世界地图资源地块。"
+      "usage": "食物；res_type=94，等级 9，外观编号 4；用于世界地图资源地块。",
+      "anchorPixel": [
+        194,
+        188
+      ],
+      "anchorSource": "fanby/khd/data/map/tileset_apk.tbl#bbox_anchor"
     }
   ]
 }

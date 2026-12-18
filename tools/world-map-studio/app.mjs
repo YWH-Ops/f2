@@ -153,10 +153,12 @@ function syncResourceAssetsToResult() {
       for (const sourceLevel of sourceType.levels || []) {
         const resultLevel = resultType.levels?.find((l) => Number(l.level) === Number(sourceLevel.level));
         if (!resultLevel) continue;
-        resultLevel.assetOverride = sourceLevel.assetOverride === true;
-        resultLevel.asset = resultLevel.assetOverride
-          ? sourceLevel.asset
-          : resourceAssetId(project, sourceType.resource, sourceLevel.level);
+        resultLevel.assetOverride = Number(sourceLevel.level) > 1 && sourceLevel.assetOverride === true;
+        resultLevel.asset = Number(sourceLevel.level) === 1
+          ? null
+          : resultLevel.assetOverride
+            ? sourceLevel.asset
+            : resourceAssetId(project, sourceType.resource, sourceLevel.level);
       }
     }
   }
@@ -170,27 +172,26 @@ function renderResourceBindings() {
     <div class="resource-corner">v52 / 等级</div>
     ${Array.from({ length: 9 }, (_, i) => `<div class="resource-level-head">${i + 1}</div>`).join("")}
     ${Object.entries(RESOURCE_TYPES).map(([resource, name]) => `
-      <button type="button" class="resource-name resource-${resource}" data-bind-all-resource="${resource}" title="选择一张图片应用到${esc(name)}全部 1–9 级"><b>${RESOURCE_SHORT[resource]}</b><span>${esc(name)}·全</span></button>
+      <button type="button" class="resource-name resource-${resource}" data-bind-all-resource="${resource}" title="选择一张图片应用到${esc(name)}全部 2–9 级；1 级始终使用第一层基础地"><b>${RESOURCE_SHORT[resource]}</b><span>${esc(name)}·2–9</span></button>
       ${Array.from({ length: 9 }, (_, i) => {
         const level = i + 1;
+        if (level === 1) {
+          return `<span class="resource-binding-cell resource-base-lock" title="Lv1 不是资源物件；四类土地均使用所在州的第一层基础地"><span>基础</span><small>L1</small></span>`;
+        }
         const assetId = resourceAssetId(project, Number(resource), level);
         const asset = assetById(assetId);
-        const isV52 = assetId.startsWith("v52:");
-        const missing = level === 1 && assetId.startsWith("builtin:");
-        const title = missing
-          ? `${name} Lv.1 · v52 缺少对应世界资源帧，使用占位图（可手动上传）`
-          : `${name} Lv.${level} · ${asset?.name || "自定义图片"}${asset?.mixed ? " · 混合产出，仅按 manifest 主资源映射" : ""}`;
-        return `<button type="button" class="resource-binding-cell resource-${resource} ${asset?.dataUrl ? "has-image" : "is-placeholder"} ${missing ? "is-missing-v52" : ""}" data-bind-resource="${resource}" data-bind-level="${level}" title="${esc(title)}" aria-label="绑定${name} ${level}级图片">
+        const isV52 = assetId?.startsWith("v52:");
+        const title = `${name} Lv.${level} · ${asset?.name || "自定义图片"}${asset?.mixed ? " · 混合产出，仅按 manifest 主资源映射" : ""}`;
+        return `<button type="button" class="resource-binding-cell resource-${resource} ${asset?.dataUrl ? "has-image" : "is-placeholder"}" data-bind-resource="${resource}" data-bind-level="${level}" title="${esc(title)}" aria-label="绑定${name} ${level}级图片">
           ${asset?.dataUrl ? `<img src="${esc(asset.dataUrl)}" alt="" loading="lazy">` : `<span class="resource-placeholder-icon">${RESOURCE_SHORT[resource]}</span>`}
           <small>${isV52 && asset?.resType ? asset.resType : level}</small>
-          ${missing ? `<i class="resource-missing-dot" title="v52 缺图">缺</i>` : ""}
         </button>`;
       }).join("")}
     `).join("")}
   </div></div>
   <div class="resource-binding-actions">
     <button class="text-button" id="reset-resource-bindings" type="button">恢复 v52 默认映射</button>
-    <span>数字为 res_type；1 级缺图占位</span>
+    <span>L1 跟随州基础地；数字为 res_type</span>
   </div>`;
 
   $$('[data-bind-all-resource]', host).forEach((button) => button.addEventListener("click", () => {
@@ -198,8 +199,8 @@ function renderResourceBindings() {
     assetPicker({
       context: { kind: "resourceAll", resource },
       category: "land",
-      selected: resourceAssetId(project, resource, 1),
-      title: `选择${RESOURCE_TYPES[resource]}图片，应用到全部等级`,
+      selected: resourceAssetId(project, resource, 2),
+      title: `选择${RESOURCE_TYPES[resource]}图片，应用到 2–9 级（1 级跟随基础地）`,
     });
   }));
   $$('[data-bind-resource]', host).forEach((button) => button.addEventListener("click", () => {
@@ -217,14 +218,19 @@ function renderResourceBindings() {
     for (const state of project.states) {
       for (const type of state.landTypes || []) {
         for (const level of type.levels || []) {
-          if (level.assetOverride !== true) level.asset = resourceAssetId(project, type.resource, level.level);
+          if (Number(level.level) === 1) {
+            level.asset = null;
+            level.assetOverride = false;
+          } else if (level.assetOverride !== true) {
+            level.asset = resourceAssetId(project, type.resource, level.level);
+          }
         }
       }
     }
     renderResourceBindings();
     renderStateEditor();
     syncResourceAssetsToResult();
-    markDirty("已恢复 v52 默认映射；1 级保留缺图占位");
+    markDirty("已恢复 v52 默认映射；1 级始终跟随州基础地");
   });
 }
 
@@ -373,9 +379,12 @@ function renderLandTypes(state) {
             <select class="level-number-select" data-land-level-number="${esc(type.id)}" data-level-index="${levelIndex}" aria-label="土地等级">
               ${[1,2,3,4,5,6,7,8,9].map((lv) => `<option value="${lv}" ${lv === level.level ? "selected" : ""}>Lv.${lv}</option>`).join("")}
             </select>
-            <button class="asset-picker" data-pick-land="${esc(type.id)}" data-level-index="${levelIndex}" type="button" title="${level.assetOverride === true ? "州级单独覆盖，点击换图" : "跟随全局资源绑定，点击可单独覆盖"}">
-              ${assetThumb(assetById(level.asset))}
-              <span class="asset-picker-copy"><b>${esc(assetById(level.asset)?.name || "选择等级素材")}</b><small>${level.assetOverride === true ? "州级覆盖" : "跟随资源库"}</small></span>
+            <button class="asset-picker" ${Number(level.level) === 1 ? 'data-pick-base-ground="1"' : `data-pick-land="${esc(type.id)}" data-level-index="${levelIndex}"`} type="button" title="${Number(level.level) === 1 ? "Lv1 使用本州第一层基础地，点击跳转选择" : level.assetOverride === true ? "州级单独覆盖，点击换图" : "跟随全局资源绑定，点击可单独覆盖"}">
+              ${Number(level.level) === 1
+        ? `<span class="asset-thumb placeholder"><span class="resource-placeholder-icon">基</span></span>
+              <span class="asset-picker-copy"><b>第一层基础地</b><small>四类共用 · 点击编辑</small></span>`
+        : `${assetThumb(assetById(level.asset))}
+              <span class="asset-picker-copy"><b>${esc(assetById(level.asset)?.name || "选择等级素材")}</b><small>${level.assetOverride === true ? "州级覆盖" : "跟随第三层资源库"}</small></span>`}
               <span class="pick-arrow">▾</span>
             </button>
             <span class="land-level-actions">
@@ -414,19 +423,20 @@ function renderStateEditor() {
     </section>
 
     <section class="state-group">
-      <div class="group-title"><h3>第一层 · 基础地皮</h3><span>单图</span></div>
-      ${singlePicker("firstAsset", "layer1", "选择第一层地皮")}
-      <p class="inline-note">作为该州底部地表；建议使用可无缝平铺的菱形地格或地面材质。</p>
+      <div class="group-title"><h3>第一层 · Lv1 基础地</h3><span>最底</span></div>
+      ${singlePicker("firstAsset", "layer1", "选择第一层基础地")}
+      <p class="inline-note">先绘制：铺满该州所有地格，并专门作为四类资源 Lv1 的地表；2–9 级资源图不会替换或充当此层。建议使用正向、可平铺的菱形地格。</p>
     </section>
 
     <section class="state-group">
-      <div class="group-title"><h3>第二层 · 混合细节</h3><span>可多图随机</span></div>
+      <div class="group-title"><h3>第二层 · 地表细节</h3><span>覆盖基础地</span></div>
       ${renderMultiAssets(state)}
       <label class="range-field"><span class="field-label" style="margin:0">出现密度</span><input id="second-density" type="range" min="0" max="100" value="${state.secondDensity}"><output>${state.secondDensity}%</output></label>
     </section>
 
     <section class="state-group">
-      <div class="group-title"><h3>第三层 · 土地类型 × 等级</h3><button class="text-button" id="add-land-type" type="button">＋ 新建类型</button></div>
+      <div class="group-title"><h3>第三层 · Lv2–9 资源叠加</h3><button class="text-button" id="add-land-type" type="button">＋ 新建类型</button></div>
+      <p class="inline-note">最后绘制：只在 Lv2–9 格叠加资源物件；Lv1 始终使用第一层基础地，不在此选择资源图。</p>
       ${renderLandTypes(state)}
       <p class="inline-note">生成时按噪声选择类型与等级；导出等级码兼容资源地 1–9 级，1 级对应 11/12。</p>
     </section>
@@ -535,6 +545,14 @@ function bindStateEditor() {
     state.secondAssets = state.secondAssets.filter((id) => id !== button.dataset.removeSecond);
     renderStateEditor(); markDirty();
   }));
+  $$('[data-pick-base-ground]').forEach((button) => button.addEventListener("click", () => {
+    assetPicker({
+      context: { kind: "stateField", stateId: state.id, field: "firstAsset" },
+      category: "layer1",
+      selected: state.firstAsset,
+      title: "选择第一层 Lv1 基础地",
+    });
+  }));
   $$('[data-pick-land]').forEach((button) => button.addEventListener("click", () => {
     const type = state.landTypes.find((t) => t.id === button.dataset.pickLand);
     if (!type) return;
@@ -561,7 +579,12 @@ function bindStateEditor() {
     if (type) {
       type.resource = Number(select.value);
       for (const level of type.levels || []) {
-        if (level.assetOverride !== true) level.asset = resourceAssetId(project, type.resource, level.level);
+        if (Number(level.level) === 1) {
+          level.asset = null;
+          level.assetOverride = false;
+        } else if (level.assetOverride !== true) {
+          level.asset = resourceAssetId(project, type.resource, level.level);
+        }
       }
       renderStateEditor();
     }
@@ -593,6 +616,12 @@ function bindStateEditor() {
       return;
     }
     type.levels[index].level = level;
+    if (level === 1) {
+      type.levels[index].asset = null;
+      type.levels[index].assetOverride = false;
+    } else if (type.levels[index].assetOverride !== true) {
+      type.levels[index].asset = resourceAssetId(project, type.resource, level);
+    }
     type.levels.sort((a, b) => a.level - b.level);
     renderStateEditor();
     markDirty();
@@ -914,12 +943,12 @@ function confirmPicker() {
     setResourceAssetBinding(project, context.resource, context.level, pickerSelection[0]);
     renderResourceBindings();
   } else if (context?.kind === "resourceAll") {
-    for (let level = 1; level <= 9; level++) setResourceAssetBinding(project, context.resource, level, pickerSelection[0]);
+    for (let level = 2; level <= 9; level++) setResourceAssetBinding(project, context.resource, level, pickerSelection[0]);
     renderResourceBindings();
   } else if (state && context?.kind === "landLevel") {
     const type = state.landTypes.find((t) => t.id === context.typeId);
     const level = type?.levels[context.levelIndex];
-    if (level) {
+    if (level && Number(level.level) > 1) {
       level.asset = pickerSelection[0];
       level.assetOverride = true;
     }

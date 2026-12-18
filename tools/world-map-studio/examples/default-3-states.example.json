@@ -1,6 +1,6 @@
 {
   "schema": "stardust.world-map/v1",
-  "exportedAt": "2026-12-18T06:59:18.229Z",
+  "exportedAt": "2026-12-18T07:36:58.150Z",
   "generator": "tools/world-map-studio",
   "project": {
     "schema": "stardust.world-map/v1",
@@ -12,12 +12,13 @@
     "resourceBindings": {
       "version": 2,
       "source": "stardust-v52-manifest",
+      "rendering": "base-detail-resource-v1",
       "byLevel": {
         "1": {
-          "1": "builtin:land-wood",
-          "2": "builtin:land-stone",
-          "3": "builtin:land-iron",
-          "4": "builtin:land-food"
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null
         },
         "2": {
           "1": "v52:res-22",
@@ -122,7 +123,7 @@
         "cityCount": 3,
         "levelMin": 1,
         "levelMax": 4,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -137,15 +138,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-wood"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-22"
+                "asset": "v52:res-22",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               }
             ]
           },
@@ -157,15 +161,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-stone"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-23"
+                "asset": "v52:res-23",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               }
             ]
           },
@@ -177,15 +184,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-iron"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-24"
+                "asset": "v52:res-24",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               }
             ]
           },
@@ -197,15 +207,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-food"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-25"
+                "asset": "v52:res-25",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               }
             ]
           }
@@ -227,7 +240,7 @@
         "cityCount": 3,
         "levelMin": 1,
         "levelMax": 4,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -242,15 +255,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-wood"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-22"
+                "asset": "v52:res-22",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               }
             ]
           },
@@ -262,15 +278,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-stone"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-23"
+                "asset": "v52:res-23",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               }
             ]
           },
@@ -282,15 +301,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-iron"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-24"
+                "asset": "v52:res-24",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               }
             ]
           },
@@ -302,15 +324,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-food"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-25"
+                "asset": "v52:res-25",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               }
             ]
           }
@@ -332,7 +357,7 @@
         "cityCount": 3,
         "levelMin": 1,
         "levelMax": 4,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -347,15 +372,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-wood"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-22"
+                "asset": "v52:res-22",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               }
             ]
           },
@@ -367,15 +395,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-stone"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-23"
+                "asset": "v52:res-23",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               }
             ]
           },
@@ -387,15 +418,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-iron"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-24"
+                "asset": "v52:res-24",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               }
             ]
           },
@@ -407,15 +441,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-food"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-25"
+                "asset": "v52:res-25",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               }
             ]
           }
@@ -437,7 +474,7 @@
         "cityCount": 3,
         "levelMin": 1,
         "levelMax": 4,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -452,15 +489,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-wood"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-22"
+                "asset": "v52:res-22",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               }
             ]
           },
@@ -472,15 +512,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-stone"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-23"
+                "asset": "v52:res-23",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               }
             ]
           },
@@ -492,15 +535,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-iron"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-24"
+                "asset": "v52:res-24",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               }
             ]
           },
@@ -512,15 +558,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-food"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-25"
+                "asset": "v52:res-25",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               }
             ]
           }
@@ -542,7 +591,7 @@
         "cityCount": 3,
         "levelMin": 1,
         "levelMax": 4,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -557,15 +606,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-wood"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-22"
+                "asset": "v52:res-22",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               }
             ]
           },
@@ -577,15 +629,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-stone"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-23"
+                "asset": "v52:res-23",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               }
             ]
           },
@@ -597,15 +652,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-iron"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-24"
+                "asset": "v52:res-24",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               }
             ]
           },
@@ -617,15 +675,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-food"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-25"
+                "asset": "v52:res-25",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               }
             ]
           }
@@ -647,7 +708,7 @@
         "cityCount": 3,
         "levelMin": 1,
         "levelMax": 4,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -662,15 +723,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-wood"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-22"
+                "asset": "v52:res-22",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               }
             ]
           },
@@ -682,15 +746,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-stone"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-23"
+                "asset": "v52:res-23",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               }
             ]
           },
@@ -702,15 +769,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-iron"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-24"
+                "asset": "v52:res-24",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               }
             ]
           },
@@ -722,15 +792,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-food"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-25"
+                "asset": "v52:res-25",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               }
             ]
           }
@@ -752,7 +825,7 @@
         "cityCount": 3,
         "levelMin": 1,
         "levelMax": 4,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -767,15 +840,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-wood"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-22"
+                "asset": "v52:res-22",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               }
             ]
           },
@@ -787,15 +863,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-stone"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-23"
+                "asset": "v52:res-23",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               }
             ]
           },
@@ -807,15 +886,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-iron"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-24"
+                "asset": "v52:res-24",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               }
             ]
           },
@@ -827,15 +909,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-food"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-25"
+                "asset": "v52:res-25",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               }
             ]
           }
@@ -857,7 +942,7 @@
         "cityCount": 3,
         "levelMin": 1,
         "levelMax": 4,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -872,15 +957,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-wood"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-22"
+                "asset": "v52:res-22",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               }
             ]
           },
@@ -892,15 +980,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-stone"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-23"
+                "asset": "v52:res-23",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               }
             ]
           },
@@ -912,15 +1003,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-iron"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-24"
+                "asset": "v52:res-24",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               }
             ]
           },
@@ -932,15 +1026,18 @@
             "levels": [
               {
                 "level": 1,
-                "asset": "builtin:land-food"
+                "asset": null,
+                "assetOverride": false
               },
               {
                 "level": 2,
-                "asset": "v52:res-25"
+                "asset": "v52:res-25",
+                "assetOverride": false
               },
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               }
             ]
           }
@@ -962,7 +1059,7 @@
         "cityCount": 4,
         "levelMin": 4,
         "levelMax": 7,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -977,15 +1074,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-41"
+                "asset": "v52:res-41",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-51"
+                "asset": "v52:res-51",
+                "assetOverride": false
               }
             ]
           },
@@ -997,15 +1097,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-42"
+                "asset": "v52:res-42",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-52"
+                "asset": "v52:res-52",
+                "assetOverride": false
               }
             ]
           },
@@ -1017,15 +1120,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-43"
+                "asset": "v52:res-43",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-53"
+                "asset": "v52:res-53",
+                "assetOverride": false
               }
             ]
           },
@@ -1037,15 +1143,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-44"
+                "asset": "v52:res-44",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-54"
+                "asset": "v52:res-54",
+                "assetOverride": false
               }
             ]
           }
@@ -1067,7 +1176,7 @@
         "cityCount": 4,
         "levelMin": 4,
         "levelMax": 7,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -1082,15 +1191,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-41"
+                "asset": "v52:res-41",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-51"
+                "asset": "v52:res-51",
+                "assetOverride": false
               }
             ]
           },
@@ -1102,15 +1214,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-42"
+                "asset": "v52:res-42",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-52"
+                "asset": "v52:res-52",
+                "assetOverride": false
               }
             ]
           },
@@ -1122,15 +1237,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-43"
+                "asset": "v52:res-43",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-53"
+                "asset": "v52:res-53",
+                "assetOverride": false
               }
             ]
           },
@@ -1142,15 +1260,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-44"
+                "asset": "v52:res-44",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-54"
+                "asset": "v52:res-54",
+                "assetOverride": false
               }
             ]
           }
@@ -1172,7 +1293,7 @@
         "cityCount": 4,
         "levelMin": 4,
         "levelMax": 7,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -1187,15 +1308,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-41"
+                "asset": "v52:res-41",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-51"
+                "asset": "v52:res-51",
+                "assetOverride": false
               }
             ]
           },
@@ -1207,15 +1331,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-42"
+                "asset": "v52:res-42",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-52"
+                "asset": "v52:res-52",
+                "assetOverride": false
               }
             ]
           },
@@ -1227,15 +1354,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-43"
+                "asset": "v52:res-43",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-53"
+                "asset": "v52:res-53",
+                "assetOverride": false
               }
             ]
           },
@@ -1247,15 +1377,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-44"
+                "asset": "v52:res-44",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-54"
+                "asset": "v52:res-54",
+                "assetOverride": false
               }
             ]
           }
@@ -1277,7 +1410,7 @@
         "cityCount": 4,
         "levelMin": 4,
         "levelMax": 7,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -1292,15 +1425,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-31"
+                "asset": "v52:res-31",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-41"
+                "asset": "v52:res-41",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-51"
+                "asset": "v52:res-51",
+                "assetOverride": false
               }
             ]
           },
@@ -1312,15 +1448,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-32"
+                "asset": "v52:res-32",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-42"
+                "asset": "v52:res-42",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-52"
+                "asset": "v52:res-52",
+                "assetOverride": false
               }
             ]
           },
@@ -1332,15 +1471,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-33"
+                "asset": "v52:res-33",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-43"
+                "asset": "v52:res-43",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-53"
+                "asset": "v52:res-53",
+                "assetOverride": false
               }
             ]
           },
@@ -1352,15 +1494,18 @@
             "levels": [
               {
                 "level": 3,
-                "asset": "v52:res-34"
+                "asset": "v52:res-34",
+                "assetOverride": false
               },
               {
                 "level": 4,
-                "asset": "v52:res-44"
+                "asset": "v52:res-44",
+                "assetOverride": false
               },
               {
                 "level": 5,
-                "asset": "v52:res-54"
+                "asset": "v52:res-54",
+                "assetOverride": false
               }
             ]
           }
@@ -1382,7 +1527,7 @@
         "cityCount": 1,
         "levelMin": 8,
         "levelMax": 10,
-        "firstAsset": "builtin:sand",
+        "firstAsset": "builtin:base-ground",
         "secondAssets": [
           "builtin:detail-crack",
           "builtin:detail-rock"
@@ -1397,15 +1542,18 @@
             "levels": [
               {
                 "level": 7,
-                "asset": "v52:res-71"
+                "asset": "v52:res-71",
+                "assetOverride": false
               },
               {
                 "level": 8,
-                "asset": "v52:res-81"
+                "asset": "v52:res-81",
+                "assetOverride": false
               },
               {
                 "level": 9,
-                "asset": "v52:res-91"
+                "asset": "v52:res-91",
+                "assetOverride": false
               }
             ]
           },
@@ -1417,15 +1565,18 @@
             "levels": [
               {
                 "level": 7,
-                "asset": "v52:res-72"
+                "asset": "v52:res-72",
+                "assetOverride": false
               },
               {
                 "level": 8,
-                "asset": "v52:res-82"
+                "asset": "v52:res-82",
+                "assetOverride": false
               },
               {
                 "level": 9,
-                "asset": "v52:res-92"
+                "asset": "v52:res-92",
+                "assetOverride": false
               }
             ]
           },
@@ -1437,15 +1588,18 @@
             "levels": [
               {
                 "level": 7,
-                "asset": "v52:res-73"
+                "asset": "v52:res-73",
+                "assetOverride": false
               },
               {
                 "level": 8,
-                "asset": "v52:res-83"
+                "asset": "v52:res-83",
+                "assetOverride": false
               },
               {
                 "level": 9,
-                "asset": "v52:res-93"
+                "asset": "v52:res-93",
+                "assetOverride": false
               }
             ]
           },
@@ -1457,15 +1611,18 @@
             "levels": [
               {
                 "level": 7,
-                "asset": "v52:res-74"
+                "asset": "v52:res-74",
+                "assetOverride": false
               },
               {
                 "level": 8,
-                "asset": "v52:res-84"
+                "asset": "v52:res-84",
+                "assetOverride": false
               },
               {
                 "level": 9,
-                "asset": "v52:res-94"
+                "asset": "v52:res-94",
+                "assetOverride": false
               }
             ]
           }
@@ -6035,15 +6192,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-wood"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-22"
+              "asset": "v52:res-22",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             }
           ]
         },
@@ -6055,15 +6215,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-stone"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-23"
+              "asset": "v52:res-23",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             }
           ]
         },
@@ -6075,15 +6238,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-iron"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-24"
+              "asset": "v52:res-24",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             }
           ]
         },
@@ -6095,20 +6261,23 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-food"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-25"
+              "asset": "v52:res-25",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -10564,15 +10733,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-wood"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-22"
+              "asset": "v52:res-22",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             }
           ]
         },
@@ -10584,15 +10756,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-stone"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-23"
+              "asset": "v52:res-23",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             }
           ]
         },
@@ -10604,15 +10779,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-iron"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-24"
+              "asset": "v52:res-24",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             }
           ]
         },
@@ -10624,20 +10802,23 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-food"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-25"
+              "asset": "v52:res-25",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -15603,15 +15784,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-wood"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-22"
+              "asset": "v52:res-22",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             }
           ]
         },
@@ -15623,15 +15807,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-stone"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-23"
+              "asset": "v52:res-23",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             }
           ]
         },
@@ -15643,15 +15830,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-iron"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-24"
+              "asset": "v52:res-24",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             }
           ]
         },
@@ -15663,20 +15853,23 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-food"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-25"
+              "asset": "v52:res-25",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -20778,15 +20971,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-wood"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-22"
+              "asset": "v52:res-22",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             }
           ]
         },
@@ -20798,15 +20994,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-stone"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-23"
+              "asset": "v52:res-23",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             }
           ]
         },
@@ -20818,15 +21017,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-iron"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-24"
+              "asset": "v52:res-24",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             }
           ]
         },
@@ -20838,20 +21040,23 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-food"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-25"
+              "asset": "v52:res-25",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -24695,15 +24900,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-wood"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-22"
+              "asset": "v52:res-22",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             }
           ]
         },
@@ -24715,15 +24923,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-stone"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-23"
+              "asset": "v52:res-23",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             }
           ]
         },
@@ -24735,15 +24946,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-iron"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-24"
+              "asset": "v52:res-24",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             }
           ]
         },
@@ -24755,20 +24969,23 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-food"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-25"
+              "asset": "v52:res-25",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -29683,15 +29900,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-wood"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-22"
+              "asset": "v52:res-22",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             }
           ]
         },
@@ -29703,15 +29923,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-stone"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-23"
+              "asset": "v52:res-23",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             }
           ]
         },
@@ -29723,15 +29946,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-iron"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-24"
+              "asset": "v52:res-24",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             }
           ]
         },
@@ -29743,20 +29969,23 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-food"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-25"
+              "asset": "v52:res-25",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -33940,15 +34169,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-wood"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-22"
+              "asset": "v52:res-22",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             }
           ]
         },
@@ -33960,15 +34192,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-stone"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-23"
+              "asset": "v52:res-23",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             }
           ]
         },
@@ -33980,15 +34215,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-iron"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-24"
+              "asset": "v52:res-24",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             }
           ]
         },
@@ -34000,20 +34238,23 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-food"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-25"
+              "asset": "v52:res-25",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -38350,15 +38591,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-wood"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-22"
+              "asset": "v52:res-22",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             }
           ]
         },
@@ -38370,15 +38614,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-stone"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-23"
+              "asset": "v52:res-23",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             }
           ]
         },
@@ -38390,15 +38637,18 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-iron"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-24"
+              "asset": "v52:res-24",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             }
           ]
         },
@@ -38410,20 +38660,23 @@
           "levels": [
             {
               "level": 1,
-              "asset": "builtin:land-food"
+              "asset": null,
+              "assetOverride": false
             },
             {
               "level": 2,
-              "asset": "v52:res-25"
+              "asset": "v52:res-25",
+              "assetOverride": false
             },
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -47010,15 +47263,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-41"
+              "asset": "v52:res-41",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-51"
+              "asset": "v52:res-51",
+              "assetOverride": false
             }
           ]
         },
@@ -47030,15 +47286,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-42"
+              "asset": "v52:res-42",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-52"
+              "asset": "v52:res-52",
+              "assetOverride": false
             }
           ]
         },
@@ -47050,15 +47309,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-43"
+              "asset": "v52:res-43",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-53"
+              "asset": "v52:res-53",
+              "assetOverride": false
             }
           ]
         },
@@ -47070,20 +47332,23 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-44"
+              "asset": "v52:res-44",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-54"
+              "asset": "v52:res-54",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -53956,15 +54221,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-41"
+              "asset": "v52:res-41",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-51"
+              "asset": "v52:res-51",
+              "assetOverride": false
             }
           ]
         },
@@ -53976,15 +54244,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-42"
+              "asset": "v52:res-42",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-52"
+              "asset": "v52:res-52",
+              "assetOverride": false
             }
           ]
         },
@@ -53996,15 +54267,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-43"
+              "asset": "v52:res-43",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-53"
+              "asset": "v52:res-53",
+              "assetOverride": false
             }
           ]
         },
@@ -54016,20 +54290,23 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-44"
+              "asset": "v52:res-44",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-54"
+              "asset": "v52:res-54",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -63355,15 +63632,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-41"
+              "asset": "v52:res-41",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-51"
+              "asset": "v52:res-51",
+              "assetOverride": false
             }
           ]
         },
@@ -63375,15 +63655,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-42"
+              "asset": "v52:res-42",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-52"
+              "asset": "v52:res-52",
+              "assetOverride": false
             }
           ]
         },
@@ -63395,15 +63678,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-43"
+              "asset": "v52:res-43",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-53"
+              "asset": "v52:res-53",
+              "assetOverride": false
             }
           ]
         },
@@ -63415,20 +63701,23 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-44"
+              "asset": "v52:res-44",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-54"
+              "asset": "v52:res-54",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -72958,15 +73247,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-31"
+              "asset": "v52:res-31",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-41"
+              "asset": "v52:res-41",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-51"
+              "asset": "v52:res-51",
+              "assetOverride": false
             }
           ]
         },
@@ -72978,15 +73270,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-32"
+              "asset": "v52:res-32",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-42"
+              "asset": "v52:res-42",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-52"
+              "asset": "v52:res-52",
+              "assetOverride": false
             }
           ]
         },
@@ -72998,15 +73293,18 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-33"
+              "asset": "v52:res-33",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-43"
+              "asset": "v52:res-43",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-53"
+              "asset": "v52:res-53",
+              "assetOverride": false
             }
           ]
         },
@@ -73018,20 +73316,23 @@
           "levels": [
             {
               "level": 3,
-              "asset": "v52:res-34"
+              "asset": "v52:res-34",
+              "assetOverride": false
             },
             {
               "level": 4,
-              "asset": "v52:res-44"
+              "asset": "v52:res-44",
+              "assetOverride": false
             },
             {
               "level": 5,
-              "asset": "v52:res-54"
+              "asset": "v52:res-54",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -88536,15 +88837,18 @@
           "levels": [
             {
               "level": 7,
-              "asset": "v52:res-71"
+              "asset": "v52:res-71",
+              "assetOverride": false
             },
             {
               "level": 8,
-              "asset": "v52:res-81"
+              "asset": "v52:res-81",
+              "assetOverride": false
             },
             {
               "level": 9,
-              "asset": "v52:res-91"
+              "asset": "v52:res-91",
+              "assetOverride": false
             }
           ]
         },
@@ -88556,15 +88860,18 @@
           "levels": [
             {
               "level": 7,
-              "asset": "v52:res-72"
+              "asset": "v52:res-72",
+              "assetOverride": false
             },
             {
               "level": 8,
-              "asset": "v52:res-82"
+              "asset": "v52:res-82",
+              "assetOverride": false
             },
             {
               "level": 9,
-              "asset": "v52:res-92"
+              "asset": "v52:res-92",
+              "assetOverride": false
             }
           ]
         },
@@ -88576,15 +88883,18 @@
           "levels": [
             {
               "level": 7,
-              "asset": "v52:res-73"
+              "asset": "v52:res-73",
+              "assetOverride": false
             },
             {
               "level": 8,
-              "asset": "v52:res-83"
+              "asset": "v52:res-83",
+              "assetOverride": false
             },
             {
               "level": 9,
-              "asset": "v52:res-93"
+              "asset": "v52:res-93",
+              "assetOverride": false
             }
           ]
         },
@@ -88596,20 +88906,23 @@
           "levels": [
             {
               "level": 7,
-              "asset": "v52:res-74"
+              "asset": "v52:res-74",
+              "assetOverride": false
             },
             {
               "level": 8,
-              "asset": "v52:res-84"
+              "asset": "v52:res-84",
+              "assetOverride": false
             },
             {
               "level": 9,
-              "asset": "v52:res-94"
+              "asset": "v52:res-94",
+              "assetOverride": false
             }
           ]
         }
       ],
-      "firstAsset": "builtin:sand",
+      "firstAsset": "builtin:base-ground",
       "secondAssets": [
         "builtin:detail-crack",
         "builtin:detail-rock"
@@ -89711,7 +90024,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-2",
@@ -89765,7 +90078,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-5",
@@ -89801,7 +90114,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S01-7",
@@ -89855,7 +90168,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-wood"
+      "asset": null
     },
     {
       "id": "N-L1-S01-10",
@@ -89891,7 +90204,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-food"
+      "asset": null
     },
     {
       "id": "N-L1-S02-12",
@@ -89909,7 +90222,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S08-13",
@@ -89927,7 +90240,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-wood"
+      "asset": null
     },
     {
       "id": "N-L1-S01-14",
@@ -89945,7 +90258,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S01-15",
@@ -90053,7 +90366,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-wood"
+      "asset": null
     },
     {
       "id": "N-L1-S08-21",
@@ -90089,7 +90402,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S01-23",
@@ -90143,7 +90456,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-26",
@@ -90161,7 +90474,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-wood"
+      "asset": null
     },
     {
       "id": "N-L1-S08-27",
@@ -90179,7 +90492,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-wood"
+      "asset": null
     },
     {
       "id": "N-L1-S01-28",
@@ -90251,7 +90564,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S08-32",
@@ -90269,7 +90582,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-food"
+      "asset": null
     },
     {
       "id": "N-L1-S01-33",
@@ -90305,7 +90618,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-food"
+      "asset": null
     },
     {
       "id": "N-L1-S01-35",
@@ -90323,7 +90636,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S02-36",
@@ -90395,7 +90708,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S08-40",
@@ -90431,7 +90744,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-wood"
+      "asset": null
     },
     {
       "id": "N-L1-S01-42",
@@ -90449,7 +90762,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S01-43",
@@ -90467,7 +90780,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-food"
+      "asset": null
     },
     {
       "id": "N-L1-S01-44",
@@ -90503,7 +90816,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S01-46",
@@ -90521,7 +90834,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-47",
@@ -90575,7 +90888,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-food"
+      "asset": null
     },
     {
       "id": "N-L1-S01-50",
@@ -90593,7 +90906,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S01-51",
@@ -90611,7 +90924,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S01-52",
@@ -90629,7 +90942,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-wood"
+      "asset": null
     },
     {
       "id": "N-L1-S01-53",
@@ -90719,7 +91032,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S01-58",
@@ -90791,7 +91104,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S08-62",
@@ -90809,7 +91122,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S08-63",
@@ -90827,7 +91140,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-64",
@@ -90845,7 +91158,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-65",
@@ -90899,7 +91212,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-food"
+      "asset": null
     },
     {
       "id": "N-L1-S02-68",
@@ -90953,7 +91266,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-71",
@@ -90971,7 +91284,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-72",
@@ -91025,7 +91338,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-75",
@@ -91061,7 +91374,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S01-77",
@@ -91079,7 +91392,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S01-78",
@@ -91097,7 +91410,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S01-79",
@@ -91115,7 +91428,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S02-80",
@@ -91187,7 +91500,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-84",
@@ -91223,7 +91536,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S01-86",
@@ -91295,7 +91608,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-90",
@@ -91331,7 +91644,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S08-92",
@@ -91349,7 +91662,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-food"
+      "asset": null
     },
     {
       "id": "N-L1-S01-93",
@@ -91367,7 +91680,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S01-94",
@@ -91403,7 +91716,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S01-96",
@@ -91421,7 +91734,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S08-97",
@@ -91439,7 +91752,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-stone"
+      "asset": null
     },
     {
       "id": "N-L1-S08-98",
@@ -91475,7 +91788,7 @@
       "suggestedCityType": 9,
       "param": null,
       "paramNote": "原版 param 主要为 71001/72002 外观组；等级由 terrain_resource 推导，转换时需按区域规则选择。",
-      "asset": "builtin:land-iron"
+      "asset": null
     },
     {
       "id": "N-L1-S01-100",

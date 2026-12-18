@@ -1,7 +1,31 @@
 import { WORLD_SIZE, RESOURCE_TYPES, widOf } from "./core.mjs";
 
-const TILE_W = 200;
-const TILE_H = 100;
+export const TILE_W = 200;
+export const TILE_H = 100;
+
+/**
+ * 原版像素锚点转 Canvas 屏幕矩形。PNG 拆图时已还原为正向 400×200 画布，
+ * 禁止再次 Y 翻转。anchorPixel 为左上角原点的 [中心X, 底边Y]；
+ * manifest 的 Cocos [0.5,0] 只是节点默认值，仅用于无像素锚点时的回退。
+ */
+export function resourceDrawRect(box, meta = {}) {
+  const sourceW = meta.width || 400;
+  const sourceH = meta.height || 200;
+  const scale = (box.w / TILE_W) * (meta.worldScale ?? 0.5);
+  const w = sourceW * scale;
+  const h = sourceH * scale;
+  const pixelAnchor = Array.isArray(meta.anchorPixel) ? meta.anchorPixel : null;
+  const ax = pixelAnchor ? pixelAnchor[0] : sourceW * (meta.anchorCocos?.[0] ?? 0.5);
+  const ay = pixelAnchor ? pixelAnchor[1] : sourceH * (1 - (meta.anchorCocos?.[1] ?? 0));
+  return {
+    x: box.x + box.w / 2 - ax * scale,
+    y: box.bottom - ay * scale,
+    w,
+    h,
+    flipY: false,
+  };
+}
+
 const COLORS = {
   sea: "#0b1118",
   seaGrid: "#142331",
@@ -167,6 +191,7 @@ export class MapPreview {
     this.placeholderImages = new Map();
     this.resourceAtlas = new Map();
     this.atlasPending = new Set();
+    this.resourceCellKeys = null;
     this.resourceFocus = false;
     this.mode = "iso";
     this.camera = { x: 0, y: 0, zoom: 1 };
@@ -189,6 +214,9 @@ export class MapPreview {
 
   setData(result, assets = []) {
     this.result = result;
+    this.resourceCellKeys = Array.isArray(result?.resourceNodes)
+      ? new Set(result.resourceNodes.map((n) => n.y * WORLD_SIZE + n.x))
+      : null;
     this.assets = new Map(assets.map((a) => [a.id, a]));
     this.resourceAtlas.clear();
     this.atlasPending.clear();
@@ -266,20 +294,11 @@ export class MapPreview {
   }
 
   drawWorldResource(ctx, asset, image, box, camera, alpha = 1) {
-    const meta = asset || {};
-    const sourceW = meta.width || image.width || 400;
-    const sourceH = meta.height || image.height || 200;
-    const anchorX = meta.anchorCocos?.[0] ?? 0.5;
-    const anchorY = meta.anchorCocos?.[1] ?? 0;
-    // 原版 world_scale=0.5：400×200 画布缩放到 200×100，与一格的世界投影包围盒一致。
-    const scale = (box.w / TILE_W) * (meta.worldScale ?? 0.5);
-    const w = sourceW * scale;
-    const h = sourceH * scale;
-    const x = box.x + box.w / 2 - w * anchorX;
-    const y = box.bottom - h * (1 - anchorY);
+    const rect = resourceDrawRect(box, { ...asset, width: asset?.width || image.width, height: asset?.height || image.height });
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.drawImage(image, x, y, w, h);
+    // 不旋转、不镜像、不做 scale(1,-1)，保持 PNG 原始上方为屏幕上方。
+    ctx.drawImage(image, rect.x, rect.y, rect.w, rect.h);
     ctx.restore();
   }
 
@@ -384,32 +403,35 @@ export class MapPreview {
     this.show.cities = false;
     this.show.barriers = false;
     const result = this.result;
-    const size = 78;
+    const nodeKeys = this.resourceCellKeys || new Set();
+    const size = 52;
     let best = { score: -1, x: Math.round(state.anchor.x), y: Math.round(state.anchor.y) };
-    const step = 24;
+    const step = 20;
     for (let cy = state.bbox.minY + size; cy < state.bbox.maxY - size; cy += step) {
       for (let cx = state.bbox.minX + size; cx < state.bbox.maxX - size; cx += step) {
-        const kinds = new Set();
         const resources = new Set();
         const levels = new Set();
+        let nodes = 0;
         let inside = 0;
         let sampled = 0;
-        for (let y = cy - size; y <= cy + size; y += 4) {
-          for (let x = cx - size; x <= cx + size; x += 4) {
+        for (let y = cy - size; y <= cy + size; y += 3) {
+          for (let x = cx - size; x <= cx + size; x += 3) {
             if (x < 0 || y < 0 || x >= WORLD_SIZE || y >= WORLD_SIZE) continue;
             sampled++;
             const idx = y * WORLD_SIZE + x;
             if (result.stateByCell[idx] !== state.stateIndex) continue;
             inside++;
+            if (!nodeKeys.has(idx)) continue;
+            nodes++;
             const type = state.landTypes?.[result.typeByCell[idx]];
             resources.add(Number(type?.resource) || 1);
             levels.add(result.levelByCell[idx]);
-            kinds.add(`${result.typeByCell[idx]}:${result.levelByCell[idx]}`);
           }
         }
         const interiorRatio = sampled ? inside / sampled : 0;
-        if (interiorRatio < 0.94) continue;
-        const score = resources.size * 600 + levels.size * 90 + kinds.size * 35 + inside * 0.08 + interiorRatio * 200;
+        if (interiorRatio < 0.92) continue;
+        // 特写优先实际资源点数量，其次才是类型/等级丰富度。
+        const score = nodes * 90 + resources.size * 500 + levels.size * 120 + interiorRatio * 200;
         if (score > best.score) best = { score, x: cx, y: cy };
       }
     }
@@ -610,8 +632,10 @@ export class MapPreview {
     for (const state of states) {
       if (!state.enabled) continue;
       this.statePath(ctx, state, camera);
-      ctx.fillStyle = state.color;
-      ctx.globalAlpha = this.resourceFocus ? 0.22 : state.id === this.selectedStateId ? 1 : 0.88;
+      ctx.fillStyle = this.show.textures
+        ? assetColor(this.assetForId(state.firstAsset), state.color, 1)
+        : state.color;
+      ctx.globalAlpha = this.show.textures ? 1 : this.resourceFocus ? 0.22 : state.id === this.selectedStateId ? 1 : 0.88;
       ctx.fill();
       ctx.globalAlpha = 1;
       ctx.strokeStyle = state.id === this.selectedStateId ? "#f2d28b" : state.boundaryModel === "natural" ? "rgba(226,211,172,.38)" : "rgba(226,211,172,.30)";
@@ -630,6 +654,8 @@ export class MapPreview {
   }
 
   buildStateAtlas(state) {
+    // 数据坐标纹理只承载地表与资源分布色点，不再把建筑/树木缩略图拉伸到
+    // (x,y) 轴对齐矩形后经等距变换，避免资源图看起来被旋转或倒置。
     const size = 256;
     const canvas = document.createElement("canvas");
     canvas.width = size;
@@ -639,9 +665,7 @@ export class MapPreview {
     const { minX, minY, maxX, maxY } = state.bbox;
     const spanX = Math.max(1, maxX - minX + 1);
     const spanY = Math.max(1, maxY - minY + 1);
-    const step = 4;
-    const cellW = size * step / spanX + 0.7;
-    const cellH = size * step / spanY + 0.7;
+    const step = 3;
     for (let y = minY; y <= maxY; y += step) {
       for (let x = minX; x <= maxX; x += step) {
         const idx = y * WORLD_SIZE + x;
@@ -650,18 +674,17 @@ export class MapPreview {
         const level = result.levelByCell[idx];
         const type = state.landTypes?.[typeIndex];
         const resource = Number(type?.resource) || 1;
-        const assetId = this.findLevelAsset(state, typeIndex, level);
-        const asset = this.assetForId(assetId);
-        const image = this.imageFor(assetId, resource, level);
-        const tile = this.atlasTileFor(asset, image, resource, level);
+        const style = this.resourceStyle(resource);
         const u = (x - minX) * size / spanX;
         const v = (y - minY) * size / spanY;
-        ctx.globalAlpha = 0.94;
-        try {
-          ctx.drawImage(tile, u - cellW * 0.25, v - cellH * 0.55, cellW * 1.5, cellH * 1.8);
-        } catch {
-          ctx.fillStyle = this.resourceStyle(resource).c1;
-          ctx.fillRect(u, v, cellW, cellH);
+        if (level >= 2 && (!this.resourceCellKeys || this.resourceCellKeys.has(idx))) {
+          const ratio = clamp((level - 2) / 7, 0, 1);
+          // 全图只标实际资源点；普通等级格不画资源缩略图，也不改基础地。
+          ctx.globalAlpha = 0.5 + ratio * 0.3;
+          ctx.fillStyle = style.c2;
+          ctx.beginPath();
+          ctx.arc(u, v, 0.9 + ratio * 0.8, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
     }
@@ -697,109 +720,187 @@ export class MapPreview {
   }
 
   findLevelAsset(state, typeIndex, level) {
+    // Lv1 只使用第一层基础地，绝不回退到 2–9 级资源图。
+    if (Number(level) === 1) return state?.firstAsset || "builtin:base-ground";
     const type = state.landTypes?.[typeIndex];
     if (!type?.levels?.length) return null;
     return type.levels.find((l) => Number(l.level) === Number(level))?.asset
-      || type.levels.reduce((best, l) => Math.abs(l.level - level) < Math.abs(best.level - level) ? l : best, type.levels[0]).asset;
+      || type.levels
+        .filter((l) => Number(l.level) >= 2)
+        .reduce((best, l) => !best || Math.abs(l.level - level) < Math.abs(best.level - level) ? l : best, null)?.asset
+      || null;
+  }
+
+  drawBaseGround(ctx, cell, camera) {
+    const { x, y, state } = cell;
+    const ground = this.assetForId(state.firstAsset)?.colors || ["#b99b63", "#8f7448"];
+    const baseColor = ground[1] || "#8f7448";
+    // 第一层只由基础地素材决定，不再按资源等级或州 hue 更换地面。
+    const base = baseColor;
+    ctx.beginPath();
+    const box = this.cellPath(ctx, x, y, camera);
+    ctx.fillStyle = base;
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    const asset = this.assetForId(state.firstAsset);
+    const image = this.images.get(state.firstAsset);
+    if (image) {
+      ctx.globalAlpha = 0.9;
+      ctx.drawImage(image, box.x - 1, box.y - 1, box.w + 2, box.h + 2);
+    } else if (asset?.colors) {
+      const gradient = ctx.createLinearGradient(box.x, box.y, box.x, box.bottom);
+      gradient.addColorStop(0, asset.colors[0]);
+      gradient.addColorStop(1, asset.colors[1]);
+      ctx.globalAlpha = this.resourceFocus ? 0.5 : 0.62;
+      ctx.fillStyle = gradient;
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = this.resourceFocus ? "rgba(8,12,10,.34)" : "rgba(30,27,20,.10)";
+    ctx.lineWidth = this.resourceFocus ? 0.8 : 0.5;
+    ctx.stroke();
+    return box;
+  }
+
+  drawSecondDetail(ctx, cell, camera) {
+    const { x, y, state } = cell;
+    if (this.resourceFocus || camera.zoom <= 0.09 || !state.secondAssets?.length) return;
+    const seed = this.result.seed;
+    const chance = hash2(x + 91, y - 37, seed + state.layerIndex * 19);
+    if (chance >= (state.secondDensity || 0) / 100 * 0.32) return;
+    const assetId = state.secondAssets[Math.floor(hash2(x, y, seed + 71) * state.secondAssets.length)];
+    const image = this.images.get(assetId);
+    const asset = this.assetForId(assetId);
+    ctx.save();
+    ctx.beginPath();
+    const box = this.cellPath(ctx, x, y, camera);
+    ctx.clip();
+    if (image) {
+      const w = box.w * 0.9;
+      const h = w * image.height / image.width;
+      ctx.globalAlpha = 0.8;
+      ctx.drawImage(image, box.x + box.w / 2 - w / 2, box.bottom - h, w, h);
+    } else if (box.w > 12 && asset?.colors) {
+      // 内置第二层是程序细节，不是资源图，也不参与等级绑定。
+      ctx.globalAlpha = 0.34;
+      ctx.strokeStyle = asset.colors[0];
+      ctx.fillStyle = asset.colors[0];
+      ctx.lineWidth = Math.max(0.7, box.w * 0.012);
+      const cx = box.x + box.w * (0.35 + hash2(x, y, seed + 9) * 0.3);
+      const cy = box.y + box.h * (0.38 + hash2(x, y, seed + 17) * 0.28);
+      if (assetId.includes("rock")) {
+        ctx.beginPath();
+        ctx.moveTo(cx - box.w * 0.12, cy + box.h * 0.08);
+        ctx.lineTo(cx - box.w * 0.03, cy - box.h * 0.10);
+        ctx.lineTo(cx + box.w * 0.10, cy - box.h * 0.03);
+        ctx.lineTo(cx + box.w * 0.14, cy + box.h * 0.09);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(cx - box.w * 0.13, cy - box.h * 0.05);
+        ctx.lineTo(cx, cy + box.h * 0.03);
+        ctx.lineTo(cx + box.w * 0.09, cy - box.h * 0.08);
+        ctx.moveTo(cx, cy + box.h * 0.03);
+        ctx.lineTo(cx + box.w * 0.02, cy + box.h * 0.13);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  drawThirdResource(ctx, cell, camera) {
+    const { x, y, state, typeIndex, level } = cell;
+    if (camera.zoom <= 0.12) return;
+    ctx.beginPath();
+    const box = this.cellPath(ctx, x, y, camera);
+    if (box.w <= 10) return;
+
+    const idx = y * WORLD_SIZE + x;
+    const isResourceNode = !this.resourceCellKeys || this.resourceCellKeys.has(idx);
+    // 第三层只承载 Lv2–9 资源；Lv1 已在第一层完整绘制，不能借高等级图。
+    if (level >= 2 && isResourceNode) {
+      const assetId = this.findLevelAsset(state, typeIndex, level);
+      const uploaded = assetId ? this.images.get(assetId) : null;
+      const type = state.landTypes?.[typeIndex];
+      const resource = Number(type?.resource) || 1;
+      const image = this.imageFor(assetId, resource, level);
+      if (uploaded || this.resourceFocus) {
+        if (assetId?.startsWith("v52:")) {
+          this.drawWorldResource(ctx, this.assetForId(assetId), image, box, camera, this.resourceFocus ? 1 : 0.9);
+        } else if (uploaded) {
+          ctx.save();
+          ctx.beginPath();
+          this.cellPath(ctx, x, y, camera);
+          ctx.clip();
+          ctx.globalAlpha = this.resourceFocus ? 1 : 0.94;
+          ctx.drawImage(image, box.x - box.w * 0.06, box.y - box.h * 0.18, box.w * 1.12, box.h * 1.36);
+          ctx.restore();
+        } else if (box.w > 26) {
+          drawResourceIcon(ctx, this.resourceStyle(resource).icon, box.x + box.w / 2, box.y + box.h * 0.46, box.w * 0.28, "rgba(255,248,220,.9)");
+        }
+      }
+    }
+
+    if (level >= 2 && !isResourceNode && box.w > 20) {
+      const type = state.landTypes?.[typeIndex];
+      const resource = Number(type?.resource) || 1;
+      ctx.save();
+      ctx.globalAlpha = 0.3;
+      ctx.fillStyle = this.resourceStyle(resource).c2;
+      ctx.beginPath();
+      ctx.arc(box.x + box.w / 2, box.y + box.h / 2, Math.max(1.2, box.w * 0.018), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    if (box.w > 24 && (isResourceNode || camera.zoom >= 0.8)) {
+      const label = `L${level}`;
+      ctx.font = `700 ${clamp(box.w * 0.15, 8, 13)}px ui-monospace, monospace`;
+      const tw = ctx.measureText(label).width + 7;
+      const th = clamp(box.w * 0.18, 11, 16);
+      const lx = box.x + box.w / 2 - tw / 2;
+      const ly = box.bottom - th - 1;
+      roundRect(ctx, lx, ly, tw, th, 3);
+      ctx.fillStyle = "rgba(12,16,15,.82)";
+      ctx.fill();
+      ctx.fillStyle = "#ffe0a0";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, lx + tw / 2, ly + th / 2 + 0.5);
+    }
   }
 
   drawCells(ctx, camera) {
-    const b = this.visibleCellBounds(camera, this.width, this.height);
-    // 导出时调用方传入的尺寸可能与画布不同；由 renderScene 临时覆盖 width/height。
     const width = this.renderWidth || this.width;
     const height = this.renderHeight || this.height;
-    const bounds = this.visibleCellBounds(camera, width, height);
-    Object.assign(b, bounds);
-    const selectedOnly = false;
-    const seed = this.result.seed;
+    const b = this.visibleCellBounds(camera, width, height);
+    const cells = [];
     for (let y = b.minY; y <= b.maxY; y++) {
       for (let x = b.minX; x <= b.maxX; x++) {
         const idx = y * WORLD_SIZE + x;
         const si = this.result.stateByCell[idx];
         if (si < 0) continue;
         const center = this.project(x + 0.5, y + 0.5, camera);
-        if (center.x < -80 || center.x > width + 80 || center.y < -100 || center.y > height + 100) continue;
+        if (center.x < -180 || center.x > width + 180 || center.y < -220 || center.y > height + 220) continue;
         const state = this.result.states[si];
-        if (selectedOnly && state.id !== this.selectedStateId) continue;
-        const typeIndex = this.result.typeByCell[idx];
-        const level = this.result.levelByCell[idx];
-        const type = state.landTypes?.[typeIndex];
-        const levelDef = type?.levels?.find((l) => Number(l.level) === Number(level));
-        const levelRatio = clamp((level - 1) / 8, 0, 1);
-        const variation = hash2(x, y, seed) * 12 - 6;
-        const rgb = state.rgb;
-        const base = `rgb(${clamp(rgb[0] + variation + levelRatio * 13, 0, 255)},${clamp(rgb[1] + variation + levelRatio * 10, 0, 255)},${clamp(rgb[2] + variation, 0, 255)})`;
-        ctx.beginPath();
-        const box = this.cellPath(ctx, x, y, camera);
-        ctx.fillStyle = base;
-        ctx.fill();
-        ctx.strokeStyle = this.resourceFocus ? "rgba(8,12,10,.34)" : "rgba(30,27,20,.10)";
-        ctx.lineWidth = this.resourceFocus ? 0.8 : 0.5;
-        ctx.stroke();
-
-        const firstImage = !this.resourceFocus ? this.images.get(state.firstAsset) : null;
-        if (firstImage && box.w > 5) {
-          const w = box.w * 1.08;
-          const h = w * firstImage.height / firstImage.width;
-          ctx.globalAlpha = 0.82;
-          ctx.drawImage(firstImage, box.x + box.w / 2 - w / 2, box.bottom - h, w, h);
-          ctx.globalAlpha = 1;
-        }
-
-        if (camera.zoom > 0.12 && box.w > 10) {
-          const assetId = this.findLevelAsset(state, typeIndex, level);
-          const uploaded = assetId ? this.images.get(assetId) : null;
-          const resource = Number(type?.resource) || 1;
-          const image = this.imageFor(assetId, resource, level);
-          if (uploaded || this.resourceFocus) {
-            if (assetId?.startsWith("v52:")) {
-              this.drawWorldResource(ctx, this.assetForId(assetId), image, box, camera, this.resourceFocus ? 1 : 0.9);
-            } else {
-              ctx.save();
-              ctx.beginPath();
-              this.cellPath(ctx, x, y, camera);
-              ctx.clip();
-              ctx.globalAlpha = uploaded ? (this.resourceFocus ? 1 : 0.94) : 0.92;
-              ctx.drawImage(image, box.x - box.w * 0.06, box.y - box.h * 0.18, box.w * 1.12, box.h * 1.36);
-              ctx.restore();
-            }
-            if (!uploaded && !assetId?.startsWith("v52:") && box.w > 26) {
-              drawResourceIcon(ctx, this.resourceStyle(resource).icon, box.x + box.w / 2, box.y + box.h * 0.46, box.w * 0.28, "rgba(255,248,220,.9)");
-            }
-          }
-          if (box.w > 24) {
-            const label = `L${level}`;
-            ctx.font = `700 ${clamp(box.w * 0.15, 8, 13)}px ui-monospace, monospace`;
-            const tw = ctx.measureText(label).width + 7;
-            const th = clamp(box.w * 0.18, 11, 16);
-            const lx = box.x + box.w / 2 - tw / 2;
-            const ly = box.bottom - th - 1;
-            roundRect(ctx, lx, ly, tw, th, 3);
-            ctx.fillStyle = "rgba(12,16,15,.82)";
-            ctx.fill();
-            ctx.fillStyle = "#ffe0a0";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(label, lx + tw / 2, ly + th / 2 + 0.5);
-          }
-        }
-
-        if (!this.resourceFocus && camera.zoom > 0.09 && state.secondAssets?.length) {
-          const chance = hash2(x + 91, y - 37, seed + state.layerIndex * 19);
-          if (chance < (state.secondDensity || 0) / 100 * 0.32) {
-            const assetId = state.secondAssets[Math.floor(hash2(x, y, seed + 71) * state.secondAssets.length)];
-            const image = this.images.get(assetId);
-            if (image) {
-              const w = box.w * 0.9;
-              const h = w * image.height / image.width;
-              ctx.globalAlpha = 0.8;
-              ctx.drawImage(image, box.x + box.w / 2 - w / 2, box.bottom - h, w, h);
-              ctx.globalAlpha = 1;
-            }
-          }
-        }
+        cells.push({
+          x,
+          y,
+          state,
+          typeIndex: this.result.typeByCell[idx],
+          level: this.result.levelByCell[idx],
+        });
       }
     }
+    // 固定顺序：第一层基础地 → 第二层细节 → 第三层资源。
+    // 同层按 x+y 从远到近绘制，避免大尺寸资源图的遮挡关系颠倒。
+    cells.sort((a, b) => (a.x + a.y) - (b.x + b.y) || a.x - b.x);
+    for (const cell of cells) this.drawBaseGround(ctx, cell, camera);
+    for (const cell of cells) this.drawSecondDetail(ctx, cell, camera);
+    for (const cell of cells) this.drawThirdResource(ctx, cell, camera);
   }
 
   drawRoads(ctx, camera) {

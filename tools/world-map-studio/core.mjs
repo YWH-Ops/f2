@@ -24,6 +24,7 @@ const CODE_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGH";
 const CODE_TO_CHAR = new Map(LEVEL_CODES.map((code, i) => [code, CODE_CHARS[i]]));
 
 export const BUILTIN_ASSETS = [
+  { id: "builtin:base-ground", category: "layer1", name: "Lv1 基础地 · 沙色菱形", colors: ["#b99b63", "#8f7448"], baseTile: true },
   { id: "builtin:sand", category: "layer1", name: "星尘沙原", colors: ["#b99b63", "#8f7448"] },
   { id: "builtin:grass", category: "layer1", name: "青绿旷野", colors: ["#708354", "#4d603d"] },
   { id: "builtin:stone", category: "layer1", name: "灰岩荒地", colors: ["#858071", "#5e5b51"] },
@@ -53,9 +54,9 @@ export const BUILTIN_ASSETS = [
 ];
 
 export const ASSET_CATEGORIES = [
-  { id: "layer1", name: "第一层 · 单张地皮", multiple: false },
-  { id: "layer2", name: "第二层 · 多图混合", multiple: true },
-  { id: "land", name: "资源地 · 类型 × 等级", multiple: true },
+  { id: "layer1", name: "第一层 · Lv1 基础地", multiple: false },
+  { id: "layer2", name: "第二层 · 细节叠加", multiple: true },
+  { id: "land", name: "第三层 · Lv2–9 资源", multiple: true },
   { id: "city", name: "城池", multiple: true },
   { id: "river", name: "河流", multiple: true },
   { id: "road", name: "道路", multiple: true },
@@ -89,6 +90,8 @@ export const LEGACY_DEMO_ASSET_PREFIX = "upload:demo-";
 export function defaultResourceAssetId(resource, level) {
   const res = int(resource, 1, 1, 4);
   const lv = int(level, 1, 1, 9);
+  // Lv1 不是资源物件：始终跟随所在州的第一层基础地。
+  if (lv === 1) return null;
   return V52_RESOURCE_LEVEL_MAP[lv]?.[res] || RESOURCE_PLACEHOLDER_DEFAULTS[res];
 }
 
@@ -96,14 +99,34 @@ export function createResourceBindings() {
   const byLevel = {};
   for (let level = 1; level <= 9; level++) {
     byLevel[level] = {};
-    for (const resource of [1, 2, 3, 4]) byLevel[level][resource] = defaultResourceAssetId(resource, level);
+    for (const resource of [1, 2, 3, 4]) byLevel[level][resource] = level === 1 ? null : defaultResourceAssetId(resource, level);
   }
-  return { version: 2, source: "stardust-v52-manifest", byLevel };
+  return { version: 2, source: "stardust-v52-manifest", rendering: "base-detail-resource-v1", byLevel };
 }
 
 export function migrateResourceBindings(project) {
   const bindings = project.resourceBindings?.byLevel;
   let changed = false;
+  if (bindings?.[1]) {
+    for (const resource of [1, 2, 3, 4]) {
+      if (bindings[1][resource] != null) changed = true;
+      bindings[1][resource] = null;
+    }
+  }
+  for (const state of project.states || []) {
+    if (!state.firstAsset || state.firstAsset.startsWith("v52:") || state.firstAsset?.startsWith(LEGACY_DEMO_ASSET_PREFIX)) {
+      state.firstAsset = "builtin:base-ground";
+      changed = true;
+    }
+    for (const type of state.landTypes || []) {
+      for (const levelDef of type.levels || []) {
+        if (Number(levelDef.level) !== 1) continue;
+        if (levelDef.asset != null || levelDef.assetOverride === true) changed = true;
+        levelDef.asset = null;
+        levelDef.assetOverride = false;
+      }
+    }
+  }
   if (bindings) {
     for (let level = 1; level <= 9; level++) {
       for (let resource = 1; resource <= 4; resource++) {
@@ -128,6 +151,7 @@ export function migrateResourceBindings(project) {
     if (changed) {
       project.resourceBindings.version = 2;
       project.resourceBindings.source = "stardust-v52-manifest";
+      project.resourceBindings.rendering = "base-detail-resource-v1";
     }
   } else {
     // 更早的工程还没有矩阵：先替换已知的演示 ID，再由 syncStates 把真正的
@@ -149,6 +173,7 @@ export function migrateResourceBindings(project) {
 export function resourceAssetId(project, resource, level) {
   const res = int(resource, 1, 1, 4);
   const lv = int(level, 1, 1, 9);
+  if (lv === 1) return null;
   return project?.resourceBindings?.byLevel?.[lv]?.[res]
     || defaultResourceAssetId(res, lv);
 }
@@ -162,7 +187,10 @@ export function applyResourceBindings(project) {
   for (const state of project.states || []) {
     for (const type of state.landTypes || []) {
       for (const level of type.levels || []) {
-        if (level.assetOverride !== true) {
+        if (Number(level.level) === 1) {
+          level.asset = null;
+          level.assetOverride = false;
+        } else if (level.assetOverride !== true) {
           level.asset = resourceAssetId(project, type.resource, level.level);
         }
       }
@@ -175,6 +203,7 @@ export function setResourceAssetBinding(project, resource, level, assetId) {
   if (!project.resourceBindings?.byLevel) project.resourceBindings = createResourceBindings();
   const res = int(resource, 1, 1, 4);
   const lv = int(level, 1, 1, 9);
+  if (lv === 1) return project;
   project.resourceBindings.byLevel[lv][res] = assetId;
   for (const state of project.states || []) {
     for (const type of state.landTypes || []) {
@@ -308,7 +337,7 @@ export function createStateConfig(layer, layerIndex, index) {
     cityCount: layer.cityCount,
     levelMin: layer.levelMin,
     levelMax: layer.levelMax,
-    firstAsset: "builtin:sand",
+    firstAsset: "builtin:base-ground",
     secondAssets: ["builtin:detail-crack", "builtin:detail-rock"],
     secondDensity: 35,
     landTypes: createLandTypes(layer, layerIndex, index),
@@ -401,8 +430,8 @@ export function syncStates(project) {
       for (const type of state.landTypes || []) {
         for (const level of type.levels || []) {
           const defaultAssetId = defaultResourceAssetId(type.resource, level.level);
-          const isKnownDefault = level.asset === RESOURCE_PLACEHOLDER_DEFAULTS[type.resource] || level.asset === defaultAssetId;
-          if (level.asset && !isKnownDefault && !level.asset.startsWith(LEGACY_DEMO_ASSET_PREFIX)) level.assetOverride = true;
+          const isKnownDefault = level.asset === RESOURCE_PLACEHOLDER_DEFAULTS[type.resource] || (defaultAssetId && level.asset === defaultAssetId);
+          if (Number(level.level) > 1 && level.asset && !isKnownDefault && !level.asset.startsWith(LEGACY_DEMO_ASSET_PREFIX)) level.assetOverride = true;
         }
       }
     }
@@ -442,10 +471,22 @@ export function syncStates(project) {
     }
   });
   project.states = next;
+  if (!project.resourceBindings?.byLevel) project.resourceBindings = createResourceBindings();
+  project.resourceBindings.byLevel[1] = { 1: null, 2: null, 3: null, 4: null };
   for (const state of project.states) {
+    // 旧版本曾把 2–9 级资源图误用于一级地面；只迁移这些已知资源/演示绑定，
+    // 用户在 2–9 级上传的图和真正的州级覆盖不动。
+    if (!state.firstAsset || state.firstAsset.startsWith("v52:") || state.firstAsset?.startsWith(LEGACY_DEMO_ASSET_PREFIX)) {
+      state.firstAsset = "builtin:base-ground";
+    }
     for (const type of state.landTypes || []) {
       for (const level of type.levels || []) {
-        if (level.assetOverride !== true) level.asset = resourceAssetId(project, type.resource, level.level);
+        if (Number(level.level) === 1) {
+          level.asset = null;
+          level.assetOverride = false;
+        } else if (level.assetOverride !== true) {
+          level.asset = resourceAssetId(project, type.resource, level.level);
+        }
       }
     }
   }
@@ -1954,6 +1995,8 @@ export function buildExport(project, result, options = {}) {
       resourceType: a.resourceType,
       mixed: a.mixed === true,
       anchorCocos: a.anchorCocos,
+      anchorPixel: a.anchorPixel,
+      anchorSource: a.anchorSource,
       worldScale: a.worldScale,
       sourceColorRect: a.sourceColorRect,
       sha256: a.sha256,

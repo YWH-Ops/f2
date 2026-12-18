@@ -489,14 +489,14 @@ test("resource assets bind by resource and level with state overrides and legacy
   const p = createDefaultProject();
   assert.equal(resourceAssetId(p, 1, 5), "v52:res-51");
   assert.equal(resourceAssetId(p, 4, 9), "v52:res-94");
-  assert.equal(resourceAssetId(p, 1, 1), "builtin:land-wood");
+  assert.equal(resourceAssetId(p, 1, 1), null);
   setResourceAssetBinding(p, 1, 5, "upload:wood-lv5");
   const allWoodLv5 = p.states.flatMap((s) => s.landTypes.filter((t) => t.resource === 1).flatMap((t) => t.levels.filter((l) => l.level === 5)));
   assert.ok(allWoodLv5.length > 0);
   assert.ok(allWoodLv5.every((l) => l.asset === "upload:wood-lv5" && l.assetOverride !== true));
 
   const state = p.states[0];
-  const level = state.landTypes.find((t) => t.resource === 2).levels[0];
+  const level = state.landTypes.find((t) => t.resource === 2).levels.find((l) => l.level === 2);
   level.asset = "upload:state-stone";
   level.assetOverride = true;
   setResourceAssetBinding(p, 2, level.level, "upload:global-stone");
@@ -511,9 +511,11 @@ test("resource assets bind by resource and level with state overrides and legacy
   legacyLevel.asset = "upload:old-custom";
   delete legacyLevel.assetOverride;
   syncStates(legacy);
-  assert.equal(legacyLevel.assetOverride, true);
-  assert.equal(legacyLevel.asset, "upload:old-custom");
-  assert.ok(legacy.resourceBindings.byLevel[1][1]);
+  assert.equal(legacyLevel.assetOverride, false);
+  assert.equal(legacyLevel.asset, null);
+  assert.equal(legacy.resourceBindings.byLevel[1][1], null);
+  assert.equal(legacyLevel.asset, null);
+  assert.equal(legacyLevel.assetOverride, false);
 
   const legacyDemo = createDefaultProject();
   delete legacyDemo.resourceBindings;
@@ -533,7 +535,7 @@ test("resource assets bind by resource and level with state overrides and legacy
   });
   assert.equal(data.project.resourceBindings.byLevel[5][1], "upload:wood-lv5");
   assert.ok(data.assets.some((a) => a.id === "upload:wood-lv5" && a.dataUrl));
-  assert.ok(data.states.flatMap((s) => s.landTypes.flatMap((t) => t.levels)).every((l) => l.asset));
+  assert.ok(data.states.flatMap((s) => s.landTypes.flatMap((t) => t.levels)).every((l) => l.level === 1 || l.asset));
   assert.deepEqual(createResourceBindings().byLevel[9], { 1: "v52:res-91", 2: "v52:res-92", 3: "v52:res-93", 4: "v52:res-94" });
 });
 
@@ -561,7 +563,7 @@ test("v52 manifest drives exact resource-level defaults without cross-level subs
     }
   }
   for (const resource of [1, 2, 3, 4]) {
-    assert.equal(defaultResourceAssetId(resource, 1), `builtin:land-${{ 1: "wood", 2: "stone", 3: "iron", 4: "food" }[resource]}`);
+    assert.equal(defaultResourceAssetId(resource, 1), null);
     for (let level = 2; level <= 9; level++) {
       const id = defaultResourceAssetId(resource, level);
       const resType = Number(id.split("-").at(-1));
@@ -572,7 +574,7 @@ test("v52 manifest drives exact resource-level defaults without cross-level subs
   }
   const p = createDefaultProject();
   assert.equal(p.resourceBindings.version, 2);
-  assert.equal(resourceAssetId(p, 1, 1), "builtin:land-wood");
+  assert.equal(resourceAssetId(p, 1, 1), null);
   assert.equal(resourceAssetId(p, 1, 3), "v52:res-31");
   assert.equal(resourceAssetId(p, 2, 9), "v52:res-92");
   assert.equal(resourceAssetId(p, 3, 2), "v52:res-24");
@@ -592,6 +594,53 @@ test("v52 manifest drives exact resource-level defaults without cross-level subs
   assert.ok(data.assets.some((a) => a.id === "v52:res-31"));
   assert.ok(data.assets.every((a) => a.src && !a.dataUrl));
   assert.ok(used.includes("v52:res-31"));
+});
+
+test("layer migration keeps Lv1 on state base ground and never promotes resource art", () => {
+  const p = createDefaultProject();
+  p.states[0].firstAsset = "v52:res-91";
+  p.states[1].firstAsset = "upload:user-base";
+  p.resourceBindings.byLevel[1] = { 1: "v52:res-91", 2: "v52:res-92", 3: "v52:res-93", 4: "v52:res-94" };
+  for (const type of p.states[0].landTypes) {
+    const lv1 = type.levels.find((l) => l.level === 1);
+    if (lv1) {
+      lv1.asset = "v52:res-91";
+      lv1.assetOverride = true;
+    }
+  }
+  assert.equal(migrateResourceBindings(p), true);
+  syncStates(p);
+  assert.equal(p.states[0].firstAsset, "builtin:base-ground");
+  assert.equal(p.states[1].firstAsset, "upload:user-base");
+  assert.deepEqual(p.resourceBindings.byLevel[1], { 1: null, 2: null, 3: null, 4: null });
+  for (const state of p.states) {
+    for (const type of state.landTypes) {
+      for (const level of type.levels) {
+        if (level.level !== 1) continue;
+        assert.equal(level.asset, null);
+        assert.notEqual(level.assetOverride, true);
+      }
+    }
+  }
+  assert.equal(setResourceAssetBinding(p, 1, 1, "v52:res-91").resourceBindings.byLevel[1][1], null);
+});
+
+test("Cocos anchor keeps resource PNG upright with bottom center on tile bottom", async () => {
+  const { resourceDrawRect, TILE_W, TILE_H } = await import("../preview.mjs");
+  const box = { x: 100, y: 20, w: 200, h: 100, bottom: 120 };
+  const rect = resourceDrawRect(box, { width: 400, height: 200, anchorCocos: [0.5, 0], worldScale: 0.5 });
+  assert.equal(rect.w, TILE_W);
+  assert.equal(rect.h, TILE_H);
+  assert.equal(rect.x, 100);
+  assert.equal(rect.y, 20);
+  assert.equal(rect.y + rect.h, box.bottom);
+  assert.equal(rect.x + rect.w / 2, box.x + box.w / 2);
+  assert.equal(rect.flipY, false);
+  const scaled = resourceDrawRect({ ...box, w: 400, bottom: 220 }, { width: 400, height: 200, anchorCocos: [0.5, 0], worldScale: 0.5 });
+  assert.equal(scaled.w, 400);
+  assert.equal(scaled.h, 200);
+  assert.equal(scaled.y, 20);
+  assert.equal(scaled.y + scaled.h, 220);
 });
 
 test("resource code follows original level table", () => {

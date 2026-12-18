@@ -437,8 +437,12 @@ select {
   background: rgba(8,11,12,.82); color: #f4d58c; font: 6px/9px var(--mono);
 }
 .resource-placeholder-icon { color: rgba(255,248,224,.82); font-size: 11px; }
-.resource-binding-cell.is-missing-v52 { border-style: dashed; border-color: #6d5b38; }
-.resource-binding-cell.is-missing-v52 .resource-placeholder-icon { opacity: .72; }
+.resource-binding-cell.resource-base-lock {
+  display: grid; place-items: center; border-style: dashed; border-color: #46504a;
+  background: rgba(91,105,91,.12); color: #aab5a5; overflow: hidden;
+}
+.resource-base-lock > span { font-size: 7px; line-height: 1; transform: translateY(-2px); white-space: nowrap; }
+.resource-base-lock small { color: #9fac9b; background: rgba(8,11,12,.72); }
 .resource-missing-dot {
   position: absolute; left: 1px; top: 0; padding: 0 2px; border-radius: 0 0 2px 0;
   background: rgba(40,31,17,.92); color: #d8b96f; font: normal 6px/9px var(--mono);
