@@ -933,6 +933,7 @@ function updateOrientationPanel() {
   }
   const quickCoordinate = $("#quick-cell-coordinate");
   if (quickCoordinate) quickCoordinate.textContent = pickedCell ? `x ${pickedCell.x} · y ${pickedCell.y}` : "点击地图选格后可用";
+  $("#cell-quickbar")?.classList.toggle("has-selection", Boolean(pickedCell));
   $$('[data-quick-transform]').forEach((button) => { button.disabled = !pickedCell; });
   $$('[data-orientation-scope]').forEach((b) => b.classList.toggle("active", b.dataset.orientationScope === orientationScope));
   $$('[data-orientation-layer]').forEach((b) => b.classList.toggle("active", b.dataset.orientationLayer === orientationLayer));
@@ -957,6 +958,8 @@ function updateOrientationPanel() {
 function locatePickedCell(picked) {
   if (!picked?.state) return;
   pickedCell = picked;
+  // 先更新不随州编辑器重建的固定底栏，再执行较重的属性面板渲染。
+  updateOrientationPanel();
   if (selectedStateId !== picked.stateId) {
     selectedStateId = picked.stateId;
     selectedStateIds.add(picked.stateId);

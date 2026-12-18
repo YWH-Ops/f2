@@ -1011,6 +1011,21 @@ test("cell orientation quick action uses the picked cell and all visual layers",
   assert.equal(p.cellTransforms.operations.length, 1);
 });
 
+test("quick orientation bar stays outside the scrolling state panel at responsive widths", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../style.css", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../app.mjs", import.meta.url), "utf8");
+  const aside = html.match(/<aside class="panel right-panel">([\s\S]*?)<\/aside>/)?.[1] || "";
+  assert.match(aside, /<\/div>\s*<section class="cell-quickbar" id="cell-quickbar"/, "quick bar must be a sibling after .panel-scroll, not inside it");
+  assert.match(css, /\.right-panel \.panel-scroll\s*\{[^}]*flex:\s*1 1 0;[^}]*min-height:\s*0/s);
+  const narrow = css.match(/@media \(max-width:\s*1120px\)([\s\S]*?@media \(max-width:\s*760px\))/)?.[1] || "";
+  assert.match(narrow, /\.workspace\s*\{[^}]*grid-template-rows:/s);
+  assert.match(narrow, /\.right-panel\s*\{[^}]*grid-row:\s*2;[^}]*min-height:\s*0/s);
+  assert.match(narrow, /\.right-panel \.panel-scroll\s*\{[^}]*overflow-y:\s*auto/s);
+  assert.doesNotMatch(narrow, /\.right-panel \.panel-scroll\s*\{[^}]*overflow:\s*visible/s);
+  assert.match(app, /pickedCell = picked;\s*\/\/[^\n]*\n\s*updateOrientationPanel\(\);/);
+});
+
 test("cell transform quick entry persists grid and explicit border kind in export", () => {
   const p = createDefaultProject();
   p.showCellGrid = false;
