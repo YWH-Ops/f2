@@ -57,6 +57,51 @@ test("default state sizes and actual areas decrease from outer to inner for 3 an
   }
 });
 
+test("world corners, all outer edges and every grid cell belong to states", () => {
+  for (const style of ["natural", "geometric"]) {
+    const p = createDefaultProject();
+    p.boundaryStyle = style;
+    const r = generateMap(p);
+    assert.equal(r.worldShape, "square-iso-diamond");
+    assert.equal(r.stats.stateCells, 1250 * 1250, `${style}: stateCells`);
+    assert.ok(r.stateByCell.every((id) => id >= 0), `${style}: unassigned cells remain`);
+    for (const [x, y] of [[0, 0], [1249, 0], [0, 1249], [1249, 1249]]) {
+      assert.ok(r.stateByCell[y * 1250 + x] >= 0, `${style}: corner ${x},${y}`);
+      const state = r.states[r.stateByCell[y * 1250 + x]];
+      assert.equal(state.layerId, "L1", `${style}: corner belongs to outer state`);
+    }
+    for (let i = 0; i < 1250; i += 7) {
+      const edgeCells = [[i, 0], [i, 1249], [0, i], [1249, i]];
+      for (const [x, y] of edgeCells) {
+        assert.ok(r.stateByCell[y * 1250 + x] >= 0, `${style}: edge ${x},${y}`);
+      }
+    }
+    const outer = r.states.filter((s) => s.layerId === "L1");
+    assert.ok(outer.every((s) => s.outerHalfExtent === 625));
+    assert.ok(outer.some((s) => s.bbox.minX === 0 && s.bbox.minY === 0));
+    assert.ok(outer.some((s) => s.bbox.maxX === 1249 && s.bbox.minY === 0));
+    assert.ok(outer.some((s) => s.bbox.minX === 0 && s.bbox.maxY === 1249));
+    assert.ok(outer.some((s) => s.bbox.maxX === 1249 && s.bbox.maxY === 1249));
+  }
+});
+
+test("adjacent layers reuse the same natural inner/outer boundary", () => {
+  const p = createDefaultProject();
+  const r = generateMap(p);
+  for (let i = 0; i < r.project.layers.length - 1; i++) {
+    const outerStates = r.states.filter((s) => s.layerIndex === i);
+    const innerStates = r.states.filter((s) => s.layerIndex === i + 1);
+    for (const inner of innerStates) {
+      for (let k = 0; k < inner.boundaries.outer.length; k++) {
+        const p = inner.boundaries.outer[k];
+        const candidates = outerStates.flatMap((s) => s.boundaries.inner);
+        assert.ok(candidates.some((q) => Math.abs(q.x - p.x) < 1e-7 && Math.abs(q.y - p.y) < 1e-7),
+          `${inner.id} outer ${k} is not shared with layer ${i}`);
+      }
+    }
+  }
+});
+
 test("manual per-state size changes its angle share without being overwritten by layer defaults", () => {
   const p = createDefaultProject();
   const state = p.states.find((s) => s.layerId === "L1");
@@ -313,7 +358,11 @@ test("mountain-only generation has deco Z and rivers have water Z", () => {
   for (const s of q.states) s.barrier = "river";
   const river = generateMap(q);
   const zCount = [...river.terrain.terrainAll].filter((c) => c === "Z").length;
-  assert.ok(zCount > 400000); // outer sea plus river
+  assert.ok(zCount > 1000 && zCount < 100000, `river cells only, got ${zCount}`);
+  assert.equal(river.stats.waterCells, zCount);
+  for (const [x, y] of [[0, 0], [1249, 0], [0, 1249], [1249, 1249]]) {
+    assert.notEqual(river.terrain.terrainAll[x * 1251 + y], "Z", `corner ${x},${y} must not be circular outer sea`);
+  }
 });
 
 test("world rows expand footprints and preserve center relations", () => {
@@ -337,6 +386,10 @@ test("export contains reusable project, rows, assets and conversion caveat", () 
   const data = buildExport(p, r, { assets: [], embedImages: false });
   assert.equal(data.schema, MAP_SCHEMA);
   assert.equal(data.coordinateSystem.wid, "x * 10000 + y");
+  assert.equal(data.worldShape, "square-iso-diamond");
+  assert.equal(data.worldBounds.maxX, 1249);
+  assert.equal(data.worldBounds.halfExtent, 625);
+  assert.ok(data.states.every((s) => s.ringShape === "square" && s.outerHalfExtent === 625 || s.layerId !== "L1"));
   assert.equal(data.suggestedRows.region.length, 13);
   assert.ok(data.suggestedRows.world_anchor[0].anchor_wid > 0);
   assert.ok(data.suggestedRows.world_city.length > 100);

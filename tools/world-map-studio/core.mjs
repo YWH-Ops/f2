@@ -390,73 +390,96 @@ function stateSizeWeight(state) {
 }
 
 /**
- * 各层总面积按 Σ 州大小权重分配，再从外向内求环带半径。
- * 层间保留固定间隔；最内层为核心州时闭合到中心，多核心时保留中央小孔。
- * k 对所有层相同，因此州均面积近似与州大小权重成正比。
+ * 同心方形环：inner/outer 是中心到方形四边的半边长（Godot 单位），
+ * 不是外接圆半径。方形环面积为 4*(outer²-inner²)，因此直接按
+ * Σ 州大小权重分配面积；相邻层共用边界，最内层闭合到世界中心。
  */
-export function computeRadialBands(project, worldRadius = 560) {
+export function computeRadialBands(project, worldHalf = WORLD_SIZE / 2) {
   const layers = project.layers || [];
-  const offsetOuter = worldRadius * 0.95;
-  const gap = worldRadius * 0.035;
-  const last = layers[layers.length - 1];
-  const targetInner = worldRadius * 0.035;
   const weights = layers.map((layer) => {
     const states = (project.states || []).filter((s) => s.layerId === layer.id);
     return states.reduce((sum, s) => sum + stateSizeWeight(s), Number(layer.count) || 1);
   });
+  const total = weights.reduce((a, b) => a + b, 0) || 1;
+  let remaining = total;
+  let outer = worldHalf;
+  return layers.map((layer, i) => {
+    remaining = Math.max(0, remaining - weights[i]);
+    const inner = i === layers.length - 1 ? 0 : worldHalf * Math.sqrt(remaining / total);
+    const band = {
+      layerId: layer.id,
+      inner,
+      outer,
+      innerT: inner / worldHalf,
+      outerT: outer / worldHalf,
+      shape: "square",
+    };
+    outer = inner;
+    return band;
+  });
+}
 
-  function attempt(k) {
-    let cursor = offsetOuter;
-    const bands = [];
-    for (let i = 0; i < layers.length; i++) {
-      const innerSq = cursor * cursor - (k * weights[i]) / Math.PI;
-      if (innerSq < 0) return null;
-      const inner = Math.sqrt(innerSq);
-      bands.push({ inner, outer: cursor, layerId: layers[i].id });
-      cursor = inner - gap;
-      if (i < layers.length - 1 && cursor <= targetInner) return null;
-    }
-    return { bands, finalInner: bands[bands.length - 1]?.inner ?? targetInner, closedCore: false };
+/** 方形边界上的归一化周长位置（0..1，从上边中点顺时针）转为展开角。 */
+function squarePerimeterAngle(fraction) {
+  const position = clamp(fraction, 0, 1) * 8;
+  const segment = Math.min(7, Math.floor(position));
+  const t = position - segment;
+  let x = 0, y = -1;
+  switch (segment) {
+    case 0: x = t; y = -1; break;            // 上边中点 -> 右上角
+    case 1: x = 1; y = -1 + t; break;        // 右上角 -> 右边中点
+    case 2: x = 1; y = t; break;             // 右边中点 -> 右下角
+    case 3: x = 1 - t; y = 1; break;         // 右下角 -> 下边中点
+    case 4: x = -t; y = 1; break;             // 下边中点 -> 左下角
+    case 5: x = -1; y = 1 - t; break;        // 左下角 -> 左边中点
+    case 6: x = -1; y = -t; break;           // 左边中点 -> 左上角
+    default: x = -1 + t; y = -1; break;      // 左上角 -> 上边中点
   }
+  let angle = Math.atan2(y, x);
+  while (angle < -Math.PI / 2 - 1e-10) angle += TAU;
+  return angle;
+}
 
-  let low = 0;
-  let high = 1;
-  for (let i = 0; i < 60; i++) {
-    const result = attempt(high);
-    if (!result || result.finalInner <= targetInner) break;
-    high *= 2;
+const SQUARE_CORNER_ANGLES = [-Math.PI / 4, Math.PI / 4, Math.PI * 0.75, Math.PI * 1.25];
+
+/** 射线与同心方形的交点；half 是中心到四边的距离。 */
+function squarePointAtAngle(cx, cy, half, angle) {
+  let dx = Math.cos(angle);
+  let dy = Math.sin(angle);
+  if (Math.abs(dx) < 1e-12) dx = 0;
+  if (Math.abs(dy) < 1e-12) dy = 0;
+  const scale = Math.max(Math.abs(dx), Math.abs(dy)) || 1;
+  return { x: cx + (dx / scale) * half, y: cy + (dy / scale) * half };
+}
+
+function anglesWithSquareCorners(start, end, steps) {
+  const angles = Array.from({ length: steps + 1 }, (_, i) => start + ((end - start) * i) / steps);
+  for (const corner of SQUARE_CORNER_ANGLES) {
+    let a = corner;
+    while (a < start - 1e-10) a += TAU;
+    while (a > start + TAU) a -= TAU;
+    if (a > start + 1e-8 && a < end - 1e-8) angles.push(a);
   }
-  for (let i = 0; i < 52; i++) {
-    const mid = (low + high) / 2;
-    const result = attempt(mid);
-    if (result && result.finalInner > targetInner) low = mid;
-    else high = mid;
-  }
-  const solution = attempt(low) || attempt(0);
-  if (solution && last?.kind === "core" && Number(last.count) === 1 && solution.finalInner < worldRadius * 0.075) {
-    const core = solution.bands[solution.bands.length - 1];
-    core.inner = 0;
-    core.closedCore = true;
-  }
-  const byLayer = new Map((solution?.bands || []).map((b) => [b.layerId, b]));
-  return layers.map((layer) => byLayer.get(layer.id) || { layerId: layer.id, inner: targetInner, outer: offsetOuter });
+  angles.sort((a, b) => a - b);
+  return angles.filter((a, i) => i === 0 || Math.abs(a - angles[i - 1]) > 1e-7);
 }
 
 function computeLayerAngles(configs) {
   const weights = configs.map(stateSizeWeight);
   const total = weights.reduce((a, b) => a + b, 0) || 1;
-  const angles = [-Math.PI / 2];
-  for (const weight of weights) angles.push(angles[angles.length - 1] + TAU * (weight / total));
+  let cursor = 0;
+  const angles = [squarePerimeterAngle(0)];
+  for (const weight of weights) {
+    cursor += weight / total;
+    angles.push(squarePerimeterAngle(cursor));
+  }
+  angles[angles.length - 1] = Math.PI * 1.5;
   return angles;
 }
 
 function normAngle(a) {
   a %= TAU;
   return a < 0 ? a + TAU : a;
-}
-
-function point(cx, cy, radius, angle) {
-  return { x: Math.round(cx + Math.cos(angle) * radius), y: Math.round(cy + Math.sin(angle) * radius) };
 }
 
 function pointInPolygon(x, y, polygon) {
@@ -509,6 +532,50 @@ function pathPointAt(path, t) {
   };
 }
 
+function pathPointAtAngle(path, angles, theta) {
+  if (!path?.length) return null;
+  if (theta <= angles[0]) return { ...path[0] };
+  if (theta >= angles[angles.length - 1]) return { ...path[path.length - 1] };
+  let low = 0;
+  let high = angles.length - 1;
+  while (high - low > 1) {
+    const mid = (low + high) >> 1;
+    if (angles[mid] <= theta) low = mid;
+    else high = mid;
+  }
+  const span = angles[low + 1] - angles[low];
+  const f = span > 1e-9 ? (theta - angles[low]) / span : 0;
+  return {
+    x: path[low].x + (path[low + 1].x - path[low].x) * f,
+    y: path[low].y + (path[low + 1].y - path[low].y) * f,
+  };
+}
+
+function sharedOuterPathForSector(sharedOuter, startAngle, endAngle) {
+  if (!sharedOuter?.innerSectors?.length) return null;
+  const points = [];
+  const angles = [];
+  const add = (angle, p) => {
+    if (!p) return;
+    const last = points[points.length - 1];
+    if (last && Math.abs(last.x - p.x) < 1e-7 && Math.abs(last.y - p.y) < 1e-7) return;
+    points.push({ ...p });
+    angles.push(angle);
+  };
+  for (const sector of sharedOuter.innerSectors) {
+    if (sector.endAngle <= startAngle + 1e-9 || sector.startAngle >= endAngle - 1e-9) continue;
+    const from = Math.max(startAngle, sector.startAngle);
+    const to = Math.min(endAngle, sector.endAngle);
+    add(from, pathPointAtAngle(sector.points, sector.angles, from));
+    for (let i = 0; i < sector.angles.length; i++) {
+      const a = sector.angles[i];
+      if (a > from + 1e-8 && a < to - 1e-8) add(a, sector.points[i]);
+    }
+    add(to, pathPointAtAngle(sector.points, sector.angles, to));
+  }
+  return points.length >= 2 ? { points, angles } : null;
+}
+
 function appendPath(target, path, skipFirst = false) {
   for (let i = skipFirst ? 1 : 0; i < path.length; i++) target.push(path[i]);
 }
@@ -530,9 +597,10 @@ function circularNoise(theta, seed, frequency = 2.2, octaves = 3) {
   return sum / weight;
 }
 
-function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, seed, band) {
-  let innerBase = band.inner;
-  let outerBase = band.outer;
+function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldHalf, seed, band, sharedOuter = null) {
+  const innerBase = band.inner;
+  const outerBase = band.outer;
+  const outerFixed = band.outerT >= 0.999999;
   const configs = project.states
     .filter((s) => s.layerId === layer.id)
     .sort((a, b) => Number(a.id.split("-S")[1]) - Number(b.id.split("-S")[1]));
@@ -542,6 +610,7 @@ function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, see
   const roughness = clamp(Number(project.boundaryRoughness ?? 65), 0, 100) / 100;
   const warpAmount = 24 * roughness * (layer.kind === "core" ? 0.7 : 1);
   const sideSteps = 20;
+  const innerSectors = [];
 
   function baseRadius(which) {
     return which === "inner" ? innerBase : outerBase;
@@ -550,23 +619,39 @@ function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, see
   function ringRadius(which, theta) {
     const base = baseRadius(which);
     if (base < 1) return 0;
+    if (which === "outer" && outerFixed) return base;
     const broad = circularNoise(theta + (which === "inner" ? 0.17 : -0.11), seed + (which === "inner" ? 317 : 619) + layerIndex * 97, 2.0, 3);
     const fine = circularNoise(theta + 0.41, seed + (which === "inner" ? 911 : 127) + layerIndex * 131, 5.4, 2);
     const amplitude = (4 + 11 * roughness) * (which === "inner" ? 1 : 0.82);
-    return base + (broad - 0.5) * 2 * amplitude + (fine - 0.5) * 6 * roughness;
+    return Math.max(1, base + (broad - 0.5) * 2 * amplitude + (fine - 0.5) * 6 * roughness);
+  }
+
+  function sharedOuterSector(theta) {
+    if (!sharedOuter?.innerSectors?.length) return null;
+    let sector = sharedOuter.innerSectors.find((s) => theta >= s.startAngle - 1e-8 && theta <= s.endAngle + 1e-8);
+    if (!sector) sector = sharedOuter.innerSectors[sharedOuter.innerSectors.length - 1];
+    return sector;
   }
 
   function ringPoint(which, theta) {
     const r = ringRadius(which, theta);
-    return { x: cx + Math.cos(theta) * r, y: cy + Math.sin(theta) * r };
+    if (r < 1) return { x: cx, y: cy };
+    return squarePointAtAngle(cx, cy, r, theta);
   }
 
   function sidePoint(index, t) {
     const theta = angles[index];
-    const inner = ringRadius("inner", theta);
-    const outer = ringRadius("outer", theta);
-    const envelope = Math.sin(Math.PI * clamp(t, 0, 1));
-    const baseR = inner + (outer - inner) * t;
+    t = clamp(t, 0, 1);
+    const inner = ringPoint("inner", theta);
+    const outer = ringPoint("outer", theta);
+    if (t <= 0) return inner;
+    if (t >= 1) {
+      const parent = sharedOuterSector(theta);
+      const shared = parent ? pathPointAtAngle(parent.points, parent.angles, theta) : null;
+      return shared || outer;
+    }
+    const baseR = innerBase + (outerBase - innerBase) * t;
+    const envelope = Math.sin(Math.PI * t);
     const domain = valueNoise(Math.cos(theta) * 2.7 + t * 1.4, Math.sin(theta) * 2.7 - t * 0.9, seed + layerIndex * 173 + 17);
     // 沿圆周采样的噪声必须周期化，否则最后一条闭合边会与第 0 州起始边不一致。
     const meander = circularNoise(theta + t * 0.72, seed + 401, 1.7, 3);
@@ -578,11 +663,21 @@ function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, see
     );
     const wx = (circularNoise(theta + t * 0.46, seed + 121, 1.35, 3) - 0.5) * 2 * warpAmount * envelope;
     const wy = (circularNoise(theta - t * 0.39, seed + 257, 1.55, 3) - 0.5) * 2 * warpAmount * envelope;
-    const tangent = wx;
-    const radialWarp = wy;
-    const angle = theta + angleOffset + tangent / Math.max(80, baseR);
-    const r = baseR + radialWarp + (fine - 0.5) * 10 * roughness * envelope;
-    return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r };
+    const angle = theta + angleOffset + wx / Math.max(80, baseR);
+    const r = baseR + wy + (fine - 0.5) * 10 * roughness * envelope;
+    const warped = r > 0 ? squarePointAtAngle(cx, cy, r, angle) : { x: cx, y: cy };
+    // 共享外边界可能有地貌偏移；仅在端点附近收敛到该路径，保证相邻层完全贴合。
+    if (sharedOuter && t > 0.82) {
+      const blend = (t - 0.82) / 0.18;
+      const target = pathPointAt(outer, t);
+      if (target) {
+        return {
+          x: warped.x * (1 - blend) + target.x * blend,
+          y: warped.y * (1 - blend) + target.y * blend,
+        };
+      }
+    }
+    return warped;
   }
 
   const sides = [];
@@ -597,18 +692,26 @@ function buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, see
     sides[i] = affinityAmount > 0 && roughness > 0
       ? snapSideToLandform(base, seed + layerIndex * 173 + (i % count) * 31, affinityAmount, preferredKind, roughness)
       : base;
+    // snap 的首尾不移动；再次强制锁定，避免浮点误差破坏共享边或世界四角。
+    sides[i][0] = ringPoint("inner", angles[i]);
+    sides[i][sideSteps] = ringPoint("outer", angles[i]);
   }
 
   return {
+    cx,
+    cy,
     angles,
     count,
     pitch,
     innerBase,
     outerBase,
+    outerFixed,
+    sharedOuter,
     roughness,
     ringRadius,
     ringPoint,
     sides,
+    innerSectors,
     seed,
   };
 }
@@ -670,77 +773,96 @@ function geomorphPotential(x, y, seed, kind) {
   return Math.pow(channel, 2.4) * 0.82 + detail * 0.18;
 }
 
-function optimizeInnerBoundary(project, layout, state, startAngle, endAngle, seed) {
-  const count = Math.max(20, Math.ceil(Math.abs(endAngle - startAngle) * 46));
-  const base = Array.from({ length: count + 1 }, (_, i) => layout.ringPoint("inner", startAngle + ((endAngle - startAngle) * i) / count));
-  const kind = state.barrier;
-  const affinityAmount = kind === "none" ? 0 : clamp(Number(project.boundaryAffinity ?? 70), 0, 100) / 100;
-  if (!affinityAmount || (kind !== "river" && kind !== "mountain")) {
-    return { points: base, scores: base.map(() => 0), offsets: base.map(() => 0) };
-  }
-  const offsets = [-12, -6, 0, 6, 12];
-  const n = base.length;
-  const m = offsets.length;
-  const costs = Array.from({ length: n }, () => new Array(m).fill(Infinity));
-  const previous = Array.from({ length: n }, () => new Array(m).fill(-1));
-  const affinity = base.map((p) => offsets.map((offset) => {
-    const r = Math.hypot(p.x - layout.cx, p.y - layout.cy) + offset;
-    const a = Math.atan2(p.y - layout.cy, p.x - layout.cx);
-    const x = layout.cx + Math.cos(a) * r;
-    const y = layout.cy + Math.sin(a) * r;
-    return geomorphPotential(x, y, seed + state.layerIndex * 37, kind);
-  }));
+function optimizeInnerBoundaries(project, layout, configs, layerIndex, seed) {
+  layout.innerSectors.length = 0;
+  for (let index = 0; index < configs.length; index++) {
+    const state = configs[index];
+    const startAngle = layout.angles[index];
+    const endAngle = layout.angles[index + 1];
+    const count = Math.max(20, Math.ceil(Math.abs(endAngle - startAngle) * 46));
+    const angles = layout.innerBase < 1 && configs.length === 1
+      ? [startAngle, endAngle]
+      : anglesWithSquareCorners(startAngle, endAngle, count);
+    const base = angles.map((a) => layout.ringPoint("inner", a));
+    const kind = state.barrier;
+    const affinityAmount = kind === "none" ? 0 : clamp(Number(project.boundaryAffinity ?? 70), 0, 100) / 100;
+    let points = base;
+    let scores = base.map(() => 0);
+    let chosen = base.map(() => 2);
+    if (affinityAmount && (kind === "river" || kind === "mountain") && base.length > 2 && layout.innerBase >= 1) {
+      const offsets = [-12, -6, 0, 6, 12];
+      const n = base.length;
+      const m = offsets.length;
+      const costs = Array.from({ length: n }, () => new Array(m).fill(Infinity));
+      const previous = Array.from({ length: n }, () => new Array(m).fill(-1));
+      const affinity = base.map((p, i) => offsets.map((offset) => {
+        const a = angles[i];
+        const r = layout.ringRadius("inner", a) + offset;
+        const q = squarePointAtAngle(layout.cx, layout.cy, r, a);
+        return geomorphPotential(q.x, q.y, seed + layerIndex * 37, kind);
+      }));
 
-  for (let j = 0; j < m; j++) costs[0][j] = j === 2 ? 0 : Infinity;
-  for (let i = 1; i < n; i++) {
-    const endpoint = i === n - 1;
-    for (let j = 0; j < m; j++) {
-      if (endpoint && j !== 2) continue;
-      const continuity = i === n - 1 ? 0 : 0.16;
-      let best = Infinity;
-      let bestK = -1;
-      for (let k = 0; k < m; k++) {
-        const transition = Math.abs(offsets[j] - offsets[k]) * continuity + Math.abs(offsets[j]) * 0.008;
-        const value = costs[i - 1][k] + transition;
-        if (value < best) { best = value; bestK = k; }
+      for (let j = 0; j < m; j++) costs[0][j] = j === 2 ? 0 : Infinity;
+      for (let i = 1; i < n; i++) {
+        const endpoint = i === n - 1;
+        for (let j = 0; j < m; j++) {
+          if (endpoint && j !== 2) continue;
+          const continuity = i === n - 1 ? 0 : 0.16;
+          let best = Infinity;
+          let bestK = -1;
+          for (let k = 0; k < m; k++) {
+            const transition = Math.abs(offsets[j] - offsets[k]) * continuity + Math.abs(offsets[j]) * 0.008;
+            const value = costs[i - 1][k] + transition;
+            if (value < best) { best = value; bestK = k; }
+          }
+          costs[i][j] = best - affinity[i][j] * affinityAmount * 3.4;
+          previous[i][j] = bestK;
+        }
       }
-      costs[i][j] = best - affinity[i][j] * affinityAmount * 3.4;
-      previous[i][j] = bestK;
+      chosen = new Array(n).fill(2);
+      chosen[n - 1] = 2;
+      for (let i = n - 1; i > 0; i--) chosen[i - 1] = previous[i][chosen[i]];
+      points = base.map((p, i) => {
+        if (i === 0 || i === n - 1) return p;
+        const a = angles[i];
+        const r = Math.max(1, layout.ringRadius("inner", a) + offsets[chosen[i]]);
+        return squarePointAtAngle(layout.cx, layout.cy, r, a);
+      });
+      scores = points.map((p) => geomorphPotential(p.x, p.y, seed + layerIndex * 37, kind));
     }
+    layout.innerSectors.push({
+      stateId: state.id,
+      startAngle,
+      endAngle,
+      angles,
+      points,
+      scores,
+      offsets: chosen.map((j) => j === 2 ? 0 : [-12, -6, 0, 6, 12][j]),
+    });
   }
-  const chosen = new Array(n).fill(2);
-  chosen[n - 1] = 2;
-  for (let i = n - 1; i > 0; i--) chosen[i - 1] = previous[i][chosen[i]];
-  const points = base.map((p, i) => {
-    if (i === 0 || i === n - 1) return p;
-    const cx = layout.cx;
-    const cy = layout.cy;
-    const a = Math.atan2(p.y - cy, p.x - cx);
-    const r = layout.ringRadius("inner", a) + offsets[chosen[i]];
-    return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
-  });
-  const scores = points.map((p) => geomorphPotential(p.x, p.y, seed + state.layerIndex * 37, kind));
-  return { points, scores, offsets: chosen.map((j) => offsets[j]) };
 }
 
-function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, worldRadius, layout) {
+function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, worldHalf, layout) {
   layout.cx = cx;
   layout.cy = cy;
   const startAngle = layout.angles[index];
   const endAngle = layout.angles[index + 1];
   const midAngle = (startAngle + endAngle) / 2;
   const fullDisk = layer.kind === "core" && layer.count === 1 && layout.innerBase < 1;
-  const outer = [];
-  const outerSteps = Math.max(22, Math.ceil((endAngle - startAngle) * 48));
-  for (let i = 0; i <= outerSteps; i++) {
-    outer.push(layout.ringPoint("outer", startAngle + ((endAngle - startAngle) * i) / outerSteps));
-  }
-  let inner = [];
-  let innerScores = [];
-  if (!fullDisk) {
-    const optimized = optimizeInnerBoundary(project, layout, { ...state, layerIndex }, startAngle, endAngle, layout.seed);
-    inner = optimized.points;
-    innerScores = optimized.scores;
+  const sector = layout.innerSectors[index];
+  let inner = fullDisk ? [] : sector.points;
+  let innerAngles = fullDisk ? [] : sector.angles;
+  const innerScores = fullDisk ? [] : sector.scores;
+  const sharedPath = sharedOuterPathForSector(layout.sharedOuter, startAngle, endAngle);
+  let outer;
+  let outerAngles;
+  if (sharedPath) {
+    outer = sharedPath.points;
+    outerAngles = sharedPath.angles;
+  } else {
+    const outerSteps = Math.max(22, Math.ceil((endAngle - startAngle) * 48));
+    outerAngles = anglesWithSquareCorners(startAngle, endAngle, outerSteps);
+    outer = outerAngles.map((a) => layout.ringPoint("outer", a));
   }
   const startSide = layout.sides[index];
   const endSide = layout.sides[index + 1];
@@ -758,23 +880,22 @@ function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, w
   }
 
   function sample(u, t) {
+    const angle = startAngle + (endAngle - startAngle) * u;
     if (fullDisk) {
-      const a = startAngle + (endAngle - startAngle) * u;
-      const r = layout.outerRadiusForSample ? layout.outerRadiusForSample * (0.25 + t * 0.65) : layout.outerBase * (0.25 + t * 0.65);
-      return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+      const r = layout.outerBase * (0.25 + t * 0.65);
+      return squarePointAtAngle(cx, cy, r, angle);
     }
     // 先按角度取内外环，再沿径向插值；直接连接两侧边在宽扇区会形成内切弦。
-    const innerPoint = pathPointAt(inner, u);
-    const outerPoint = pathPointAt(outer, u);
+    const innerPoint = pathPointAtAngle(inner, innerAngles, angle);
+    const outerPoint = pathPointAtAngle(outer, outerAngles, angle);
     if (innerPoint && outerPoint) {
       return {
         x: innerPoint.x + (outerPoint.x - innerPoint.x) * t,
         y: innerPoint.y + (outerPoint.y - innerPoint.y) * t,
       };
     }
-    const angle = startAngle + (endAngle - startAngle) * u;
     const r = layout.ringRadius("inner", angle) + (layout.ringRadius("outer", angle) - layout.ringRadius("inner", angle)) * t;
-    return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r };
+    return squarePointAtAngle(cx, cy, r, angle);
   }
 
   const anchor = fullDisk ? { x: cx, y: cy } : sample(0.5, 0.48);
@@ -786,6 +907,10 @@ function makeNaturalGeometry(project, layer, layerIndex, state, index, cx, cy, w
     centroid: anchor,
     innerRadius: layout.innerBase,
     outerRadius: layout.outerBase,
+    innerHalfExtent: layout.innerBase,
+    outerHalfExtent: layout.outerBase,
+    outerCircumradius: layout.outerBase * Math.SQRT2,
+    ringShape: "square",
     startAngle,
     endAngle,
     midAngle,
@@ -817,18 +942,18 @@ function makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy,
   const fullDisk = innerRadius < 1 && layer.count === 1;
   const polygon = [];
   const outerSteps = Math.max(8, Math.ceil(Math.abs(endAngle - startAngle) * 22));
-  for (let i = 0; i <= outerSteps; i++) {
-    polygon.push(point(cx, cy, outerRadius, startAngle + ((endAngle - startAngle) * i) / outerSteps));
-  }
+  const outerAngles = anglesWithSquareCorners(startAngle, endAngle, outerSteps);
+  for (const angle of outerAngles) polygon.push(squarePointAtAngle(cx, cy, outerRadius, angle));
   if (!fullDisk) {
     const innerSteps = Math.max(5, Math.ceil(Math.abs(endAngle - startAngle) * 18));
-    for (let i = innerSteps; i >= 0; i--) {
-      polygon.push(point(cx, cy, innerRadius, startAngle + ((endAngle - startAngle) * i) / innerSteps));
+    const innerAngles = anglesWithSquareCorners(startAngle, endAngle, innerSteps);
+    for (let i = innerAngles.length - 1; i >= 0; i--) {
+      polygon.push(squarePointAtAngle(cx, cy, innerRadius, innerAngles[i]));
     }
   }
   const anchor = layer.kind === "core" && layer.count === 1
     ? { x: cx, y: cy }
-    : point(cx, cy, (innerRadius + outerRadius) / 2, midAngle);
+    : squarePointAtAngle(cx, cy, (innerRadius + outerRadius) / 2, midAngle);
   const hue = (LAYER_HUES[layerIndex] + index * 4.5) % 360;
   const light = (layer.kind === "core" ? 39 : 34) + (index % 3) * 2;
   const rgb = hslToRgb(hue, layer.kind === "spawn" ? 24 : 20, light);
@@ -837,6 +962,10 @@ function makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy,
     centroid: anchor,
     innerRadius,
     outerRadius,
+    innerHalfExtent: innerRadius,
+    outerHalfExtent: outerRadius,
+    outerCircumradius: outerRadius * Math.SQRT2,
+    ringShape: "square",
     startAngle,
     endAngle,
     midAngle,
@@ -850,6 +979,7 @@ function makeGeometricGeometry(project, layer, layerIndex, state, index, cx, cy,
 
 function angleInState(angle, geometry) {
   if (geometry.fullDisk) return true;
+  if (Math.abs(geometry.endAngle - geometry.startAngle) >= TAU - 1e-7) return true;
   const a = normAngle(angle);
   const start = normAngle(geometry.startAngle);
   const end = normAngle(geometry.endAngle);
@@ -863,8 +993,8 @@ export function stateContains(state, x, y, cx, cy) {
   }
   const dx = x - cx;
   const dy = y - cy;
-  const r = Math.hypot(dx, dy);
-  if (r < state.innerRadius - 0.5 || r > state.outerRadius + 0.5) return false;
+  const squareDepth = Math.max(Math.abs(dx), Math.abs(dy));
+  if (squareDepth < state.innerRadius - 0.75 || squareDepth > state.outerRadius + 0.75) return false;
   return angleInState(Math.atan2(dy, dx), state);
 }
 
@@ -920,7 +1050,7 @@ function chooseCityPoint(state, geometry, rng, occupied, isCapital) {
     } else {
       const angle = geometry.startAngle + span * (0.16 + rng() * 0.68);
       const radius = geometry.innerRadius + depth * (0.20 + rng() * 0.65);
-      q = point(geometry.worldCx, geometry.worldCy, radius, angle);
+      q = squarePointAtAngle(geometry.worldCx, geometry.worldCy, radius, angle);
     }
     q = { x: Math.round(q.x), y: Math.round(q.y) };
     if (q.x < 2 || q.y < 2 || q.x >= WORLD_SIZE - 2 || q.y >= WORLD_SIZE - 2) continue;
@@ -966,7 +1096,8 @@ export function generateMap(inputProject) {
   const worldSize = WORLD_SIZE;
   const cx = worldSize / 2;
   const cy = worldSize / 2;
-  const worldRadius = 560;
+  const worldHalf = worldSize / 2;
+  const worldRadius = worldHalf; // 兼容旧字段；新几何中表示方形半边长。
   const stateByCell = new Int16Array(worldSize * worldSize);
   stateByCell.fill(-1);
   const typeByCell = new Uint8Array(worldSize * worldSize);
@@ -981,8 +1112,18 @@ export function generateMap(inputProject) {
   });
   const naturalLayouts = new Map();
   if (project.boundaryStyle !== "geometric") {
+    let previousLayout = null;
     project.layers.forEach((layer, layerIndex) => {
-      naturalLayouts.set(layer.id, buildNaturalLayout(project, layer, layerIndex, cx, cy, worldRadius, seed + layerIndex * 7919, radialBands.get(layer.id)));
+      const configs = project.states
+        .filter((s) => s.layerId === layer.id)
+        .sort((a, b) => Number(a.id.split("-S")[1]) - Number(b.id.split("-S")[1]));
+      const layout = buildNaturalLayout(
+        project, layer, layerIndex, cx, cy, worldHalf,
+        seed + layerIndex * 7919, radialBands.get(layer.id), previousLayout,
+      );
+      optimizeInnerBoundaries(project, layout, configs, layerIndex, layout.seed);
+      naturalLayouts.set(layer.id, layout);
+      previousLayout = layout;
     });
   }
 
@@ -1013,28 +1154,58 @@ export function generateMap(inputProject) {
       for (let y = state.bbox.minY; y <= state.bbox.maxY; y++) {
         for (let x = state.bbox.minX; x <= state.bbox.maxX; x++) {
           if (!stateContains(state, x + 0.5, y + 0.5, cx, cy)) continue;
-          const idx = y * worldSize + x;
-          stateByCell[idx] = stateIndex;
-          const types = state.landTypes?.length ? state.landTypes : [{ levels: [{ level: 1 }] }];
-          const n = valueNoise(x / 34, y / 34, seed + layerIndex * 97);
-          const n2 = valueNoise(x / 11 + 40, y / 11 - 17, seed + 313);
-          const typeIndex = Math.min(types.length - 1, Math.floor(clamp(n * 0.82 + n2 * 0.18, 0, 0.99999) * types.length));
-          const levels = types[typeIndex]?.levels?.length ? types[typeIndex].levels : [{ level: 1 }];
-          const dx = x - cx;
-          const dy = y - cy;
-          const radius = Math.hypot(dx, dy);
-          const radial = state.outerRadius > state.innerRadius
-            ? clamp((radius - state.innerRadius) / (state.outerRadius - state.innerRadius), 0, 1)
-            : 0.5;
-          const patch = hash2(Math.floor(x / 5), Math.floor(y / 5), seed + stateIndex * 131);
-          const levelRoll = clamp((1 - radial) * 0.58 + patch * 0.58, 0, 0.999);
-          const levelDef = levels[Math.min(levels.length - 1, Math.floor(levelRoll * levels.length))];
-          typeByCell[idx] = typeIndex;
-          levelByCell[idx] = clamp(int(levelDef.level, 1, 1, 9), 1, 9);
+          paintStateCell(state, x, y);
         }
       }
     });
   });
+
+  function paintStateCell(state, x, y) {
+    const idx = y * worldSize + x;
+    const stateIndex = state.stateIndex;
+    stateByCell[idx] = stateIndex;
+    const types = state.landTypes?.length ? state.landTypes : [{ levels: [{ level: 1 }] }];
+    const n = valueNoise(x / 34, y / 34, seed + state.layerIndex * 97);
+    const n2 = valueNoise(x / 11 + 40, y / 11 - 17, seed + 313);
+    const typeIndex = Math.min(types.length - 1, Math.floor(clamp(n * 0.82 + n2 * 0.18, 0, 0.99999) * types.length));
+    const levels = types[typeIndex]?.levels?.length ? types[typeIndex].levels : [{ level: 1 }];
+    const radius = Math.max(Math.abs(x + 0.5 - cx), Math.abs(y + 0.5 - cy));
+    const radial = state.outerRadius > state.innerRadius
+      ? clamp((radius - state.innerRadius) / (state.outerRadius - state.innerRadius), 0, 1)
+      : 0.5;
+    const patch = hash2(Math.floor(x / 5), Math.floor(y / 5), seed + stateIndex * 131);
+    const levelRoll = clamp((1 - radial) * 0.58 + patch * 0.58, 0, 0.999);
+    const levelDef = levels[Math.min(levels.length - 1, Math.floor(levelRoll * levels.length))];
+    typeByCell[idx] = typeIndex;
+    levelByCell[idx] = clamp(int(levelDef.level, 1, 1, 9), 1, 9);
+  }
+
+  // 三条折线交汇处可能有不足一个像素的扫描线空洞。仅在所有州启用时，
+  // 用周围至少 4 个已归属格的多数州补齐；停用州形成的区域不填补。
+  if (states.every((s) => s.enabled)) {
+    for (let y = 0; y < worldSize; y++) {
+      for (let x = 0; x < worldSize; x++) {
+        const idx = y * worldSize + x;
+        if (stateByCell[idx] >= 0) continue;
+        const votes = new Map();
+        let neighbors = 0;
+        for (let oy = -1; oy <= 1; oy++) {
+          for (let ox = -1; ox <= 1; ox++) {
+            if (!ox && !oy) continue;
+            const nx = x + ox, ny = y + oy;
+            if (nx < 0 || ny < 0 || nx >= worldSize || ny >= worldSize) continue;
+            const id = stateByCell[ny * worldSize + nx];
+            if (id < 0) continue;
+            neighbors++;
+            votes.set(id, (votes.get(id) || 0) + 1);
+          }
+        }
+        if (neighbors < 4) continue;
+        const winner = [...votes.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0];
+        if (winner !== undefined) paintStateCell(states[winner], x, y);
+      }
+    }
+  }
 
   const cities = [];
   const gates = [];
@@ -1097,7 +1268,7 @@ export function generateMap(inputProject) {
     } else {
       boundaryPath = Array.from({ length: pathLength + 1 }, (_, i) => {
         const angle = state.startAngle + (span * i) / pathLength;
-        return point(cx, cy, state.innerRadius, angle);
+        return squarePointAtAngle(cx, cy, state.innerRadius, angle);
       });
       boundaryScores = boundaryPath.map((p) => geomorphPotential(p.x, p.y, seed + state.layerIndex * 37, state.barrier));
     }
@@ -1303,9 +1474,6 @@ export function generateMap(inputProject) {
       const idx = y * worldSize + x;
       const serverIdx = x * TERRAIN_STRIDE + y;
       const stateIndex = stateByCell[idx];
-      const dx = x + 0.5 - cx;
-      const dy = y + 0.5 - cy;
-      const outsideSea = Math.hypot(dx, dy) > 584;
       let cellType = null;
       let cellLevel = 1;
       let cellCode = 11;
@@ -1351,8 +1519,8 @@ export function generateMap(inputProject) {
           });
         }
       }
-      if (feature === 2 || outsideSea) {
-        terrainBytes[serverIdx] = 90; // Z -> TerrainAll 10 -> isWater
+      if (feature === 2) {
+        terrainBytes[serverIdx] = 90; // Z -> TerrainAll 10 -> isWater；方形世界外不再有圆形外海。
         waterCells++;
       }
       if (feature === 3) {
@@ -1401,6 +1569,8 @@ export function generateMap(inputProject) {
     cx,
     cy,
     worldRadius,
+    worldShape: "square-iso-diamond",
+    worldBounds: { minX: 0, minY: 0, maxX: worldSize - 1, maxY: worldSize - 1, halfExtent: worldHalf },
     states,
     cities,
     gates,
@@ -1498,6 +1668,9 @@ export function buildRegionRows(result) {
       adjacent_region: "",
       anchor_wid: widOf(state.anchor.x, state.anchor.y),
       radius: Math.round(state.outerRadius),
+      outerCircumradius: Math.round(state.outerCircumradius ?? state.outerRadius * Math.SQRT2),
+      halfExtent: Math.round(state.outerHalfExtent ?? state.outerRadius),
+      ringShape: "square",
       areaCells: state.areaCells || null,
       ...box,
       x: state.anchor.x,
@@ -1545,16 +1718,21 @@ export function buildExport(project, result, options = {}) {
       wid: "x * 10000 + y",
       serverTerrain: "x+1/y+1, stride 1251, index=(x)*1251+y for Godot x/y",
       projection: "screenX=(x-y)*zoom; screenY=(x+y)*zoom/2",
-      note: "这是新布局，不是原版 10 州边界；导入现有客户端前需转换并处理 region/语言表。",
+      worldShape: "square-iso-diamond",
+      outerBounds: result.worldBounds,
+      note: "1250×1250 方形全部归属州域，等距投影为完整菱形；radius 保留为环带半边长建议值，不是外接圆半径。这是新布局，不是原版 10 州边界。",
     },
+    worldShape: "square-iso-diamond",
+    worldBounds: result.worldBounds,
     stats: result.stats,
     boundary: {
       style: project.boundaryStyle || "natural",
       roughness: project.boundaryRoughness ?? 65,
       affinity: project.boundaryAffinity ?? 70,
-      model: "shared seeded domain-warped polyline + geomorph dynamic programming",
+      model: "concentric square rings + shared seeded domain-warped radial polylines + geomorph dynamic programming",
+      outerShape: "fixed 1250x1250 square; explicit corners; unprojected iso outline is a diamond",
       gateSelection: "lowest local ridge relief for mountain passes / low flow potential for river crossings",
-      note: "相邻州共享径向边界；内侧隔离带按州独立进行地貌贴合，交界处转换前仍需合并。",
+      note: "相邻州共享径向边界，相邻层复用同一内环；最外圈锁定世界四边，内层边界保留自然噪声与地貌贴合。",
     },
     states: result.states.filter((s) => s.enabled).map((s) => ({
       id: s.id,
@@ -1567,6 +1745,10 @@ export function buildExport(project, result, options = {}) {
       anchor: s.anchor,
       innerRadius: s.innerRadius,
       outerRadius: s.outerRadius,
+      innerHalfExtent: s.innerHalfExtent,
+      outerHalfExtent: s.outerHalfExtent,
+      outerCircumradius: s.outerCircumradius,
+      ringShape: s.ringShape || "square",
       areaCells: s.areaCells || null,
       sizeOverride: s.sizeOverride === true,
       startAngle: s.startAngle,
@@ -1601,6 +1783,9 @@ export function buildExport(project, result, options = {}) {
         region_id: r.region_id,
         anchor_wid: r.anchor_wid,
         radius: r.radius,
+        halfExtent: r.halfExtent,
+        outerCircumradius: r.outerCircumradius,
+        ringShape: r.ringShape,
         left_down_wid: r.left_down_wid,
         right_up_wid: r.right_up_wid,
         x: r.x,

@@ -133,16 +133,9 @@ export class MapPreview {
   mapBounds() {
     const pts = [];
     const unitCamera = { x: 0, y: 0, zoom: 1 };
-    // 1250 方块的外接菱形包含大量外海；按实际圆形州域取景，避免环图缩得过小。
-    if (this.mode === "iso") {
-      for (let i = 0; i < 48; i++) {
-        const a = (i / 48) * Math.PI * 2;
-        pts.push(this.project(625 + Math.cos(a) * 575, 625 + Math.sin(a) * 575, unitCamera));
-      }
-    } else {
-      for (const [x, y] of [[35, 35], [1215, 35], [35, 1215], [1215, 1215]]) {
-        pts.push(this.project(x, y, unitCamera));
-      }
+    // 州域铺满完整 1250×1250 方形；等距投影后外轮廓就是完整菱形。
+    for (const [x, y] of [[0, 0], [WORLD_SIZE, 0], [WORLD_SIZE, WORLD_SIZE], [0, WORLD_SIZE]]) {
+      pts.push(this.project(x, y, unitCamera));
     }
     return {
       minX: Math.min(...pts.map((p) => p.x)),
