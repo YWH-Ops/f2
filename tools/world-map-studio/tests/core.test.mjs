@@ -9,6 +9,10 @@ import {
   createCellTransform,
   buildBorderChains,
   layoutStateBorderDecor,
+  resolveBorderPairs,
+  planBorderDecor,
+  attachBarrierBorderCoverage,
+  barrierDrawRuns,
   TERRAIN_LENGTH,
   buildExport,
   buildWorldRows,
@@ -727,6 +731,118 @@ test("state border decor follows shared boundaries and keeps layer export config
   assert.equal(createDefaultProject().showDiamondBorders, true);
 });
 
+test("shared state border chooses one deterministic winner and one landform per pair", () => {
+  const chain = [{ x: 0, y: 0 }, { x: 0, y: 4 }];
+  const states = [
+    {
+      id: "A", enabled: true, barrier: "river", borderEnabled: true, borderDensity: 31,
+      borderAssets: ["builtin:mountain-gray", "builtin:river-blue"],
+      borderSegments: [{ points: chain, neighborStateId: "B" }],
+      borderDecor: [{ points: chain, neighborStateId: "B", asset: "builtin:mountain-gray" }],
+    },
+    {
+      id: "B", enabled: true, barrier: "mountain", borderEnabled: true, borderDensity: 72,
+      borderAssets: ["builtin:river-jade", "builtin:mountain-brown"],
+      borderSegments: [{ points: chain, neighborStateId: "A" }],
+      borderDecor: [{ points: chain, neighborStateId: "A", asset: "builtin:river-jade" }],
+    },
+  ];
+
+  let pairs = resolveBorderPairs(states);
+  assert.equal(pairs.size, 1);
+  assert.equal(pairs.get("A::B").winnerStateId, "A", "ID tie-break is stable");
+  assert.equal(pairs.get("A::B").kind, "river", "barrier type wins when available");
+  assert.deepEqual(pairs.get("A::B").assetIds, ["builtin:river-blue"]);
+  let plan = planBorderDecor(states, { pairs });
+  assert.equal(plan.length, 1, "only the winner's chain is drawn");
+  assert.equal(plan[0].kind, "river");
+  assert.equal(plan[0].assetId, "builtin:river-blue");
+
+  pairs = resolveBorderPairs(states, { currentStateId: "B" });
+  assert.equal(pairs.get("A::B").winnerStateId, "B", "current state wins");
+  assert.equal(pairs.get("A::B").kind, "mountain");
+  assert.equal(planBorderDecor(states, { pairs })[0].assetId, "builtin:mountain-brown");
+
+  pairs = resolveBorderPairs(states, { selectedStateIds: new Set(["B"]) });
+  assert.equal(pairs.get("A::B").winnerStateId, "B", "selected state wins over ID order");
+  pairs = resolveBorderPairs(states, { currentStateId: "B", selectedStateIds: new Set(["A"]) });
+  assert.equal(pairs.get("A::B").winnerStateId, "B", "current state outranks multi-select");
+
+  states[0].borderEnabled = false;
+  pairs = resolveBorderPairs(states);
+  assert.equal(pairs.get("A::B").winnerStateId, "B", "disabled winner falls back to neighbor");
+  states[1].borderEnabled = false;
+  assert.equal(resolveBorderPairs(states).size, 0, "both off means no tertiary border");
+
+  states[0].borderEnabled = true;
+  states[0].barrier = "none";
+  states[0].borderAssets = ["builtin:mountain-gray", "builtin:river-blue"];
+  pairs = resolveBorderPairs(states, { currentStateId: "A" });
+  assert.equal(pairs.get("A::B").kind, "mountain", "without matching barrier, first listed kind wins");
+});
+
+test("barrier paths keep data but skip only segments covered by a visible shared border", () => {
+  const states = [{
+    id: "A",
+    borderSegments: [
+      { neighborStateId: "B", points: [{ x: 0, y: 0 }, { x: 0, y: 4 }] },
+      { neighborStateId: "B", points: [{ x: 20, y: 20 }, { x: 24, y: 20 }] },
+    ],
+    barrierPaths: [
+      { kind: "river", points: [{ x: 0, y: 0 }, { x: 0, y: 2 }, { x: 0, y: 4 }] },
+      { kind: "mountain", points: [{ x: 40, y: 40 }, { x: 44, y: 40 }] },
+    ],
+  }];
+  attachBarrierBorderCoverage(states);
+  const [covered, remote] = states[0].barrierPaths;
+  assert.equal(covered.sharedBorder.neighborStateId, "B");
+  assert.equal(covered.sharedBorder.coverage, 1);
+  assert.deepEqual(covered.sharedBorder.coveredRuns, [[0, 2]]);
+  assert.deepEqual(covered.sharedBorders[0].coveredRuns, [[0, 2]]);
+  assert.equal(remote.sharedBorder, undefined);
+  assert.equal(barrierDrawRuns(covered, true).length, 0);
+  assert.deepEqual(barrierDrawRuns(covered, false), [[0, 2]], "border off restores full barrier");
+  assert.deepEqual(barrierDrawRuns(remote, true), [[0, 1]], "unrelated barrier is never hidden");
+  assert.equal(states[0].barrierPaths.length, 2, "coverage metadata does not delete terrain/export paths");
+
+  states[0].barrierPaths[0].points = [{ x: 0, y: 0 }, { x: 10, y: 10 }, { x: 0, y: 4 }];
+  attachBarrierBorderCoverage(states);
+  assert.deepEqual(states[0].barrierPaths[0].sharedBorders[0].coveredRuns, [[0, 0], [2, 2]]);
+  assert.deepEqual(barrierDrawRuns(states[0].barrierPaths[0], true), [[1, 1]]);
+
+  states[0].borderSegments.push({ neighborStateId: "C", points: [{ x: 10, y: 10 }, { x: 10, y: 11 }] });
+  attachBarrierBorderCoverage(states);
+  assert.equal(states[0].barrierPaths[0].sharedBorders.length, 2);
+  assert.deepEqual(barrierDrawRuns(states[0].barrierPaths[0], (id) => id === "B"), [[1, 1]], "C off still leaves B gap");
+  assert.deepEqual(barrierDrawRuns(states[0].barrierPaths[0], (id) => id === "C"), [[0, 0], [2, 2]], "only C covers middle");
+  assert.deepEqual(barrierDrawRuns(states[0].barrierPaths[0], () => true), [], "visible B+C cover the full path");
+});
+
+test("generated barriers are associated with shared borders without changing terrain output", () => {
+  const p = createDefaultProject();
+  p.resourceNodeDensity = 0.1;
+  const before = generateMap(p);
+  const waterBefore = before.stats.waterCells;
+  const pathsBefore = before.states.reduce((n, s) => n + s.barrierPaths.length, 0);
+  let covered = 0;
+  for (const state of before.states) {
+    for (const barrier of state.barrierPaths || []) {
+      assert.ok(barrier.sharedBorders?.length);
+      assert.ok(barrier.sharedBorder.neighborStateId);
+      assert.equal(barrierDrawRuns(barrier, () => true).length, 0, "all shared-border sections are covered");
+      covered++;
+    }
+  }
+  assert.equal(covered, pathsBefore);
+  assert.ok(covered > 0);
+  assert.equal(before.stats.waterCells, waterBefore);
+
+  const data = buildExport(p, before, { assets: [], includeTerrain: false });
+  assert.ok(data.barriers.every((barrier) => barrier.sharedBorder));
+  assert.match(data.renderLayers.border, /每个州对只绘制一种三级地貌/);
+  assert.match(data.renderLayers.barrierDedup, /只绘制未重合片段/);
+});
+
 test("canvas cells draw base, detail, border and resources in fixed order", async () => {
   const { MapPreview } = await import("../preview.mjs");
   const preview = Object.create(MapPreview.prototype);
@@ -750,6 +866,54 @@ test("canvas cells draw base, detail, border and resources in fixed order", asyn
   preview.drawFourthResources = () => calls.push("resources");
   preview.drawCells({}, preview.camera);
   assert.deepEqual(calls, ["base", "detail", "border", "resources"]);
+});
+
+test("canvas border renderer emits only the resolved landform for a shared pair", async () => {
+  const { MapPreview } = await import("../preview.mjs");
+  const chain = [{ x: 0, y: 0 }, { x: 0, y: 4 }];
+  const states = [
+    {
+      id: "A", enabled: true, barrier: "river", borderEnabled: true, borderAssets: ["builtin:mountain-gray", "builtin:river-blue"],
+      borderSegments: [{ neighborStateId: "B", points: chain }],
+      borderDecor: [{ neighborStateId: "B", points: chain, asset: "builtin:mountain-gray", scale: 1 }],
+    },
+    {
+      id: "B", enabled: true, barrier: "mountain", borderEnabled: true, borderAssets: ["builtin:river-jade", "builtin:mountain-brown"],
+      borderSegments: [{ neighborStateId: "A", points: chain }],
+      borderDecor: [{ neighborStateId: "A", points: chain, asset: "builtin:river-jade", scale: 1 }],
+    },
+  ];
+  const preview = Object.create(MapPreview.prototype);
+  preview.result = { states };
+  preview.selectedStateId = "A";
+  preview.selectedStateIds = new Set(["A"]);
+  preview.assets = new Map();
+  preview.images = new Map();
+  preview.show = { textures: true };
+  preview.renderWidth = 800;
+  preview.renderHeight = 600;
+  preview.width = 800;
+  preview.height = 600;
+  preview.camera = { zoom: 0.01 };
+  preview.project = (p) => ({ x: p.x * 10, y: p.y * 5 });
+  preview.borderChainPath = () => true;
+  let mountains = 0;
+  preview.drawContinuousMountainRidge = () => { mountains++; };
+  const strokes = [];
+  const ctx = { strokeStyle: "", lineWidth: 1, stroke: () => strokes.push(ctx.strokeStyle), save() {}, restore() {} };
+
+  preview.drawBorderDecor(ctx, preview.camera);
+  assert.equal(mountains, 0, "A's river priority must suppress mountain ridge");
+  assert.ok(strokes.includes("rgba(16,42,51,.96)"));
+  assert.ok(!strokes.includes("rgba(39,37,30,.92)"));
+
+  preview.selectedStateId = "B";
+  preview.selectedStateIds = new Set(["B"]);
+  strokes.length = 0;
+  preview.drawBorderDecor(ctx, preview.camera);
+  assert.equal(mountains, 1, "B's mountain priority emits one ridge");
+  assert.ok(strokes.includes("rgba(39,37,30,.92)"));
+  assert.ok(!strokes.includes("rgba(16,42,51,.96)"));
 });
 
 test("canvas cell transform uses sparse operations and respects state/layer", async () => {

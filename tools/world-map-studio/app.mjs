@@ -586,10 +586,10 @@ function renderStateEditor() {
 
     <section class="state-group">
       <div class="group-title"><h3>三级图集 · 州界山脉 / 河流</h3><span>替换州界视觉</span></div>
-      <label class="enabled-toggle"><input id="border-enabled" type="checkbox" ${state.borderEnabled !== false ? "checked" : ""}>沿州间边界绘制（不影响关卡隔离带）</label>
+      <label class="enabled-toggle"><input id="border-enabled" type="checkbox" ${state.borderEnabled !== false ? "checked" : ""}>沿州间边界绘制（关闭后恢复独立关卡隔离带）</label>
       <div id="layer-border-field" class="map-locate-target">${renderMultiAssets(state, "borderAssets", "border", "三级州界")}</div>
       <label class="range-field"><span class="field-label" style="margin:0">峰体 / 水纹疏密</span><input id="border-density" type="range" min="0" max="100" value="${state.borderDensity ?? 38}"><output>${state.borderDensity ?? 38}%</output></label>
-      <p class="inline-note">共享边界会拼成连续折线，山脊与河床全程无缝覆盖；此比例只调整峰体、水纹疏密，不是边界出现概率。工具栏“菱形分界线”可单独隐藏细线，关卡山口/渡口仍使用下方独立配置。</p>
+      <p class="inline-note">同一对州只绘制一种三级地貌，不会山河叠加：当前编辑州优先，其次多选州，最后按州 ID；胜方优先使用与下方隔离方式一致的已选类型，否则使用素材表第一种。共享边会拼成连续折线，密度只调整峰体、水纹疏密。已被三级边界覆盖的关卡隔离带不重复描画；关闭三级边界后，下方独立山口/渡口完整恢复。</p>
     </section>
 
     <section class="state-group">

@@ -1554,6 +1554,199 @@ export function buildBorderChains(segments = []) {
   return chains;
 }
 
+export function borderPairKey(stateA, stateB) {
+  return [stateA, stateB].sort().join("::");
+}
+
+/** 内置素材可直接按 ID 识别；自定义素材由调用方传入 assets 补充分类。 */
+export function classifyBorderAsset(assetId, assets = []) {
+  const asset = assets.find((a) => a.id === assetId);
+  const category = String(asset?.category || "");
+  if (category === "river" || category === "water" || String(assetId).startsWith("builtin:river")) return "river";
+  if (category === "mountain" || String(assetId).startsWith("builtin:mountain")) return "mountain";
+  // 与旧预览一致：三级非河流素材按山体处理，未知上传图也不会被当成河。
+  return "mountain";
+}
+
+export function selectBorderKind(state, kindOf = classifyBorderAsset) {
+  if (state?.enabled === false || state?.borderEnabled === false || !state.borderAssets?.length) return null;
+  const kinds = [...new Set(state.borderAssets.map((id) => kindOf(id)).filter((kind) => kind === "river" || kind === "mountain"))];
+  if (!kinds.length) return null;
+  // 本州隔离带类型优先，使三级边界与关卡地形表达一致；不匹配时使用素材表中的第一种地貌。
+  if (["river", "mountain"].includes(state.barrier) && kinds.includes(state.barrier)) return state.barrier;
+  return kinds[0];
+}
+
+/**
+ * 每个州对只选一个绘制方和一种地貌。当前编辑州 > 多选州 > 州 ID 字典序；
+ * 未开启/未配置三级边界的一方不参与候选，因此关闭后另一方仍可显示。
+ */
+export function resolveBorderPairs(states, options = {}) {
+  const kindOf = options.kindOf || classifyBorderAsset;
+  const currentStateId = options.currentStateId || null;
+  const selectedStateIds = options.selectedStateIds instanceof Set
+    ? options.selectedStateIds
+    : new Set(options.selectedStateIds || []);
+  const byId = new Map(states.map((s) => [s.id, s]));
+  const pairs = new Map();
+
+  const addPair = (a, b) => {
+    if (!a || !b || a === b) return;
+    const key = borderPairKey(a, b);
+    if (pairs.has(key)) return;
+    const candidates = [a, b]
+      .map((id) => byId.get(id))
+      .filter((state) => selectBorderKind(state, kindOf));
+    if (!candidates.length) return;
+    const rank = (state) => state.id === currentStateId ? 0 : selectedStateIds.has(state.id) ? 1 : 2;
+    candidates.sort((aState, bState) => rank(aState) - rank(bState) || aState.id.localeCompare(bState.id));
+    const winner = candidates[0];
+    const kind = selectBorderKind(winner, kindOf);
+    const assetIds = winner.borderAssets.filter((id) => kindOf(id) === kind);
+    pairs.set(key, {
+      key,
+      stateA: a < b ? a : b,
+      stateB: a < b ? b : a,
+      winnerStateId: winner.id,
+      neighborStateId: winner.id === a ? b : a,
+      kind,
+      assetIds,
+      density: winner.borderDensity ?? 38,
+    });
+  };
+
+  for (const state of states) {
+    for (const segment of [...(state.borderSegments || []), ...(state.borderDecor || [])]) {
+      addPair(state.id, segment.neighborStateId);
+    }
+  }
+  return pairs;
+}
+
+function squaredPointSegmentDistance(p, a, b) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const lengthSq = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lengthSq));
+  return (p.x - a.x - t * dx) ** 2 + (p.y - a.y - t * dy) ** 2;
+}
+
+function runsForFlags(flags, expected) {
+  const runs = [];
+  let start = -1;
+  for (let i = 0; i <= flags.length; i++) {
+    const matches = i < flags.length && flags[i] === expected;
+    if (matches && start < 0) start = i;
+    if (!matches && start >= 0) {
+      runs.push([start, i - 1]);
+      start = -1;
+    }
+  }
+  return runs;
+}
+
+/**
+ * 关卡路径与栅格化共享边界的坐标来源不同（折线取整 vs 单位格边），
+ * 3 个世界单位内均视为重合。只记录覆盖关系，不删除 barrierPaths，也不改地形码。
+ */
+export function attachBarrierBorderCoverage(states, tolerance = 3) {
+  const toleranceSq = tolerance * tolerance;
+  for (const state of states) {
+    const groups = new Map();
+    for (const segment of state.borderSegments || []) {
+      if (!groups.has(segment.neighborStateId)) groups.set(segment.neighborStateId, []);
+      groups.get(segment.neighborStateId).push(segment);
+    }
+    for (const barrier of state.barrierPaths || []) {
+      const points = barrier.points || [];
+      const sharedBorders = [];
+      for (const [neighborStateId, segments] of groups) {
+        const coveredFlags = points.map((p) => {
+          let minDistanceSq = Infinity;
+          for (const segment of segments) {
+            if (segment.points?.length < 2) continue;
+            minDistanceSq = Math.min(minDistanceSq, squaredPointSegmentDistance(p, segment.points[0], segment.points[1]));
+            if (minDistanceSq <= toleranceSq) break;
+          }
+          return minDistanceSq <= toleranceSq;
+        });
+        const coveredCount = coveredFlags.filter(Boolean).length;
+        if (!coveredCount) continue;
+        sharedBorders.push({
+          neighborStateId,
+          coverage: Number((points.length ? coveredCount / points.length : 0).toFixed(4)),
+          tolerance,
+          coveredRuns: runsForFlags(coveredFlags, true),
+        });
+      }
+      sharedBorders.sort((a, b) => b.coverage - a.coverage || a.neighborStateId.localeCompare(b.neighborStateId));
+      if (sharedBorders.length) {
+        barrier.sharedBorders = sharedBorders;
+        // 兼容只读取单一邻州的旧消费者；完整并集以 sharedBorders 为准。
+        barrier.sharedBorder = {
+          ...sharedBorders[0],
+          uncoveredRuns: [],
+        };
+      } else {
+        delete barrier.sharedBorders;
+        delete barrier.sharedBorder;
+      }
+    }
+  }
+  return states;
+}
+
+export function barrierDrawRuns(barrier, visibleBorderPairs = true) {
+  const count = barrier.points?.length || 0;
+  if (!count) return [];
+  const records = barrier.sharedBorders || (barrier.sharedBorder ? [barrier.sharedBorder] : []);
+  const covered = new Uint8Array(count);
+  let hasVisibleCoverage = false;
+  for (const record of records) {
+    const pairVisible = typeof visibleBorderPairs === "function"
+      ? visibleBorderPairs(record.neighborStateId)
+      : visibleBorderPairs;
+    if (!pairVisible) continue;
+    hasVisibleCoverage = true;
+    if (record.coveredRuns) {
+      for (const [from, to] of record.coveredRuns) {
+        for (let i = Math.max(0, from); i <= Math.min(count - 1, to); i++) covered[i] = 1;
+      }
+    } else if (record.uncoveredRuns) {
+      // 兼容旧数据：uncoveredRuns 之外的点视为已覆盖。
+      const uncovered = new Uint8Array(count);
+      for (const [from, to] of record.uncoveredRuns) {
+        for (let i = Math.max(0, from); i <= Math.min(count - 1, to); i++) uncovered[i] = 1;
+      }
+      for (let i = 0; i < count; i++) if (!uncovered[i]) covered[i] = 1;
+    }
+  }
+  if (!hasVisibleCoverage && records.length) {
+    // 所有关联州对都关闭三级边界：完整恢复隔离带。
+    return [[0, count - 1]];
+  }
+  const flags = Array.from(covered, (value) => !value);
+  return runsForFlags(flags, true);
+}
+
+/** 展开实际要画的边界链：每个州对只来自 winner，且每条链只使用一种素材。 */
+export function planBorderDecor(states, options = {}) {
+  const kindOf = options.kindOf || classifyBorderAsset;
+  const pairs = options.pairs || resolveBorderPairs(states, { ...options, kindOf });
+  const byId = new Map(states.map((s) => [s.id, s]));
+  const plan = [];
+  for (const pair of pairs.values()) {
+    const state = byId.get(pair.winnerStateId);
+    if (!state) continue;
+    for (const item of state.borderDecor || []) {
+      if (item.neighborStateId !== pair.neighborStateId || !item.points?.length) continue;
+      const preferred = pair.assetIds.includes(item.asset) ? item.asset : pair.assetIds[0];
+      plan.push({ state, item, pair, kind: pair.kind, assetId: preferred, density: pair.density });
+    }
+  }
+  return plan;
+}
+
 export function layoutStateBorderDecor(state, seed = 20261217) {
   state.borderDecor = [];
   if (state.enabled === false || state.borderEnabled === false || !state.borderAssets?.length) return state.borderDecor;
@@ -1897,6 +2090,9 @@ export function generateMap(inputProject) {
       });
     }
   }
+
+  // 仅建立关卡路径与共享边界的覆盖关联；原始路径、地形格和关隘数据保持不变。
+  attachBarrierBorderCoverage(states);
 
   // 道路：州城连接本州所有城池和关卡，再通过一个关卡连接相邻内层州。
   let roadSeq = 0;
@@ -2284,7 +2480,8 @@ export function buildExport(project, result, options = {}) {
       order: ["base-ground", "detail-noise", "state-border-mountain-river", "resource-levels-2-9", "cities-roads-labels"],
       baseGround: "state.firstAsset；铺满州内全部格，可按选中州批量设置",
       detailNoise: "state.secondAssets + secondDensity；非等级随机散布",
-      border: "state.borderAssets + borderDensity；共享边合并为连续折线，基底无缝覆盖；密度只控制峰体/水纹细节；不替代关卡隔离带",
+      border: "每个州对只绘制一种三级地貌：当前编辑州 > 多选州 > 州 ID；胜方优先采用与本州 barrier 一致的已配置类型，否则取素材表第一种。共享边合并为连续折线，每条链只用一个确定素材；密度只控制峰体/水纹细节。",
+      barrierDedup: "barrierPaths 原样保留并记录 sharedBorder 覆盖率；对应州对的三级边界可见时，只绘制未重合片段，双方关闭三级边界后关卡隔离带完整恢复。地形码、关隘坐标和通行数据不变。",
       diamondBorders: "project.showDiamondBorders；只控制州界菱形细线，选中高亮和三级山河不受影响",
       resources: "resourceBindings.byLevel[2..9]；仅实际资源点绘制完整物件",
       orientation: "v52 PNG 默认正向绘制；anchorPixel=[中心X,底边Y]，禁止额外 Y 翻转；project.cellTransforms 仅对指定格/区域的一级、二级、四级素材施加 90° 旋转或翻转，不改地形码/归属，三级连续边界不逐格变换",

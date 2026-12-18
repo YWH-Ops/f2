@@ -1,4 +1,13 @@
-import { WORLD_SIZE, RESOURCE_TYPES, widOf, cellTransformAt } from "./core.mjs";
+import {
+  WORLD_SIZE,
+  RESOURCE_TYPES,
+  widOf,
+  cellTransformAt,
+  resolveBorderPairs,
+  planBorderDecor,
+  borderPairKey,
+  barrierDrawRuns,
+} from "./core.mjs";
 
 export const TILE_W = 200;
 export const TILE_H = 100;
@@ -27,19 +36,22 @@ export function resourceDrawRect(box, meta = {}) {
 }
 
 export function shouldDrawStateBorderDecor(stateId, neighborStateId, currentStateId, selectedStateIds = [], availability = {}) {
-  // 同一段共享边同时记录在两州。先排除关闭/清空素材的一侧；
-  // 否则当前编辑州优先，只选中一侧时使用该侧，都未选/都选中则按 ID 去重。
-  const stateAvailable = availability.stateAvailable !== false;
-  const neighborAvailable = availability.neighborAvailable !== false;
-  if (!stateAvailable) return false;
-  if (!neighborAvailable) return true;
-  if (stateId === currentStateId) return true;
-  if (neighborStateId === currentStateId) return false;
-  const selected = selectedStateIds instanceof Set ? selectedStateIds : new Set(selectedStateIds);
-  const here = selected.has(stateId);
-  const neighbor = selected.has(neighborStateId);
-  if (here !== neighbor) return here;
-  return stateId < neighborStateId;
+  // 兼容旧调用：与实际渲染共用同一州对优先级，避免两套去重规则。
+  const points = [{ x: 0, y: 0 }, { x: 1, y: 1 }];
+  const states = [
+    {
+      id: stateId, enabled: true, borderEnabled: availability.stateAvailable !== false,
+      borderAssets: availability.stateAvailable === false ? [] : ["mountain"],
+      borderSegments: [{ neighborStateId, points }],
+    },
+    {
+      id: neighborStateId, enabled: true, borderEnabled: availability.neighborAvailable !== false,
+      borderAssets: availability.neighborAvailable === false ? [] : ["mountain"],
+      borderSegments: [{ neighborStateId: stateId, points }],
+    },
+  ];
+  const pair = resolveBorderPairs(states, { currentStateId: currentStateId || null, selectedStateIds }).get(borderPairKey(stateId, neighborStateId));
+  return pair?.winnerStateId === stateId;
 }
 
 const COLORS = {
@@ -1144,6 +1156,19 @@ export class MapPreview {
       : "mountain";
   }
 
+  borderPlan() {
+    const states = this.result?.states || [];
+    const pairs = resolveBorderPairs(states, {
+      currentStateId: this.selectedStateId,
+      selectedStateIds: this.selectedStateIds,
+      kindOf: (id) => this.borderAssetKind(id),
+    });
+    return {
+      pairs,
+      items: planBorderDecor(states, { pairs, kindOf: (id) => this.borderAssetKind(id) }),
+    };
+  }
+
   borderChainPath(ctx, points, camera, offsetY = 0) {
     ctx.beginPath();
     let started = false;
@@ -1229,33 +1254,15 @@ export class MapPreview {
     const zoom = camera.zoom;
     const tiny = TILE_W * zoom < 7;
     const unit = Math.max(0.35, TILE_W * zoom);
-    const visible = [];
-
-    for (const state of this.result.states) {
-      if (!state.enabled || state.borderEnabled === false || !state.borderAssets?.length) continue;
-      for (const item of state.borderDecor || []) {
-        const neighbor = this.result.states.find((s) => s.id === item.neighborStateId);
-        const neighborAvailable = !!neighbor?.enabled && neighbor.borderEnabled !== false && !!neighbor.borderAssets?.length;
-        if (!shouldDrawStateBorderDecor(state.id, item.neighborStateId, this.selectedStateId, this.selectedStateIds, {
-          stateAvailable: true,
-          neighborAvailable,
-        })) continue;
-        if (!item.points?.length) continue;
-        visible.push({ state, item });
-      }
-    }
+    const { items: visible } = this.borderPlan();
 
     ctx.save();
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
-    // 第一遍：每条边界都有连续基脊/河床，不依赖随机节点，也不存在孤立山块。
-    for (const { state, item } of visible) {
-      const kinds = new Set((state.borderAssets || []).map((id) => this.borderAssetKind(id)));
-      const hasRiver = kinds.has("river");
-      const mountainId = (state.borderAssets || []).find((id) => this.borderAssetKind(id) === "mountain");
-      const hasMountain = !!mountainId;
-      if (hasMountain) {
+    // 第一遍：每个州对只绘制已解析的一种地貌，不再山河叠加或多选山图叠画。
+    for (const { state, item, kind, assetId } of visible) {
+      if (kind === "mountain") {
         if (this.borderChainPath(ctx, item.points, camera)) {
           ctx.strokeStyle = "rgba(39,37,30,.92)";
           ctx.lineWidth = Math.max(tiny ? 1.1 : 2.2, unit * (tiny ? 0.26 : 0.48));
@@ -1263,33 +1270,27 @@ export class MapPreview {
           ctx.strokeStyle = "rgba(111,105,87,.88)";
           ctx.lineWidth = Math.max(tiny ? 0.65 : 1.2, unit * (tiny ? 0.13 : 0.22));
           ctx.stroke();
-          this.drawContinuousMountainRidge(ctx, state, item, camera, mountainId);
+          this.drawContinuousMountainRidge(ctx, state, item, camera, assetId);
         }
-      }
-      if (hasRiver) {
-        const riverOffset = hasMountain ? Math.max(1.2, unit * 0.16) : 0;
-        if (this.borderChainPath(ctx, item.points, camera, riverOffset)) {
-          ctx.strokeStyle = "rgba(16,42,51,.96)";
-          ctx.lineWidth = Math.max(tiny ? 1.4 : 3, unit * (tiny ? 0.4 : 0.64));
+      } else if (this.borderChainPath(ctx, item.points, camera)) {
+        ctx.strokeStyle = "rgba(16,42,51,.96)";
+        ctx.lineWidth = Math.max(tiny ? 1.4 : 3, unit * (tiny ? 0.4 : 0.64));
+        ctx.stroke();
+        ctx.strokeStyle = assetColor(this.assets.get(assetId), COLORS.river, 1);
+        ctx.lineWidth = Math.max(tiny ? 0.8 : 1.7, unit * (tiny ? 0.22 : 0.34));
+        ctx.stroke();
+        if (!tiny) {
+          ctx.strokeStyle = "rgba(151,218,225,.48)";
+          ctx.lineWidth = Math.max(0.6, unit * 0.075);
           ctx.stroke();
-          ctx.strokeStyle = assetColor(this.assets.get(state.borderAssets.find((id) => this.borderAssetKind(id) === "river")), COLORS.river, 1);
-          ctx.lineWidth = Math.max(tiny ? 0.8 : 1.7, unit * (tiny ? 0.22 : 0.34));
-          ctx.stroke();
-          if (!tiny) {
-            ctx.strokeStyle = "rgba(151,218,225,.48)";
-            ctx.lineWidth = Math.max(0.6, unit * 0.075);
-            ctx.stroke();
-          }
         }
       }
     }
 
-    // 第二遍：沿同一折线连续放置重叠峰体/水纹；密度只控制细节间距。
-    for (const { state, item } of visible) {
-      const density = clamp(Number(state.borderDensity ?? 38), 0, 100);
-      for (const assetId of state.borderAssets || []) {
-        const kind = this.borderAssetKind(assetId);
-        if (kind === "river") continue; // 河流已连续描边，河图仅在近景提供波纹。
+    // 第二遍：沿同一折线放置所选素材的细节；密度只控制细节间距。
+    for (const { item, kind, assetId, density: rawDensity } of visible) {
+      const density = clamp(Number(rawDensity ?? 38), 0, 100);
+      if (kind === "mountain") {
         const image = this.images.get(assetId);
         if (!image) continue; // 内置山形由连续山体带绘制，不再放置孤立三角峰。
         // 自定义山图仅作外观；连续基脊已经负责无缝拼接。
@@ -1325,42 +1326,37 @@ export class MapPreview {
           }
           distance += edgeLength;
         }
-      }
-
-      if (zoom >= 0.09) {
+      } else if (zoom >= 0.09) {
         // 近景水纹沿路径连续分布，但不再用独立河图决定河道是否存在。
-        const riverIds = (state.borderAssets || []).filter((id) => this.borderAssetKind(id) === "river");
-        if (riverIds.length) {
-          const density = clamp(Number(state.borderDensity ?? 38), 0, 100);
-          const spacing = Math.max(0.55, 1.5 - density / 100);
-          let distance = 0;
-          let nextRipple = 0;
-          for (let i = 1; i < item.points.length; i++) {
-            const a = item.points[i - 1];
-            const b = item.points[i];
-            const edgeLength = Math.hypot(b.x - a.x, b.y - a.y);
-            while (nextRipple <= distance + edgeLength) {
-              const t = (nextRipple - distance) / edgeLength;
-              const x = a.x + (b.x - a.x) * t;
-              const y = a.y + (b.y - a.y) * t;
-              const p = this.project(x, y, camera);
-              const q = this.project(x + (b.x - a.x) / edgeLength, y + (b.y - a.y) / edgeLength, camera);
-              const angle = Math.atan2(q.y - p.y, q.x - p.x);
-              const w = Math.max(8, unit * 0.9);
-              ctx.save();
-              ctx.translate(p.x, p.y);
-              ctx.rotate(angle);
-              ctx.strokeStyle = "rgba(184,235,238,.55)";
-              ctx.lineWidth = Math.max(0.8, unit * 0.055);
-              ctx.beginPath();
-              ctx.moveTo(-w * 0.4, 0);
-              ctx.quadraticCurveTo(0, -w * 0.12, w * 0.4, 0);
-              ctx.stroke();
-              ctx.restore();
-              nextRipple += spacing;
-            }
-            distance += edgeLength;
+        const spacing = Math.max(0.55, 1.5 - density / 100);
+        let distance = 0;
+        let nextRipple = 0;
+        for (let i = 1; i < item.points.length; i++) {
+          const a = item.points[i - 1];
+          const b = item.points[i];
+          const edgeLength = Math.hypot(b.x - a.x, b.y - a.y);
+          if (!edgeLength) continue;
+          while (nextRipple <= distance + edgeLength) {
+            const t = (nextRipple - distance) / edgeLength;
+            const x = a.x + (b.x - a.x) * t;
+            const y = a.y + (b.y - a.y) * t;
+            const p = this.project(x, y, camera);
+            const q = this.project(x + (b.x - a.x) / edgeLength, y + (b.y - a.y) / edgeLength, camera);
+            const angle = Math.atan2(q.y - p.y, q.x - p.x);
+            const w = Math.max(8, unit * 0.9);
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(angle);
+            ctx.strokeStyle = "rgba(184,235,238,.55)";
+            ctx.lineWidth = Math.max(0.8, unit * 0.055);
+            ctx.beginPath();
+            ctx.moveTo(-w * 0.4, 0);
+            ctx.quadraticCurveTo(0, -w * 0.12, w * 0.4, 0);
+            ctx.stroke();
+            ctx.restore();
+            nextRipple += spacing;
           }
+          distance += edgeLength;
         }
       }
     }
@@ -1403,44 +1399,50 @@ export class MapPreview {
 
   drawBarriers(ctx, camera) {
     if (!this.show.barriers) return;
+    const borderPairs = this.show.textures ? this.borderPlan().pairs : new Map();
     for (const state of this.result.states) {
       if (!state.enabled) continue;
       for (const barrier of state.barrierPaths || []) {
         const points = barrier.points || [];
-        if (barrier.kind === "river") {
-          ctx.beginPath();
-          points.forEach((p, i) => {
-            const s = this.project(p.x, p.y, camera);
-            if (!i) ctx.moveTo(s.x, s.y);
-            else ctx.lineTo(s.x, s.y);
-          });
-          ctx.strokeStyle = "rgba(13,39,54,.9)";
-          ctx.lineWidth = clamp(camera.zoom * 42, 3, 14);
-          ctx.lineCap = "round";
-          ctx.lineJoin = "round";
-          ctx.stroke();
-          ctx.strokeStyle = assetColor(this.assets.get(barrier.asset), COLORS.river, 1);
-          ctx.lineWidth = clamp(camera.zoom * 27, 1.5, 8);
-          ctx.stroke();
-        } else {
-          const image = this.images.get(barrier.asset);
-          for (let i = 0; i < points.length; i += Math.max(2, Math.round(1 / Math.max(camera.zoom, 0.004) / 120))) {
-            const p = points[i];
-            const s = this.project(p.x, p.y, camera);
-            const size = clamp(13 + Math.sqrt(camera.zoom) * 55, 13, 52) * (i % 2 ? 0.82 : 1);
-            if (image) {
-              const h = size * image.height / image.width;
-              ctx.drawImage(image, s.x - size / 2, s.y - h * 0.68, size, h);
-            } else {
-              ctx.beginPath();
-              ctx.moveTo(s.x - size * 0.55, s.y + size * 0.22);
-              ctx.lineTo(s.x, s.y - size * 0.55);
-              ctx.lineTo(s.x + size * 0.58, s.y + size * 0.22);
-              ctx.closePath();
-              ctx.fillStyle = assetColor(this.assets.get(barrier.asset), COLORS.mountain, i % 2 ? 0 : 1);
-              ctx.fill();
-              ctx.strokeStyle = "rgba(20,20,18,.5)";
-              ctx.stroke();
+        const runs = barrierDrawRuns(barrier, (neighborId) => !!borderPairs.get(borderPairKey(state.id, neighborId)));
+        for (const [from, to] of runs) {
+          if (barrier.kind === "river") {
+            ctx.beginPath();
+            for (let i = from; i <= to; i++) {
+              const p = points[i];
+              const s = this.project(p.x, p.y, camera);
+              if (i === from) ctx.moveTo(s.x, s.y);
+              else ctx.lineTo(s.x, s.y);
+            }
+            ctx.strokeStyle = "rgba(13,39,54,.9)";
+            ctx.lineWidth = clamp(camera.zoom * 42, 3, 14);
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.stroke();
+            ctx.strokeStyle = assetColor(this.assets.get(barrier.asset), COLORS.river, 1);
+            ctx.lineWidth = clamp(camera.zoom * 27, 1.5, 8);
+            ctx.stroke();
+          } else {
+            const image = this.images.get(barrier.asset);
+            const step = Math.max(2, Math.round(1 / Math.max(camera.zoom, 0.004) / 120));
+            for (let i = from; i <= to; i += step) {
+              const p = points[i];
+              const s = this.project(p.x, p.y, camera);
+              const size = clamp(13 + Math.sqrt(camera.zoom) * 55, 13, 52) * (i % 2 ? 0.82 : 1);
+              if (image) {
+                const h = size * image.height / image.width;
+                ctx.drawImage(image, s.x - size / 2, s.y - h * 0.68, size, h);
+              } else {
+                ctx.beginPath();
+                ctx.moveTo(s.x - size * 0.55, s.y + size * 0.22);
+                ctx.lineTo(s.x, s.y - size * 0.55);
+                ctx.lineTo(s.x + size * 0.58, s.y + size * 0.22);
+                ctx.closePath();
+                ctx.fillStyle = assetColor(this.assets.get(barrier.asset), COLORS.mountain, i % 2 ? 0 : 1);
+                ctx.fill();
+                ctx.strokeStyle = "rgba(20,20,18,.5)";
+                ctx.stroke();
+              }
             }
           }
         }
