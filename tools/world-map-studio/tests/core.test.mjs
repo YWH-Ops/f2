@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
   MAP_SCHEMA,
+  layoutStateBorderDecor,
   TERRAIN_LENGTH,
   buildExport,
   buildWorldRows,
@@ -464,14 +465,24 @@ test("export contains reusable project, rows, assets and conversion caveat", () 
 
 test("used uploaded assets can be embedded or omitted from export", () => {
   const p = createDefaultProject();
-  p.states[0].firstAsset = "upload:test-image";
+  p.resourceNodeDensity = 0.1;
+  p.states[0].firstAsset = "upload:test-base";
+  p.states[0].secondAssets = ["upload:test-detail"];
+  p.states[0].borderAssets = ["upload:test-border"];
   const r = generateMap(p);
-  const assets = [{ id: "upload:test-image", name: "测试地皮", category: "layer1", dataUrl: "data:image/png;base64,AAAA" }];
+  const assets = [
+    { id: "upload:test-base", name: "测试基础地", category: "layer1", dataUrl: "data:image/png;base64,AAAA" },
+    { id: "upload:test-detail", name: "测试杂色", category: "layer2", dataUrl: "data:image/png;base64,AABB" },
+    { id: "upload:test-border", name: "测试州界山河", category: "mountain", dataUrl: "data:image/png;base64,AACC" },
+  ];
   const embedded = buildExport(p, r, { assets, embedImages: true, includeTerrain: false });
-  assert.equal(embedded.assets.length, 1);
-  assert.equal(embedded.assets[0].dataUrl, "data:image/png;base64,AAAA");
+  assert.deepEqual(embedded.assets.map((a) => a.id).sort(), assets.map((a) => a.id).sort());
+  assert.ok(embedded.assets.every((a) => a.dataUrl?.startsWith("data:image/png;base64,")));
+  assert.equal(embedded.states[0].firstAsset, "upload:test-base");
+  assert.deepEqual(embedded.states[0].secondAssets, ["upload:test-detail"]);
+  assert.deepEqual(embedded.states[0].borderAssets, ["upload:test-border"]);
   const bare = buildExport(p, r, { assets, embedImages: false, includeTerrain: false });
-  assert.equal(bare.assets[0].dataUrl, undefined);
+  assert.ok(bare.assets.every((a) => a.dataUrl === undefined));
   assert.equal(bare.terrain, null);
 });
 
@@ -590,7 +601,7 @@ test("v52 manifest drives exact resource-level defaults without cross-level subs
   const generated = generateMap(p);
   const used = [...new Set(generated.states.flatMap((s) => s.landTypes.flatMap((t) => t.levels.map((l) => l.asset))))];
   const data = buildExport(p, generated, { assets: imported.assets, includeTerrain: false });
-  assert.ok(data.assets.some((a) => a.id === "v52:res-51" && a.resType === 51 && a.level === 5 && a.anchorCocos[1] === 0));
+  assert.ok(data.assets.some((a) => a.id === "v52:res-51" && a.resType === 51 && a.level === 5 && a.anchorCocos[1] === 0 && Array.isArray(a.anchorPixel)));
   assert.ok(data.assets.some((a) => a.id === "v52:res-31"));
   assert.ok(data.assets.every((a) => a.src && !a.dataUrl));
   assert.ok(used.includes("v52:res-31"));
@@ -625,22 +636,83 @@ test("layer migration keeps Lv1 on state base ground and never promotes resource
   assert.equal(setResourceAssetBinding(p, 1, 1, "v52:res-91").resourceBindings.byLevel[1][1], null);
 });
 
-test("Cocos anchor keeps resource PNG upright with bottom center on tile bottom", async () => {
+test("pixel anchor keeps resource PNG upright and uses original bbox bottom", async () => {
   const { resourceDrawRect, TILE_W, TILE_H } = await import("../preview.mjs");
   const box = { x: 100, y: 20, w: 200, h: 100, bottom: 120 };
-  const rect = resourceDrawRect(box, { width: 400, height: 200, anchorCocos: [0.5, 0], worldScale: 0.5 });
+  const rect = resourceDrawRect(box, { width: 400, height: 200, anchorPixel: [196, 175], anchorCocos: [0.5, 0], worldScale: 0.5 });
   assert.equal(rect.w, TILE_W);
   assert.equal(rect.h, TILE_H);
-  assert.equal(rect.x, 100);
-  assert.equal(rect.y, 20);
-  assert.equal(rect.y + rect.h, box.bottom);
-  assert.equal(rect.x + rect.w / 2, box.x + box.w / 2);
+  assert.equal(rect.x, 102);
+  assert.equal(rect.y, 32.5);
+  assert.equal(rect.y + 175 * 0.5, box.bottom);
+  assert.equal(rect.x + 196 * 0.5, box.x + box.w / 2);
   assert.equal(rect.flipY, false);
-  const scaled = resourceDrawRect({ ...box, w: 400, bottom: 220 }, { width: 400, height: 200, anchorCocos: [0.5, 0], worldScale: 0.5 });
-  assert.equal(scaled.w, 400);
-  assert.equal(scaled.h, 200);
-  assert.equal(scaled.y, 20);
-  assert.equal(scaled.y + scaled.h, 220);
+  const fallback = resourceDrawRect(box, { width: 400, height: 200, anchorCocos: [0.5, 0], worldScale: 0.5 });
+  assert.equal(fallback.y + fallback.h, box.bottom);
+});
+
+test("state border decor follows shared boundaries and keeps layer export config", async () => {
+  const p = createDefaultProject();
+  p.resourceNodeDensity = 0.1;
+  const r = generateMap(p);
+  let total = 0;
+  for (const s of r.states) {
+    assert.ok(Array.isArray(s.borderSegments));
+    assert.ok(Array.isArray(s.borderDecor));
+    assert.ok(Array.isArray(s.borderAssets));
+    total += s.borderDecor.length;
+    for (const d of s.borderDecor) {
+      assert.ok(d.asset);
+      assert.ok(d.neighborStateId);
+      assert.notEqual(d.neighborStateId, s.id);
+    }
+  }
+  assert.ok(total > 0);
+
+  const a = r.states[0];
+  const before = a.borderDecor.length;
+  a.borderDensity = 100;
+  layoutStateBorderDecor(a, p.seed);
+  assert.ok(a.borderDecor.length >= before);
+  a.borderEnabled = false;
+  assert.deepEqual(layoutStateBorderDecor(a, p.seed), []);
+
+  const { shouldDrawStateBorderDecor } = await import("../preview.mjs");
+  assert.equal(shouldDrawStateBorderDecor("A", "B", "A", ["A", "B"]), true);
+  assert.equal(shouldDrawStateBorderDecor("B", "A", "A", ["A", "B"]), false);
+  assert.equal(shouldDrawStateBorderDecor("A", "B", null, ["A"]), true);
+  assert.equal(shouldDrawStateBorderDecor("B", "A", null, ["A"]), false);
+  assert.equal(shouldDrawStateBorderDecor("A", "B", null, []), true);
+  assert.equal(shouldDrawStateBorderDecor("B", "A", null, []), false);
+
+  const data = buildExport(p, r, { assets: [], includeTerrain: false });
+  assert.deepEqual(data.renderLayers.order, ["base-ground", "detail-noise", "state-border-mountain-river", "resource-levels-2-9", "cities-roads-labels"]);
+  assert.ok(data.states.every((s) => Array.isArray(s.borderDecor)));
+});
+
+test("canvas cells draw base, detail, border and resources in fixed order", async () => {
+  const { MapPreview } = await import("../preview.mjs");
+  const preview = Object.create(MapPreview.prototype);
+  const calls = [];
+  preview.result = {
+    states: [{ id: "A", enabled: true, landTypes: [{ resource: 1 }] }],
+    stateByCell: [0],
+    typeByCell: [0],
+    levelByCell: [3],
+  };
+  preview.width = 800;
+  preview.height = 600;
+  preview.renderWidth = 800;
+  preview.renderHeight = 600;
+  preview.camera = { zoom: 1, x: 0, y: 0 };
+  preview.visibleCellBounds = () => ({ minX: 0, maxX: 0, minY: 0, maxY: 0 });
+  preview.project = (x, y) => ({ x: x * 10, y: y * 5 });
+  preview.drawBaseGround = () => calls.push("base");
+  preview.drawSecondDetail = () => calls.push("detail");
+  preview.drawBorderDecor = () => calls.push("border");
+  preview.drawFourthResources = () => calls.push("resources");
+  preview.drawCells({}, preview.camera);
+  assert.deepEqual(calls, ["base", "detail", "border", "resources"]);
 });
 
 test("resource code follows original level table", () => {

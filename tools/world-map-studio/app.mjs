@@ -8,6 +8,7 @@ import {
   createResourceBindings,
   duplicateStateTerrain,
   generateMap,
+  layoutStateBorderDecor,
   migrateResourceBindings,
   resourceAssetId,
   setResourceAssetBinding,
@@ -35,6 +36,7 @@ const RESOURCE_OPTIONS = Object.entries(RESOURCE_TYPES).map(([id, name]) => `<op
 let project = createDefaultProject();
 let generated = null;
 let selectedStateId = project.states[0]?.id || null;
+let selectedStateIds = new Set(project.states[0]?.id ? [project.states[0].id] : []);
 let uploadAssets = [];
 let v52Assets = [];
 let assetDialogMode = "manage";
@@ -43,6 +45,7 @@ let pickerContext = null;
 let pickerSelection = [];
 let pendingRender = null;
 let dirty = false;
+let generatedStructureKey = "";
 let saveTimer = null;
 
 const preview = new MapPreview($("#map-canvas"), {
@@ -98,10 +101,43 @@ function safeFilename(name) {
   return (name || "stardust-world-map").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 80);
 }
 
+function structureKey(sourceProject) {
+  // 素材和外观密度只影响绘制，同步到现有结果后不必重建州域、道路或资源点。
+  // 其余字段（含土地资源/等级、州参数、种子、层数）仍属于结构输入。
+  const copy = structuredClone(sourceProject);
+  delete copy.resourceBindings;
+  delete copy.exportTerrainStrings;
+  delete copy.embedAssets;
+  for (const state of copy.states || []) {
+    delete state.firstAsset;
+    delete state.secondAssets;
+    delete state.secondDensity;
+    delete state.borderEnabled;
+    delete state.borderAssets;
+    delete state.borderDensity;
+    delete state.riverAsset;
+    delete state.mountainAsset;
+    for (const type of state.landTypes || []) {
+      for (const level of type.levels || []) {
+        delete level.asset;
+        delete level.assetOverride;
+      }
+    }
+  }
+  return JSON.stringify(copy);
+}
+
+function hasStructuralChanges() {
+  return !!generated && structureKey(project) !== generatedStructureKey;
+}
+
 function markDirty(message = "配置已修改，点击「生成地图」预览") {
-  dirty = true;
-  $("#generate-hint").textContent = message;
-  $("#generate").classList.add("has-changes");
+  const appearanceOnly = generated && !hasStructuralChanges();
+  dirty = !appearanceOnly;
+  $("#generate-hint").textContent = appearanceOnly
+    ? "素材 / 外观密度已同步到当前结果，可直接导出；地块结构变化仍需重新生成"
+    : message;
+  $("#generate").classList.toggle("has-changes", dirty);
   clearTimeout(saveTimer);
   $("#save-status").textContent = "正在保存…";
   saveTimer = setTimeout(() => {
@@ -117,6 +153,11 @@ function formatArea(value) {
 
 function categoryName(category) {
   return ASSET_CATEGORIES.find((c) => c.id === category)?.name || category;
+}
+
+function assetsInCategory(assets, category) {
+  if (category === "border") return assets.filter((a) => ["border", "mountain", "river"].includes(a.category));
+  return assets.filter((a) => a.category === category);
 }
 
 function assetThumb(asset, className = "") {
@@ -146,6 +187,20 @@ function syncResourceAssetsToResult() {
   for (const sourceState of project.states) {
     const resultState = generated.states.find((s) => s.id === sourceState.id);
     if (!resultState) continue;
+    resultState.firstAsset = sourceState.firstAsset;
+    resultState.secondAssets = [...(sourceState.secondAssets || [])];
+    resultState.secondDensity = sourceState.secondDensity;
+    resultState.borderEnabled = sourceState.borderEnabled !== false;
+    resultState.borderAssets = [...(sourceState.borderAssets || [])];
+    resultState.borderDensity = sourceState.borderDensity ?? 38;
+    resultState.riverAsset = sourceState.riverAsset;
+    resultState.mountainAsset = sourceState.mountainAsset;
+    resultState.borderSegments = resultState.borderSegments || [];
+    for (const barrier of resultState.barrierPaths || []) {
+      if (barrier.kind === "river") barrier.asset = sourceState.riverAsset;
+      if (barrier.kind === "mountain") barrier.asset = sourceState.mountainAsset;
+    }
+    layoutStateBorderDecor(resultState, generated.seed ?? project.seed);
     for (const sourceType of sourceState.landTypes || []) {
       const resultType = resultState.landTypes?.find((t) => t.id === sourceType.id);
       if (!resultType) continue;
@@ -331,6 +386,20 @@ function renderStateOptions() {
   if (!project.states.some((s) => s.id === selectedStateId)) selectedStateId = project.states.find((s) => s.enabled)?.id || project.states[0]?.id;
   select.value = selectedStateId;
   preview.setSelectedState(selectedStateId);
+  preview.setSelectedStates([...selectedStateIds]);
+}
+
+function targetStates() {
+  const current = project.states.find((s) => s.id === selectedStateId);
+  const states = project.states.filter((s) => selectedStateIds.has(s.id));
+  // 当前编辑州必须始终在范围内，防止界面显示 A 州却只修改 B 州。
+  if (current && !states.some((s) => s.id === current.id)) states.unshift(current);
+  return states.length ? states : [current].filter(Boolean);
+}
+
+function selectOnlyState(id) {
+  selectedStateId = id;
+  selectedStateIds = new Set([id]);
 }
 
 function currentState() {
@@ -354,19 +423,40 @@ function singlePicker(field, category, title) {
   </button>`;
 }
 
-function renderMultiAssets(state) {
-  const assets = state.secondAssets || [];
+function renderStateScope() {
+  const selected = targetStates();
+  return `<section class="state-group state-scope">
+    <div class="group-title"><h3>地块应用范围</h3><span id="scope-count">已选 ${selected.length} 州</span></div>
+    <p class="inline-note">勾选多个州后，一级底图、二级杂色、三级州界山河和四级等级图会批量应用；州名、大小、城池数量等仍只编辑当前州。</p>
+    <div class="scope-actions">
+      <button class="text-button" data-scope-all="filtered" type="button">全选当前层</button>
+      <button class="text-button" data-scope-all="all" type="button">全选各州</button>
+      <button class="text-button" data-scope-none type="button">仅当前州</button>
+    </div>
+    <div class="state-scope-list">${project.states.map((s) => `<label class="scope-state ${s.id === selectedStateId ? "is-current" : ""}">
+      <input type="checkbox" data-scope-state="${esc(s.id)}" ${selectedStateIds.has(s.id) || s.id === selectedStateId ? "checked" : ""} ${s.id === selectedStateId ? "disabled title=\"当前编辑州始终包含在应用范围内；切换当前州后可调整\"" : ""}>
+      <span>${esc(s.name)}</span><small>${esc(s.layerId)}</small>
+    </label>`).join("")}</div>
+  </section>`;
+}
+
+function renderMultiAssets(state, field = "secondAssets", category = "layer2", label = "二级") {
+  const assets = state[field] || [];
   return `<div class="multi-asset-box">
     <div class="multi-asset-list">${assets.map((id) => {
       const a = assetById(id);
-      return `<span class="asset-chip" title="${esc(a?.name || id)}">${a?.dataUrl ? `<img src="${esc(a.dataUrl)}" alt="">` : `<span class="chip-fallback" style="background:${a?.colors?.[0] || "#555"}"></span>`}<button type="button" data-remove-second="${esc(id)}" aria-label="移除">×</button></span>`;
-    }).join("") || `<span class="inline-note">尚未选择第二层素材</span>`}</div>
-    <button class="add-asset-mini" type="button" data-pick-multi="secondAssets">＋ 上传 / 选择多张图片</button>
+      return `<span class="asset-chip" title="${esc(a?.name || id)}">${a?.dataUrl || a?.src ? `<img src="${esc(a.dataUrl || a.src)}" alt="">` : `<span class="chip-fallback" style="background:${a?.colors?.[0] || "#555"}"></span>`}<button type="button" data-remove-multi="${esc(field)}" data-asset-id="${esc(id)}" aria-label="移除">×</button></span>`;
+    }).join("") || `<span class="inline-note">尚未选择${label}素材</span>`}</div>
+    <button class="add-asset-mini" type="button" data-pick-multi="${esc(field)}" data-category="${esc(category)}">＋ 上传 / 选择多张图片</button>
   </div>`;
 }
 
 function renderLandTypes(state) {
-  return state.landTypes.map((type) => `
+  return state.landTypes.map((type) => {
+    const visibleLevels = type.levels
+      .map((level, levelIndex) => ({ level, levelIndex }))
+      .filter(({ level }) => Number(level.level) >= 2 && Number(level.level) <= 9);
+    return `
     <article class="land-type-card" data-land-type="${esc(type.id)}">
       <div class="land-type-head">
         <input data-land-name="${esc(type.id)}" value="${esc(type.name)}" aria-label="土地类型名称">
@@ -374,17 +464,17 @@ function renderLandTypes(state) {
         <button class="icon-button" data-remove-land-type="${esc(type.id)}" type="button" title="删除土地类型" ${state.landTypes.length <= 1 ? "disabled" : ""}>×</button>
       </div>
       <div class="land-levels">
-        ${type.levels.map((level, levelIndex) => `
+        ${visibleLevels.map(({ level, levelIndex }) => `
           <div class="land-level-row" data-level-index="${levelIndex}">
             <select class="level-number-select" data-land-level-number="${esc(type.id)}" data-level-index="${levelIndex}" aria-label="土地等级">
-              ${[1,2,3,4,5,6,7,8,9].map((lv) => `<option value="${lv}" ${lv === level.level ? "selected" : ""}>Lv.${lv}</option>`).join("")}
+              ${[2,3,4,5,6,7,8,9].map((lv) => `<option value="${lv}" ${lv === level.level ? "selected" : ""}>Lv.${lv}</option>`).join("")}
             </select>
             <button class="asset-picker" ${Number(level.level) === 1 ? 'data-pick-base-ground="1"' : `data-pick-land="${esc(type.id)}" data-level-index="${levelIndex}"`} type="button" title="${Number(level.level) === 1 ? "Lv1 使用本州第一层基础地，点击跳转选择" : level.assetOverride === true ? "州级单独覆盖，点击换图" : "跟随全局资源绑定，点击可单独覆盖"}">
               ${Number(level.level) === 1
         ? `<span class="asset-thumb placeholder"><span class="resource-placeholder-icon">基</span></span>
               <span class="asset-picker-copy"><b>第一层基础地</b><small>四类共用 · 点击编辑</small></span>`
         : `${assetThumb(assetById(level.asset))}
-              <span class="asset-picker-copy"><b>${esc(assetById(level.asset)?.name || "选择等级素材")}</b><small>${level.assetOverride === true ? "州级覆盖" : "跟随第三层资源库"}</small></span>`}
+              <span class="asset-picker-copy"><b>${esc(assetById(level.asset)?.name || "选择等级素材")}</b><small>${level.assetOverride === true ? "州级覆盖" : "跟随四级资源库"}</small></span>`}
               <span class="pick-arrow">▾</span>
             </button>
             <span class="land-level-actions">
@@ -395,11 +485,12 @@ function renderLandTypes(state) {
         <div class="land-level-footer">
           <button class="add-level" data-add-land-level="${esc(type.id)}" type="button">＋ 添加等级</button>
           <select data-new-level="${esc(type.id)}" class="new-level-select" aria-label="新等级">
-            ${[1,2,3,4,5,6,7,8,9].filter((lv) => !type.levels.some((l) => l.level === lv)).map((lv) => `<option value="${lv}">Lv.${lv}</option>`).join("")}
+            ${[2,3,4,5,6,7,8,9].filter((lv) => !type.levels.some((l) => l.level === lv)).map((lv) => `<option value="${lv}">Lv.${lv}</option>`).join("")}
           </select>
         </div>
       </div>
-    </article>`).join("");
+    </article>`;
+  }).join("");
 }
 
 function renderStateEditor() {
@@ -410,6 +501,7 @@ function renderStateEditor() {
     return;
   }
   host.innerHTML = `
+    ${renderStateScope()}
     <section class="state-group">
       <div class="state-basic-grid">
         <label class="wide"><span>州名称 ${state.areaCells ? `<b class="size-mode follow">实测 ${formatArea(state.areaCells)} 格</b>` : ""}</span><input id="state-name" value="${esc(state.name)}"></label>
@@ -423,20 +515,29 @@ function renderStateEditor() {
     </section>
 
     <section class="state-group">
-      <div class="group-title"><h3>第一层 · Lv1 基础地</h3><span>最底</span></div>
-      ${singlePicker("firstAsset", "layer1", "选择第一层基础地")}
-      <p class="inline-note">先绘制：铺满该州所有地格，并专门作为四类资源 Lv1 的地表；2–9 级资源图不会替换或充当此层。建议使用正向、可平铺的菱形地格。</p>
+      <div class="group-title"><h3>一级底图 · 基础地面</h3><span>${targetStates().length} 州应用</span></div>
+      ${singlePicker("firstAsset", "layer1", "选择一级基础底图")}
+      <p class="inline-note">最先绘制的背景，铺满所选州的全部格；它不是 2–9 级资源图。多选州后在此换图会批量应用。</p>
     </section>
 
     <section class="state-group">
-      <div class="group-title"><h3>第二层 · 地表细节</h3><span>覆盖基础地</span></div>
+      <div class="group-title"><h3>二级底图 · 杂色 / 阴影</h3><span>非等级 · 随机散布</span></div>
       ${renderMultiAssets(state)}
-      <label class="range-field"><span class="field-label" style="margin:0">出现密度</span><input id="second-density" type="range" min="0" max="100" value="${state.secondDensity}"><output>${state.secondDensity}%</output></label>
+      <label class="range-field"><span class="field-label" style="margin:0">出现比例（所选州同步）</span><input id="second-density" type="range" min="0" max="100" value="${state.secondDensity}"><output>${state.secondDensity}%</output></label>
+      <p class="inline-note">在一级底图之后、三级山河之前绘制；不按土地等级，不铺满整州。可选择多种凹凸、阴影、杂色地块。</p>
     </section>
 
     <section class="state-group">
-      <div class="group-title"><h3>第三层 · Lv2–9 资源叠加</h3><button class="text-button" id="add-land-type" type="button">＋ 新建类型</button></div>
-      <p class="inline-note">最后绘制：只在 Lv2–9 格叠加资源物件；Lv1 始终使用第一层基础地，不在此选择资源图。</p>
+      <div class="group-title"><h3>三级图集 · 州界山脉 / 河流</h3><span>替换州界视觉</span></div>
+      <label class="enabled-toggle"><input id="border-enabled" type="checkbox" ${state.borderEnabled !== false ? "checked" : ""}>沿州间边界绘制（不影响关卡隔离带）</label>
+      ${renderMultiAssets(state, "borderAssets", "border", "三级州界")}
+      <label class="range-field"><span class="field-label" style="margin:0">边界覆盖密度</span><input id="border-density" type="range" min="0" max="100" value="${state.borderDensity ?? 38}"><output>${state.borderDensity ?? 38}%</output></label>
+      <p class="inline-note">绘制在二级杂色之后、四级资源之前；只处理州与州的分界，不画世界外轮廓。原边界细线保留为选中提示，关卡山口/渡口仍使用下方独立配置。</p>
+    </section>
+
+    <section class="state-group">
+      <div class="group-title"><h3>四级及以上 · Lv2–9 土地</h3><button class="text-button" id="add-land-type" type="button">＋ 新建类型</button></div>
+      <p class="inline-note">最后绘制：仅在实际资源点叠加等级物件；普通等级格保留一级底图与轻量等级色点。批量应用时同步到所选州的同 ID 土地类型/等级。</p>
       ${renderLandTypes(state)}
       <p class="inline-note">生成时按噪声选择类型与等级；导出等级码兼容资源地 1–9 级，1 级对应 11/12。</p>
     </section>
@@ -470,6 +571,31 @@ function bindStateEditor() {
   const state = project.states.find((s) => s.id === selectedStateId);
   if (!state) return;
   const on = (id, event, fn) => $(id)?.addEventListener(event, fn);
+  $$('[data-scope-state]').forEach((checkbox) => checkbox.addEventListener("change", () => {
+    const id = checkbox.dataset.scopeState;
+    if (checkbox.checked) selectedStateIds.add(id);
+    else selectedStateIds.delete(id);
+    if (!selectedStateIds.size) selectedStateIds.add(state.id);
+    $("#scope-count").textContent = `已选 ${targetStates().length} 州`;
+    preview.setSelectedStates([...selectedStateIds]);
+    $$('[data-scope-state]').forEach((input) => {
+      input.checked = selectedStateIds.has(input.dataset.scopeState);
+    });
+  }));
+  $$('[data-scope-all]').forEach((button) => button.addEventListener("click", () => {
+    const layerId = project.states.find((s) => s.id === selectedStateId)?.layerId;
+    selectedStateIds = new Set(project.states
+      .filter((s) => button.dataset.scopeAll === "all" || s.layerId === layerId)
+      .map((s) => s.id));
+    preview.setSelectedStates([...selectedStateIds]);
+    renderStateEditor();
+    toast(`地块应用范围：已选 ${selectedStateIds.size} 州`, "info");
+  }));
+  $('[data-scope-none]')?.addEventListener("click", () => {
+    selectedStateIds = new Set([state.id]);
+    preview.setSelectedStates([...selectedStateIds]);
+    renderStateEditor();
+  });
   on("#state-name", "input", (e) => { state.name = e.target.value; markDirty(); });
   on("#state-name", "change", renderStateOptions);
   on("#state-size", "change", (e) => {
@@ -497,9 +623,24 @@ function bindStateEditor() {
   });
   on("#state-enabled", "change", (e) => { state.enabled = e.target.checked; renderStateOptions(); markDirty(); });
   on("#second-density", "input", (e) => {
-    state.secondDensity = Number(e.target.value);
-    e.target.nextElementSibling.textContent = `${state.secondDensity}%`;
-    markDirty();
+    const value = Number(e.target.value);
+    for (const target of targetStates()) target.secondDensity = value;
+    e.target.nextElementSibling.textContent = `${value}%`;
+    syncResourceAssetsToResult();
+    markDirty(`二级杂色密度已应用到 ${targetStates().length} 个选中州`);
+  });
+  on("#border-density", "input", (e) => {
+    const value = Number(e.target.value);
+    for (const target of targetStates()) target.borderDensity = value;
+    e.target.nextElementSibling.textContent = `${value}%`;
+    syncResourceAssetsToResult();
+    markDirty(`三级州界密度已应用到 ${targetStates().length} 个选中州；重新生成可重算分布`);
+  });
+  on("#border-enabled", "change", (e) => {
+    for (const target of targetStates()) target.borderEnabled = e.target.checked;
+    renderStateEditor();
+    syncResourceAssetsToResult();
+    markDirty(`三级州界绘制已${e.target.checked ? "开启" : "关闭"}，应用到 ${targetStates().length} 州`);
   });
   on("#barrier-density", "input", (e) => {
     state.barrierDensity = Number(e.target.value);
@@ -514,13 +655,13 @@ function bindStateEditor() {
       key: `custom${n}`,
       name: `新土地 ${n}`,
       resource: ((n - 1) % 4) + 1,
-      levels: [{ level: 1, asset: "builtin:land-wood" }],
+      levels: [{ level: 1, asset: null }, { level: 2, asset: resourceAssetId(project, ((n - 1) % 4) + 1, 2) }],
     });
     renderStateEditor(); markDirty();
   });
   on("#copy-terrain-layer", "click", () => {
     duplicateStateTerrain(project, state.id, state.layerId);
-    toast(`已将「${state.name}」的三层地形与隔离带配置复制到同层其他州`, "success");
+    toast(`已将「${state.name}」的各地块层与隔离带配置复制到同层其他州`, "success");
     markDirty();
   });
   on("#copy-terrain-all", "click", () => {
@@ -538,12 +679,23 @@ function bindStateEditor() {
       title: button.dataset.title,
     });
   }));
-  $('[data-pick-multi="secondAssets"]')?.addEventListener("click", () => {
-    assetPicker({ context: { kind: "stateMulti", stateId: state.id, field: "secondAssets", multiple: true }, category: "layer2", selected: null, title: "选择第二层素材（可多选）" });
-  });
-  $$('[data-remove-second]').forEach((button) => button.addEventListener("click", () => {
-    state.secondAssets = state.secondAssets.filter((id) => id !== button.dataset.removeSecond);
-    renderStateEditor(); markDirty();
+  $$('[data-pick-multi]').forEach((button) => button.addEventListener("click", () => {
+    const field = button.dataset.pickMulti;
+    const category = button.dataset.category || (field === "borderAssets" ? "border" : "layer2");
+    assetPicker({
+      context: { kind: "stateMulti", stateId: state.id, field, multiple: true },
+      category,
+      selected: null,
+      title: field === "borderAssets" ? "选择三级州界山脉 / 河流（可多选）" : "选择二级杂色 / 阴影地块（可多选）",
+    });
+  }));
+  $$('[data-remove-multi]').forEach((button) => button.addEventListener("click", () => {
+    const field = button.dataset.removeMulti;
+    const assetId = button.dataset.assetId;
+    for (const target of targetStates()) target[field] = (target[field] || []).filter((id) => id !== assetId);
+    renderStateEditor();
+    syncResourceAssetsToResult();
+    markDirty(`已从 ${targetStates().length} 个选中州移除素材`);
   }));
   $$('[data-pick-base-ground]').forEach((button) => button.addEventListener("click", () => {
     assetPicker({
@@ -646,7 +798,7 @@ function bindStateEditor() {
 
 function selectState(id) {
   if (!project.states.some((s) => s.id === id)) return;
-  selectedStateId = id;
+  selectOnlyState(id);
   renderStateOptions();
   renderStateEditor();
   $(".right-panel .panel-scroll").scrollTop = 0;
@@ -687,6 +839,7 @@ async function generate({ notify = true } = {}) {
   await pendingRender;
   try {
     generated = generateMap(project);
+    generatedStructureKey = structureKey(project);
     preview.setData(generated, allAssets());
     preview.setSelectedState(selectedStateId);
     renderLayers();
@@ -713,8 +866,8 @@ async function generate({ notify = true } = {}) {
 }
 
 function downloadJson() {
-  if (!generated || dirty) {
-    toast(dirty ? "配置已修改，请先点击「生成地图」再导出" : "请先生成地图", "error");
+  if (!generated || hasStructuralChanges()) {
+    toast(!generated ? "请先生成地图" : "地块结构、等级或州参数已修改，请先点击「生成地图」再导出", "error");
     return;
   }
   try {
@@ -769,10 +922,10 @@ async function downloadPng(currentOnly = false) {
 }
 
 function renderAssetCategories() {
-  const counts = (category) => [...uploadAssets, ...v52Assets].filter((a) => category === "all" || a.category === category).length;
+  const counts = (category) => assetsInCategory([...uploadAssets, ...v52Assets], category).length;
   $("#asset-categories").innerHTML = `
     <button class="asset-category ${assetDialogCategory === "all" ? "active" : ""}" data-asset-category="all"><span>全部素材</span><span class="cat-count">${allAssets().length}</span></button>
-    ${ASSET_CATEGORIES.map((c) => `<button class="asset-category ${assetDialogCategory === c.id ? "active" : ""}" data-asset-category="${c.id}"><span>${esc(c.name.split(" · ")[0])}</span><span class="cat-count">${counts(c.id) + BUILTIN_ASSETS.filter((a) => a.category === c.id).length}</span></button>`).join("")}`;
+    ${ASSET_CATEGORIES.map((c) => `<button class="asset-category ${assetDialogCategory === c.id ? "active" : ""}" data-asset-category="${c.id}"><span>${esc(c.name.split(" · ")[0])}</span><span class="cat-count">${counts(c.id) + assetsInCategory(BUILTIN_ASSETS, c.id).length}</span></button>`).join("")}`;
   $$('[data-asset-category]').forEach((button) => button.addEventListener("click", () => {
     assetDialogCategory = button.dataset.assetCategory;
     renderAssetDialog();
@@ -798,7 +951,7 @@ function assetCard(asset) {
 
 function renderAssetGrid() {
   const category = assetDialogCategory;
-  let assets = allAssets().filter((a) => category === "all" || a.category === category);
+  let assets = category === "all" ? allAssets() : assetsInCategory(allAssets(), category);
   $("#asset-grid").innerHTML = assets.length ? assets.map(assetCard).join("") : `<div class="asset-empty">这个分类还没有素材。<br>点击上方区域批量上传 PNG、JPG、WebP 或 SVG。</div>`;
   $("#asset-grid-title").textContent = assetDialogMode === "pick" ? pickerContext?.title : category === "all" ? "全部素材" : categoryName(category);
   $("#asset-selection-hint").textContent = assetDialogMode === "pick" ? (pickerContext?.multiple ? "可点选多张" : "点选一张") : `${assets.length} 项`;
@@ -884,7 +1037,8 @@ async function handleFiles(fileList) {
     toast("请选择图片文件", "error");
     return;
   }
-  const defaultCategory = assetDialogCategory === "all" ? (pickerContext?.category || "layer1") : assetDialogCategory;
+  const uploadCategory = assetDialogCategory === "border" ? "mountain" : assetDialogCategory;
+  const defaultCategory = uploadCategory === "all" ? (pickerContext?.category === "border" ? "mountain" : pickerContext?.category || "layer1") : uploadCategory;
   let success = 0;
   for (const file of files) {
     if (file.size > 12 * 1024 * 1024) {
@@ -936,9 +1090,15 @@ function confirmPicker() {
     project.roadAsset = pickerSelection[0];
     renderRoadPicker();
   } else if (state && context?.kind === "stateField") {
-    state[context.field] = pickerSelection[0];
+    const targets = ["firstAsset", "secondAssets", "borderAssets"].includes(context.field) ? targetStates() : [state];
+    for (const target of targets) target[context.field] = pickerSelection[0];
+    toast(`${pickerSelection.length ? "素材已应用" : "已更新"}到 ${targets.length} 个选中州`, "success");
   } else if (state && context?.kind === "stateMulti") {
-    state[context.field] = [...new Set([...(state[context.field] || []), ...pickerSelection])];
+    for (const target of targetStates()) {
+      target[context.field] = [...new Set([...(target[context.field] || []), ...pickerSelection])];
+      if (context.field === "borderAssets" && pickerSelection.length) target.borderEnabled = true;
+    }
+    toast(`已添加到 ${targetStates().length} 个选中州`, "success");
   } else if (context?.kind === "resourceLevel") {
     setResourceAssetBinding(project, context.resource, context.level, pickerSelection[0]);
     renderResourceBindings();
@@ -946,12 +1106,19 @@ function confirmPicker() {
     for (let level = 2; level <= 9; level++) setResourceAssetBinding(project, context.resource, level, pickerSelection[0]);
     renderResourceBindings();
   } else if (state && context?.kind === "landLevel") {
-    const type = state.landTypes.find((t) => t.id === context.typeId);
-    const level = type?.levels[context.levelIndex];
-    if (level && Number(level.level) > 1) {
-      level.asset = pickerSelection[0];
-      level.assetOverride = true;
+    let applied = 0;
+    for (const target of targetStates()) {
+      const type = target.landTypes.find((t) => t.id === context.typeId)
+        || target.landTypes.find((t) => t.resource === state.landTypes.find((x) => x.id === context.typeId)?.resource);
+      const sourceLevel = state.landTypes.find((t) => t.id === context.typeId)?.levels[context.levelIndex];
+      const level = type?.levels.find((l) => Number(l.level) === Number(sourceLevel?.level));
+      if (level && Number(level.level) > 1) {
+        level.asset = pickerSelection[0];
+        level.assetOverride = true;
+        applied++;
+      }
     }
+    toast(`四级资源图已覆盖 ${applied} 个选中州的同等级地块`, "success");
   }
   $("#asset-dialog").close();
   renderStateEditor();
@@ -975,7 +1142,7 @@ async function importProjectFile(file) {
     project.cityLevels = Array.isArray(project.cityLevels) && project.cityLevels.length === 10 ? project.cityLevels : createDefaultProject().cityLevels;
     migrateResourceBindings(project);
     syncStates(project);
-    selectedStateId = project.states.find((s) => s.enabled !== false)?.id || project.states[0]?.id;
+    selectOnlyState(project.states.find((s) => s.enabled !== false)?.id || project.states[0]?.id);
 
     // v52 默认图从工具静态库加载；只合并工程中保存的锚点等元数据。
     for (const asset of data.assets || []) {
@@ -1018,7 +1185,7 @@ function bindGlobal() {
     if (count === project.layerCount) return;
     if (/^星尘 · [34] 层州新世界$/.test(project.name || "")) project.name = `星尘 · ${count} 层州新世界`;
     setLayerCount(project, count);
-    selectedStateId = project.states.find((s) => s.enabled)?.id || project.states[0]?.id;
+    selectOnlyState(project.states.find((s) => s.enabled)?.id || project.states[0]?.id);
     renderAll();
     markDirty("层数已切换，点击「生成地图」重建");
   }));
@@ -1075,12 +1242,14 @@ function bindGlobal() {
     if (!generated) return toast("请先生成地图", "error");
     const focused = preview.focusStateResources(selectedStateId);
     if (focused) {
-      for (const [selector, key] of [["#show-labels", "labels"], ["#show-roads", "roads"], ["#show-cities", "cities"], ["#show-barriers", "barriers"]]) {
+      for (const [selector, key] of [["#show-labels", "labels"], ["#show-roads", "roads"], ["#show-cities", "cities"]]) {
         $(selector).checked = false;
         preview.setShow(key, false);
       }
+      $("#show-barriers").checked = true;
+      preview.setShow("barriers", true);
       $("#show-textures").checked = true;
-      toast("已放大当前州的资源地；悬停可查看资源与等级，右上角 ▣ 导出当前视图", "info", 4200);
+      toast("已放大当前州：一级底图、二级杂色、三级州界山河与四级资源按顺序显示；右上角 ▣ 导出当前视图", "info", 4200);
     }
   });
   $("#zoom-in").addEventListener("click", () => preview.zoomAt(1.25));
@@ -1166,7 +1335,7 @@ async function init() {
   // 必须先替换旧 demo ID，再由 syncStates 识别真正的用户自定义覆盖。
   const migrated = migrateResourceBindings(project);
   syncStates(project);
-  selectedStateId = project.states.find((s) => s.enabled !== false)?.id || project.states[0]?.id;
+  selectOnlyState(project.states.find((s) => s.enabled !== false)?.id || project.states[0]?.id);
   if (migrated) saveProject(project);
   try {
     uploadAssets = await getAllAssets();
@@ -1178,7 +1347,7 @@ async function init() {
   bindGlobal();
   renderAll();
   await generate({ notify: false });
-  setTimeout(() => toast("已按项目 1250×1250 坐标生成默认示例；选择州即可替换三层素材", "success", 4200), 500);
+  setTimeout(() => toast("已生成地图；勾选多州后可批量设置一级底图、二级杂色、三级山河和四级资源", "success", 4200), 500);
 }
 
 init();

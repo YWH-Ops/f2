@@ -54,13 +54,14 @@ export const BUILTIN_ASSETS = [
 ];
 
 export const ASSET_CATEGORIES = [
-  { id: "layer1", name: "第一层 · Lv1 基础地", multiple: false },
-  { id: "layer2", name: "第二层 · 细节叠加", multiple: true },
-  { id: "land", name: "第三层 · Lv2–9 资源", multiple: true },
+  { id: "layer1", name: "一级底图 · 基础地面", multiple: false },
+  { id: "layer2", name: "二级底图 · 杂色阴影", multiple: true },
+  { id: "border", name: "三级图集 · 州界山河", multiple: true },
+  { id: "land", name: "四级及以上 · Lv2–9 资源", multiple: true },
   { id: "city", name: "城池", multiple: true },
-  { id: "river", name: "河流", multiple: true },
+  { id: "river", name: "河流 · 关卡隔离/州界", multiple: true },
   { id: "road", name: "道路", multiple: true },
-  { id: "mountain", name: "山体", multiple: true },
+  { id: "mountain", name: "山体 · 关卡隔离/州界", multiple: true },
 ];
 
 export const RESOURCE_PLACEHOLDER_DEFAULTS = {
@@ -340,6 +341,9 @@ export function createStateConfig(layer, layerIndex, index) {
     firstAsset: "builtin:base-ground",
     secondAssets: ["builtin:detail-crack", "builtin:detail-rock"],
     secondDensity: 35,
+    borderEnabled: true,
+    borderAssets: ["builtin:mountain-gray", "builtin:mountain-brown"],
+    borderDensity: 38,
     landTypes: createLandTypes(layer, layerIndex, index),
     barrier: layer.kind === "core" ? "none" : "river",
     barrierDensity: 65,
@@ -435,6 +439,11 @@ export function syncStates(project) {
         }
       }
     }
+  }
+  for (const state of project.states || []) {
+    if (!Array.isArray(state.borderAssets)) state.borderAssets = ["builtin:mountain-gray", "builtin:mountain-brown"];
+    state.borderEnabled = state.borderEnabled !== false && state.borderAssets.length > 0;
+    state.borderDensity = int(state.borderDensity, 38, 0, 100);
   }
   const old = new Map((project.states || []).map((s) => [s.id, s]));
   const next = [];
@@ -534,8 +543,11 @@ export function duplicateStateTerrain(project, sourceId, targetLayerId = null) {
     if (target.id === source.id) continue;
     if (targetLayerId && target.layerId !== targetLayerId) continue;
     target.firstAsset = source.firstAsset;
-    target.secondAssets = [...source.secondAssets];
+    target.secondAssets = [...(source.secondAssets || [])];
     target.secondDensity = source.secondDensity;
+    target.borderEnabled = source.borderEnabled !== false;
+    target.borderAssets = [...(source.borderAssets || [])];
+    target.borderDensity = source.borderDensity ?? 38;
     target.landTypes = structuredClone(source.landTypes);
     target.barrier = source.barrier;
     target.barrierDensity = source.barrierDensity;
@@ -1361,6 +1373,30 @@ function asciiBytes(bytes) {
   return chunks.join("");
 }
 
+export function layoutStateBorderDecor(state, seed = 20261217) {
+  state.borderDecor = [];
+  if (state.enabled === false || state.borderEnabled === false || !state.borderAssets?.length || !state.borderDensity) return state.borderDecor;
+  let serial = 0;
+  const spacing = clamp(Math.round(15 - state.borderDensity * 0.11), 4, 12);
+  for (let i = 0; i < (state.borderSegments || []).length; i += spacing) {
+    const segment = state.borderSegments[i];
+    const p = segment.points[0];
+    const q = segment.points[1];
+    const roll = hash2(p.x * 3 + q.x, p.y * 5 + q.y, seed + 17011 + (state.stateIndex || 0) * 97);
+    if (roll > state.borderDensity / 100 * 1.7) continue;
+    state.borderDecor.push({
+      x: (p.x + q.x) / 2,
+      y: (p.y + q.y) / 2,
+      angle: Math.atan2(q.y - p.y, q.x - p.x),
+      asset: state.borderAssets[Math.floor(hash2(p.x, p.y, seed + 811 + serial) * state.borderAssets.length)],
+      scale: 0.82 + hash2(p.x, p.y, seed + 919) * 0.36,
+      neighborStateId: segment.neighborStateId,
+    });
+    serial++;
+  }
+  return state.borderDecor;
+}
+
 /**
  * 生成完整世界。所有坐标均为 Godot 使用的 0..1249；
  * 地形串导出时再映射到服务端的 x+1/y+1 与 1251 步长。
@@ -1486,6 +1522,35 @@ export function generateMap(inputProject) {
         if (winner !== undefined) paintStateCell(states[winner], x, y);
       }
     }
+  }
+
+  // 三级图集：只提取州与州之间的分界边，世界外轮廓不生成山河装饰。
+  // 这是独立的预览/导出数据，不修改 geometry.polygon、关卡缺口或道路生成。
+  const borderGroups = new Map(states.filter((s) => s.enabled).map((s) => [s.id, []]));
+  for (let y = 0; y < worldSize; y++) {
+    for (let x = 0; x < worldSize; x++) {
+      const a = stateByCell[y * worldSize + x];
+      if (a < 0) continue;
+      const candidates = [
+        [x + 1, y, [[x + 1, y], [x + 1, y + 1]]],
+        [x, y + 1, [[x, y + 1], [x + 1, y + 1]]],
+      ];
+      for (const [nx, ny, segment] of candidates) {
+        if (nx >= worldSize || ny >= worldSize) continue;
+        const b = stateByCell[ny * worldSize + nx];
+        if (b < 0 || a === b) continue;
+        const source = states[a];
+        const target = states[b];
+        const points = segment.map(([px, py]) => ({ x: px, y: py }));
+        borderGroups.get(source.id)?.push({ points, neighborStateId: target.id });
+        borderGroups.get(target.id)?.push({ points, neighborStateId: source.id });
+      }
+    }
+  }
+  for (const state of states) {
+    if (!state.enabled) continue;
+    state.borderSegments = borderGroups.get(state.id) || [];
+    layoutStateBorderDecor(state, seed);
   }
 
   const cities = [];
@@ -2023,6 +2088,14 @@ export function buildExport(project, result, options = {}) {
       note: "1250×1250 方形全部归属州域，等距投影为完整菱形；仅最外层是固定菱形，内层为不规则闭合边界。radius/halfExtent 保留为面积等效尺度，outerCircumradius 为实际最大外接半径。",
     },
     worldShape: "square-iso-diamond",
+    renderLayers: {
+      order: ["base-ground", "detail-noise", "state-border-mountain-river", "resource-levels-2-9", "cities-roads-labels"],
+      baseGround: "state.firstAsset；铺满州内全部格，可按选中州批量设置",
+      detailNoise: "state.secondAssets + secondDensity；非等级随机散布",
+      border: "state.borderAssets + borderDensity；沿州间边界，不替代关卡隔离带",
+      resources: "resourceBindings.byLevel[2..9]；仅实际资源点绘制完整物件",
+      orientation: "v52 PNG 正向绘制；anchorPixel=[中心X,底边Y]，禁止再次 Y 翻转",
+    },
     worldBounds: result.worldBounds,
     stats: result.stats,
     boundary: {
@@ -2073,6 +2146,10 @@ export function buildExport(project, result, options = {}) {
       firstAsset: s.firstAsset,
       secondAssets: s.secondAssets,
       secondDensity: s.secondDensity,
+      borderEnabled: s.borderEnabled,
+      borderAssets: s.borderAssets,
+      borderDensity: s.borderDensity,
+      borderDecor: s.borderDecor || [],
       riverAsset: s.riverAsset,
       mountainAsset: s.mountainAsset,
     })),

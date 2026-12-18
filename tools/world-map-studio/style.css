@@ -437,6 +437,17 @@ select {
   background: rgba(8,11,12,.82); color: #f4d58c; font: 6px/9px var(--mono);
 }
 .resource-placeholder-icon { color: rgba(255,248,224,.82); font-size: 11px; }
+.state-scope-list {
+  max-height: 132px; overflow: auto; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3px 8px; padding: 6px; border: 1px solid var(--line); border-radius: 4px; background: rgba(8,12,13,.24);
+}
+.scope-state { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 9px; color: var(--muted); cursor: pointer; }
+.scope-state input { width: 12px; height: 12px; margin: 0; accent-color: var(--gold); flex: 0 0 12px; }
+.scope-state span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scope-state small { margin-left: auto; color: #68716c; font: 8px var(--mono); }
+.scope-state.is-current span { color: var(--gold-light); }
+.scope-actions { display: flex; gap: 10px; margin: 2px 0 7px; }
+.state-scope { border-left: 2px solid rgba(212,178,106,.45); }
 .resource-binding-cell.resource-base-lock {
   display: grid; place-items: center; border-style: dashed; border-color: #46504a;
   background: rgba(91,105,91,.12); color: #aab5a5; overflow: hidden;

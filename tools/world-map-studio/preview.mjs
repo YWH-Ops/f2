@@ -26,6 +26,22 @@ export function resourceDrawRect(box, meta = {}) {
   };
 }
 
+export function shouldDrawStateBorderDecor(stateId, neighborStateId, currentStateId, selectedStateIds = [], availability = {}) {
+  // 同一段共享边同时记录在两州。先排除关闭/清空素材的一侧；
+  // 否则当前编辑州优先，只选中一侧时使用该侧，都未选/都选中则按 ID 去重。
+  const stateAvailable = availability.stateAvailable !== false;
+  const neighborAvailable = availability.neighborAvailable !== false;
+  if (!stateAvailable) return false;
+  if (!neighborAvailable) return true;
+  if (stateId === currentStateId) return true;
+  if (neighborStateId === currentStateId) return false;
+  const selected = selectedStateIds instanceof Set ? selectedStateIds : new Set(selectedStateIds);
+  const here = selected.has(stateId);
+  const neighbor = selected.has(neighborStateId);
+  if (here !== neighbor) return here;
+  return stateId < neighborStateId;
+}
+
 const COLORS = {
   sea: "#0b1118",
   seaGrid: "#142331",
@@ -199,6 +215,7 @@ export class MapPreview {
     this.height = 600;
     this.dpr = 1;
     this.selectedStateId = null;
+    this.selectedStateIds = new Set();
     this.hover = null;
     this.show = { labels: true, roads: true, barriers: true, cities: true, textures: true };
     this.onSelectState = options.onSelectState || (() => {});
@@ -238,6 +255,11 @@ export class MapPreview {
     this.draw();
   }
 
+  setSelectedStates(ids = []) {
+    this.selectedStateIds = new Set(ids);
+    this.draw();
+  }
+
   setShow(key, value) {
     this.show[key] = value;
     this.draw();
@@ -249,11 +271,11 @@ export class MapPreview {
   }
 
   loadImages(assets) {
-    const pending = assets.filter((a) => a.dataUrl && !this.images.has(a.id) && !this.imagePromises.has(a.id)).map((a) => {
+    const pending = assets.filter((a) => (a.dataUrl || a.src) && !this.images.has(a.id) && !this.imagePromises.has(a.id)).map((a) => {
       const promise = (async () => {
         try {
           const image = new Image();
-          image.src = a.dataUrl;
+          image.src = a.dataUrl || a.src;
           await image.decode();
           this.images.set(a.id, image);
           this.missingImages.delete(a.id);
@@ -401,39 +423,23 @@ export class MapPreview {
     this.show.labels = false;
     this.show.roads = false;
     this.show.cities = false;
-    this.show.barriers = false;
+    this.show.barriers = true;
     const result = this.result;
-    const nodeKeys = this.resourceCellKeys || new Set();
-    const size = 52;
+    const nodes = (result.resourceNodes || []).filter((n) => n.stateId === state.id && n.level >= 2);
     let best = { score: -1, x: Math.round(state.anchor.x), y: Math.round(state.anchor.y) };
-    const step = 20;
-    for (let cy = state.bbox.minY + size; cy < state.bbox.maxY - size; cy += step) {
-      for (let cx = state.bbox.minX + size; cx < state.bbox.maxX - size; cx += step) {
-        const resources = new Set();
-        const levels = new Set();
-        let nodes = 0;
-        let inside = 0;
-        let sampled = 0;
-        for (let y = cy - size; y <= cy + size; y += 3) {
-          for (let x = cx - size; x <= cx + size; x += 3) {
-            if (x < 0 || y < 0 || x >= WORLD_SIZE || y >= WORLD_SIZE) continue;
-            sampled++;
-            const idx = y * WORLD_SIZE + x;
-            if (result.stateByCell[idx] !== state.stateIndex) continue;
-            inside++;
-            if (!nodeKeys.has(idx)) continue;
-            nodes++;
-            const type = state.landTypes?.[result.typeByCell[idx]];
-            resources.add(Number(type?.resource) || 1);
-            levels.add(result.levelByCell[idx]);
-          }
-        }
-        const interiorRatio = sampled ? inside / sampled : 0;
-        if (interiorRatio < 0.92) continue;
-        // 特写优先实际资源点数量，其次才是类型/等级丰富度。
-        const score = nodes * 90 + resources.size * 500 + levels.size * 120 + interiorRatio * 200;
-        if (score > best.score) best = { score, x: cx, y: cy };
+    // 直接从实际资源点搜索，不要求整块取景框都在州内（外围州常为狭长楔形）。
+    for (const node of nodes) {
+      let nearby = 0;
+      const resources = new Set();
+      const levels = new Set();
+      for (const other of nodes) {
+        if (Math.abs(other.x - node.x) > 34 || Math.abs(other.y - node.y) > 34) continue;
+        nearby++;
+        resources.add(other.resource);
+        levels.add(other.level);
       }
+      const score = nearby * 10 + resources.size * 80 + levels.size * 24;
+      if (score > best.score) best = { score, x: node.x, y: node.y };
     }
     const center = this.project(best.x, best.y, { x: 0, y: 0, zoom: 1 });
     const zoom = clamp(Math.min(this.width / 1050, this.height / 650), 0.20, 0.52);
@@ -638,8 +644,14 @@ export class MapPreview {
       ctx.globalAlpha = this.show.textures ? 1 : this.resourceFocus ? 0.22 : state.id === this.selectedStateId ? 1 : 0.88;
       ctx.fill();
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = state.id === this.selectedStateId ? "#f2d28b" : state.boundaryModel === "natural" ? "rgba(226,211,172,.38)" : "rgba(226,211,172,.30)";
-      ctx.lineWidth = state.id === this.selectedStateId ? 2 : state.boundaryModel === "natural" ? 1.15 : 1;
+      const selected = state.id === this.selectedStateId || this.selectedStateIds?.has(state.id);
+      const hasBorderArt = state.borderEnabled !== false && state.borderAssets?.length && this.show.textures;
+      ctx.strokeStyle = selected
+        ? "#f2d28b"
+        : hasBorderArt
+          ? "rgba(226,211,172,.12)"
+          : state.boundaryModel === "natural" ? "rgba(226,211,172,.38)" : "rgba(226,211,172,.30)";
+      ctx.lineWidth = selected ? 2 : hasBorderArt ? 0.7 : state.boundaryModel === "natural" ? 1.15 : 1;
       ctx.lineJoin = state.boundaryModel === "natural" ? "round" : "miter";
       ctx.stroke();
     }
@@ -651,6 +663,7 @@ export class MapPreview {
     } else if (this.show.textures && camera.zoom > 0.0005) {
       this.drawStateTextureWash(ctx, states, camera);
     }
+    if (this.show.textures && cellScreenWidth < 7) this.drawBorderDecor(ctx, camera);
   }
 
   buildStateAtlas(state) {
@@ -685,6 +698,19 @@ export class MapPreview {
           ctx.beginPath();
           ctx.arc(u, v, 0.9 + ratio * 0.8, 0, Math.PI * 2);
           ctx.fill();
+        }
+        // 二级是非等级杂色：全图按与近景相同的随机概率稀疏点缀，不读取 level。
+        if (state.secondAssets?.length && state.secondDensity > 0) {
+          const chance = hash2(x + 91, y - 37, result.seed + state.layerIndex * 19);
+          if (chance < state.secondDensity / 100 * 0.32) {
+            const assetId = state.secondAssets[Math.floor(hash2(x, y, result.seed + 71) * state.secondAssets.length)];
+            const detail = this.assetForId(assetId);
+            ctx.globalAlpha = 0.34;
+            ctx.fillStyle = assetColor(detail, "#826d49", 0);
+            ctx.beginPath();
+            ctx.arc(u, v, 0.8 + hash2(x, y, result.seed + 9) * 1.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       }
     }
@@ -766,7 +792,7 @@ export class MapPreview {
 
   drawSecondDetail(ctx, cell, camera) {
     const { x, y, state } = cell;
-    if (this.resourceFocus || camera.zoom <= 0.09 || !state.secondAssets?.length) return;
+    if (camera.zoom <= 0.09 || !state.secondAssets?.length) return;
     const seed = this.result.seed;
     const chance = hash2(x + 91, y - 37, seed + state.layerIndex * 19);
     if (chance >= (state.secondDensity || 0) / 100 * 0.32) return;
@@ -811,7 +837,7 @@ export class MapPreview {
     ctx.restore();
   }
 
-  drawThirdResource(ctx, cell, camera) {
+  drawFourthResources(ctx, cell, camera) {
     const { x, y, state, typeIndex, level } = cell;
     if (camera.zoom <= 0.12) return;
     ctx.beginPath();
@@ -820,7 +846,7 @@ export class MapPreview {
 
     const idx = y * WORLD_SIZE + x;
     const isResourceNode = !this.resourceCellKeys || this.resourceCellKeys.has(idx);
-    // 第三层只承载 Lv2–9 资源；Lv1 已在第一层完整绘制，不能借高等级图。
+    // 第四层资源只承载 Lv2–9；Lv1 已在一级底图完整绘制，不能借高等级图。
     if (level >= 2 && isResourceNode) {
       const assetId = this.findLevelAsset(state, typeIndex, level);
       const uploaded = assetId ? this.images.get(assetId) : null;
@@ -895,12 +921,77 @@ export class MapPreview {
         });
       }
     }
-    // 固定顺序：第一层基础地 → 第二层细节 → 第三层资源。
+    // 固定顺序：一级基础地 → 二级杂色 → 三级州界山河 → 四级资源。
     // 同层按 x+y 从远到近绘制，避免大尺寸资源图的遮挡关系颠倒。
     cells.sort((a, b) => (a.x + a.y) - (b.x + b.y) || a.x - b.x);
     for (const cell of cells) this.drawBaseGround(ctx, cell, camera);
     for (const cell of cells) this.drawSecondDetail(ctx, cell, camera);
-    for (const cell of cells) this.drawThirdResource(ctx, cell, camera);
+    this.drawBorderDecor(ctx, camera);
+    for (const cell of cells) this.drawFourthResources(ctx, cell, camera);
+  }
+
+  drawBorderDecor(ctx, camera) {
+    // 三级州界山河属于地表层；原“隔离带”开关只控制关卡山口/渡口。
+    if (!this.show.textures) return;
+    for (const state of this.result.states) {
+      if (!state.enabled || state.borderEnabled === false || !state.borderAssets?.length) continue;
+      for (const item of state.borderDecor || []) {
+        const neighbor = this.result.states.find((s) => s.id === item.neighborStateId);
+        const neighborAvailable = !!neighbor?.enabled && neighbor.borderEnabled !== false && !!neighbor.borderAssets?.length;
+        if (!shouldDrawStateBorderDecor(state.id, item.neighborStateId, this.selectedStateId, this.selectedStateIds, {
+          stateAvailable: true,
+          neighborAvailable,
+        })) continue;
+        const asset = this.assetForId(item.asset);
+        const image = this.images.get(item.asset);
+        if (!asset && !image) continue;
+        const p = this.project(item.x, item.y, camera);
+        const viewW = this.renderWidth || this.width;
+        const viewH = this.renderHeight || this.height;
+        if (p.x < -180 || p.x > viewW + 180 || p.y < -180 || p.y > viewH + 180) continue;
+        const tiny = TILE_W * camera.zoom < 7;
+        const isRiver = asset?.category === "river" || item.asset?.startsWith("builtin:river");
+        const outputScale = viewW / (this.width || viewW);
+        const zoomScale = clamp(camera.zoom / 0.52, tiny ? 0.055 : 0.3, 1.25) * outputScale;
+        const w = (isRiver ? 128 : 108) * zoomScale * (item.scale || 1);
+        if (w < 1.5) continue;
+        const h = w * ((image?.height || (isRiver ? 100 : 90)) / (image?.width || (isRiver ? 200 : 140)));
+        const q = this.project(item.x + Math.cos(item.angle), item.y + Math.sin(item.angle), camera);
+        const screenAngle = Math.atan2(q.y - p.y, q.x - p.x);
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        if (isRiver) ctx.rotate(screenAngle);
+        if (image) {
+          // 所有素材保持原始上方为屏幕上方；仅河流沿边界方向旋转。
+          ctx.drawImage(image, -w / 2, -h * 0.78, w, h);
+        } else {
+          ctx.globalAlpha = 0.92;
+          ctx.fillStyle = assetColor(asset, asset?.category === "river" ? COLORS.river : COLORS.mountain, item.scale > 1 ? 0 : 1);
+          if (asset?.category === "river" || item.asset?.startsWith("builtin:river")) {
+            ctx.strokeStyle = ctx.fillStyle;
+            ctx.lineWidth = clamp(w * 0.09, 1.2, 8);
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-w / 2, 0);
+            ctx.bezierCurveTo(-w * 0.18, -h * 0.18, w * 0.16, h * 0.16, w / 2, 0);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(-w * 0.5, h * 0.18);
+            ctx.lineTo(-w * 0.08, -h * 0.62);
+            ctx.lineTo(w * 0.18, -h * 0.18);
+            ctx.lineTo(w * 0.34, -h * 0.4);
+            ctx.lineTo(w * 0.54, h * 0.18);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "rgba(24,23,18,.45)";
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+    }
   }
 
   drawRoads(ctx, camera) {
