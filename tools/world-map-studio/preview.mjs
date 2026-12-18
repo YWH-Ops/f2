@@ -229,7 +229,7 @@ export class MapPreview {
     this.selectedStateId = null;
     this.selectedStateIds = new Set();
     this.hover = null;
-    this.show = { labels: true, roads: true, barriers: true, cities: true, textures: true, diamondBorders: true };
+    this.show = { labels: true, roads: true, barriers: true, cities: true, textures: true, diamondBorders: true, cellGrid: true };
     this.onSelectState = options.onSelectState || (() => {});
     this.onSelectCell = options.onSelectCell || (() => {});
     this.lastPickedCell = null;
@@ -735,7 +735,7 @@ export class MapPreview {
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    if (camera.zoom > 0.025) {
+    if (this.show.cellGrid && camera.zoom > 0.025) {
       const b = this.visibleCellBounds(camera, width, height);
       ctx.beginPath();
       for (let x = Math.floor(b.minX / 25) * 25; x <= b.maxX; x += 25) {
@@ -1001,9 +1001,11 @@ export class MapPreview {
     }
     ctx.restore();
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = this.resourceFocus ? "rgba(8,12,10,.34)" : "rgba(30,27,20,.10)";
-    ctx.lineWidth = this.resourceFocus ? 0.8 : 0.5;
-    ctx.stroke();
+    if (this.show.cellGrid) {
+      ctx.strokeStyle = this.resourceFocus ? "rgba(8,12,10,.34)" : "rgba(30,27,20,.10)";
+      ctx.lineWidth = this.resourceFocus ? 0.8 : 0.5;
+      ctx.stroke();
+    }
     return box;
   }
 
@@ -1292,11 +1294,12 @@ export class MapPreview {
       const density = clamp(Number(rawDensity ?? 38), 0, 100);
       if (kind === "mountain") {
         const image = this.images.get(assetId);
-        if (!image) continue; // 内置山形由连续山体带绘制，不再放置孤立三角峰。
+        const builtin = String(assetId || "").startsWith("builtin:");
+        if (!image || builtin) continue; // 内置山形由连续山体带绘制；上传 PNG/JPG 必须实际贴图。
         // 自定义山图仅作外观；连续基脊已经负责无缝拼接。
-        // 近景使用小于峰体宽度的世界坐标间距，让相邻山峰互相重叠。
+        // 近景使用小于峰体宽度的世界坐标间距，让相邻山峰互相重叠；全图也显示缩小图，避免“上传无效”。
         const spacing = tiny
-          ? 4.5 + (1 - density / 100) * 3.5
+          ? 3.2 + (1 - density / 100) * 2.2
           : Math.max(0.22, 0.48 - density / 100 * 0.25);
         let distance = 0;
         let nextPeak = 0;
@@ -1314,12 +1317,10 @@ export class MapPreview {
               const w = Math.max(tiny ? 2.2 : 8, unit * (tiny ? 0.55 : 1.18) * (item.scale || 1));
               ctx.save();
               ctx.translate(p.x, p.y + unit * 0.1);
-              if (zoom >= 0.09) {
-                // 山图保持正向；宽度大于步距，确保相邻峰体相互重叠。
-                const drawW = Math.max(w * 1.45, unit * 0.9);
-                const drawH = drawW * image.height / image.width;
-                ctx.drawImage(image, -drawW / 2, -drawH * 0.82, drawW, drawH);
-              }
+              // 山图保持正向；宽度大于步距，确保相邻峰体相互重叠。
+              const drawW = tiny ? Math.max(2.4, w * 1.5) : Math.max(w * 1.45, unit * 0.9);
+              const drawH = drawW * image.height / image.width;
+              ctx.drawImage(image, -drawW / 2, -drawH * 0.82, drawW, drawH);
               ctx.restore();
             }
             nextPeak += spacing;

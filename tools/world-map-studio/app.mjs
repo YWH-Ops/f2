@@ -6,6 +6,7 @@ import {
   appendCellTransform,
   buildExport,
   cellTransformStats,
+  classifyBorderAsset,
   createCellTransform,
   createDefaultProject,
   createResourceBindings,
@@ -16,6 +17,7 @@ import {
   resourceAssetId,
   setResourceAssetBinding,
   resetStateSizeToLayer,
+  selectBorderKind,
   setLayerCount,
   syncStates,
   updateLayer,
@@ -124,6 +126,7 @@ function structureKey(sourceProject) {
   delete copy.exportTerrainStrings;
   delete copy.embedAssets;
   delete copy.showDiamondBorders;
+  delete copy.showCellGrid;
   delete copy.cellTransforms;
   for (const state of copy.states || []) {
     delete state.firstAsset;
@@ -131,6 +134,7 @@ function structureKey(sourceProject) {
     delete state.secondDensity;
     delete state.borderEnabled;
     delete state.borderAssets;
+    delete state.borderKind;
     delete state.borderDensity;
     delete state.riverAsset;
     delete state.mountainAsset;
@@ -209,6 +213,7 @@ function syncResourceAssetsToResult() {
     resultState.secondDensity = sourceState.secondDensity;
     resultState.borderEnabled = sourceState.borderEnabled !== false;
     resultState.borderAssets = [...(sourceState.borderAssets || [])];
+    resultState.borderKind = sourceState.borderKind || "auto";
     resultState.borderDensity = sourceState.borderDensity ?? 38;
     resultState.riverAsset = sourceState.riverAsset;
     resultState.mountainAsset = sourceState.mountainAsset;
@@ -325,6 +330,8 @@ function renderTop() {
   $("#embed-assets").checked = project.embedAssets !== false;
   $("#show-diamond-borders").checked = project.showDiamondBorders !== false;
   preview.setShow("diamondBorders", project.showDiamondBorders !== false);
+  $("#show-cell-grid").checked = project.showCellGrid !== false;
+  preview.setShow("cellGrid", project.showCellGrid !== false);
   $("#road-width").value = String(project.roadWidth || 1);
   $$("#layer-count-segment button").forEach((b) => b.classList.toggle("active", Number(b.dataset.layers) === project.layerCount));
   $("#asset-count").textContent = uploadAssets.length;
@@ -587,9 +594,18 @@ function renderStateEditor() {
     <section class="state-group">
       <div class="group-title"><h3>三级图集 · 州界山脉 / 河流</h3><span>替换州界视觉</span></div>
       <label class="enabled-toggle"><input id="border-enabled" type="checkbox" ${state.borderEnabled !== false ? "checked" : ""}>沿州间边界绘制（关闭后恢复独立关卡隔离带）</label>
+      <label class="range-field border-kind-field"><span class="field-label" style="margin:0">三级地貌类型</span><select id="border-kind">
+        <option value="auto" ${(state.borderKind || "auto") === "auto" ? "selected" : ""}>跟随关卡隔离方式 / 素材顺序</option>
+        <option value="mountain" ${state.borderKind === "mountain" ? "selected" : ""}>只画山脉（使用山体素材）</option>
+        <option value="river" ${state.borderKind === "river" ? "selected" : ""}>只画河流（使用河流素材）</option>
+      </select></label>
       <div id="layer-border-field" class="map-locate-target">${renderMultiAssets(state, "borderAssets", "border", "三级州界")}</div>
+      <div class="border-upload-row">
+        <button class="text-button" type="button" data-border-upload-kind="mountain">＋ 上传并替换山图</button>
+      </div>
+      <p class="border-kind-warning" id="border-kind-warning"></p>
       <label class="range-field"><span class="field-label" style="margin:0">峰体 / 水纹疏密</span><input id="border-density" type="range" min="0" max="100" value="${state.borderDensity ?? 38}"><output>${state.borderDensity ?? 38}%</output></label>
-      <p class="inline-note">同一对州只绘制一种三级地貌，不会山河叠加：当前编辑州优先，其次多选州，最后按州 ID；胜方优先使用与下方隔离方式一致的已选类型，否则使用素材表第一种。共享边会拼成连续折线，密度只调整峰体、水纹疏密。已被三级边界覆盖的关卡隔离带不重复描画；关闭三级边界后，下方独立山口/渡口完整恢复。</p>
+      <p class="inline-note">上传入口：点下方“上传并替换山图”会移除当前选中州的旧山体、保留河流；本级“＋上传 / 选择多张图片”则是追加素材。弹窗中选图并点“使用所选素材”，山图分类必须为“山体”。选“只画山脉”后不会再被河流隔离配置覆盖；同一对州仍只画一种地貌，当前州优先；关卡隔离带重合段不重复绘制。</p>
     </section>
 
     <section class="state-group">
@@ -621,6 +637,19 @@ function renderStateEditor() {
       <button class="btn" id="copy-terrain-all" type="button">地形复制到全部州</button>
     </div>`;
 
+  const borderWarning = $("#border-kind-warning");
+  if (borderWarning) {
+    const kind = selectBorderKind(state, (id) => classifyBorderAsset(id, allAssets()));
+    const wanted = state.borderKind || "auto";
+    const mountainCount = (state.borderAssets || []).filter((id) => classifyBorderAsset(id, allAssets()) === "mountain").length;
+    const riverCount = (state.borderAssets || []).filter((id) => classifyBorderAsset(id, allAssets()) === "river").length;
+    if (wanted !== "auto" && !kind) {
+      borderWarning.textContent = `当前选择“只画${wanted === "mountain" ? "山脉" : "河流"}”，但已选素材中没有对应类型，三级边界不会显示。请点击下方上传入口，或把已有素材加入当前州。`;
+    } else {
+      borderWarning.textContent = `本州解析：${kind === "mountain" ? "山脉" : kind === "river" ? "河流" : "不绘制"}；已选 ${mountainCount} 个山体素材、${riverCount} 个河流素材。实际每条共享边仍按州对优先级只画一种。`;
+    }
+    borderWarning.classList.add("visible");
+  }
   bindStateEditor();
 }
 
@@ -700,6 +729,22 @@ function bindStateEditor() {
     syncResourceAssetsToResult();
     markDirty(`三级州界绘制已${e.target.checked ? "开启" : "关闭"}，应用到 ${targetStates().length} 州`);
   });
+  on("#border-kind", "change", (e) => {
+    for (const target of targetStates()) target.borderKind = e.target.value;
+    renderStateEditor();
+    syncResourceAssetsToResult();
+    const label = { auto: "跟随关卡隔离方式", mountain: "只画山脉", river: "只画河流" }[e.target.value];
+    markDirty(`三级地貌已设为「${label}」，应用到 ${targetStates().length} 个选中州`);
+  });
+  $$('[data-border-upload-kind]').forEach((button) => button.addEventListener("click", () => {
+    const kind = button.dataset.borderUploadKind;
+    assetPicker({
+      context: { kind: "stateMulti", stateId: state.id, field: "borderAssets", borderKind: kind },
+      category: kind,
+      selected: null,
+      title: kind === "mountain" ? "上传 / 选择自定义山图并用于三级州界" : "上传 / 选择河流图并用于三级州界",
+    });
+  }));
   on("#barrier-density", "input", (e) => {
     state.barrierDensity = Number(e.target.value);
     e.target.nextElementSibling.textContent = `${state.barrierDensity}%`;
@@ -886,6 +931,9 @@ function updateOrientationPanel() {
       ? `<b>x ${pickedCell.x} · y ${pickedCell.y}</b><span>wid ${pickedCell.wid} · ${esc(pickedCell.state?.name || pickedCell.stateId)}</span><span>${pickedCell.layerId || "—"} 州层 · ${pickedCell.level === 1 ? "一级基础地" : `四级 · ${esc(pickedCell.landName || "土地")} · ${RESOURCE_TYPES[pickedCell.resource] || "资源"} Lv.${pickedCell.level}`}</span><small>${esc(assetById(pickedCell.assetId)?.name || pickedCell.assetId || "默认素材")}</small>`
       : "尚未点击地块。点击地图后自动定位州、层级、资源、等级和素材。";
   }
+  const quickCoordinate = $("#quick-cell-coordinate");
+  if (quickCoordinate) quickCoordinate.textContent = pickedCell ? `x ${pickedCell.x} · y ${pickedCell.y}` : "点击地图选格后可用";
+  $$('[data-quick-transform]').forEach((button) => { button.disabled = !pickedCell; });
   $$('[data-orientation-scope]').forEach((b) => b.classList.toggle("active", b.dataset.orientationScope === orientationScope));
   $$('[data-orientation-layer]').forEach((b) => b.classList.toggle("active", b.dataset.orientationLayer === orientationLayer));
   const stats = cellTransformStats(project);
@@ -966,10 +1014,14 @@ function orientationTargetRect() {
   };
 }
 
-function applyOrientationAction(action) {
+function applyOrientationAction(action, quickCell = false) {
+  if (quickCell && !pickedCell) return toast("请先在地图上点击一个地块", "error");
+  const previousScope = orientationScope;
+  if (quickCell) orientationScope = "cell";
   const target = orientationTargetRect();
+  if (quickCell) orientationScope = previousScope;
   if (!target) return;
-  const layers = orientationLayer === "all" ? ["base", "detail", "resource"] : [orientationLayer];
+  const layers = quickCell || orientationLayer === "all" ? ["base", "detail", "resource"] : [orientationLayer];
   const entry = createCellTransform(project, action, target.rect, {
     stateIds: target.stateIds,
     layers,
@@ -981,11 +1033,15 @@ function applyOrientationAction(action) {
   markDirty("方向调整只影响素材外观，已直接应用到当前地图并可导出");
   updateOrientationPanel();
   const label = { "rotate-cw": "顺时针 90°", "rotate-ccw": "逆时针 90°", "flip-x": "左右翻转", "flip-y": "上下翻转", reset: "还原" }[action];
-  toast(`${label}：${orientationScope === "cell" ? "当前格" : orientationScope === "region" ? "框选区域" : `所选 ${target.stateIds.length} 州`}`, "success", 2400);
+  toast(`${label}：${quickCell || orientationScope === "cell" ? `当前格 ${pickedCell.x},${pickedCell.y}` : orientationScope === "region" ? "框选区域" : `所选 ${target.stateIds.length} 州`}`, "success", 2400);
 }
 
 function bindOrientationControls() {
   updateOrientationPanel();
+  $$('[data-quick-transform]').forEach((button) => {
+    // 快捷栏在州编辑器之外、不会随 renderStateEditor 重建；onclick 避免重复绑定。
+    button.onclick = () => applyOrientationAction(button.dataset.quickTransform, true);
+  });
   $$('[data-orientation-scope]').forEach((button) => button.addEventListener("click", () => {
     orientationScope = button.dataset.orientationScope;
     mapTool = orientationScope === "region" ? "region" : "pan";
@@ -1302,10 +1358,22 @@ function confirmPicker() {
     toast(`${pickerSelection.length ? "素材已应用" : "已更新"}到 ${targets.length} 个选中州`, "success");
   } else if (state && context?.kind === "stateMulti") {
     for (const target of targetStates()) {
-      target[context.field] = [...new Set([...(target[context.field] || []), ...pickerSelection])];
+      if (context.field === "borderAssets" && context.borderKind === "mountain") {
+        // 专用“上传并替换山图”入口：移除旧山体、保留河流，保证该州山脉链统一使用新图。
+        const kept = (target.borderAssets || []).filter((id) => classifyBorderAsset(id, allAssets()) !== "mountain");
+        target.borderAssets = [...new Set([...kept, ...pickerSelection])];
+        target.borderKind = "mountain";
+      } else {
+        target[context.field] = [...new Set([...(target[context.field] || []), ...pickerSelection])];
+        if (context.field === "borderAssets" && pickerSelection.length) {
+          const selectedKinds = new Set(pickerSelection.map((id) => classifyBorderAsset(id, allAssets())));
+          // 普通多选只在本次素材类型单一时自动切换；混合选择保持用户当前类型。
+          if (selectedKinds.size === 1) target.borderKind = [...selectedKinds][0];
+        }
+      }
       if (context.field === "borderAssets" && pickerSelection.length) target.borderEnabled = true;
     }
-    toast(`已添加到 ${targetStates().length} 个选中州`, "success");
+    toast(`${context.borderKind === "mountain" ? "已替换山体素材" : "已添加素材"}，应用到 ${targetStates().length} 个选中州`, "success");
   } else if (context?.kind === "resourceLevel") {
     setResourceAssetBinding(project, context.resource, context.level, pickerSelection[0]);
     renderResourceBindings();
@@ -1495,7 +1563,13 @@ function bindGlobal() {
     project.showDiamondBorders = e.target.checked;
     preview.setShow("diamondBorders", e.target.checked);
     saveProject(project);
-    toast(e.target.checked ? "已显示菱形分界线；三级山河不受影响" : "已隐藏菱形分界线；三级连续山河保留", "info", 2600);
+    toast(e.target.checked ? "已显示州界轮廓；地块网格由“地块网格”单独控制" : "已隐藏州界轮廓；每格网格和三级山河不受影响", "info", 2600);
+  });
+  $("#show-cell-grid").addEventListener("change", (e) => {
+    project.showCellGrid = e.target.checked;
+    preview.setShow("cellGrid", e.target.checked);
+    saveProject(project);
+    toast(e.target.checked ? "已显示每块菱形地边线与参考网格" : "已隐藏每块菱形地边线与参考网格；州界、三级山河和资源保留", "info", 2600);
   });
 
   $("#state-select").addEventListener("change", (e) => selectState(e.target.value));

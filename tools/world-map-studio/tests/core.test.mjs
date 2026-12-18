@@ -11,6 +11,7 @@ import {
   layoutStateBorderDecor,
   resolveBorderPairs,
   planBorderDecor,
+  selectBorderKind,
   attachBarrierBorderCoverage,
   barrierDrawRuns,
   TERRAIN_LENGTH,
@@ -916,7 +917,125 @@ test("canvas border renderer emits only the resolved landform for a shared pair"
   assert.ok(!strokes.includes("rgba(16,42,51,.96)"));
 });
 
-test("canvas cell transform uses sparse operations and respects state/layer", async () => {
+test("explicit border kind honors uploaded mountain art despite river barrier", () => {
+  const assets = [
+    { id: "upload:mountain-custom", category: "mountain" },
+    { id: "upload:river-custom", category: "river" },
+  ];
+  const kindOf = (id) => id.includes("river") ? "river" : assets.find((a) => a.id === id)?.category || "mountain";
+  const state = {
+    enabled: true, borderEnabled: true, barrier: "river",
+    borderAssets: ["upload:mountain-custom", "upload:river-custom"], borderKind: "mountain",
+  };
+  assert.equal(selectBorderKind(state, kindOf), "mountain");
+  const pair = resolveBorderPairs([
+    { ...state, id: "A", borderSegments: [{ neighborStateId: "B", points: [{ x: 0, y: 0 }] }] },
+    { id: "B", enabled: true, borderEnabled: false, borderAssets: [], borderSegments: [] },
+  ], { currentStateId: "A", kindOf }).get("A::B");
+  assert.equal(pair.kind, "mountain");
+  assert.deepEqual(pair.assetIds, ["upload:mountain-custom"]);
+  state.borderKind = "river";
+  assert.equal(selectBorderKind(state, kindOf), "river");
+  state.borderKind = "mountain";
+  state.borderAssets = ["upload:river-custom"];
+  assert.equal(selectBorderKind(state, kindOf), null, "missing explicit type does not silently fall back to river");
+  state.borderKind = "auto";
+  assert.equal(selectBorderKind(state, kindOf), "river");
+});
+
+test("cell grid switch controls per-cell strokes independently of state outlines", async () => {
+  const { MapPreview } = await import("../preview.mjs");
+  const preview = Object.create(MapPreview.prototype);
+  preview.show = { textures: true, cellGrid: true };
+  preview.resourceFocus = true;
+  preview.assetForId = () => ({ colors: ["#777", "#555"] });
+  preview.images = new Map();
+  preview.transformForCell = () => null;
+  preview.applyCellTransform = () => {};
+  preview.cellPath = () => ({ x: 0, y: 0, w: 40, h: 20, bottom: 20 });
+  const strokes = [];
+  const ctx = {
+    fillStyle: "", strokeStyle: "", lineWidth: 0, globalAlpha: 1,
+    beginPath() {}, fill() {}, stroke() { strokes.push("stroke"); }, save() {}, restore() {},
+    clip() {}, createLinearGradient() { return { addColorStop() {} }; }, fillRect() {}, drawImage() {},
+  };
+  const cell = { x: 1, y: 2, state: { firstAsset: "builtin:base-ground" } };
+  preview.drawBaseGround(ctx, cell, { zoom: 1 });
+  assert.equal(strokes.length, 1);
+  strokes.length = 0;
+  preview.show.cellGrid = false;
+  preview.drawBaseGround(ctx, cell, { zoom: 1 });
+  assert.equal(strokes.length, 0, "ground fill remains, only the cell outline is skipped");
+});
+
+test("custom mountain image is drawn even in zoomed-out full map", async () => {
+  const { MapPreview } = await import("../preview.mjs");
+  const chain = [{ x: 0, y: 0 }, { x: 0, y: 20 }];
+  const assetId = "upload:custom-mountain";
+  const state = {
+    id: "A", enabled: true, barrier: "river", borderEnabled: true, borderKind: "mountain",
+    borderAssets: [assetId], borderDensity: 52,
+    borderSegments: [{ neighborStateId: "B", points: chain }],
+    borderDecor: [{ neighborStateId: "B", points: chain, asset: assetId, scale: 1 }],
+  };
+  const preview = Object.create(MapPreview.prototype);
+  preview.result = { states: [state] };
+  preview.selectedStateId = "A";
+  preview.selectedStateIds = new Set(["A"]);
+  preview.assets = new Map([[assetId, { id: assetId, category: "mountain" }]]);
+  preview.images = new Map([[assetId, { width: 128, height: 96 }]]);
+  preview.show = { textures: true };
+  preview.renderWidth = 800; preview.renderHeight = 600; preview.width = 800; preview.height = 600;
+  preview.camera = { zoom: 0.01 };
+  preview.project = (x, y) => ({ x: 100 + x, y: 100 + y * 0.5 });
+  preview.borderChainPath = () => true;
+  preview.drawContinuousMountainRidge = () => {};
+  let images = 0;
+  const ctx = {
+    strokeStyle: "", lineWidth: 1, save() {}, restore() {}, beginPath() {}, stroke() {},
+    translate() {}, drawImage() { images++; },
+  };
+  preview.drawBorderDecor(ctx, preview.camera);
+  assert.ok(images > 0, "custom upload must produce drawImage calls at full-map zoom");
+});
+
+test("cell orientation quick action uses the picked cell and all visual layers", () => {
+  const p = createDefaultProject();
+  const picked = { x: 17, y: 29, stateId: "L1-S01" };
+  // 与 app 的快捷路径等价：单格矩形、无州过滤、三层素材。
+  const entry = createCellTransform(p, "rotate-cw", { x0: picked.x, y0: picked.y, x1: picked.x, y1: picked.y }, { layers: ["base", "detail", "resource"] });
+  appendCellTransform(p, entry);
+  assert.equal(entry.x0, 17); assert.equal(entry.y1, 29);
+  assert.deepEqual(entry.layers, ["base", "detail", "resource"]);
+  assert.equal(entry.stateIds, undefined);
+  assert.equal(p.cellTransforms.operations.length, 1);
+});
+
+test("cell transform quick entry persists grid and explicit border kind in export", () => {
+  const p = createDefaultProject();
+  p.showCellGrid = false;
+  p.states[0].borderKind = "mountain";
+  const data = buildExport(p, generateMap(p), { assets: [], includeTerrain: false });
+  assert.equal(data.project.showCellGrid, false);
+  assert.equal(data.project.states[0].borderKind, "mountain");
+  assert.match(data.renderLayers.cellGrid, /showCellGrid/);
+});
+
+test("cell canvas stroke switch does not disable selected-cell editing marker", async () => {
+  const { MapPreview } = await import("../preview.mjs");
+  const preview = Object.create(MapPreview.prototype);
+  preview.show = { cellGrid: false };
+  preview.selectedCell = { x: 1, y: 1 };
+  preview.camera = { zoom: 1 };
+  preview.project = (x, y) => ({ x: x * 20, y: y * 10 });
+  preview.cellPath = () => {};
+  let strokes = 0;
+  const ctx = { strokeStyle: "", lineWidth: 1, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, stroke() { strokes++; }, save() {}, restore() {}, setLineDash() {} };
+  preview.drawHover(ctx);
+  assert.equal(strokes, 1);
+});
+
+test("cell transform uses sparse operations and respects state/layer", async () => {
   const { MapPreview } = await import("../preview.mjs");
   const p = createDefaultProject();
   appendCellTransform(p, createCellTransform(p, "rotate-cw", { x0: 2, y0: 3, x1: 2, y1: 3 }, { id: "one" }));

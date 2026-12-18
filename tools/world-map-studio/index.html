@@ -103,7 +103,8 @@
           <label class="check-tool"><input id="show-barriers" type="checkbox" checked><span>隔离带</span></label>
           <label class="check-tool"><input id="show-cities" type="checkbox" checked><span>城池</span></label>
           <label class="check-tool"><input id="show-textures" type="checkbox" checked><span>地表</span></label>
-          <label class="check-tool" title="只控制州界的菱形细线；关闭不会隐藏三级连续山脉/河流"><input id="show-diamond-borders" type="checkbox" checked><span>菱形分界线</span></label>
+          <label class="check-tool" title="控制州轮廓与选中高亮；不控制每格网格"><input id="show-diamond-borders" type="checkbox" checked><span>州界轮廓</span></label>
+          <label class="check-tool" title="控制每块菱形地的边线和 25 格参考网格；不影响地表、州界与三级山河"><input id="show-cell-grid" type="checkbox" checked><span>地块网格</span></label>
           <button id="region-select-tool" class="btn btn-small" type="button" aria-pressed="false" title="在地图上拖拽矩形，作为方向调整的作用范围">框选地块</button>
           <button id="focus-resource" class="btn btn-small resource-focus-button" type="button">资源地特写</button>
           <div class="toolbar-spacer"></div>
@@ -159,6 +160,17 @@
             <div id="state-editor" class="state-editor"></div>
           </section>
         </div>
+        <section class="cell-quickbar" id="cell-quickbar" aria-label="当前点选地块快捷旋转">
+          <div class="cell-quickbar-head"><b>当前格快捷旋转</b><span id="quick-cell-coordinate">点击地图选格后可用</span></div>
+          <div class="cell-quickbar-actions">
+            <button class="btn" type="button" data-quick-transform="rotate-ccw" title="当前格逆时针旋转 90°" disabled>↺ 左转</button>
+            <button class="btn" type="button" data-quick-transform="rotate-cw" title="当前格顺时针旋转 90°" disabled>↻ 右转</button>
+            <button class="btn" type="button" data-quick-transform="flip-x" title="当前格左右翻转" disabled>↔ 左右</button>
+            <button class="btn" type="button" data-quick-transform="flip-y" title="当前格上下翻转" disabled>↕ 上下</button>
+            <button class="btn quick-reset" type="button" data-quick-transform="reset" title="还原当前格全部方向调整" disabled>还原</button>
+          </div>
+          <small>仅当前格 · 一/二/四级素材；不改地形、归属、道路和城池</small>
+        </section>
       </aside>
     </main>
   </div>

@@ -432,6 +432,7 @@ export function createStateConfig(layer, layerIndex, index) {
     secondDensity: 35,
     borderEnabled: true,
     borderAssets: ["builtin:mountain-gray", "builtin:mountain-brown"],
+    borderKind: "auto",
     borderDensity: 38,
     landTypes: createLandTypes(layer, layerIndex, index),
     barrier: layer.kind === "core" ? "none" : "river",
@@ -467,6 +468,7 @@ export function createDefaultProject() {
     roadWidth: 1,
     resourceNodeDensity: 0.5,
     showDiamondBorders: true,
+    showCellGrid: true,
     cellTransforms: { schema: CELL_TRANSFORM_SCHEMA, operations: [] },
     exportTerrainStrings: true,
   };
@@ -520,6 +522,7 @@ export function syncStates(project) {
     }
   }
   project.showDiamondBorders = project.showDiamondBorders !== false;
+  project.showCellGrid = project.showCellGrid !== false;
   if (!project.cellTransforms || typeof project.cellTransforms !== "object" || Array.isArray(project.cellTransforms)) {
     project.cellTransforms = { schema: CELL_TRANSFORM_SCHEMA, operations: [] };
   }
@@ -540,6 +543,7 @@ export function syncStates(project) {
   for (const state of project.states || []) {
     if (!Array.isArray(state.borderAssets)) state.borderAssets = ["builtin:mountain-gray", "builtin:mountain-brown"];
     state.borderEnabled = state.borderEnabled !== false && state.borderAssets.length > 0;
+    state.borderKind = ["auto", "mountain", "river"].includes(state.borderKind) ? state.borderKind : "auto";
     state.borderDensity = int(state.borderDensity, 38, 0, 100);
   }
   const old = new Map((project.states || []).map((s) => [s.id, s]));
@@ -644,6 +648,7 @@ export function duplicateStateTerrain(project, sourceId, targetLayerId = null) {
     target.secondDensity = source.secondDensity;
     target.borderEnabled = source.borderEnabled !== false;
     target.borderAssets = [...(source.borderAssets || [])];
+    target.borderKind = source.borderKind || "auto";
     target.borderDensity = source.borderDensity ?? 38;
     target.landTypes = structuredClone(source.landTypes);
     target.barrier = source.barrier;
@@ -1569,10 +1574,11 @@ export function classifyBorderAsset(assetId, assets = []) {
 }
 
 export function selectBorderKind(state, kindOf = classifyBorderAsset) {
-  if (state?.enabled === false || state?.borderEnabled === false || !state.borderAssets?.length) return null;
+  if (!state || state.enabled === false || state.borderEnabled === false || !state.borderAssets?.length) return null;
   const kinds = [...new Set(state.borderAssets.map((id) => kindOf(id)).filter((kind) => kind === "river" || kind === "mountain"))];
   if (!kinds.length) return null;
-  // 本州隔离带类型优先，使三级边界与关卡地形表达一致；不匹配时使用素材表中的第一种地貌。
+  // 显式类型优先于关卡隔离方式；旧工程的 auto 仍保持原来的“跟随隔离方式”。
+  if (["river", "mountain"].includes(state.borderKind)) return kinds.includes(state.borderKind) ? state.borderKind : null;
   if (["river", "mountain"].includes(state.barrier) && kinds.includes(state.barrier)) return state.barrier;
   return kinds[0];
 }
@@ -2480,9 +2486,10 @@ export function buildExport(project, result, options = {}) {
       order: ["base-ground", "detail-noise", "state-border-mountain-river", "resource-levels-2-9", "cities-roads-labels"],
       baseGround: "state.firstAsset；铺满州内全部格，可按选中州批量设置",
       detailNoise: "state.secondAssets + secondDensity；非等级随机散布",
-      border: "每个州对只绘制一种三级地貌：当前编辑州 > 多选州 > 州 ID；胜方优先采用与本州 barrier 一致的已配置类型，否则取素材表第一种。共享边合并为连续折线，每条链只用一个确定素材；密度只控制峰体/水纹细节。",
+      border: "每个州对只绘制一种三级地貌：当前编辑州 > 多选州 > 州 ID；borderKind=mountain/river 时强制使用对应类型，auto 时优先采用与本州 barrier 一致的已配置类型，否则取素材表第一种。共享边合并为连续折线，每条链只用一个确定素材；密度只控制峰体/水纹细节。上传素材分类为 mountain/river 才会被识别为对应地貌。",
       barrierDedup: "barrierPaths 原样保留并记录 sharedBorder 覆盖率；对应州对的三级边界可见时，只绘制未重合片段，双方关闭三级边界后关卡隔离带完整恢复。地形码、关隘坐标和通行数据不变。",
-      diamondBorders: "project.showDiamondBorders；只控制州界菱形细线，选中高亮和三级山河不受影响",
+      diamondBorders: "project.showDiamondBorders；控制州界/州轮廓细线与选中高亮，不控制逐格网格，也不影响三级山河",
+      cellGrid: "project.showCellGrid；控制每格菱形边线和 25 格参考网格，关闭不影响地表填充、州界、三级山河、资源图标或方向编辑标记",
       resources: "resourceBindings.byLevel[2..9]；仅实际资源点绘制完整物件",
       orientation: "v52 PNG 默认正向绘制；anchorPixel=[中心X,底边Y]，禁止额外 Y 翻转；project.cellTransforms 仅对指定格/区域的一级、二级、四级素材施加 90° 旋转或翻转，不改地形码/归属，三级连续边界不逐格变换",
       cellTransforms: project.cellTransforms,
@@ -2539,6 +2546,7 @@ export function buildExport(project, result, options = {}) {
       secondDensity: s.secondDensity,
       borderEnabled: s.borderEnabled,
       borderAssets: s.borderAssets,
+      borderKind: s.borderKind || "auto",
       borderDensity: s.borderDensity,
       borderDecor: s.borderDecor || [],
       riverAsset: s.riverAsset,
