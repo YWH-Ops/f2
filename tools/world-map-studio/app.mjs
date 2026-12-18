@@ -5,8 +5,11 @@ import {
   RESOURCE_TYPES,
   buildExport,
   createDefaultProject,
+  createResourceBindings,
   duplicateStateTerrain,
   generateMap,
+  resourceAssetId,
+  setResourceAssetBinding,
   resetStateSizeToLayer,
   setLayerCount,
   syncStates,
@@ -119,6 +122,89 @@ function assetPicker({ context, category, selected, title }) {
   assetDialogCategory = category || "all";
   renderAssetDialog();
   $("#asset-dialog").showModal();
+}
+
+const RESOURCE_SHORT = { 1: "木", 2: "石", 3: "铁", 4: "粮" };
+
+function syncResourceAssetsToResult() {
+  if (!generated) return;
+  for (const sourceState of project.states) {
+    const resultState = generated.states.find((s) => s.id === sourceState.id);
+    if (!resultState) continue;
+    for (const sourceType of sourceState.landTypes || []) {
+      const resultType = resultState.landTypes?.find((t) => t.id === sourceType.id);
+      if (!resultType) continue;
+      resultType.resource = sourceType.resource;
+      for (const sourceLevel of sourceType.levels || []) {
+        const resultLevel = resultType.levels?.find((l) => Number(l.level) === Number(sourceLevel.level));
+        if (!resultLevel) continue;
+        resultLevel.assetOverride = sourceLevel.assetOverride === true;
+        resultLevel.asset = resultLevel.assetOverride
+          ? sourceLevel.asset
+          : resourceAssetId(project, sourceType.resource, sourceLevel.level);
+      }
+    }
+  }
+  preview.setAssets(allAssets());
+}
+
+function renderResourceBindings() {
+  if (!project.resourceBindings?.byLevel) project.resourceBindings = createResourceBindings();
+  const host = $("#resource-bindings");
+  host.innerHTML = `<div class="resource-matrix-scroll"><div class="resource-matrix">
+    <div class="resource-corner">资源 / 等级</div>
+    ${Array.from({ length: 9 }, (_, i) => `<div class="resource-level-head">${i + 1}</div>`).join("")}
+    ${Object.entries(RESOURCE_TYPES).map(([resource, name]) => `
+      <button type="button" class="resource-name resource-${resource}" data-bind-all-resource="${resource}" title="选择一张图片应用到${esc(name)}全部 1–9 级"><b>${RESOURCE_SHORT[resource]}</b><span>${esc(name)}·全</span></button>
+      ${Array.from({ length: 9 }, (_, i) => {
+        const level = i + 1;
+        const assetId = resourceAssetId(project, Number(resource), level);
+        const asset = assetById(assetId);
+        return `<button type="button" class="resource-binding-cell resource-${resource} ${asset?.dataUrl ? "has-image" : "is-placeholder"}" data-bind-resource="${resource}" data-bind-level="${level}" title="${esc(name)} Lv.${level} · ${esc(asset?.name || "未上传，使用占位图")}" aria-label="绑定${name} ${level}级图片">
+          ${asset?.dataUrl ? `<img src="${esc(asset.dataUrl)}" alt="">` : `<span class="resource-placeholder-icon">${RESOURCE_SHORT[resource]}</span>`}
+          <small>${level}</small>
+        </button>`;
+      }).join("")}
+    `).join("")}
+  </div></div>
+  <div class="resource-binding-actions">
+    <button class="text-button" id="reset-resource-bindings" type="button">全部恢复内置占位</button>
+    <span>点击方格选图 / 上传</span>
+  </div>`;
+
+  $$('[data-bind-all-resource]', host).forEach((button) => button.addEventListener("click", () => {
+    const resource = Number(button.dataset.bindAllResource);
+    assetPicker({
+      context: { kind: "resourceAll", resource },
+      category: "land",
+      selected: resourceAssetId(project, resource, 1),
+      title: `选择${RESOURCE_TYPES[resource]}图片，应用到全部等级`,
+    });
+  }));
+  $$('[data-bind-resource]', host).forEach((button) => button.addEventListener("click", () => {
+    const resource = Number(button.dataset.bindResource);
+    const level = Number(button.dataset.bindLevel);
+    assetPicker({
+      context: { kind: "resourceLevel", resource, level },
+      category: "land",
+      selected: resourceAssetId(project, resource, level),
+      title: `选择${RESOURCE_TYPES[resource]} Lv.${level} 地块图片`,
+    });
+  }));
+  $("#reset-resource-bindings")?.addEventListener("click", () => {
+    project.resourceBindings = createResourceBindings();
+    for (const state of project.states) {
+      for (const type of state.landTypes || []) {
+        for (const level of type.levels || []) {
+          if (level.assetOverride !== true) level.asset = resourceAssetId(project, type.resource, level.level);
+        }
+      }
+    }
+    renderResourceBindings();
+    renderStateEditor();
+    syncResourceAssetsToResult();
+    markDirty("已恢复资源占位");
+  });
 }
 
 function renderTop() {
@@ -266,12 +352,15 @@ function renderLandTypes(state) {
             <select class="level-number-select" data-land-level-number="${esc(type.id)}" data-level-index="${levelIndex}" aria-label="土地等级">
               ${[1,2,3,4,5,6,7,8,9].map((lv) => `<option value="${lv}" ${lv === level.level ? "selected" : ""}>Lv.${lv}</option>`).join("")}
             </select>
-            <button class="asset-picker" data-pick-land="${esc(type.id)}" data-level-index="${levelIndex}" type="button">
+            <button class="asset-picker" data-pick-land="${esc(type.id)}" data-level-index="${levelIndex}" type="button" title="${level.assetOverride === true ? "州级单独覆盖，点击换图" : "跟随全局资源绑定，点击可单独覆盖"}">
               ${assetThumb(assetById(level.asset))}
-              <span class="asset-picker-copy"><b>${esc(assetById(level.asset)?.name || "选择等级素材")}</b></span>
+              <span class="asset-picker-copy"><b>${esc(assetById(level.asset)?.name || "选择等级素材")}</b><small>${level.assetOverride === true ? "州级覆盖" : "跟随资源库"}</small></span>
               <span class="pick-arrow">▾</span>
             </button>
-            <button class="remove-level" data-remove-land-level="${esc(type.id)}" data-level-index="${levelIndex}" type="button" title="删除等级" ${type.levels.length <= 1 ? "disabled" : ""}>×</button>
+            <span class="land-level-actions">
+              <button class="remove-level" data-reset-land-asset="${esc(type.id)}" data-level-index="${levelIndex}" type="button" title="恢复跟随全局资源库" ${level.assetOverride !== true ? "disabled" : ""}>↺</button>
+              <button class="remove-level" data-remove-land-level="${esc(type.id)}" data-level-index="${levelIndex}" type="button" title="删除等级" ${type.levels.length <= 1 ? "disabled" : ""}>×</button>
+            </span>
           </div>`).join("")}
         <div class="land-level-footer">
           <button class="add-level" data-add-land-level="${esc(type.id)}" type="button">＋ 添加等级</button>
@@ -448,7 +537,13 @@ function bindStateEditor() {
   }));
   $$('[data-land-resource]').forEach((select) => select.addEventListener("change", () => {
     const type = state.landTypes.find((t) => t.id === select.dataset.landResource);
-    if (type) type.resource = Number(select.value);
+    if (type) {
+      type.resource = Number(select.value);
+      for (const level of type.levels || []) {
+        if (level.assetOverride !== true) level.asset = resourceAssetId(project, type.resource, level.level);
+      }
+      renderStateEditor();
+    }
     markDirty();
   }));
   $$('[data-add-land-level]').forEach((button) => button.addEventListener("click", () => {
@@ -458,7 +553,11 @@ function bindStateEditor() {
     const level = Number(select.value);
     if (type.levels.some((l) => l.level === level)) return;
     const nearest = [...type.levels].sort((a, b) => Math.abs(a.level - level) - Math.abs(b.level - level))[0];
-    type.levels.push({ level, asset: nearest?.asset || "builtin:land-wood" });
+    type.levels.push({
+      level,
+      asset: resourceAssetId(project, type.resource, level),
+      assetOverride: false,
+    });
     type.levels.sort((a, b) => a.level - b.level);
     renderStateEditor(); markDirty();
   }));
@@ -476,6 +575,16 @@ function bindStateEditor() {
     type.levels.sort((a, b) => a.level - b.level);
     renderStateEditor();
     markDirty();
+  }));
+  $$('[data-reset-land-asset]').forEach((button) => button.addEventListener("click", () => {
+    const type = state.landTypes.find((t) => t.id === button.dataset.resetLandAsset);
+    const level = type?.levels[Number(button.dataset.levelIndex)];
+    if (!type || !level) return;
+    level.assetOverride = false;
+    level.asset = resourceAssetId(project, type.resource, level.level);
+    renderStateEditor();
+    syncResourceAssetsToResult();
+    markDirty("已恢复跟随全局资源库");
   }));
   $$('[data-remove-land-level]').forEach((button) => button.addEventListener("click", () => {
     const type = state.landTypes.find((t) => t.id === button.dataset.removeLandLevel);
@@ -510,7 +619,8 @@ function updateCoordinate(picked) {
     node.textContent = `x ${c.x} · y ${c.y} · wid ${c.wid} · ${c.name}${passage}`;
   } else {
     const featureNames = ["", "道路", "河流", "山体", "城区", "关隘"];
-    node.textContent = `x ${picked.x} · y ${picked.y} · wid ${picked.wid}${picked.state ? ` · ${picked.state.name}` : " · 海外"}${picked.feature ? ` · ${featureNames[picked.feature] || ""}` : ""}`;
+    const resource = picked.resource ? ` · ${RESOURCE_TYPES[picked.resource] || "资源地"} Lv.${picked.level}` : "";
+    node.textContent = `x ${picked.x} · y ${picked.y} · wid ${picked.wid}${picked.state ? ` · ${picked.state.name}` : " · 海外"}${resource}${picked.feature ? ` · ${featureNames[picked.feature] || ""}` : ""}`;
   }
 }
 
@@ -530,6 +640,7 @@ async function generate({ notify = true } = {}) {
     preview.setData(generated, allAssets());
     preview.setSelectedState(selectedStateId);
     renderLayers();
+    renderResourceBindings();
     renderStateEditor();
     const s = generated.stats;
     $("#summary-name").textContent = project.name;
@@ -778,14 +889,25 @@ function confirmPicker() {
     state[context.field] = pickerSelection[0];
   } else if (state && context?.kind === "stateMulti") {
     state[context.field] = [...new Set([...(state[context.field] || []), ...pickerSelection])];
+  } else if (context?.kind === "resourceLevel") {
+    setResourceAssetBinding(project, context.resource, context.level, pickerSelection[0]);
+    renderResourceBindings();
+  } else if (context?.kind === "resourceAll") {
+    for (let level = 1; level <= 9; level++) setResourceAssetBinding(project, context.resource, level, pickerSelection[0]);
+    renderResourceBindings();
   } else if (state && context?.kind === "landLevel") {
     const type = state.landTypes.find((t) => t.id === context.typeId);
-    if (type?.levels[context.levelIndex]) type.levels[context.levelIndex].asset = pickerSelection[0];
+    const level = type?.levels[context.levelIndex];
+    if (level) {
+      level.asset = pickerSelection[0];
+      level.assetOverride = true;
+    }
   }
   $("#asset-dialog").close();
   renderStateEditor();
   renderRoadPicker();
-  markDirty();
+  syncResourceAssetsToResult();
+  markDirty("素材绑定已更新，现有预览已刷新");
 }
 
 async function importProjectFile(file) {
@@ -825,6 +947,7 @@ async function importProjectFile(file) {
 function renderAll() {
   renderTop();
   renderLayers();
+  renderResourceBindings();
   renderCityLevels();
   renderStateOptions();
   renderStateEditor();
@@ -881,7 +1004,28 @@ function bindGlobal() {
   $("#export-json").addEventListener("click", downloadJson);
   $("#export-png").addEventListener("click", () => downloadPng(false));
   $("#current-png").addEventListener("click", () => downloadPng(true));
-  $("#fit-map").addEventListener("click", () => preview.fit());
+  $("#fit-map").addEventListener("click", () => {
+    const wasResourceFocus = preview.resourceFocus;
+    preview.fit();
+    if (wasResourceFocus) {
+      for (const [selector, key] of [["#show-labels", "labels"], ["#show-roads", "roads"], ["#show-cities", "cities"], ["#show-barriers", "barriers"]]) {
+        $(selector).checked = true;
+        preview.setShow(key, true);
+      }
+    }
+  });
+  $("#focus-resource").addEventListener("click", () => {
+    if (!generated) return toast("请先生成地图", "error");
+    const focused = preview.focusStateResources(selectedStateId);
+    if (focused) {
+      for (const [selector, key] of [["#show-labels", "labels"], ["#show-roads", "roads"], ["#show-cities", "cities"], ["#show-barriers", "barriers"]]) {
+        $(selector).checked = false;
+        preview.setShow(key, false);
+      }
+      $("#show-textures").checked = true;
+      toast("已放大当前州的资源地；悬停可查看资源与等级，右上角 ▣ 导出当前视图", "info", 4200);
+    }
+  });
   $("#zoom-in").addEventListener("click", () => preview.zoomAt(1.25));
   $("#zoom-out").addEventListener("click", () => preview.zoomAt(1 / 1.25));
   $$("#view-segment button").forEach((button) => button.addEventListener("click", () => {

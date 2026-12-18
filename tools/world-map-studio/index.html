@@ -103,6 +103,7 @@
           <label class="check-tool"><input id="show-barriers" type="checkbox" checked><span>隔离带</span></label>
           <label class="check-tool"><input id="show-cities" type="checkbox" checked><span>城池</span></label>
           <label class="check-tool"><input id="show-textures" type="checkbox" checked><span>地表</span></label>
+          <button id="focus-resource" class="btn btn-small resource-focus-button" type="button">资源地特写</button>
           <div class="toolbar-spacer"></div>
           <button id="current-png" class="icon-button" type="button" title="导出当前视图 PNG" aria-label="导出当前视图 PNG">▣</button>
           <button id="zoom-out" class="icon-button" type="button" title="缩小" aria-label="缩小">−</button>
@@ -134,6 +135,15 @@
 
       <aside class="panel right-panel">
         <div class="panel-scroll">
+          <section class="section resource-binding-section">
+            <div class="section-heading">
+              <span class="section-index">资</span>
+              <div><h2>资源地图库</h2><p>按资源类型 × 等级绑定，全局生效</p></div>
+            </div>
+            <div id="resource-bindings" class="resource-bindings"></div>
+            <p class="inline-note">点击格子上传或选择图片；未上传时显示资源与等级占位。州级土地行可单独覆盖，也可恢复跟随此矩阵。</p>
+          </section>
+
           <section class="section state-section">
             <div class="section-heading">
               <span class="section-index">州</span>

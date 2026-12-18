@@ -1,4 +1,4 @@
-import { WORLD_SIZE, widOf } from "./core.mjs";
+import { WORLD_SIZE, RESOURCE_TYPES, widOf } from "./core.mjs";
 
 const TILE_W = 200;
 const TILE_H = 100;
@@ -26,6 +26,129 @@ function assetColor(asset, fallback, index = 0) {
   return asset?.colors?.[index] || fallback;
 }
 
+const RESOURCE_STYLE = {
+  1: { name: "木材", c1: "#355632", c2: "#78954e", ink: "#d9edb0", icon: "wood" },
+  2: { name: "石料", c1: "#555650", c2: "#a29b88", ink: "#f0eadb", icon: "stone" },
+  3: { name: "铁矿", c1: "#59443e", c2: "#aa7963", ink: "#f3d5c3", icon: "iron" },
+  4: { name: "粮食", c1: "#746027", c2: "#d0b653", ink: "#fff0a8", icon: "food" },
+};
+
+function resourceOf(state, typeIndex) {
+  return Number(state?.landTypes?.[typeIndex]?.resource) || 1;
+}
+
+function drawResourceIcon(ctx, kind, x, y, size, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = Math.max(1, size * 0.09);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  if (kind === "wood") {
+    ctx.rotate(-0.55);
+    ctx.beginPath();
+    ctx.roundRect(-size * 0.34, -size * 0.12, size * 0.68, size * 0.24, size * 0.1);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(size * 0.31, 0, size * 0.08, size * 0.12, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-size * 0.15, -size * 0.08);
+    ctx.lineTo(size * 0.12, -size * 0.08);
+    ctx.stroke();
+  } else if (kind === "stone") {
+    ctx.beginPath();
+    ctx.moveTo(-size * 0.34, size * 0.22);
+    ctx.lineTo(-size * 0.23, -size * 0.15);
+    ctx.lineTo(size * 0.04, -size * 0.32);
+    ctx.lineTo(size * 0.31, -size * 0.08);
+    ctx.lineTo(size * 0.36, size * 0.22);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-size * 0.23, -size * 0.15);
+    ctx.lineTo(size * 0.04, size * 0.02);
+    ctx.lineTo(size * 0.31, -size * 0.08);
+    ctx.moveTo(size * 0.04, size * 0.02);
+    ctx.lineTo(size * 0.02, size * 0.22);
+    ctx.stroke();
+  } else if (kind === "iron") {
+    ctx.beginPath();
+    ctx.moveTo(-size * 0.30, size * 0.28);
+    ctx.lineTo(-size * 0.10, -size * 0.28);
+    ctx.lineTo(size * 0.26, -size * 0.18);
+    ctx.lineTo(size * 0.32, size * 0.16);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-size * 0.10, -size * 0.28);
+    ctx.lineTo(size * 0.04, size * 0.02);
+    ctx.lineTo(size * 0.32, size * 0.16);
+    ctx.moveTo(size * 0.04, size * 0.02);
+    ctx.lineTo(-size * 0.30, size * 0.28);
+    ctx.stroke();
+  } else {
+    for (const offset of [-0.20, 0, 0.20]) {
+      ctx.beginPath();
+      ctx.moveTo(offset * size, size * 0.30);
+      ctx.lineTo(offset * size, -size * 0.25);
+      ctx.stroke();
+      for (const side of [-1, 1]) {
+        ctx.beginPath();
+        ctx.ellipse(offset * size + side * size * 0.09, -size * (0.08 + Math.abs(offset) * 0.3), size * 0.10, size * 0.045, side * -0.65, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function makeResourcePlaceholder(resource, level, size = 160) {
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const style = RESOURCE_STYLE[resource] || RESOURCE_STYLE[1];
+  const gradient = ctx.createLinearGradient(0, 0, size, size);
+  gradient.addColorStop(0, style.c2);
+  gradient.addColorStop(0.52, style.c1);
+  gradient.addColorStop(1, "#202722");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+  ctx.strokeStyle = "rgba(255,255,255,.12)";
+  ctx.lineWidth = 3;
+  for (let i = -size; i < size * 2; i += size / 5) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + size, size);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "rgba(10,15,14,.38)";
+  ctx.fillRect(0, size * 0.68, size, size * 0.32);
+  drawResourceIcon(ctx, style.icon, size * 0.5, size * 0.43, size * 0.48, style.ink);
+  ctx.font = `700 ${Math.round(size * 0.14)}px "Noto Sans SC", sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = style.ink;
+  ctx.fillText(style.name, size * 0.5, size * 0.80);
+  if (level) {
+    const r = size * 0.13;
+    const x = size * 0.82, y = size * 0.18;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = "#151a18";
+    ctx.fill();
+    ctx.strokeStyle = "#f0d28a";
+    ctx.lineWidth = Math.max(2, size * 0.018);
+    ctx.stroke();
+    ctx.font = `700 ${Math.round(size * 0.15)}px ui-monospace, monospace`;
+    ctx.fillStyle = "#ffe3a0";
+    ctx.fillText(String(level), x, y + 1);
+  }
+  return canvas;
+}
+
 function roundRect(ctx, x, y, w, h, r) {
   const radius = Math.min(r, w / 2, h / 2);
   ctx.beginPath();
@@ -39,6 +162,12 @@ export class MapPreview {
     this.result = null;
     this.assets = new Map();
     this.images = new Map();
+    this.imagePromises = new Map();
+    this.missingImages = new Set();
+    this.placeholderImages = new Map();
+    this.resourceAtlas = new Map();
+    this.atlasPending = new Set();
+    this.resourceFocus = false;
     this.mode = "iso";
     this.camera = { x: 0, y: 0, zoom: 1 };
     this.width = 800;
@@ -61,8 +190,18 @@ export class MapPreview {
   setData(result, assets = []) {
     this.result = result;
     this.assets = new Map(assets.map((a) => [a.id, a]));
+    this.resourceAtlas.clear();
+    this.atlasPending.clear();
     this.loadImages(assets);
     this.fit();
+    this.draw();
+  }
+
+  setAssets(assets = []) {
+    this.assets = new Map(assets.map((a) => [a.id, a]));
+    this.resourceAtlas.clear();
+    this.atlasPending.clear();
+    this.loadImages(assets);
     this.draw();
   }
 
@@ -81,18 +220,45 @@ export class MapPreview {
     this.fit();
   }
 
-  async loadImages(assets) {
-    await Promise.all(assets.filter((a) => a.dataUrl && !this.images.has(a.id)).map(async (a) => {
-      try {
-        const image = new Image();
-        image.src = a.dataUrl;
-        await image.decode();
-        this.images.set(a.id, image);
-      } catch {
-        // 缺失或损坏的图片回退到程序化颜色。
-      }
-    }));
-    this.draw();
+  loadImages(assets) {
+    const pending = assets.filter((a) => a.dataUrl && !this.images.has(a.id) && !this.imagePromises.has(a.id)).map((a) => {
+      const promise = (async () => {
+        try {
+          const image = new Image();
+          image.src = a.dataUrl;
+          await image.decode();
+          this.images.set(a.id, image);
+          this.missingImages.delete(a.id);
+          this.resourceAtlas.clear();
+        } catch {
+          this.missingImages.add(a.id);
+        } finally {
+          this.imagePromises.delete(a.id);
+        }
+      })();
+      this.imagePromises.set(a.id, promise);
+      return promise;
+    });
+    const all = Promise.all(pending).then(() => this.draw());
+    this.imageReady = Promise.all([...this.imagePromises.values()]);
+    return all;
+  }
+
+  async waitForImages() {
+    while (this.imagePromises.size) {
+      await Promise.all([...this.imagePromises.values()]);
+    }
+  }
+
+  imageFor(assetId, resource = 1, level = 1) {
+    if (assetId && this.images.has(assetId)) return this.images.get(assetId);
+    const key = `${resource}:${level}`;
+    if (!this.placeholderImages.has(key)) this.placeholderImages.set(key, makeResourcePlaceholder(resource, level));
+    return this.placeholderImages.get(key);
+  }
+
+  resourceStyle(resource) {
+    return RESOURCE_STYLE[resource] || RESOURCE_STYLE[1];
   }
 
   resize() {
@@ -146,6 +312,7 @@ export class MapPreview {
   }
 
   fit(padding = 54, size = null) {
+    this.resourceFocus = false;
     const width = size?.width || this.width;
     const height = size?.height || this.height;
     const b = this.mapBounds();
@@ -156,6 +323,55 @@ export class MapPreview {
     this.camera.x = width / 2 - ((b.minX + b.maxX) / 2) * zoom;
     this.camera.y = height / 2 - ((b.minY + b.maxY) / 2) * zoom + 8;
     this.draw();
+  }
+
+  focusStateResources(stateId = this.selectedStateId) {
+    const state = this.result?.states.find((s) => s.id === stateId && s.enabled);
+    if (!state) return false;
+    if (this.mode !== "iso") this.setMode("iso");
+    this.resourceFocus = true;
+    this.show.textures = true;
+    this.show.labels = false;
+    this.show.roads = false;
+    this.show.cities = false;
+    this.show.barriers = false;
+    const result = this.result;
+    const size = 78;
+    let best = { score: -1, x: Math.round(state.anchor.x), y: Math.round(state.anchor.y) };
+    const step = 24;
+    for (let cy = state.bbox.minY + size; cy < state.bbox.maxY - size; cy += step) {
+      for (let cx = state.bbox.minX + size; cx < state.bbox.maxX - size; cx += step) {
+        const kinds = new Set();
+        const resources = new Set();
+        const levels = new Set();
+        let inside = 0;
+        let sampled = 0;
+        for (let y = cy - size; y <= cy + size; y += 4) {
+          for (let x = cx - size; x <= cx + size; x += 4) {
+            if (x < 0 || y < 0 || x >= WORLD_SIZE || y >= WORLD_SIZE) continue;
+            sampled++;
+            const idx = y * WORLD_SIZE + x;
+            if (result.stateByCell[idx] !== state.stateIndex) continue;
+            inside++;
+            const type = state.landTypes?.[result.typeByCell[idx]];
+            resources.add(Number(type?.resource) || 1);
+            levels.add(result.levelByCell[idx]);
+            kinds.add(`${result.typeByCell[idx]}:${result.levelByCell[idx]}`);
+          }
+        }
+        const interiorRatio = sampled ? inside / sampled : 0;
+        if (interiorRatio < 0.94) continue;
+        const score = resources.size * 600 + levels.size * 90 + kinds.size * 35 + inside * 0.08 + interiorRatio * 200;
+        if (score > best.score) best = { score, x: cx, y: cy };
+      }
+    }
+    const center = this.project(best.x, best.y, { x: 0, y: 0, zoom: 1 });
+    const zoom = clamp(Math.min(this.width / 1050, this.height / 650), 0.20, 0.52);
+    this.camera.zoom = zoom;
+    this.camera.x = this.width / 2 - center.x * zoom;
+    this.camera.y = this.height / 2 - center.y * zoom;
+    this.draw();
+    return { x: best.x, y: best.y, zoom };
   }
 
   zoomAt(factor, center = null) {
@@ -186,15 +402,22 @@ export class MapPreview {
     if (x < 0 || y < 0 || x >= WORLD_SIZE || y >= WORLD_SIZE) return null;
     const idx = y * WORLD_SIZE + x;
     const stateIndex = this.result.stateByCell[idx];
+    const state = stateIndex >= 0 ? this.result.states[stateIndex] : null;
+    const typeIndex = this.result.typeByCell[idx];
+    const level = this.result.levelByCell[idx];
+    const type = state?.landTypes?.[typeIndex];
     return {
       kind: "cell",
       x,
       y,
       wid: widOf(x, y),
-      state: stateIndex >= 0 ? this.result.states[stateIndex] : null,
+      state,
       feature: this.result.featureByCell[idx],
-      typeIndex: this.result.typeByCell[idx],
-      level: this.result.levelByCell[idx],
+      typeIndex,
+      level,
+      resource: Number(type?.resource) || null,
+      landName: type?.name || null,
+      assetId: state ? this.findLevelAsset(state, typeIndex, level) : null,
     };
   }
 
@@ -340,7 +563,7 @@ export class MapPreview {
       if (!state.enabled) continue;
       this.statePath(ctx, state, camera);
       ctx.fillStyle = state.color;
-      ctx.globalAlpha = state.id === this.selectedStateId ? 1 : 0.88;
+      ctx.globalAlpha = this.resourceFocus ? 0.22 : state.id === this.selectedStateId ? 1 : 0.88;
       ctx.fill();
       ctx.globalAlpha = 1;
       ctx.strokeStyle = state.id === this.selectedStateId ? "#f2d28b" : state.boundaryModel === "natural" ? "rgba(226,211,172,.38)" : "rgba(226,211,172,.30)";
@@ -349,33 +572,76 @@ export class MapPreview {
       ctx.stroke();
     }
 
-    // 放大后按地块绘制三层地表；低缩放比使用州域汇总色。
-    if (this.show.textures && camera.zoom >= (this.mode === "iso" ? 0.13 : 0.18)) {
+    // 地格屏幕宽度足够时逐格绘制；全图/缩略图使用州域资源混合纹理，避免只画底色。
+    const cellScreenWidth = TILE_W * camera.zoom;
+    if (this.show.textures && cellScreenWidth >= 7) {
       this.drawCells(ctx, camera);
-    } else if (this.show.textures && camera.zoom > 0.012) {
+    } else if (this.show.textures && camera.zoom > 0.0005) {
       this.drawStateTextureWash(ctx, states, camera);
     }
+  }
+
+  buildStateAtlas(state) {
+    const size = 256;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    const result = this.result;
+    const { minX, minY, maxX, maxY } = state.bbox;
+    const spanX = Math.max(1, maxX - minX + 1);
+    const spanY = Math.max(1, maxY - minY + 1);
+    const step = 4;
+    const cellW = size * step / spanX + 0.7;
+    const cellH = size * step / spanY + 0.7;
+    for (let y = minY; y <= maxY; y += step) {
+      for (let x = minX; x <= maxX; x += step) {
+        const idx = y * WORLD_SIZE + x;
+        if (result.stateByCell[idx] !== state.stateIndex) continue;
+        const typeIndex = result.typeByCell[idx];
+        const level = result.levelByCell[idx];
+        const type = state.landTypes?.[typeIndex];
+        const resource = Number(type?.resource) || 1;
+        const assetId = this.findLevelAsset(state, typeIndex, level);
+        const image = this.imageFor(assetId, resource, level);
+        const u = (x - minX) * size / spanX;
+        const v = (y - minY) * size / spanY;
+        ctx.globalAlpha = 0.94;
+        try {
+          ctx.drawImage(image, u, v, cellW, cellH);
+        } catch {
+          ctx.fillStyle = this.resourceStyle(resource).c1;
+          ctx.fillRect(u, v, cellW, cellH);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    return { canvas, minX, minY, maxX: maxX + 1, maxY: maxY + 1 };
   }
 
   drawStateTextureWash(ctx, states, camera) {
     for (const state of states) {
       if (!state.enabled) continue;
-      const asset = this.assets.get(state.firstAsset);
-      if (!asset?.dataUrl) continue;
-      const image = this.images.get(state.firstAsset);
-      if (!image) continue;
+      if (!this.resourceAtlas.has(state.id)) this.resourceAtlas.set(state.id, this.buildStateAtlas(state));
+      const atlas = this.resourceAtlas.get(state.id);
+      const image = atlas.canvas;
       this.statePath(ctx, state, camera);
       ctx.save();
       ctx.clip();
-      ctx.globalAlpha = 0.28;
-      const pattern = ctx.createPattern(image, "repeat");
-      if (pattern?.setTransform && typeof DOMMatrix !== "undefined") {
-        pattern.setTransform(new DOMMatrix().scale(Math.max(0.025, camera.zoom * 1.5)));
-      }
-      if (pattern) {
-        ctx.fillStyle = pattern;
-        ctx.fill();
-      }
+      ctx.globalAlpha = state.id === this.selectedStateId ? 0.96 : 0.88;
+      const p00 = this.project(atlas.minX, atlas.minY, camera);
+      const p10 = this.project(atlas.maxX, atlas.minY, camera);
+      const p01 = this.project(atlas.minX, atlas.maxY, camera);
+      ctx.transform(
+        (p10.x - p00.x) / image.width,
+        (p10.y - p00.y) / image.width,
+        (p01.x - p00.x) / image.height,
+        (p01.y - p00.y) / image.height,
+        p00.x,
+        p00.y,
+      );
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(image, 0, 0);
       ctx.restore();
     }
   }
@@ -417,11 +683,11 @@ export class MapPreview {
         const box = this.cellPath(ctx, x, y, camera);
         ctx.fillStyle = base;
         ctx.fill();
-        ctx.strokeStyle = "rgba(30,27,20,.10)";
-        ctx.lineWidth = 0.5;
+        ctx.strokeStyle = this.resourceFocus ? "rgba(8,12,10,.34)" : "rgba(30,27,20,.10)";
+        ctx.lineWidth = this.resourceFocus ? 0.8 : 0.5;
         ctx.stroke();
 
-        const firstImage = this.images.get(state.firstAsset);
+        const firstImage = !this.resourceFocus ? this.images.get(state.firstAsset) : null;
         if (firstImage && box.w > 5) {
           const w = box.w * 1.08;
           const h = w * firstImage.height / firstImage.width;
@@ -430,25 +696,41 @@ export class MapPreview {
           ctx.globalAlpha = 1;
         }
 
-        if (camera.zoom > 0.12 && box.w > 14) {
+        if (camera.zoom > 0.12 && box.w > 10) {
           const assetId = this.findLevelAsset(state, typeIndex, level);
-          const image = assetId ? this.images.get(assetId) : null;
-          if (image) {
-            const w = box.w * 1.12;
-            const h = w * image.height / image.width;
-            ctx.drawImage(image, box.x + box.w / 2 - w / 2, box.bottom - h, w, h);
-          } else if (type) {
-            const fallback = this.assets.get(levelDef?.asset) || this.assets.get(type.levels?.[0]?.asset);
-            ctx.fillStyle = assetColor(fallback, "rgba(218,196,128,.42)");
-            ctx.globalAlpha = 0.22 + levelRatio * 0.25;
+          const uploaded = assetId ? this.images.get(assetId) : null;
+          const resource = Number(type?.resource) || 1;
+          const image = this.imageFor(assetId, resource, level);
+          if (uploaded || this.resourceFocus) {
+            ctx.save();
             ctx.beginPath();
-            ctx.ellipse(box.x + box.w / 2, box.y + box.h * 0.58, box.w * 0.25, box.h * 0.20, 0, 0, Math.PI * 2);
+            this.cellPath(ctx, x, y, camera);
+            ctx.clip();
+            ctx.globalAlpha = uploaded ? (this.resourceFocus ? 1 : 0.94) : 0.92;
+            ctx.drawImage(image, box.x - box.w * 0.06, box.y - box.h * 0.18, box.w * 1.12, box.h * 1.36);
+            ctx.restore();
+            if (!uploaded && box.w > 26) {
+              drawResourceIcon(ctx, this.resourceStyle(resource).icon, box.x + box.w / 2, box.y + box.h * 0.46, box.w * 0.28, "rgba(255,248,220,.9)");
+            }
+          }
+          if (box.w > 24) {
+            const label = `L${level}`;
+            ctx.font = `700 ${clamp(box.w * 0.15, 8, 13)}px ui-monospace, monospace`;
+            const tw = ctx.measureText(label).width + 7;
+            const th = clamp(box.w * 0.18, 11, 16);
+            const lx = box.x + box.w / 2 - tw / 2;
+            const ly = box.bottom - th - 1;
+            roundRect(ctx, lx, ly, tw, th, 3);
+            ctx.fillStyle = "rgba(12,16,15,.82)";
             ctx.fill();
-            ctx.globalAlpha = 1;
+            ctx.fillStyle = "#ffe0a0";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(label, lx + tw / 2, ly + th / 2 + 0.5);
           }
         }
 
-        if (camera.zoom > 0.09 && state.secondAssets?.length) {
+        if (!this.resourceFocus && camera.zoom > 0.09 && state.secondAssets?.length) {
           const chance = hash2(x + 91, y - 37, seed + state.layerIndex * 19);
           if (chance < (state.secondDensity || 0) / 100 * 0.32) {
             const assetId = state.secondAssets[Math.floor(hash2(x, y, seed + 71) * state.secondAssets.length)];
@@ -693,6 +975,8 @@ export class MapPreview {
   }
 
   async exportPng() {
+    await this.waitForImages();
+    this.resourceAtlas.clear();
     const width = 2400;
     const height = 1600;
     const canvas = document.createElement("canvas");
@@ -718,6 +1002,8 @@ export class MapPreview {
   }
 
   async exportCurrentPng() {
+    await this.waitForImages();
+    this.draw();
     return new Promise((resolve, reject) => this.canvas.toBlob((blob) => {
       if (blob) resolve(blob);
       else reject(new Error("PNG 编码失败"));

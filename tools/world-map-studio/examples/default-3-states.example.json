@@ -1,6 +1,6 @@
 {
   "schema": "stardust.world-map/v1",
-  "exportedAt": "2026-12-18T03:01:34.094Z",
+  "exportedAt": "2026-12-18T03:54:46.846Z",
   "generator": "tools/world-map-studio",
   "project": {
     "schema": "stardust.world-map/v1",
@@ -9,6 +9,65 @@
     "worldSize": 1250,
     "layerCount": 3,
     "autoRoads": true,
+    "resourceBindings": {
+      "version": 1,
+      "byLevel": {
+        "1": {
+          "1": "builtin:land-wood",
+          "2": "builtin:land-stone",
+          "3": "builtin:land-iron",
+          "4": "builtin:land-food"
+        },
+        "2": {
+          "1": "builtin:land-wood",
+          "2": "builtin:land-stone",
+          "3": "builtin:land-iron",
+          "4": "builtin:land-food"
+        },
+        "3": {
+          "1": "builtin:land-wood",
+          "2": "builtin:land-stone",
+          "3": "builtin:land-iron",
+          "4": "builtin:land-food"
+        },
+        "4": {
+          "1": "builtin:land-wood",
+          "2": "builtin:land-stone",
+          "3": "builtin:land-iron",
+          "4": "builtin:land-food"
+        },
+        "5": {
+          "1": "builtin:land-wood",
+          "2": "builtin:land-stone",
+          "3": "builtin:land-iron",
+          "4": "builtin:land-food"
+        },
+        "6": {
+          "1": "builtin:land-wood",
+          "2": "builtin:land-stone",
+          "3": "builtin:land-iron",
+          "4": "builtin:land-food"
+        },
+        "7": {
+          "1": "builtin:land-wood",
+          "2": "builtin:land-stone",
+          "3": "builtin:land-iron",
+          "4": "builtin:land-food"
+        },
+        "8": {
+          "1": "builtin:land-wood",
+          "2": "builtin:land-stone",
+          "3": "builtin:land-iron",
+          "4": "builtin:land-food"
+        },
+        "9": {
+          "1": "builtin:land-wood",
+          "2": "builtin:land-stone",
+          "3": "builtin:land-iron",
+          "4": "builtin:land-food"
+        }
+      }
+    },
     "boundaryStyle": "natural",
     "boundaryRoughness": 65,
     "innerIrregularity": 72,
@@ -141695,5 +141754,5 @@
     },
     "caution": "替换地形前备份原文件，并重新生成/核对 region、world_anchor、world_city、归属与运行期存档。"
   },
-  "description": "默认三层州：固定完整菱形外框、独立不规则内层、外大-中次-内小面积梯度。精简交换样例包含州、共享折线边界、实测面积、城/关/道路和建议表行，不含完整地形串，资源点仅保留前 100 个。"
+  "description": "默认三层州示例：固定菱形外框、独立不规则内层、外大-中次-内小面积梯度。资源地按 resourceBindings.byLevel 的“资源类型 × 等级”绑定素材；未上传时使用工具内置占位图。精简样例不含完整地形串，资源点仅保留前 100 个。"
 }

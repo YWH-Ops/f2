@@ -55,12 +55,68 @@ export const BUILTIN_ASSETS = [
 export const ASSET_CATEGORIES = [
   { id: "layer1", name: "第一层 · 单张地皮", multiple: false },
   { id: "layer2", name: "第二层 · 多图混合", multiple: true },
-  { id: "land", name: "第三层 · 土地等级", multiple: true },
+  { id: "land", name: "资源地 · 类型 × 等级", multiple: true },
   { id: "city", name: "城池", multiple: true },
   { id: "river", name: "河流", multiple: true },
   { id: "road", name: "道路", multiple: true },
   { id: "mountain", name: "山体", multiple: true },
 ];
+
+export const RESOURCE_ASSET_DEFAULTS = {
+  1: "builtin:land-wood",
+  2: "builtin:land-stone",
+  3: "builtin:land-iron",
+  4: "builtin:land-food",
+};
+
+export function createResourceBindings() {
+  const byLevel = {};
+  for (let level = 1; level <= 9; level++) {
+    byLevel[level] = { ...RESOURCE_ASSET_DEFAULTS };
+  }
+  return { version: 1, byLevel };
+}
+
+export function resourceAssetId(project, resource, level) {
+  const res = int(resource, 1, 1, 4);
+  const lv = int(level, 1, 1, 9);
+  return project?.resourceBindings?.byLevel?.[lv]?.[res]
+    || RESOURCE_ASSET_DEFAULTS[res];
+}
+
+/**
+ * 将全局“资源 × 等级”绑定写入非州级覆盖的等级槽。
+ * 旧工程没有矩阵时，非默认的逐州图片自动识别为 override，避免迁移丢失。
+ */
+export function applyResourceBindings(project) {
+  if (!project.resourceBindings?.byLevel) project.resourceBindings = createResourceBindings();
+  for (const state of project.states || []) {
+    for (const type of state.landTypes || []) {
+      for (const level of type.levels || []) {
+        if (level.assetOverride !== true) {
+          level.asset = resourceAssetId(project, type.resource, level.level);
+        }
+      }
+    }
+  }
+  return project;
+}
+
+export function setResourceAssetBinding(project, resource, level, assetId) {
+  if (!project.resourceBindings?.byLevel) project.resourceBindings = createResourceBindings();
+  const res = int(resource, 1, 1, 4);
+  const lv = int(level, 1, 1, 9);
+  project.resourceBindings.byLevel[lv][res] = assetId;
+  for (const state of project.states || []) {
+    for (const type of state.landTypes || []) {
+      if (Number(type.resource) !== res) continue;
+      for (const levelDef of type.levels || []) {
+        if (Number(levelDef.level) === lv && levelDef.assetOverride !== true) levelDef.asset = assetId;
+      }
+    }
+  }
+  return project;
+}
 
 const LAYER_BASE = [
   { id: "L1", name: "外围出生州", kind: "spawn", count: 8, size: 140, passCount: 2, cityCount: 3, levelMin: 1, levelMax: 4 },
@@ -203,6 +259,7 @@ export function createDefaultProject() {
     worldSize: WORLD_SIZE,
     layerCount: 3,
     autoRoads: true,
+    resourceBindings: createResourceBindings(),
     boundaryStyle: "natural",
     boundaryRoughness: 65,
     innerIrregularity: 72,
@@ -269,6 +326,16 @@ export function syncStates(project) {
       }
     }
   }
+  if (!project.resourceBindings?.byLevel) {
+    project.resourceBindings = createResourceBindings();
+    for (const state of project.states || []) {
+      for (const type of state.landTypes || []) {
+        for (const level of type.levels || []) {
+          if (level.asset && level.asset !== RESOURCE_ASSET_DEFAULTS[type.resource]) level.assetOverride = true;
+        }
+      }
+    }
+  }
   const old = new Map((project.states || []).map((s) => [s.id, s]));
   const next = [];
   project.layers.forEach((layer, layerIndex) => {
@@ -304,6 +371,13 @@ export function syncStates(project) {
     }
   });
   project.states = next;
+  for (const state of project.states) {
+    for (const type of state.landTypes || []) {
+      for (const level of type.levels || []) {
+        if (level.assetOverride !== true) level.asset = resourceAssetId(project, type.resource, level.level);
+      }
+    }
+  }
   project.innerIrregularity = int(project.innerIrregularity ?? 72, 72, 0, 100);
   project.sizeLayoutVersion = SIZE_LAYOUT_VERSION;
   return project;

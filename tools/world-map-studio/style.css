@@ -397,13 +397,55 @@ select {
 .range-field input[type="range"] { width: 100%; accent-color: var(--gold); }
 .range-field output { font-family: var(--mono); font-size: 9px; color: var(--muted); text-align: right; }
 
+.resource-binding-section { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.resource-bindings { margin-top: 10px; }
+.resource-matrix-scroll { overflow-x: auto; padding-bottom: 3px; }
+.resource-matrix {
+  min-width: 330px; display: grid; grid-template-columns: 58px repeat(9, 1fr);
+  gap: 3px; align-items: center;
+}
+.resource-corner { color: var(--muted-2); font-size: 8px; white-space: nowrap; }
+.resource-level-head { text-align: center; color: var(--muted); font: 8px var(--mono); }
+.resource-name { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.resource-name b {
+  width: 19px; height: 19px; display: grid; place-items: center; border-radius: 3px;
+  font-size: 10px; color: #f5eedc; background: #3c443f; flex: 0 0 19px;
+}
+.resource-name span { font-size: 8px; color: var(--muted); white-space: nowrap; }
+.resource-name.resource-1 b { background: #405f35; }
+.resource-name.resource-2 b { background: #68645b; }
+.resource-name.resource-3 b { background: #704f43; }
+.resource-name.resource-4 b { background: #7a672d; }
+.resource-binding-cell {
+  position: relative; height: 30px; min-width: 25px; padding: 0; overflow: hidden;
+  border: 1px solid #3a4244; border-radius: 3px; background: #151a1c;
+}
+.resource-binding-cell:hover { border-color: var(--gold); transform: translateY(-1px); }
+.resource-binding-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.resource-binding-cell small {
+  position: absolute; right: 1px; bottom: 0; padding: 0 2px; border-radius: 2px 0 0 0;
+  background: rgba(8,11,12,.82); color: #f4d58c; font: 7px/10px var(--mono);
+}
+.resource-placeholder-icon { color: rgba(255,248,224,.82); font-size: 11px; }
+.resource-binding-cell.is-placeholder.resource-1 { background: linear-gradient(145deg, #49663a, #26352a); }
+.resource-binding-cell.is-placeholder.resource-2 { background: linear-gradient(145deg, #777165, #343634); }
+.resource-binding-cell.is-placeholder.resource-3 { background: linear-gradient(145deg, #815d4d, #382d2a); }
+.resource-binding-cell.is-placeholder.resource-4 { background: linear-gradient(145deg, #9b8439, #3d3825); }
+.resource-binding-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 7px; }
+.resource-binding-actions span { color: var(--muted-2); font-size: 8px; }
+.resource-binding-actions .text-button { font-size: 8px; padding: 0; }
+.resource-focus-button { white-space: nowrap; font-size: 9px; padding: 0 8px; color: #e4c780; border-color: #5c4d31; }
+.remove-level:disabled { opacity: .25; cursor: default; }
+.land-level-row .asset-picker-copy small { display: block; margin-top: 2px; font-size: 7px; }
+
 .land-type-card { border: 1px solid var(--line-soft); border-radius: 5px; margin-bottom: 7px; background: #151a1c; overflow: hidden; }
 .land-type-head { display: flex; align-items: center; gap: 6px; padding: 7px 8px; background: #1b2023; }
 .land-type-head input { height: 24px; font-size: 9px; background: transparent; border-color: transparent; padding-left: 2px; }
 .land-type-head select { width: 68px; height: 24px; font-size: 8px; }
 .land-type-head .icon-button { width: 20px; height: 20px; font-size: 13px; }
 .land-levels { padding: 7px 8px; display: flex; flex-direction: column; gap: 6px; }
-.land-level-row { display: grid; grid-template-columns: 55px 1fr 22px; align-items: center; gap: 6px; }
+.land-level-row { display: grid; grid-template-columns: 50px 1fr 34px; align-items: center; gap: 5px; }
+.land-level-actions { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
 .land-level-row select { height: 27px; font-size: 9px; }
 .level-badge { color: var(--gold); font-family: var(--mono); font-size: 9px; }
 .level-number-select { height: 27px; font-size: 9px; color: var(--gold); padding-left: 4px; padding-right: 17px; background-position: calc(100% - 8px) 11px, calc(100% - 5px) 11px; }

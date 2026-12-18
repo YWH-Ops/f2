@@ -7,7 +7,10 @@ import {
   buildWorldRows,
   computeRadialBands,
   createDefaultProject,
+  createResourceBindings,
   generateMap,
+  resourceAssetId,
+  setResourceAssetBinding,
   resourceCode,
   resetStateSizeToLayer,
   setLayerCount,
@@ -476,6 +479,45 @@ test("validation rejects no enabled states and empty land types", () => {
   p.states[0].enabled = true;
   p.states[0].landTypes = [];
   assert.ok(validateProject(p).errors.some((e) => e.includes("至少需要一种土地类型")));
+});
+
+test("resource assets bind by resource and level with state overrides and legacy migration", () => {
+  const p = createDefaultProject();
+  assert.equal(resourceAssetId(p, 1, 5), "builtin:land-wood");
+  assert.equal(resourceAssetId(p, 4, 9), "builtin:land-food");
+  setResourceAssetBinding(p, 1, 5, "upload:wood-lv5");
+  const allWoodLv5 = p.states.flatMap((s) => s.landTypes.filter((t) => t.resource === 1).flatMap((t) => t.levels.filter((l) => l.level === 5)));
+  assert.ok(allWoodLv5.length > 0);
+  assert.ok(allWoodLv5.every((l) => l.asset === "upload:wood-lv5" && l.assetOverride !== true));
+
+  const state = p.states[0];
+  const level = state.landTypes.find((t) => t.resource === 2).levels[0];
+  level.asset = "upload:state-stone";
+  level.assetOverride = true;
+  setResourceAssetBinding(p, 2, level.level, "upload:global-stone");
+  assert.equal(level.asset, "upload:state-stone");
+  level.assetOverride = false;
+  level.asset = resourceAssetId(p, 2, level.level);
+  assert.equal(level.asset, "upload:global-stone");
+
+  const legacy = createDefaultProject();
+  delete legacy.resourceBindings;
+  const legacyLevel = legacy.states[0].landTypes[0].levels[0];
+  legacyLevel.asset = "upload:old-custom";
+  delete legacyLevel.assetOverride;
+  syncStates(legacy);
+  assert.equal(legacyLevel.assetOverride, true);
+  assert.equal(legacyLevel.asset, "upload:old-custom");
+  assert.ok(legacy.resourceBindings.byLevel[1][1]);
+
+  const data = buildExport(p, generateMap(p), {
+    assets: [{ id: "upload:wood-lv5", name: "wood5", category: "land", dataUrl: "data:image/png;base64,AA" }],
+    includeTerrain: false,
+  });
+  assert.equal(data.project.resourceBindings.byLevel[5][1], "upload:wood-lv5");
+  assert.ok(data.assets.some((a) => a.id === "upload:wood-lv5" && a.dataUrl));
+  assert.ok(data.states.flatMap((s) => s.landTypes.flatMap((t) => t.levels)).every((l) => l.asset));
+  assert.deepEqual(createResourceBindings().byLevel[9], { 1: "builtin:land-wood", 2: "builtin:land-stone", 3: "builtin:land-iron", 4: "builtin:land-food" });
 });
 
 test("resource code follows original level table", () => {
